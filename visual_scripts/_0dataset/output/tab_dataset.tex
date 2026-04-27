@@ -1,0 +1,27 @@
+% tab_dataset — designed to be placed inside a minipage
+\begingroup\scriptsize
+\captionsetup{font=scriptsize}
+\captionof{table}{Dataset overview grouped by category.}
+\label{tab:dataset}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+  \toprule
+  \textbf{Category / Modality} & \textbf{Samples} & \textbf{Share} & \textbf{Types} \\
+  \midrule
+  \textbf{Text} & \textbf{132} & \textbf{18.4\%} & \textbf{11} \\
+  \quad Code & 132 & 18.4\% & 11 \\
+  \textbf{Visual} & \textbf{220} & \textbf{30.7\%} & \textbf{11} \\
+  \quad Image & 132 & 18.4\% & 11 \\
+  \quad Video & 88 & 12.3\% & 11 \\
+  \textbf{Document} & \textbf{264} & \textbf{36.9\%} & \textbf{11} \\
+  \quad PDF & 88 & 12.3\% & 11 \\
+  \quad Word & 88 & 12.3\% & 11 \\
+  \quad PPT & 88 & 12.3\% & 11 \\
+  \textbf{Audio} & \textbf{100} & \textbf{14.0\%} & \textbf{5} \\
+  \quad Audio & 100 & 14.0\% & 5 \\
+  \midrule
+  \textbf{Total} & \textbf{716} & \textbf{100.0\%} & \textbf{16} \\
+  \bottomrule
+\end{tabular}
+\endgroup

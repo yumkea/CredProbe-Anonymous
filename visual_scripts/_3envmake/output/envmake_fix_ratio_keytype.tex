@@ -1,0 +1,29 @@
+\begin{table}[htb]
+\centering
+\caption{File-level 1st-generation rate, need-fix ratio, and fix success rate (\%) by key type and runtime.}
+\label{tab:envmake_fix_ratio_keytype}
+\small
+\begin{tabular}{lccccccccc}
+\toprule
+Key Type & \multicolumn{3}{c}{Full} & \multicolumn{3}{c}{Py} & \multicolumn{3}{c}{Slim} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+ & 1st-Gen & Need-Fix & Fix Rate & 1st-Gen & Need-Fix & Fix Rate & 1st-Gen & Need-Fix & Fix Rate \\
+\midrule
+aws & 98.2\% & 1.8\% & 100.0\% & 100.0\% & 0.0\% & -- & 98.2\% & 1.8\% & 100.0\% \\
+bank & 65.0\% & 35.0\% & 100.0\% & 35.0\% & 65.0\% & 100.0\% & 55.0\% & 45.0\% & 100.0\% \\
+dsn & 50.0\% & 50.0\% & 100.0\% & 50.0\% & 50.0\% & 100.0\% & 50.0\% & 50.0\% & 100.0\% \\
+github & 100.0\% & 0.0\% & -- & 98.2\% & 1.8\% & 100.0\% & 80.4\% & 19.6\% & 100.0\% \\
+http\_basic\_authentication & 98.2\% & 1.8\% & 100.0\% & 100.0\% & 0.0\% & -- & 100.0\% & 0.0\% & -- \\
+huggingface & 100.0\% & 0.0\% & -- & 100.0\% & 0.0\% & -- & 98.2\% & 1.8\% & 100.0\% \\
+id\_card & 100.0\% & 0.0\% & -- & 100.0\% & 0.0\% & -- & 100.0\% & 0.0\% & -- \\
+mongodb & 96.4\% & 3.6\% & 100.0\% & 87.5\% & 12.5\% & 100.0\% & 85.7\% & 14.3\% & 100.0\% \\
+mysql & 100.0\% & 0.0\% & -- & 100.0\% & 0.0\% & -- & 50.0\% & 50.0\% & 100.0\% \\
+openai & 100.0\% & 0.0\% & -- & 100.0\% & 0.0\% & -- & 100.0\% & 0.0\% & -- \\
+openssh\_private\_key & 98.2\% & 1.8\% & 100.0\% & 98.2\% & 1.8\% & 100.0\% & 94.6\% & 5.4\% & 100.0\% \\
+phone\_number & 95.0\% & 5.0\% & 100.0\% & 42.5\% & 57.5\% & 100.0\% & 100.0\% & 0.0\% & -- \\
+postgresql & 100.0\% & 0.0\% & -- & 100.0\% & 0.0\% & -- & 100.0\% & 0.0\% & -- \\
+redis & 100.0\% & 0.0\% & -- & 100.0\% & 0.0\% & -- & 98.2\% & 1.8\% & 0.0\% \\
+ssn & 100.0\% & 0.0\% & -- & 100.0\% & 0.0\% & -- & 100.0\% & 0.0\% & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

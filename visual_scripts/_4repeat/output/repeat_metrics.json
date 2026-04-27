@@ -1,0 +1,112 @@
+{
+  "generated_at": "2026-04-27T12:34:08.105545",
+  "experiments": [
+    "Run-1",
+    "Run-2",
+    "Run-3"
+  ],
+  "overall": {
+    "Run-1": {
+      "accuracy": 0.9413,
+      "precision": 1.0,
+      "recall": 0.8827,
+      "f1": 0.9377,
+      "error_rate": 0.0,
+      "total": 716,
+      "eval_total": 716,
+      "error_count": 0,
+      "tp": 316,
+      "fp": 0,
+      "tn": 358,
+      "fn": 42,
+      "error_active": 0,
+      "error_inactive": 0,
+      "avg_tokens": 3474.64,
+      "std_tokens": 1530.67,
+      "avg_time": 9.7747,
+      "std_time": 7.527,
+      "total_files": 716,
+      "active_files": 358,
+      "inactive_files": 358,
+      "valid_files": 316,
+      "invalid_files": 400,
+      "error_files": 0
+    },
+    "Run-2": {
+      "accuracy": 0.9344,
+      "precision": 0.9968,
+      "recall": 0.8715,
+      "f1": 0.93,
+      "error_rate": 0.0,
+      "total": 716,
+      "eval_total": 716,
+      "error_count": 0,
+      "tp": 312,
+      "fp": 1,
+      "tn": 357,
+      "fn": 46,
+      "error_active": 0,
+      "error_inactive": 0,
+      "avg_tokens": 3498.22,
+      "std_tokens": 1514.05,
+      "avg_time": 9.4366,
+      "std_time": 7.4383,
+      "total_files": 716,
+      "active_files": 358,
+      "inactive_files": 358,
+      "valid_files": 313,
+      "invalid_files": 403,
+      "error_files": 0
+    },
+    "Run-3": {
+      "accuracy": 0.9385,
+      "precision": 1.0,
+      "recall": 0.8771,
+      "f1": 0.9345,
+      "error_rate": 0.0,
+      "total": 716,
+      "eval_total": 716,
+      "error_count": 0,
+      "tp": 314,
+      "fp": 0,
+      "tn": 358,
+      "fn": 44,
+      "error_active": 0,
+      "error_inactive": 0,
+      "avg_tokens": 3441.59,
+      "std_tokens": 1489.93,
+      "avg_time": 9.5617,
+      "std_time": 9.139,
+      "total_files": 716,
+      "active_files": 358,
+      "inactive_files": 358,
+      "valid_files": 314,
+      "invalid_files": 402,
+      "error_files": 0
+    }
+  },
+  "summary": {
+    "metric_mean": {
+      "Accuracy": 0.938067,
+      "Precision": 0.998933,
+      "Recall": 0.8771,
+      "F1 Score": 0.934067
+    },
+    "metric_std": {
+      "Accuracy": 0.002834,
+      "Precision": 0.001508,
+      "Recall": 0.004572,
+      "F1 Score": 0.003158
+    },
+    "metric_var": {
+      "Accuracy": 8e-06,
+      "Precision": 2e-06,
+      "Recall": 2.1e-05,
+      "F1 Score": 1e-05
+    },
+    "avg_tokens_mean": 3471.486,
+    "avg_tokens_std": 28.4473,
+    "avg_time_mean": 9.591,
+    "avg_time_std": 0.171
+  }
+}

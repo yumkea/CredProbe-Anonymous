@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Ablation Results}
+\label{tab:ablation_overall}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Experiment & Acc.(\%) & Prec.(\%) & Rec.(\%) & F1(\%) & Err. Rate(\%) & Tok./file \\
+\midrule
+Full & 94.1 & 100.0 & 88.3 & 93.8 & 0.0 & 3,894 \\
+w/o Fixer & 90.2 & 100.0 & 80.8 & 89.3 & 6.0 & 3,806 \\
+w/o Learner & 89.5 & 99.7 & 79.3 & 88.3 & 0.3 & 7,023 \\
+w/o F \& L & 88.9 & 100.0 & 78.8 & 88.1 & 12.0 & 6,432 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

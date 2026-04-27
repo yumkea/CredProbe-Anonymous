@@ -1,0 +1,45 @@
+[pipeline]
+# Input directory to scan (recursive)
+input_dir = "_dataset/commonleak"
+# input_dir = "_dataset/output_test"
+
+# Output directory for reports, scripts, and run results (mirrors source file structure)
+# output_dir = "output_full_only_audio"
+# output_dir = "output_slim_only_audio"
+# output_dir = "output_commonleak_full_53codex"
+output_dir = "output_commonleak_py_gpt52"
+
+# Maximum characters to read per file
+max_chars = 120000
+
+# Timeout in seconds for generated validation scripts
+script_timeout = 30
+
+# Docker image used to run validation scripts (based on ubuntu:22.04 + python3)
+# docker_image = "argus_runtime:0.2.0"
+# docker_image = "python:3.10-slim"
+docker_image = "python:3.10"
+
+# Number of concurrent worker threads
+max_workers = 3
+
+# File extensions to scan
+extensions = [
+    ".txt", ".md", ".json", ".yaml", ".yml", ".env", ".ini",
+    ".cfg", ".conf", ".log", ".csv", ".xml", ".html", ".htm",
+    ".py", ".js", ".ts", ".java", ".go", ".sql", ".properties",
+]
+
+[llm]
+# Model name
+model = "gpt-5.2"
+
+# LLM request proxy: leave empty for no proxy, "system" to follow environment variables,
+# or specify an explicit URL such as "http://127.0.0.1:7890"
+proxy = ""
+
+[proxy]
+# Host network proxy used inside the container (leave empty to disable)
+http_proxy = "http://127.0.0.1:7894"
+https_proxy = "http://127.0.0.1:7894"
+no_proxy = "localhost,127.0.0.1"

@@ -1,0 +1,66 @@
+# OCR Server Configuration
+
+[server]
+host = "0.0.0.0"
+port = 18000
+api_key = "sk-ocr-default-key"
+
+[gpu]
+# Qwen2.5-VL visible GPUs (CUDA_VISIBLE_DEVICES) — must include all GPUs used by any model
+vision_gpu = "0,1,2,3,4,5,6,7"
+# Whisper audio model GPU index
+audio_gpu_index = 4
+# PaddleOCR GPU index
+paddle_ocr_gpu_id = 5
+# DeepSeek-OCR-2 GPU(s) — comma-separated for tensor parallelism
+deepseek_ocr2_gpu = "6,7"
+# Canary-Qwen-2.5B ASR model GPU index
+canary_gpu_index = 4
+
+[model]
+vision_model_path = "./Qwen2.5-VL-7B-Instruct"
+whisper_model_size = "large-v3"
+deepseek_ocr2_model_path = "./DeepSeek-OCR-2-model"
+canary_model_path = "./canary-qwen-2.5b"
+
+[vision]
+# Per-GPU memory limit for Qwen2.5-VL
+max_memory = {0 = "23GiB", 1 = "23GiB", 2 = "23GiB", 3 = "23GiB"}
+min_pixels_factor = 256    # min_pixels = factor * 28 * 28
+max_pixels_factor = 16384  # max_pixels = factor * 28 * 28
+
+[paddle_ocr]
+lang = "en"
+use_angle_cls = true
+ocr_version = "PP-OCRv4"
+det_db_thresh = 0.3
+det_db_box_thresh = 0.5
+det_db_unclip_ratio = 1.6
+rec_batch_num = 8
+det_limit_side_len = 960
+drop_score = 0.3
+
+[video]
+# Extract one frame every N original video frames (e.g. 20 = keep every 20th frame)
+frame_step = 20
+# Number of parallel OCR workers for video frame processing.
+# Max useful = 3 (one thread per pipeline stage: DeepSeek / PaddleOCR / Qwen).
+# More workers just queue at locks without extra GPU parallelism.
+workers = 3
+
+[canary]
+# Canary-Qwen-2.5B (NeMo SALM) ASR settings.
+# max_new_tokens: maximum tokens generated per inference; increase for longer audio.
+max_new_tokens = 1024
+
+[deepseek_ocr2]
+# vLLM engine settings for DeepSeek-OCR-2
+max_model_len = 8192
+gpu_memory_utilization = 0.75
+tensor_parallel_size = 2
+# OCR prompt: "<image>\nFree OCR." for plain text; add grounding tag for markdown output
+prompt = "<image>\n<|grounding|>Convert the document to markdown. "
+# Image processing
+base_size = 1024
+image_size = 768
+crop_mode = true

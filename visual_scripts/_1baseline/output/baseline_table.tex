@@ -1,0 +1,22 @@
+\begin{table}[ht]
+\centering
+\caption{Performance of baseline credential-detection systems (overall, $n=716$).}
+\label{tab:baseline_performance}
+\begin{tabular}{llccccc}
+\toprule
+Type & System & Acc.(\%) & Prec.(\%) & Rec.(\%) & F1(\%) & Err.(\%) \\
+\midrule
+LLM-Dynamic & CredProbe & 94.1 & 100.0 & 88.3 & 93.8 & 0.0 \\
+\midrule
+\multirow{3}{*}{LLM-Based} & LLM-Full & 73.2 & 68.1 & 87.0 & 76.4 & 0.4 \\
+ & LLM-Slim & 59.5 & 56.6 & 78.6 & 65.8 & 25.1 \\
+ & LLM-Py & 57.2 & 55.2 & 78.7 & 64.9 & 25.6 \\
+\midrule
+Static-Rules & TFG & 82.2 & 100.0 & 65.8 & 79.4 & 37.1 \\
+\midrule
+\multirow{3}{*}{LLM-Codex} & Codex-Full & 71.5 & 66.1 & 88.3 & 75.6 & 0.0 \\
+ & Codex-Slim & 61.1 & 56.1 & 91.9 & 69.7 & 32.8 \\
+ & Codex-Py & 61.8 & 57.0 & 91.3 & 70.2 & 34.5 \\
+\bottomrule
+\end{tabular}
+\end{table}

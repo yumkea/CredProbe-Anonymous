@@ -1,0 +1,29 @@
+\begin{table}[htb]
+\centering
+\caption{File-level fix counts by key type and runtime (Total / Need-Fix / Fix-Success).}
+\label{tab:envmake_fix_detail_keytype}
+\small
+\begin{tabular}{lccc}
+\toprule
+Key Type & Full & Slim & Py \\
+\midrule
+aws & 56 / 1 / 1 & 56 / 1 / 1 & 56 / 0 / 0 \\
+bank & 20 / 7 / 7 & 20 / 9 / 9 & 20 / 13 / 13 \\
+dsn & 56 / 28 / 28 & 56 / 28 / 28 & 56 / 28 / 28 \\
+github & 56 / 0 / 0 & 56 / 11 / 11 & 56 / 1 / 1 \\
+http\_basic\_authentication & 56 / 1 / 1 & 56 / 0 / 0 & 56 / 0 / 0 \\
+huggingface & 56 / 0 / 0 & 56 / 1 / 1 & 56 / 0 / 0 \\
+id\_card & 20 / 0 / 0 & 20 / 0 / 0 & 20 / 0 / 0 \\
+mongodb & 56 / 2 / 2 & 56 / 8 / 8 & 56 / 7 / 7 \\
+mysql & 56 / 0 / 0 & 56 / 28 / 28 & 56 / 0 / 0 \\
+openai & 56 / 0 / 0 & 56 / 0 / 0 & 56 / 0 / 0 \\
+openssh\_private\_key & 56 / 1 / 1 & 56 / 3 / 3 & 56 / 1 / 1 \\
+phone\_number & 40 / 2 / 2 & 40 / 0 / 0 & 40 / 23 / 23 \\
+postgresql & 56 / 0 / 0 & 56 / 0 / 0 & 56 / 0 / 0 \\
+redis & 56 / 0 / 0 & 56 / 1 / 0 & 56 / 0 / 0 \\
+ssn & 20 / 0 / 0 & 20 / 0 / 0 & 20 / 0 / 0 \\
+\midrule
+\textbf{Total} & 716 / 42 / 42 & 716 / 90 / 89 & 716 / 73 / 73 \\
+\bottomrule
+\end{tabular}
+\end{table}

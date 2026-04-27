@@ -1,0 +1,40 @@
+# --- Basic utilities ---
+requests
+httpx
+python-dotenv
+loguru
+# --- Proxy support ---
+PySocks          # enables socks5 proxy support for requests
+socksio          # enables socks5 proxy support for httpx
+
+# --- Database credential verification ---
+pymysql
+psycopg2-binary
+redis
+pymongo
+sqlalchemy
+elasticsearch
+cassandra-driver
+influxdb-client
+clickhouse-driver
+mysql-connector-python
+# --- Cloud service API key verification (AWS, GCP, Azure) ---
+boto3
+google-cloud-storage
+azure-identity
+azure-mgmt-resource
+
+# --- AI service API key verification ---
+openai
+anthropic
+google-generativeai
+huggingface_hub
+
+# --- Key and certificate handling (public/private keys, SSH, JWT) ---
+cryptography
+paramiko
+PyJWT
+phonenumbers
+python-stdnum
+email-validator
+luhnchecker

@@ -1,0 +1,17 @@
+\begin{table}
+\caption{Stage-level timing breakdown (seconds): Mean, Median (P50), and 90th percentile (P90) across repeated experimental runs.}
+\label{tab:repeat_stage_timing}
+\begin{tabular}{lrrrrrrrrrrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Run-1} & \multicolumn{3}{c}{Run-2} & \multicolumn{3}{c}{Run-3} & \multicolumn{3}{c}{Mean} & \multicolumn{3}{c}{Std} \\
+ & Mean & P50 & P90 & Mean & P50 & P90 & Mean & P50 & P90 & Mean & P50 & P90 & Mean & P50 & P90 \\
+Stage &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+\midrule
+Extractor & 3.537 & 2.779 & 6.285 & 2.699 & 2.250 & 4.215 & 2.526 & 2.151 & 3.732 & 2.920 & 2.394 & 4.744 & 0.442 & 0.276 & 1.107 \\
+Generator & 1.664 & 0.003 & 10.253 & 1.751 & 0.003 & 9.868 & 1.506 & 0.003 & 9.771 & 1.640 & 0.003 & 9.964 & 0.101 & 0.000 & 0.208 \\
+Runner & 2.803 & 2.757 & 4.221 & 3.165 & 3.025 & 4.824 & 3.703 & 3.102 & 4.594 & 3.224 & 2.961 & 4.546 & 0.370 & 0.148 & 0.248 \\
+Fixer & 0.591 & 0.000 & 0.000 & 0.568 & 0.000 & 0.000 & 0.591 & 0.000 & 0.000 & 0.583 & 0.000 & 0.000 & 0.011 & 0.000 & 0.000 \\
+Learner & 0.002 & 0.000 & 0.004 & 0.002 & 0.000 & 0.004 & 0.002 & 0.000 & 0.004 & 0.002 & 0.000 & 0.004 & 0.000 & 0.000 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

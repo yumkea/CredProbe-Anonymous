@@ -1,0 +1,28 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+exp*/
+data/
+.env
+
+
+
+intermediate/
+.trash/
+logs/
+_dataset/
+exp_record/
+exp_text_record/
+model_files/
+memory/memory_store.json
+tmp/
+exp_text_local_record/
+_patched/
+.*/

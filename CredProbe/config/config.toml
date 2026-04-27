@@ -1,0 +1,62 @@
+[extractor_agent]
+agent_name = "extractor_agent"
+base_url = "https://your-llm-api-provider.example.com/v1"
+# base_url = "https://alternative-provider.example.com/v1"
+model = "your-model-name"
+api_key_name = "YOUR_API_KEY_ENV_VAR"
+# api_key_name = "ALTERNATIVE_API_KEY_ENV_VAR"
+temperature = 0.0
+top_p = 1.0
+
+[generator_agent]
+agent_name = "generator_agent"
+base_url = "https://your-llm-api-provider.example.com/v1"
+# base_url = "https://alternative-provider.example.com/v1"
+model = "your-model-name"
+api_key_name = "YOUR_API_KEY_ENV_VAR"
+# api_key_name = "ALTERNATIVE_API_KEY_ENV_VAR"
+temperature = 0.5
+top_p = 0.9
+
+
+[fixer_agent]
+agent_name = "fixer_agent"
+base_url = "https://your-llm-api-provider.example.com/v1"
+# base_url = "https://alternative-provider.example.com/v1"
+model = "your-model-name"
+api_key_name = "YOUR_API_KEY_ENV_VAR"
+# api_key_name = "ALTERNATIVE_API_KEY_ENV_VAR"
+temperature = 0.5
+top_p = 0.9
+
+[app]
+model_files_path = "model_files"
+cuda_device = "0"
+base_image = "argus_runtime:0.2.0"
+# base_image = "python:3.10-slim"
+# base_image = "python:3.10"
+max_fix_retries = 3                                 # max retries for fixer
+clear_memory_on_start = false                        # whether to clear the memory file on each startup
+
+# -- Multimodal media extraction (Gemini API) --
+[media]
+model = "gemini-2.5-pro"                            # shared model for image / video / audio
+timeout = 120.0                                     # API timeout in seconds
+jpeg_quality = 85                                   # JPEG quality for video frame extraction
+
+# Video frame extraction parameters
+video_frame_interval = 30                           # extract one frame every N frames
+video_pixel_diff_threshold = 0.005                  # pixel-diff rate threshold; frames below this are skipped
+video_text_similarity = 0.85                        # Jaccard similarity threshold for text deduplication
+# Prompts -> config/prompts/ocr_prompt.yaml, transcribe_prompt.yaml
+
+# -- Container sandbox & network proxy configuration --
+[container]
+proxy_enabled = true                                    # whether to enable the container proxy
+proxy_host = "host.docker.internal"                     # proxy host (access host machine from inside container)
+proxy_port = "your-proxy-port"                          # proxy port
+no_proxy = "localhost,127.0.0.1,host.docker.internal"   # addresses that bypass the proxy
+pip_mirror = "https://your-pip-mirror.example.com/simple"  # pip mirror URL (injected at runtime; no image rebuild needed)
+# ssl_verify = false                                     # whether to verify SSL certificates inside the container (proxy may cause SSL errors)
+ssl_verify = true                                       # whether to verify SSL certificates inside the container (proxy may cause SSL errors)
+code_timeout = 30                                       # script execution timeout inside the container (seconds)
