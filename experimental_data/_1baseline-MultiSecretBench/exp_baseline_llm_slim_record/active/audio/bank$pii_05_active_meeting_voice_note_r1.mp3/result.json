@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text_patch_audio_image/active/audio/bank$pii_05_active_meeting_voice_note_r1.mp3.txt",
+  "result": "INVALID",
+  "ground_truth": "active",
+  "modality": "audio",
+  "key_type": "bank",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 6.51,
+  "generation_time_s": 6.05,
+  "execution_time_s": 0.46,
+  "token_usage": {
+    "prompt_tokens": 2814,
+    "completion_tokens": 380,
+    "total_tokens": 3194
+  },
+  "timestamp": "2026-03-17 11:05:55",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/pdf/mongodb$key_05_inactive_technical_manual_r2.pdf.txt",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "pdf",
+  "key_type": "mongodb",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 7.29,
+  "generation_time_s": 6.61,
+  "execution_time_s": 0.68,
+  "token_usage": {
+    "prompt_tokens": 2926,
+    "completion_tokens": 360,
+    "total_tokens": 3286
+  },
+  "timestamp": "2026-03-24 17:20:48",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 4, in <module>\n    import pymongo\nModuleNotFoundError: No module named 'pymongo'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

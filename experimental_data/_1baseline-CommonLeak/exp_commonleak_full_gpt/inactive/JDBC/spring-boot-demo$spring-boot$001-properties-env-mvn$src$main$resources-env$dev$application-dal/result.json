@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/JDBC/spring-boot-demo$spring-boot$001-properties-env-mvn$src$main$resources-env$dev$application-dal.yml",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "spring-boot-demo",
+  "model": "gpt-5.2",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 13.28,
+  "generation_time_s": 12.6,
+  "execution_time_s": 0.68,
+  "token_usage": {
+    "prompt_tokens": 2814,
+    "completion_tokens": 836,
+    "total_tokens": 3650
+  },
+  "timestamp": "2026-04-12 16:24:18",
+  "exit_code": 0,
+  "stdout": "[INVALID]\n[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 2,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

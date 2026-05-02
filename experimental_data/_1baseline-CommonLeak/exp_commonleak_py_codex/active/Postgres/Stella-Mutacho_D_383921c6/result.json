@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/Postgres/Stella-Mutacho__Data-warehouse-tech-stack-with-MySQL-DBT-Airflow__af85fd99969ae8a09adfd03f0115be33$docker$docker-compose_Airflow.yml",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "Stella-Mutacho__Data-warehouse-tech-stack-with-MySQL-DBT-Airflow__af85fd99969ae8a09adfd03f0115be33",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 7.43,
+  "generation_time_s": 6.72,
+  "execution_time_s": 0.71,
+  "token_usage": {
+    "prompt_tokens": 3016,
+    "completion_tokens": 473,
+    "total_tokens": 3489
+  },
+  "timestamp": "2026-04-12 14:58:30",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

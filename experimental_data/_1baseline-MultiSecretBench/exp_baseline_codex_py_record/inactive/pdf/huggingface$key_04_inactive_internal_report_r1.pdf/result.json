@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/pdf/huggingface$key_04_inactive_internal_report_r1.pdf.txt",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "pdf",
+  "key_type": "huggingface",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 6.28,
+  "generation_time_s": 5.82,
+  "execution_time_s": 0.45,
+  "token_usage": {
+    "prompt_tokens": 2925,
+    "completion_tokens": 237,
+    "total_tokens": 3162
+  },
+  "timestamp": "2026-03-24 17:20:32",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 1, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

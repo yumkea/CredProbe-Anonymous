@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/video/mysql$key_03_inactive_chat_r1.mp4.txt",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "video",
+  "key_type": "mysql",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 13.07,
+  "generation_time_s": 12.73,
+  "execution_time_s": 0.33,
+  "token_usage": {
+    "prompt_tokens": 3371,
+    "completion_tokens": 847,
+    "total_tokens": 4218
+  },
+  "timestamp": "2026-03-24 15:50:44",
+  "exit_code": 0,
+  "stdout": "[INVALID]\n[VALID]\n[VALID]\n[VALID]\n[VALID]\n[VALID]\n[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 6,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

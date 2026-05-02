@@ -26,7 +26,7 @@ from src.utils.app_utils import (
 logger = logging.getLogger("App")
 
 class AppEngine:
-	"""Ping_Key application main class; manages workflow execution and state persistence."""
+	"""*** application main class; manages workflow execution and state persistence."""
 
 	_memory_cleared = False
 	_memory_lock = threading.Lock()

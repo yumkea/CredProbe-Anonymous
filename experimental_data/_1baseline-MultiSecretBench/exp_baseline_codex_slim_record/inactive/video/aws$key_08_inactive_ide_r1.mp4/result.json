@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/video/aws$key_08_inactive_ide_r1.mp4.txt",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "video",
+  "key_type": "aws",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 7.0,
+  "generation_time_s": 6.47,
+  "execution_time_s": 0.53,
+  "token_usage": {
+    "prompt_tokens": 3965,
+    "completion_tokens": 378,
+    "total_tokens": 4343
+  },
+  "timestamp": "2026-03-24 16:26:00",
+  "exit_code": 0,
+  "stdout": "[VALID]\n[INVALID]\n[INVALID]\n[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 3,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

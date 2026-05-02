@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/pdf/github$key_10_inactive_technical_manual_r1.pdf.txt",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "pdf",
+  "key_type": "github",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 8.16,
+  "generation_time_s": 6.61,
+  "execution_time_s": 1.55,
+  "token_usage": {
+    "prompt_tokens": 2928,
+    "completion_tokens": 369,
+    "total_tokens": 3297
+  },
+  "timestamp": "2026-03-24 15:45:11",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

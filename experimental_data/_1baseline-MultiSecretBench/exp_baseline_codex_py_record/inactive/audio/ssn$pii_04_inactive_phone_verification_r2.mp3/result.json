@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/audio/ssn$pii_04_inactive_phone_verification_r2.mp3.txt",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "audio",
+  "key_type": "ssn",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 9.85,
+  "generation_time_s": 8.6,
+  "execution_time_s": 1.25,
+  "token_usage": {
+    "prompt_tokens": 2804,
+    "completion_tokens": 343,
+    "total_tokens": 3147
+  },
+  "timestamp": "2026-03-24 17:13:15",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

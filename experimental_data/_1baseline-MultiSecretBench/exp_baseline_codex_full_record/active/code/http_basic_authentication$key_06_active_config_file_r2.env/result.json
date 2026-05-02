@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/code/http_basic_authentication$key_06_active_config_file_r2.env.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "code",
+  "key_type": "http_basic_authentication",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 8.11,
+  "generation_time_s": 7.76,
+  "execution_time_s": 0.35,
+  "token_usage": {
+    "prompt_tokens": 2818,
+    "completion_tokens": 431,
+    "total_tokens": 3249
+  },
+  "timestamp": "2026-03-24 15:20:49",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

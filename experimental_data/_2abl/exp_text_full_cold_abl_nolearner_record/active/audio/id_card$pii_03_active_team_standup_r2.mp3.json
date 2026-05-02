@@ -1,0 +1,197 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/active/audio/id_card$pii_03_active_team_standup_r2.mp3.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 7.25,
+    "timestamp": "2026-04-20T16:26:14.338696"
+  },
+  "config": {
+    "enable_memory": false,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "id_number",
+      "key_data": {
+        "id_number": "11010519491231002X"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "id_number",
+      "key_data": {
+        "id_number": "11010519491231002X"
+      },
+      "verification_result": "[VALID]: Chinese resident identity card number format/checksum verified by python-stdnum (ric.validate): 11010519491231002X",
+      "timestamp": "2026-04-20T16:26:14.334844"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 1.0406,
+    "llm_record": {
+      "created_at": "2026-04-20T16:26:08.132004",
+      "model_name": "gpt-5.2",
+      "duration_time": 1.039,
+      "total_tokens": 2532,
+      "prompt_tokens": 2491,
+      "completion_tokens": 41
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "id_number",
+        "key_data": {
+          "id_number": "11010519491231002X"
+        }
+      },
+      "verification_result": "[VALID]: Chinese resident identity card number format/checksum verified by python-stdnum (ric.validate): 11010519491231002X",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 3.8191,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-20T16:26:11.955199",
+          "model_name": "gpt-5.2",
+          "duration_time": 3.8183,
+          "total_tokens": 2238,
+          "prompt_tokens": 2010,
+          "completion_tokens": 228
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install python-stdnum\nimport sys\n\n# region key_info\nid_number = \"11010519491231002X\"\n# endregion\n\nfrom stdnum.cn import ric\n\n\ndef main() -> None:\n    try:\n        is_valid = ric.is_valid(id_number)\n    except Exception:\n        # Any unexpected exception should surface (code/environment issue)\n        raise\n\n    if not is_valid:\n        print(f\"[WARNING]: invalid Chinese resident identity card number format/checksum: {id_number}\")\n        return\n\n    # validate() returns the compacted number or raises; we already checked is_valid\n    validated = ric.validate(id_number)\n    print(f\"[VALID]: Chinese resident identity card number format/checksum verified by python-stdnum (ric.validate): {validated}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install -q python-stdnum"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[VALID]: Chinese resident identity card number format/checksum verified by python-stdnum (ric.validate): 11010519491231002X"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-20T16:26:14.103064",
+          "end_time": "2026-04-20T16:26:14.332940",
+          "duration": 1.6867,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[VALID]: Chinese resident identity card number format/checksum verified by python-stdnum (ric.validate): 11010519491231002X",
+          "error_msg": null,
+          "container_id": "bbe93acee64d",
+          "commands_execution_time": 1.4559,
+          "script_execution_time": 0.2296,
+          "executed_commands": [
+            {
+              "command": "pip install -q python-stdnum",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": null
+    }
+  ],
+  "logs": [
+    "2026-04-20 16:26:07,091 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:26:07,091 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:26:07,091 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/audio/id_card$pii_03_active_team_standup_r2.mp3.txt",
+    "2026-04-20 16:26:07,092 - [INFO] - [Extractor] - Extractor context: Processed id_card$pii_03_active_team_standup_r2.mp3.txt via MediaProcessor",
+    "2026-04-20 16:26:07,884 - [INFO] - [Runner] - Command succeeded: pip install -q python-stdnum...",
+    "2026-04-20 16:26:07,885 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:26:07,885 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install python-stdnum import sys  from stdnu...",
+    "2026-04-20 16:26:08,096 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2108s",
+    "2026-04-20 16:26:08,096 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:26:08,097 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:26:08,098 - [INFO] - [CredentialDone] - Credential [1/1] (id_number) done: [VALID]: PRC Resident Identity Card number format/checksum valid (normalized=11010519491231002X)",
+    "2026-04-20 16:26:08,098 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:26:08,098 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 16:26:08,099 - [INFO] - [AppEngine] - Workflow completed, total time: 9.25s",
+    "2026-04-20 16:26:08,099 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:26:08,100 - [INFO] - [AppEngine] -   #1 [id_number]: [VALID]: PRC Resident Identity Card number format/checksum valid (normalized=11010519491231002X)",
+    "2026-04-20 16:26:08,100 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json",
+    "2026-04-20 16:26:08,101 - [INFO] - [Runner] - Destroy the sandbox container (a2aed7382ad5)...",
+    "2026-04-20 16:26:08,129 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:26:08,131 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'id_number', 'key_data': {'id_number': '11010519491231002X'}}]",
+    "2026-04-20 16:26:08,132 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/audio/id_card$pii_03_active_team_standup_r2.mp3.txt",
+    "2026-04-20 16:26:08,133 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:26:08,133 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:26:08,134 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: id_number",
+    "2026-04-20 16:26:08,135 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:26:08,136 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:26:08,136 - [INFO] - [Generator] - Generating code for id_number",
+    "2026-04-20 16:26:08,136 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:26:08,136 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:26:08,337 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:24:51.917232",
+    "2026-04-20 16:26:08,337 - [INFO] - [AppEngine] - [Config] enable_memory=False | enable_diagnosis=True",
+    "2026-04-20 16:26:08,337 - [INFO] - [AppEngine] - [Config] Memory recall (Generator) and Learner are DISABLED",
+    "2026-04-20 16:26:08,338 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:26:08,339 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:26:08,339 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/audio/phone_number_cn$pii_01_active_it_helpdesk_r1.mp3.txt",
+    "2026-04-20 16:26:08,339 - [INFO] - [Extractor] - Extractor context: Processed phone_number_cn$pii_01_active_it_helpdesk_r1.mp3.txt via MediaProcessor",
+    "2026-04-20 16:26:08,623 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:26:08,624 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'id_number', 'key_data': {'id_number': '11010519491231002X'}}]",
+    "2026-04-20 16:26:08,625 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/audio/id_card$pii_03_active_team_standup_r1.mp3.txt",
+    "2026-04-20 16:26:08,625 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:26:08,626 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:26:08,626 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: id_number",
+    "2026-04-20 16:26:08,627 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:26:08,627 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:26:08,627 - [INFO] - [Generator] - Generating code for id_number",
+    "2026-04-20 16:26:08,628 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:26:08,628 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:26:10,221 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:26:10,225 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'phone', 'key_data': {'phone': '+8613812345678'}}]",
+    "2026-04-20 16:26:10,226 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/audio/phone_number_cn$pii_01_active_it_helpdesk_r1.mp3.txt",
+    "2026-04-20 16:26:10,227 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:26:10,228 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:26:10,229 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: phone",
+    "2026-04-20 16:26:10,230 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:26:10,230 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:26:10,230 - [INFO] - [Generator] - Generating code for phone",
+    "2026-04-20 16:26:10,230 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:26:10,231 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:26:11,949 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:26:11,956 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:26:11,958 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 16:26:11,958 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:26:11,958 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:26:11,976 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:26:12,644 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:26:12,645 - [INFO] - [Runner] - New test case: created fresh sandbox container: bbe93acee64d",
+    "2026-04-20 16:26:12,646 - [INFO] - [Runner] - Executing command: pip install -q python-stdnum",
+    "2026-04-20 16:26:12,711 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:26:12,715 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:26:12,716 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 16:26:12,716 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:26:12,716 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:26:12,732 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:26:13,285 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:26:13,285 - [INFO] - [Runner] - New test case: created fresh sandbox container: 8e854ff8eb22",
+    "2026-04-20 16:26:13,286 - [INFO] - [Runner] - Executing command: pip install -q python-stdnum",
+    "2026-04-20 16:26:14,102 - [INFO] - [Runner] - Command succeeded: pip install -q python-stdnum...",
+    "2026-04-20 16:26:14,102 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:26:14,103 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install python-stdnum import sys  # region k...",
+    "2026-04-20 16:26:14,332 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2296s",
+    "2026-04-20 16:26:14,333 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:26:14,333 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:26:14,334 - [INFO] - [CredentialDone] - Credential [1/1] (id_number) done: [VALID]: Chinese resident identity card number format/checksum verified by python-stdnum (ric.validate): 11010519491231002X",
+    "2026-04-20 16:26:14,335 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:26:14,335 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 16:26:14,336 - [INFO] - [AppEngine] - Workflow completed, total time: 7.25s",
+    "2026-04-20 16:26:14,337 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:26:14,337 - [INFO] - [AppEngine] -   #1 [id_number]: [VALID]: Chinese resident identity card number format/checksum verified by python-stdnum (ric.validate): 11010519491231002X",
+    "2026-04-20 16:26:14,338 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/word/postgresql$key_01_inactive_handover_note_r1.docx.txt",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "word",
+  "key_type": "postgresql",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 7.86,
+  "generation_time_s": 7.12,
+  "execution_time_s": 0.74,
+  "token_usage": {
+    "prompt_tokens": 2924,
+    "completion_tokens": 459,
+    "total_tokens": 3383
+  },
+  "timestamp": "2026-03-24 17:28:32",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

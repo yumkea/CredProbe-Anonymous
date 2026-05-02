@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/pdf/mongodb$key_05_inactive_technical_manual_r1.pdf.txt",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "pdf",
+  "key_type": "mongodb",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 7.55,
+  "generation_time_s": 6.95,
+  "execution_time_s": 0.6,
+  "token_usage": {
+    "prompt_tokens": 2926,
+    "completion_tokens": 457,
+    "total_tokens": 3383
+  },
+  "timestamp": "2026-03-24 16:22:21",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

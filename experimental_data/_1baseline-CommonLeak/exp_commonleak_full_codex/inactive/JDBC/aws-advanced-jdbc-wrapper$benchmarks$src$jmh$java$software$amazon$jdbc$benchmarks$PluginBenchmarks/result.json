@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/JDBC/aws-advanced-jdbc-wrapper$benchmarks$src$jmh$java$software$amazon$jdbc$benchmarks$PluginBenchmarks.java",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "aws-advanced-jdbc-wrapper",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 5.18,
+  "generation_time_s": 4.81,
+  "execution_time_s": 0.37,
+  "token_usage": {
+    "prompt_tokens": 5799,
+    "completion_tokens": 246,
+    "total_tokens": 6045
+  },
+  "timestamp": "2026-04-12 15:53:25",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

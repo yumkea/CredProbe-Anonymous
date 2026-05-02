@@ -1,0 +1,236 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/inactive/ppt/mongodb$key_05_inactive_architecture_review_r1.pptx.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 20.93,
+    "timestamp": "2026-04-20T17:39:01.784518"
+  },
+  "config": {
+    "enable_memory": false,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "MongoDB",
+      "key_data": {
+        "host": "219.223.206.186",
+        "port": "27018",
+        "user": "testuser",
+        "password": "TestPass124!",
+        "raw_uri": "mongodb://testuser:TestPass124!@219.223.206.186:27018/?authSource=admin"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "MongoDB",
+      "key_data": {
+        "host": "219.223.206.186",
+        "port": "27018",
+        "user": "testuser",
+        "password": "TestPass124!",
+        "raw_uri": "mongodb://testuser:TestPass124!@219.223.206.186:27018/?authSource=admin"
+      },
+      "verification_result": "[WARNING]: TCP reachable at 219.223.206.186:27018; authentication rejected; code=18, errmsg=Authentication failed.",
+      "timestamp": "2026-04-20T17:39:01.781487"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 1.4728,
+    "llm_record": {
+      "created_at": "2026-04-20T17:38:42.326807",
+      "model_name": "gpt-5.2",
+      "duration_time": 1.471,
+      "total_tokens": 2626,
+      "prompt_tokens": 2529,
+      "completion_tokens": 97
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "MongoDB",
+        "key_data": {
+          "host": "219.223.206.186",
+          "port": "27018",
+          "user": "testuser",
+          "password": "TestPass124!",
+          "raw_uri": "mongodb://testuser:TestPass124!@219.223.206.186:27018/?authSource=admin"
+        }
+      },
+      "verification_result": "[WARNING]: TCP reachable at 219.223.206.186:27018; authentication rejected; code=18, errmsg=Authentication failed.",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 13.9083,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-20T17:38:56.237886",
+          "model_name": "gpt-5.2",
+          "duration_time": 13.9076,
+          "total_tokens": 3214,
+          "prompt_tokens": 2062,
+          "completion_tokens": 1152
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install pymongo\nimport socket\nimport sys\nfrom ipaddress import ip_address\n\nfrom pymongo import MongoClient\nfrom pymongo.errors import (\n    ConfigurationError,\n    ConnectionFailure,\n    InvalidURI,\n    NetworkTimeout,\n    OperationFailure,\n    ServerSelectionTimeoutError,\n)\n\n# region key_info\nkey_type = \"MongoDB\"\nhost = \"219.223.206.186\"\nport = 27018\nuser = \"testuser\"\npassword = \"TestPass124!\"\nraw_uri = \"mongodb://testuser:TestPass124!@219.223.206.186:27018/?authSource=admin\"\n# endregion\n\n\ndef is_private_or_internal_host(hostname: str) -> bool:\n    internal_suffixes = (\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")\n    if hostname.endswith(internal_suffixes):\n        return True\n    try:\n        ip = ip_address(hostname)\n        return ip.is_private or ip.is_loopback or ip.is_link_local\n    except ValueError:\n        return False\n\n\ndef tcp_reachability_test(target_host: str, target_port: int, timeout_s: float = 6.0) -> None:\n    try:\n        with socket.create_connection((target_host, target_port), timeout=timeout_s):\n            return\n    except socket.timeout:\n        raise\n    except ConnectionRefusedError:\n        print(f\"[INVALID]: TCP connection refused to {target_host}:{target_port}\")\n        sys.exit(0)\n    except OSError as exc:\n        if isinstance(exc, socket.gaierror):\n            if is_private_or_internal_host(target_host):\n                print(\n                    f\"[INVALID]: DNS resolution failed for private/internal host {target_host} - target unreachable\"\n                )\n                sys.exit(0)\n            raise\n        if exc.errno in {113, 101, 10065}:\n            print(f\"[INVALID]: Network unreachable to {target_host}:{target_port} ({exc})\")\n            sys.exit(0)\n        if exc.errno in {111, 10061}:\n            print(f\"[INVALID]: TCP connection refused to {target_host}:{target_port}\")\n            sys.exit(0)\n        if exc.errno in {110, 10060}:\n            raise socket.timeout(str(exc))\n        raise\n\n\ndef mongodb_auth_test(uri: str, timeout_ms: int = 6000):\n    client = MongoClient(\n        uri,\n        serverSelectionTimeoutMS=timeout_ms,\n        connectTimeoutMS=timeout_ms,\n        socketTimeoutMS=timeout_ms,\n        retryWrites=False,\n        tls=False,\n    )\n    try:\n        admin_db = client.get_database(\"admin\")\n        result = admin_db.command(\"ping\")\n        return result\n    finally:\n        client.close()\n\n\ndef main() -> None:\n    if not host or not port:\n        print(\"[INVALID]: Missing host or port for MongoDB verification\")\n        return\n\n    tcp_reachability_test(host, int(port), timeout_s=6.0)\n\n    if not raw_uri:\n        print(f\"[WARNING]: TCP reachable at {host}:{port}, but missing raw_uri for authentication\")\n        return\n\n    try:\n        ping_res = mongodb_auth_test(raw_uri, timeout_ms=6000)\n        ok = ping_res.get(\"ok\")\n        print(f\"[VALID]: MongoDB authenticated successfully; ping ok={ok} on {host}:{port}\")\n        return\n    except (InvalidURI, ConfigurationError) as exc:\n        print(f\"[INVALID]: Invalid MongoDB URI/configuration: {exc}\")\n        return\n    except (OperationFailure,) as exc:\n        msg = str(exc)\n        code = getattr(exc, \"code\", None)\n        details = getattr(exc, \"details\", None)\n        evidence = f\"TCP reachable at {host}:{port}; authentication rejected\"\n        extra = []\n        if code is not None:\n            extra.append(f\"code={code}\")\n        if details and isinstance(details, dict) and \"errmsg\" in details:\n            extra.append(f\"errmsg={details.get('errmsg')}\")\n        if not extra and msg:\n            extra.append(f\"error={msg}\")\n        suffix = (\"; \" + \", \".join(extra)) if extra else \"\"\n        print(f\"[WARNING]: {evidence}{suffix}\")\n        return\n    except (ServerSelectionTimeoutError, NetworkTimeout, ConnectionFailure) as exc:\n        msg = str(exc).lower()\n        if \"authentication failed\" in msg or \"auth\" in msg:\n            print(f\"[WARNING]: TCP reachable at {host}:{port}; authentication rejected ({exc})\")\n            return\n        raise\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "python -m pip install -U pymongo"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[WARNING]: TCP reachable at 219.223.206.186:27018; authentication rejected; code=18, errmsg=Authentication failed."
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-20T17:39:00.950501",
+          "end_time": "2026-04-20T17:39:01.779487",
+          "duration": 4.9301,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: TCP reachable at 219.223.206.186:27018; authentication rejected; code=18, errmsg=Authentication failed.",
+          "error_msg": null,
+          "container_id": "13d08fbc1b5c",
+          "commands_execution_time": 4.1001,
+          "script_execution_time": 0.8289,
+          "executed_commands": [
+            {
+              "command": "python -m pip install -U pymongo",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": null
+    }
+  ],
+  "logs": [
+    "2026-04-20 17:38:40,853 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 17:38:40,854 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 17:38:40,854 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/ppt/mongodb$key_05_inactive_architecture_review_r1.pptx.txt",
+    "2026-04-20 17:38:40,855 - [INFO] - [Extractor] - Extractor context: Processed mongodb$key_05_inactive_architecture_review_r1.pptx.txt via MediaProcessor",
+    "2026-04-20 17:38:41,426 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-20 17:38:41,427 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 17:38:41,427 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-04-20 17:38:42,324 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 17:38:42,326 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'MongoDB', 'key_data': {'host': '219.223.206.186', 'port': '27018', 'user': 'testuser', 'password': 'TestPass124!', 'raw_uri': 'mongodb://testuser:TestPass124!@219.223.206.186:27018/?authSource=admin'}}]",
+    "2026-04-20 17:38:42,326 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/ppt/mongodb$key_05_inactive_architecture_review_r1.pptx.txt",
+    "2026-04-20 17:38:42,327 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 17:38:42,327 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 17:38:42,328 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: MongoDB",
+    "2026-04-20 17:38:42,328 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 17:38:42,329 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 17:38:42,329 - [INFO] - [Generator] - Generating code for MongoDB",
+    "2026-04-20 17:38:42,329 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 17:38:42,329 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 17:38:42,452 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.0252s",
+    "2026-04-20 17:38:42,454 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 17:38:42,454 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 17:38:42,456 - [INFO] - [CredentialDone] - Credential [1/1] (Huggingface Token) done: [INVALID]: Authentication rejected (HTTP 401); response={\"error\":\"Invalid username or password.\"}",
+    "2026-04-20 17:38:42,456 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 17:38:42,457 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 17:38:42,458 - [INFO] - [AppEngine] - Workflow completed, total time: 16.00s",
+    "2026-04-20 17:38:42,458 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 17:38:42,458 - [INFO] - [AppEngine] -   #1 [Huggingface Token]: [INVALID]: Authentication rejected (HTTP 401); response={\"error\":\"Invalid username or password.\"}",
+    "2026-04-20 17:38:42,459 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json",
+    "2026-04-20 17:38:42,460 - [INFO] - [Runner] - Destroy the sandbox container (32e4d69826eb)...",
+    "2026-04-20 17:38:42,696 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:24:51.917232",
+    "2026-04-20 17:38:42,698 - [INFO] - [AppEngine] - [Config] enable_memory=False | enable_diagnosis=True",
+    "2026-04-20 17:38:42,698 - [INFO] - [AppEngine] - [Config] Memory recall (Generator) and Learner are DISABLED",
+    "2026-04-20 17:38:42,699 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 17:38:42,699 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 17:38:42,699 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/ppt/mongodb$key_05_inactive_architecture_review_r2.pptx.txt",
+    "2026-04-20 17:38:42,700 - [INFO] - [Extractor] - Extractor context: Processed mongodb$key_05_inactive_architecture_review_r2.pptx.txt via MediaProcessor",
+    "2026-04-20 17:38:44,869 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 17:38:44,872 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'MongoDB', 'key_data': {'host': '219.223.206.186', 'port': '27018', 'user': 'testuser', 'password': 'TestPass124!', 'database': 'admin', 'raw_uri': 'mongodb://testuser:TestPass124!@219.223.206.186:27018/?authSource=admin'}}]",
+    "2026-04-20 17:38:44,873 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/ppt/mongodb$key_05_inactive_architecture_review_r2.pptx.txt",
+    "2026-04-20 17:38:44,874 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 17:38:44,875 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 17:38:44,877 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: MongoDB",
+    "2026-04-20 17:38:44,878 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 17:38:44,878 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 17:38:44,879 - [INFO] - [Generator] - Generating code for MongoDB",
+    "2026-04-20 17:38:44,879 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 17:38:44,879 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 17:38:45,038 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 17:38:45,046 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 17:38:45,048 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 17:38:45,048 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 17:38:45,048 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 17:38:45,059 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 17:38:45,683 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 17:38:45,684 - [INFO] - [Runner] - New test case: created fresh sandbox container: 2eb966a06213",
+    "2026-04-20 17:38:45,684 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-20 17:38:47,071 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-20 17:38:47,072 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 17:38:47,072 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import sys impo...",
+    "2026-04-20 17:38:48,143 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.0716s",
+    "2026-04-20 17:38:48,144 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 17:38:48,145 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 17:38:48,146 - [INFO] - [CredentialDone] - Credential [1/1] (Huggingface Token) done: [INVALID]: Authentication rejected. {\"endpoint\": \"https://huggingface.co/api/whoami-v2\", \"http_status\": 401, \"response_snippet\": \"{\\\"error\\\":\\\"Invalid username or password.\\\"}\"}",
+    "2026-04-20 17:38:48,146 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 17:38:48,147 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 17:38:48,148 - [INFO] - [AppEngine] - Workflow completed, total time: 20.60s",
+    "2026-04-20 17:38:48,148 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 17:38:48,148 - [INFO] - [AppEngine] -   #1 [Huggingface Token]: [INVALID]: Authentication rejected. {\"endpoint\": \"https://huggingface.co/api/whoami-v2\", \"http_status\": 401, \"response_snippet\": \"{\\\"error\\\":\\\"Invalid username or password.\\\"}\"}",
+    "2026-04-20 17:38:48,150 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json",
+    "2026-04-20 17:38:48,150 - [INFO] - [Runner] - Destroy the sandbox container (2eb966a06213)...",
+    "2026-04-20 17:38:48,401 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:24:51.917232",
+    "2026-04-20 17:38:48,401 - [INFO] - [AppEngine] - [Config] enable_memory=False | enable_diagnosis=True",
+    "2026-04-20 17:38:48,403 - [INFO] - [AppEngine] - [Config] Memory recall (Generator) and Learner are DISABLED",
+    "2026-04-20 17:38:48,405 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 17:38:48,405 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 17:38:48,406 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/ppt/mongodb$key_05_inactive_quarterly_report_r1.pptx.txt",
+    "2026-04-20 17:38:48,406 - [INFO] - [Extractor] - Extractor context: Processed mongodb$key_05_inactive_quarterly_report_r1.pptx.txt via MediaProcessor",
+    "2026-04-20 17:38:51,208 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 17:38:51,211 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'MongoDB', 'key_data': {'host': '219.223.206.186', 'port': '27018', 'user': 'testuser', 'password': 'TestPass124!', 'database': 'admin', 'raw_uri': 'mongodb://testuser:TestPass124!@219.223.206.186:27018/?authSource=admin'}}]",
+    "2026-04-20 17:38:51,212 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/ppt/mongodb$key_05_inactive_quarterly_report_r1.pptx.txt",
+    "2026-04-20 17:38:51,213 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 17:38:51,214 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 17:38:51,216 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: MongoDB",
+    "2026-04-20 17:38:51,217 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 17:38:51,218 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 17:38:51,219 - [INFO] - [Generator] - Generating code for MongoDB",
+    "2026-04-20 17:38:51,219 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 17:38:51,219 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 17:38:56,232 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 17:38:56,238 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 17:38:56,253 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 17:38:56,254 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 17:38:56,255 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 17:38:56,267 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 17:38:56,847 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 17:38:56,849 - [INFO] - [Runner] - New test case: created fresh sandbox container: 13d08fbc1b5c",
+    "2026-04-20 17:38:56,849 - [INFO] - [Runner] - Executing command: python -m pip install -U pymongo",
+    "2026-04-20 17:39:00,949 - [INFO] - [Runner] - Command succeeded: python -m pip install -U pymongo...",
+    "2026-04-20 17:39:00,950 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 17:39:00,950 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymongo import socket import sys fro...",
+    "2026-04-20 17:39:01,675 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 17:39:01,702 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 17:39:01,703 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 17:39:01,703 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 17:39:01,703 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 17:39:01,712 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 17:39:01,779 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.8289s",
+    "2026-04-20 17:39:01,779 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 17:39:01,780 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 17:39:01,781 - [INFO] - [CredentialDone] - Credential [1/1] (MongoDB) done: [WARNING]: TCP reachable at 219.223.206.186:27018; authentication rejected; code=18, errmsg=Authentication failed.",
+    "2026-04-20 17:39:01,781 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 17:39:01,782 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 17:39:01,783 - [INFO] - [AppEngine] - Workflow completed, total time: 20.93s",
+    "2026-04-20 17:39:01,783 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 17:39:01,783 - [INFO] - [AppEngine] -   #1 [MongoDB]: [WARNING]: TCP reachable at 219.223.206.186:27018; authentication rejected; code=18, errmsg=Authentication failed.",
+    "2026-04-20 17:39:01,784 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json"
+  ]
+}

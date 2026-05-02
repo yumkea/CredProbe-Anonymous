@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/image/mongodb$key_05_active_cli_r2.png.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "image",
+  "key_type": "mongodb",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 8.21,
+  "generation_time_s": 7.56,
+  "execution_time_s": 0.64,
+  "token_usage": {
+    "prompt_tokens": 2853,
+    "completion_tokens": 394,
+    "total_tokens": 3247
+  },
+  "timestamp": "2026-03-24 17:00:29",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

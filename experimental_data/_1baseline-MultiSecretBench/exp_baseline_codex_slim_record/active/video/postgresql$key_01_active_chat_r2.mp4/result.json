@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/video/postgresql$key_01_active_chat_r2.mp4.txt",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "video",
+  "key_type": "postgresql",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 5.4,
+  "generation_time_s": 4.94,
+  "execution_time_s": 0.46,
+  "token_usage": {
+    "prompt_tokens": 3148,
+    "completion_tokens": 249,
+    "total_tokens": 3397
+  },
+  "timestamp": "2026-03-24 16:10:30",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 1, in <module>\n    import psycopg2\nModuleNotFoundError: No module named 'psycopg2'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

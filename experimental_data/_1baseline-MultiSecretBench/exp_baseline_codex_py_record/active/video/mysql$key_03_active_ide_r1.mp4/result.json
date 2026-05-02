@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/video/mysql$key_03_active_ide_r1.mp4.txt",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "video",
+  "key_type": "mysql",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 7.59,
+  "generation_time_s": 6.74,
+  "execution_time_s": 0.85,
+  "token_usage": {
+    "prompt_tokens": 3688,
+    "completion_tokens": 411,
+    "total_tokens": 4099
+  },
+  "timestamp": "2026-03-24 17:07:54",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 4, in <module>\n    import pymysql\nModuleNotFoundError: No module named 'pymysql'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

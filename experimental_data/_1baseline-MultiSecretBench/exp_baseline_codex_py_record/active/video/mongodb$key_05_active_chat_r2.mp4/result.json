@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/video/mongodb$key_05_active_chat_r2.mp4.txt",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "video",
+  "key_type": "mongodb",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 10.38,
+  "generation_time_s": 9.35,
+  "execution_time_s": 1.02,
+  "token_usage": {
+    "prompt_tokens": 3187,
+    "completion_tokens": 629,
+    "total_tokens": 3816
+  },
+  "timestamp": "2026-03-24 17:07:34",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 3, in <module>\n    import pymongo\nModuleNotFoundError: No module named 'pymongo'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

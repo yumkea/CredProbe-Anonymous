@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/word/redis$key_09_inactive_handover_note_r2.docx.txt",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "word",
+  "key_type": "redis",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 7.51,
+  "generation_time_s": 7.22,
+  "execution_time_s": 0.3,
+  "token_usage": {
+    "prompt_tokens": 2920,
+    "completion_tokens": 425,
+    "total_tokens": 3345
+  },
+  "timestamp": "2026-03-24 15:54:34",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

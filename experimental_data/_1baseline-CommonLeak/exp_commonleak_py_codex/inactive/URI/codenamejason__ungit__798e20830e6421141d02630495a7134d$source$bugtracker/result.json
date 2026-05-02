@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/URI/codenamejason__ungit__798e20830e6421141d02630495a7134d$source$bugtracker.js",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "codenamejason__ungit__798e20830e6421141d02630495a7134d",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 10.05,
+  "generation_time_s": 9.51,
+  "execution_time_s": 0.54,
+  "token_usage": {
+    "prompt_tokens": 3054,
+    "completion_tokens": 616,
+    "total_tokens": 3670
+  },
+  "timestamp": "2026-04-12 15:02:11",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "File \"/work/validate.py\", line 93\n    print(\"[INVALID]\n          ^\nSyntaxError: unterminated string literal (detected at line 93)",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

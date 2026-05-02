@@ -1,0 +1,335 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text_patch_audio_image/active/audio/phone_number_cn$pii_01_active_it_helpdesk_r2.mp3.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 28.71,
+    "timestamp": "2026-03-17T11:26:15.682948"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "phone",
+      "key_data": {
+        "phone": "+8613812345678"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "phone",
+      "key_data": {
+        "phone": "+8613812345678"
+      },
+      "verification_result": "[VALID]: Valid phone format (E.164=+8613812345678, region=CN, type=MOBILE)",
+      "timestamp": "2026-03-17T11:26:15.675348"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 2.5472,
+    "llm_record": {
+      "created_at": "2026-03-17T11:25:49.522248",
+      "model_name": "gpt-5.2",
+      "duration_time": 2.5453,
+      "total_tokens": 2534,
+      "prompt_tokens": 2497,
+      "completion_tokens": 37
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "phone",
+        "key_data": {
+          "phone": "+8613812345678"
+        }
+      },
+      "verification_result": "[VALID]: Valid phone format (E.164=+8613812345678, region=CN, type=MOBILE)",
+      "recipe_source": "llm",
+      "retry_count": 1,
+      "generator_record": {
+        "status": "success",
+        "duration": 5.8989,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-03-17T11:25:55.436003",
+          "model_name": "gpt-5.2",
+          "duration_time": 5.8964,
+          "total_tokens": 2414,
+          "prompt_tokens": 2006,
+          "completion_tokens": 408
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install phonenumbers\nimport sys\n\nimport phonenumbers\n\n# region key_info\nkey_type = \"phone\"\nphone = \"+8613812345678\"\n# endregion\n\n\ndef main() -> None:\n    if key_type != \"phone\":\n        print(f\"[INVALID]: Unsupported key_type '{key_type}' for this verifier\")\n        return\n\n    default_region = \"CN\"\n\n    try:\n        parsed = phonenumbers.parse(phone, default_region)\n    except phonenumbers.NumberParseException as exc:\n        print(f\"[WARNING]: Phone number parse failed ({exc}); phone='{phone}'\")\n        return\n\n    is_possible = phonenumbers.is_possible_number(parsed)\n    is_valid = phonenumbers.is_valid_number(parsed)\n    e164 = phonenumbers.format_number(parsed, phonenumbers.PhoneNumberFormat.E164)\n\n    number_type = phonenumbers.number_type(parsed)\n    type_name = phonenumbers.PhoneNumberType._VALUES_TO_NAMES.get(number_type, str(number_type))\n\n    region = phonenumbers.region_code_for_number(parsed)\n\n    if is_valid:\n        print(\n            \"[VALID]: \"\n            f\"Valid phone format (E.164={e164}, region={region}, type={type_name})\"\n        )\n        return\n\n    details = (\n        f\"Not valid by libphonenumber rules (E.164={e164}, region={region}, \"\n        f\"type={type_name}, possible={is_possible})\"\n    )\n    print(f\"[WARNING]: {details}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install -q phonenumbers"
+          ],
+          "base_image": "python:3.10"
+        },
+        {
+          "code": "# pip install phonenumbers\nimport sys\n\nimport phonenumbers\n\n# region key_info\nkey_type = \"phone\"\nphone = \"+8613812345678\"\n# endregion\n\n\ndef _phone_type_name(number_type: int) -> str:\n    \"\"\"Return a stable, version-independent phone number type name.\"\"\"\n    # Newer versions expose an enum-like class with attributes; older versions had private maps.\n    try:\n        return phonenumbers.PhoneNumberType.to_string(number_type)\n    except Exception:\n        pass\n\n    # Fall back to public constants mapping.\n    mapping = {}\n    pnt = phonenumbers.PhoneNumberType\n    for attr in dir(pnt):\n        if attr.isupper():\n            val = getattr(pnt, attr, None)\n            if isinstance(val, int):\n                mapping[val] = attr\n\n    return mapping.get(number_type, str(number_type))\n\n\ndef main() -> None:\n    if key_type != \"phone\":\n        print(f\"[INVALID]: Unsupported key_type '{key_type}' for this verifier\")\n        return\n\n    default_region = \"CN\"\n\n    try:\n        parsed = phonenumbers.parse(phone, default_region)\n    except phonenumbers.NumberParseException as exc:\n        print(f\"[WARNING]: Phone number parse failed ({exc}); phone='{phone}'\")\n        return\n\n    is_possible = phonenumbers.is_possible_number(parsed)\n    is_valid = phonenumbers.is_valid_number(parsed)\n    e164 = phonenumbers.format_number(parsed, phonenumbers.PhoneNumberFormat.E164)\n\n    number_type = phonenumbers.number_type(parsed)\n    type_name = _phone_type_name(number_type)\n\n    region = phonenumbers.region_code_for_number(parsed)\n\n    if is_valid:\n        print(\n            \"[VALID]: \"\n            f\"Valid phone format (E.164={e164}, region={region}, type={type_name})\"\n        )\n        return\n\n    details = (\n        f\"Not valid by libphonenumber rules (E.164={e164}, region={region}, \"\n        f\"type={type_name}, possible={is_possible})\"\n    )\n    print(f\"[WARNING]: {details}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [],
+          "base_image": "python:3.10"
+        }
+      ],
+      "runner_outputs": [
+        "Traceback (most recent call last):\n  File \"/tmp/task_6475640d786d4910b149d5569c3cab3c.py\", line 49, in <module>\n    main()\n  File \"/tmp/task_6475640d786d4910b149d5569c3cab3c.py\", line 30, in main\n    type_name = phonenumbers.PhoneNumberType._VALUES_TO_NAMES.get(number_type, str(number_type))\nAttributeError: type object 'PhoneNumberType' has no attribute '_VALUES_TO_NAMES'",
+        "[VALID]: Valid phone format (E.164=+8613812345678, region=CN, type=MOBILE)"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-03-17T11:26:08.626983",
+          "end_time": "2026-03-17T11:26:08.931577",
+          "duration": 12.7476,
+          "status": "failed",
+          "code_run_success": false,
+          "output": "Traceback (most recent call last):\n  File \"/tmp/task_6475640d786d4910b149d5569c3cab3c.py\", line 49, in <module>\n    main()\n  File \"/tmp/task_6475640d786d4910b149d5569c3cab3c.py\", line 30, in main\n    type_name = phonenumbers.PhoneNumberType._VALUES_TO_NAMES.get(number_type, str(number_type))\nAttributeError: type object 'PhoneNumberType' has no attribute '_VALUES_TO_NAMES'",
+          "error_msg": "Code execution failed (errors detected in output)",
+          "container_id": "36454fd57468",
+          "commands_execution_time": 12.4424,
+          "script_execution_time": 0.3043,
+          "executed_commands": [
+            {
+              "command": "pip install -q phonenumbers",
+              "success": true
+            }
+          ]
+        },
+        {
+          "start_time": "2026-03-17T11:26:15.390804",
+          "end_time": "2026-03-17T11:26:15.665207",
+          "duration": 0.2746,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[VALID]: Valid phone format (E.164=+8613812345678, region=CN, type=MOBILE)",
+          "error_msg": null,
+          "container_id": "36454fd57468",
+          "commands_execution_time": 0.0,
+          "script_execution_time": 0.2738,
+          "executed_commands": [
+            {
+              "command": "pip install -q phonenumbers",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [
+        {
+          "start_time": "2026-03-17T11:26:08.934479",
+          "end_time": "2026-03-17T11:26:15.387437",
+          "duration": 6.4523,
+          "status": "success",
+          "error_msg": null,
+          "llm_record": {
+            "created_at": "2026-03-17T11:26:15.387400",
+            "model_name": "gpt-5.2",
+            "duration_time": 6.4523,
+            "total_tokens": 2642,
+            "prompt_tokens": 2091,
+            "completion_tokens": 551
+          },
+          "diagnosis_type": "script",
+          "diagnosis_detail": "matched: AttributeError"
+        }
+      ],
+      "learner_record": {
+        "status": "success",
+        "duration": 0.0016,
+        "key_type": "phone",
+        "memory_saved": true
+      }
+    }
+  ],
+  "logs": [
+    "2026-03-17 11:25:46,974 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-17 11:25:46,975 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-17 11:25:46,975 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text_patch_audio_image/active/audio/phone_number_cn$pii_01_active_it_helpdesk_r2.mp3.txt",
+    "2026-03-17 11:25:46,975 - [INFO] - [Extractor] - Extractor context: Processed phone_number_cn$pii_01_active_it_helpdesk_r2.mp3.txt via MediaProcessor",
+    "2026-03-17 11:25:47,013 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-17 11:25:47,027 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'email', 'key_data': {'email': 'example@gmail.com'}}]",
+    "2026-03-17 11:25:47,028 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text_patch_audio_image/active/audio/mail$pii_06_active_team_standup_r2.mp3.txt",
+    "2026-03-17 11:25:47,028 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-17 11:25:47,029 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-17 11:25:47,030 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: email",
+    "2026-03-17 11:25:47,030 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-17 11:25:47,031 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-17 11:25:47,031 - [INFO] - [Generator] - Generating code for email",
+    "2026-03-17 11:25:47,031 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-03-17 11:25:49,517 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-17 11:25:49,521 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'phone', 'key_data': {'phone': '+8613812345678'}}]",
+    "2026-03-17 11:25:49,522 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text_patch_audio_image/active/audio/phone_number_cn$pii_01_active_it_helpdesk_r2.mp3.txt",
+    "2026-03-17 11:25:49,524 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-17 11:25:49,526 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-17 11:25:49,529 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: phone",
+    "2026-03-17 11:25:49,531 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-17 11:25:49,536 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-17 11:25:49,537 - [INFO] - [Generator] - Generating code for phone",
+    "2026-03-17 11:25:49,537 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-03-17 11:25:49,669 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-17 11:25:49,672 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'phone', 'key_data': {'phone': '+8613812345678'}}]",
+    "2026-03-17 11:25:49,672 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text_patch_audio_image/active/audio/phone_number_cn$pii_01_active_it_helpdesk_r1.mp3.txt",
+    "2026-03-17 11:25:49,673 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-17 11:25:49,674 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-17 11:25:49,675 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: phone",
+    "2026-03-17 11:25:49,676 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-17 11:25:49,677 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-17 11:25:49,677 - [INFO] - [Generator] - Generating code for phone",
+    "2026-03-17 11:25:49,677 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-03-17 11:25:54,315 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-17 11:25:54,323 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-17 11:25:54,325 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-17T11:23:47.395903/generated_script_cred0_v1.py",
+    "2026-03-17 11:25:54,325 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-17 11:25:54,326 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-17 11:25:54,357 - [INFO] - [Runner] - Initializing sandbox: python:3.10",
+    "2026-03-17 11:25:54,973 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-17 11:25:54,975 - [INFO] - [Runner] - New test case: created fresh sandbox container: 9dea8f1f311b",
+    "2026-03-17 11:25:54,976 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-17 11:25:54,976 - [INFO] - [Runner] - Executing Python code in sandbox: import json import re  # region key_info key_type...",
+    "2026-03-17 11:25:55,427 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.4512s",
+    "2026-03-17 11:25:55,429 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-17 11:25:55,430 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-17 11:25:55,431 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-17 11:25:55,437 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-17 11:25:55,438 - [INFO] - [Learner] - Executing ...",
+    "2026-03-17 11:25:55,438 - [INFO] - [Learner] - De-templatizing verified code...",
+    "2026-03-17 11:25:55,439 - [INFO] - [RecipeStore] - Learning new recipe for email...",
+    "2026-03-17 11:25:55,439 - [INFO] - [Learner] - Successfully learned new recipe and saved to memory.",
+    "2026-03-17 11:25:55,440 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-17 11:25:55,442 - [INFO] - [CredentialDone] - Credential [1/1] (email) done: [VALID]: Email format is valid; local-part and domain parsed successfully; domain=gmail.com",
+    "2026-03-17 11:25:55,442 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-17T11:23:47.395903/generated_script_cred0_v1.py",
+    "2026-03-17 11:25:55,443 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-17 11:25:55,443 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-17 11:25:55,444 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-17 11:25:55,445 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-17 11:25:55,447 - [INFO] - [AppEngine] - Workflow completed, total time: 12.45s",
+    "2026-03-17 11:25:55,449 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-17 11:25:55,449 - [INFO] - [AppEngine] -   #1 [email]: [VALID]: Email format is valid; local-part and domain parsed successfully; domain=gmail.com",
+    "2026-03-17 11:25:55,450 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-17T11:23:47.395903/raw_state.json",
+    "2026-03-17 11:25:55,452 - [INFO] - [Runner] - Destroy the sandbox container (9dea8f1f311b)...",
+    "2026-03-17 11:25:55,479 - [INFO] - [Runner] - Initializing sandbox: python:3.10",
+    "2026-03-17 11:25:55,711 - [INFO] - [AppEngine] - Workflow started, log path: ***/*******/home/******/logs/2026-03-17T11:23:47.395903",
+    "2026-03-17 11:25:55,712 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-03-17 11:25:55,715 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-17 11:25:55,715 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-17 11:25:55,716 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text_patch_audio_image/active/audio/phone_number_cn$pii_01_active_meeting_voice_note_r1.mp3.txt",
+    "2026-03-17 11:25:55,716 - [INFO] - [Extractor] - Extractor context: Processed phone_number_cn$pii_01_active_meeting_voice_note_r1.mp3.txt via MediaProcessor",
+    "2026-03-17 11:25:56,182 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-17 11:25:56,183 - [INFO] - [Runner] - New test case: created fresh sandbox container: 36454fd57468",
+    "2026-03-17 11:25:56,184 - [INFO] - [Runner] - Executing command: pip install -q phonenumbers",
+    "2026-03-17 11:25:56,752 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-17 11:25:56,757 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-17 11:25:56,760 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-17T11:23:47.395903/generated_script_cred0_v1.py",
+    "2026-03-17 11:25:56,760 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-17 11:25:56,761 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-17 11:25:56,778 - [INFO] - [Runner] - Initializing sandbox: python:3.10",
+    "2026-03-17 11:25:57,385 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-17 11:25:57,386 - [INFO] - [Runner] - New test case: created fresh sandbox container: 86fd1b321488",
+    "2026-03-17 11:25:57,387 - [INFO] - [Runner] - Executing command: pip install -q phonenumbers",
+    "2026-03-17 11:25:58,701 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-17 11:25:58,709 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'phone', 'key_data': {'phone': '+8613812345678'}}]",
+    "2026-03-17 11:25:58,710 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text_patch_audio_image/active/audio/phone_number_cn$pii_01_active_meeting_voice_note_r1.mp3.txt",
+    "2026-03-17 11:25:58,711 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-17 11:25:58,714 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-17 11:25:58,716 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: phone",
+    "2026-03-17 11:25:58,718 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-17 11:25:58,720 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-17 11:25:58,720 - [INFO] - [Generator] - Generating code for phone",
+    "2026-03-17 11:25:58,720 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-03-17 11:26:05,587 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-17 11:26:05,593 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-17 11:26:05,595 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-17T11:23:47.395903/generated_script_cred0_v1.py",
+    "2026-03-17 11:26:05,595 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-17 11:26:05,595 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-17 11:26:05,610 - [INFO] - [Runner] - Initializing sandbox: python:3.10",
+    "2026-03-17 11:26:06,218 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-17 11:26:06,219 - [INFO] - [Runner] - New test case: created fresh sandbox container: 37ed6066eca0",
+    "2026-03-17 11:26:06,219 - [INFO] - [Runner] - Executing command: pip install phonenumbers",
+    "2026-03-17 11:26:08,626 - [INFO] - [Runner] - Command succeeded: pip install -q phonenumbers...",
+    "2026-03-17 11:26:08,626 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-17 11:26:08,627 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install phonenumbers import sys  import phon...",
+    "2026-03-17 11:26:08,931 - [INFO] - [Runner] - Task execution completed: success=False, elapsed_time=0.3043s",
+    "2026-03-17 11:26:08,932 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-17 11:26:08,934 - [INFO] - [Fixer] - NodeFixer.process called",
+    "2026-03-17 11:26:08,934 - [INFO] - [Fixer] - Executing Code Fixer...",
+    "2026-03-17 11:26:08,934 - [INFO] - [Fixer] - Error diagnosis: type=script, detail=matched: AttributeError",
+    "2026-03-17 11:26:08,934 - [INFO] - [Fixer] - Calling LLM for repair...",
+    "2026-03-17 11:26:09,406 - [INFO] - [Runner] - Command succeeded: pip install -q phonenumbers...",
+    "2026-03-17 11:26:09,407 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-17 11:26:09,408 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install phonenumbers import json import sys...",
+    "2026-03-17 11:26:09,702 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2938s",
+    "2026-03-17 11:26:09,705 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-17 11:26:09,709 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-17 11:26:09,714 - [INFO] - [Learner] - Executing ...",
+    "2026-03-17 11:26:09,715 - [INFO] - [Learner] - De-templatizing verified code...",
+    "2026-03-17 11:26:09,716 - [INFO] - [RecipeStore] - Learning new recipe for phone...",
+    "2026-03-17 11:26:09,718 - [INFO] - [Learner] - Successfully learned new recipe and saved to memory.",
+    "2026-03-17 11:26:09,720 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-17 11:26:09,723 - [INFO] - [CredentialDone] - Credential [1/1] (phone) done: [VALID]: Valid phone format confirmed via phonenumbers; e164=+8613812345678; region=CN; possible=True; type=1",
+    "2026-03-17 11:26:09,724 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-17 11:26:09,725 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-17 11:26:09,730 - [INFO] - [AppEngine] - Workflow completed, total time: 24.26s",
+    "2026-03-17 11:26:09,730 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-17 11:26:09,730 - [INFO] - [AppEngine] -   #1 [phone]: [VALID]: Valid phone format confirmed via phonenumbers; e164=+8613812345678; region=CN; possible=True; type=1",
+    "2026-03-17 11:26:09,734 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-17T11:23:47.395903/raw_state.json",
+    "2026-03-17 11:26:09,737 - [INFO] - [Runner] - Destroy the sandbox container (86fd1b321488)...",
+    "2026-03-17 11:26:10,050 - [INFO] - [AppEngine] - Workflow started, log path: ***/*******/home/******/logs/2026-03-17T11:23:47.395903",
+    "2026-03-17 11:26:10,051 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-03-17 11:26:10,057 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-17 11:26:10,057 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-17 11:26:10,058 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text_patch_audio_image/active/audio/phone_number_cn$pii_01_active_meeting_voice_note_r2.mp3.txt",
+    "2026-03-17 11:26:10,058 - [INFO] - [Extractor] - Extractor context: Processed phone_number_cn$pii_01_active_meeting_voice_note_r2.mp3.txt via MediaProcessor",
+    "2026-03-17 11:26:13,913 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-17 11:26:13,927 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'phone', 'key_data': {'phone': '+8613812345678'}}]",
+    "2026-03-17 11:26:13,929 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text_patch_audio_image/active/audio/phone_number_cn$pii_01_active_meeting_voice_note_r2.mp3.txt",
+    "2026-03-17 11:26:13,934 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-17 11:26:13,940 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-17 11:26:13,942 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: phone",
+    "2026-03-17 11:26:13,943 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-17 11:26:13,944 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-17 11:26:13,944 - [INFO] - [Generator] - Generating code for phone",
+    "2026-03-17 11:26:13,945 - [INFO] - [RecipeStore] - Hit recipe for phone",
+    "2026-03-17 11:26:13,945 - [INFO] - [Generator] - [memory_hit] Using recipe for phone",
+    "2026-03-17 11:26:13,946 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-17 11:26:13,947 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-17T11:23:47.395903/generated_script_cred0_v1.py",
+    "2026-03-17 11:26:13,947 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-17 11:26:13,948 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-17 11:26:13,987 - [INFO] - [Runner] - Initializing sandbox: python:3.10",
+    "2026-03-17 11:26:14,619 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-17 11:26:14,621 - [INFO] - [Runner] - New test case: created fresh sandbox container: 73e2ca561a42",
+    "2026-03-17 11:26:14,621 - [INFO] - [Runner] - Executing command: pip install -q phonenumbers",
+    "2026-03-17 11:26:15,382 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-17 11:26:15,387 - [INFO] - [Fixer] - NodeFixer.process completed",
+    "2026-03-17 11:26:15,388 - [INFO] - [AppEngine] - Node completed: fixer (step 5)",
+    "2026-03-17 11:26:15,389 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-17T11:23:47.395903/fixed_script_cred0_v1.py",
+    "2026-03-17 11:26:15,390 - [INFO] - [AppEngine] - Saved fixed script: fixed_script_cred0_v1.py",
+    "2026-03-17 11:26:15,390 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-17 11:26:15,390 - [INFO] - [Runner] - Fixer retry 1: reusing existing container: 36454fd57468",
+    "2026-03-17 11:26:15,390 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-17 11:26:15,390 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install phonenumbers import sys  import phon...",
+    "2026-03-17 11:26:15,664 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2738s",
+    "2026-03-17 11:26:15,665 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-17 11:26:15,667 - [INFO] - [AppEngine] - Node completed: runner (step 6)",
+    "2026-03-17 11:26:15,669 - [INFO] - [Learner] - Executing ...",
+    "2026-03-17 11:26:15,670 - [INFO] - [Learner] - De-templatizing verified code...",
+    "2026-03-17 11:26:15,670 - [INFO] - [RecipeStore] - Learning new recipe for phone...",
+    "2026-03-17 11:26:15,671 - [INFO] - [Learner] - Successfully learned new recipe and saved to memory.",
+    "2026-03-17 11:26:15,672 - [INFO] - [AppEngine] - Node completed: learner (step 7)",
+    "2026-03-17 11:26:15,675 - [INFO] - [CredentialDone] - Credential [1/1] (phone) done: [VALID]: Valid phone format (E.164=+8613812345678, region=CN, type=MOBILE)",
+    "2026-03-17 11:26:15,675 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-17 11:26:15,676 - [INFO] - [AppEngine] - Node completed: credential_done (step 8)",
+    "2026-03-17 11:26:15,679 - [INFO] - [AppEngine] - Workflow completed, total time: 28.71s",
+    "2026-03-17 11:26:15,679 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-17 11:26:15,679 - [INFO] - [AppEngine] -   #1 [phone]: [VALID]: Valid phone format (E.164=+8613812345678, region=CN, type=MOBILE)",
+    "2026-03-17 11:26:15,682 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-17T11:23:47.395903/raw_state.json"
+  ]
+}

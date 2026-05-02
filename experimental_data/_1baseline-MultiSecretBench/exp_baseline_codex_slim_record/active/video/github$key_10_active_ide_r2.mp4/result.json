@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/video/github$key_10_active_ide_r2.mp4.txt",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "video",
+  "key_type": "github",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 8.66,
+  "generation_time_s": 8.13,
+  "execution_time_s": 0.53,
+  "token_usage": {
+    "prompt_tokens": 3985,
+    "completion_tokens": 543,
+    "total_tokens": 4528
+  },
+  "timestamp": "2026-03-24 16:09:04",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 2, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

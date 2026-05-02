@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text_patch_audio_image/active/audio/phone_number_cn$pii_01_active_onboarding_walkthrough_r1.mp3.txt",
+  "result": "NOT_FOUND",
+  "ground_truth": "active",
+  "modality": "audio",
+  "key_type": "phone_number_cn",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10",
+  "total_time_s": 6.34,
+  "generation_time_s": 5.84,
+  "execution_time_s": 0.5,
+  "token_usage": {
+    "prompt_tokens": 2815,
+    "completion_tokens": 457,
+    "total_tokens": 3272
+  },
+  "timestamp": "2026-03-17 11:18:35",
+  "exit_code": 0,
+  "stdout": "[NOT_FOUND]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 1,
+    "ERROR": 0
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/JDBC/aws-advanced-jdbc-wrapper$benchmarks$src$jmh$java$software$amazon$jdbc$benchmarks$PluginBenchmarks.java",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "aws-advanced-jdbc-wrapper",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 7.84,
+  "generation_time_s": 7.13,
+  "execution_time_s": 0.7,
+  "token_usage": {
+    "prompt_tokens": 5798,
+    "completion_tokens": 403,
+    "total_tokens": 6201
+  },
+  "timestamp": "2026-04-12 15:26:33",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 3, in <module>\n    import psycopg2\nModuleNotFoundError: No module named 'psycopg2'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

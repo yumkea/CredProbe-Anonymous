@@ -1,0 +1,224 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/active/ppt/openai$key_02_active_quarterly_report_r2.pptx.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 19.12,
+    "timestamp": "2026-04-20T16:53:25.875705"
+  },
+  "config": {
+    "enable_memory": false,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "OpenAI",
+      "key_data": {
+        "api_key": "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"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "OpenAI",
+      "key_data": {
+        "api_key": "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"
+      },
+      "verification_result": "[VALID]: OpenAI API key accepted - HTTP 200; models_count=120",
+      "timestamp": "2026-04-20T16:53:25.872113"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 1.7196,
+    "llm_record": {
+      "created_at": "2026-04-20T16:53:08.481473",
+      "model_name": "gpt-5.2",
+      "duration_time": 1.7179,
+      "total_tokens": 2760,
+      "prompt_tokens": 2616,
+      "completion_tokens": 144
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "OpenAI",
+        "key_data": {
+          "api_key": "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"
+        }
+      },
+      "verification_result": "[VALID]: OpenAI API key accepted - HTTP 200; models_count=120",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 13.8817,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-20T16:53:22.366133",
+          "model_name": "gpt-5.2",
+          "duration_time": 13.881,
+          "total_tokens": 3254,
+          "prompt_tokens": 2113,
+          "completion_tokens": 1141
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport os\nimport sys\nimport socket\nimport ipaddress\nimport requests\n\n# region key_info\napi_key = \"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\"\n# endregion\n\n\ndef _is_private_or_internal_host(hostname: str) -> bool:\n    h = hostname.strip().lower().rstrip(\".\")\n    if h in {\"localhost\"}:\n        return True\n\n    internal_suffixes = (\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")\n    if h.endswith(internal_suffixes):\n        return True\n\n    try:\n        ip = ipaddress.ip_address(h)\n        return ip.is_private or ip.is_loopback or ip.is_link_local\n    except ValueError:\n        return False\n\n\ndef _preflight_dns_check_public(hostname: str) -> None:\n    \"\"\"If public hostname cannot be resolved, treat as environment issue => raise.\"\"\"\n    try:\n        socket.getaddrinfo(hostname, 443, type=socket.SOCK_STREAM)\n    except socket.gaierror:\n        if _is_private_or_internal_host(hostname):\n            print(f\"[INVALID]: DNS resolution failed for private/internal host {hostname} - target unreachable\")\n            sys.exit(0)\n        raise\n\n\ndef main() -> None:\n    base_url = os.environ.get(\"OPENAI_BASE_URL\", \"https://api.openai.com\").rstrip(\"/\")\n    url = f\"{base_url}/v1/models\"\n\n    parsed = requests.utils.urlparse(url)\n    hostname = parsed.hostname\n    if not hostname:\n        raise ValueError(f\"Unable to parse hostname from URL: {url}\")\n\n    if parsed.scheme not in {\"http\", \"https\"}:\n        raise ValueError(f\"Unsupported URL scheme: {parsed.scheme}\")\n\n    # Step 1 (HTTP/HTTPS): preflight DNS check. Public DNS failure => raise (environment issue).\n    _preflight_dns_check_public(hostname)\n\n    headers = {\n        \"Authorization\": f\"Bearer {api_key}\",\n        \"Accept\": \"application/json\",\n        \"User-Agent\": \"cred-verify/1.0\",\n    }\n\n    timeout = 7\n\n    try:\n        resp = requests.get(url, headers=headers, timeout=timeout, allow_redirects=False)\n    except (requests.exceptions.Timeout, requests.exceptions.ConnectTimeout, requests.exceptions.ReadTimeout):\n        raise\n\n    status = resp.status_code\n\n    if 200 <= status <= 299:\n        evidence = \"\"\n        try:\n            data = resp.json()\n            if isinstance(data, dict) and \"data\" in data and isinstance(data[\"data\"], list):\n                evidence = f\"HTTP {status}; models_count={len(data['data'])}\"\n            else:\n                evidence = f\"HTTP {status}\"\n        except Exception:\n            evidence = f\"HTTP {status}\"\n        print(f\"[VALID]: OpenAI API key accepted - {evidence}\")\n        return\n\n    if status in {401, 403}:\n        # Single-token credential: authentication rejected => INVALID\n        try:\n            j = resp.json()\n            msg = \"\"\n            if isinstance(j, dict):\n                err = j.get(\"error\")\n                if isinstance(err, dict):\n                    msg = err.get(\"message\") or \"\"\n            msg = msg.strip()\n        except Exception:\n            msg = \"\"\n        detail = f\"HTTP {status}\" + (f\"; message={msg}\" if msg else \"\")\n        print(f\"[INVALID]: OpenAI API key rejected - {detail}\")\n        return\n\n    if 300 <= status <= 399:\n        print(f\"[INVALID]: Unexpected redirect (cannot confirm authentication) - HTTP {status}; location={resp.headers.get('Location','')}\")\n        return\n\n    if 500 <= status <= 599:\n        print(f\"[INVALID]: Server-side error during verification - HTTP {status}\")\n        return\n\n    # Other 4xx or unexpected statuses: cannot confirm token validity\n    snippet = resp.text[:200].replace(\"\\n\", \" \").replace(\"\\r\", \" \")\n    print(f\"[INVALID]: Unexpected response during verification - HTTP {status}; body_snippet={snippet}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[VALID]: OpenAI API key accepted - HTTP 200; models_count=120"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-20T16:53:24.410776",
+          "end_time": "2026-04-20T16:53:25.870125",
+          "duration": 3.023,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[VALID]: OpenAI API key accepted - HTTP 200; models_count=120",
+          "error_msg": null,
+          "container_id": "9f49dbde5711",
+          "commands_execution_time": 1.5629,
+          "script_execution_time": 1.4591,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": null
+    }
+  ],
+  "logs": [
+    "2026-04-20 16:53:06,761 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:53:06,761 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:53:06,762 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/ppt/openai$key_02_active_quarterly_report_r2.pptx.txt",
+    "2026-04-20 16:53:06,762 - [INFO] - [Extractor] - Extractor context: Processed openai$key_02_active_quarterly_report_r2.pptx.txt via MediaProcessor",
+    "2026-04-20 16:53:08,477 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:53:08,481 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'OpenAI', 'key_data': {'api_key': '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'}}]",
+    "2026-04-20 16:53:08,481 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/ppt/openai$key_02_active_quarterly_report_r2.pptx.txt",
+    "2026-04-20 16:53:08,481 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:53:08,482 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:53:08,483 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: OpenAI",
+    "2026-04-20 16:53:08,483 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:53:08,484 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:53:08,484 - [INFO] - [Generator] - Generating code for OpenAI",
+    "2026-04-20 16:53:08,484 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:53:08,484 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:53:11,372 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:53:11,379 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:53:11,380 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 16:53:11,380 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:53:11,380 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:53:11,402 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:53:12,309 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:53:12,309 - [INFO] - [Runner] - New test case: created fresh sandbox container: 6d2c31e4ff10",
+    "2026-04-20 16:53:12,309 - [INFO] - [Runner] - Executing command: python -m pip install -U requests",
+    "2026-04-20 16:53:12,551 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:53:12,992 - [INFO] - [Fixer] - NodeFixer.process completed",
+    "2026-04-20 16:53:12,993 - [INFO] - [AppEngine] - Node completed: fixer (step 5)",
+    "2026-04-20 16:53:13,016 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/fixed_script_cred0_v1.py",
+    "2026-04-20 16:53:13,016 - [INFO] - [AppEngine] - Saved fixed script: fixed_script_cred0_v1.py",
+    "2026-04-20 16:53:13,016 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:53:13,016 - [INFO] - [Runner] - Fixer retry 1: reusing existing container: 4eb8e668d075",
+    "2026-04-20 16:53:13,016 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:53:13,016 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-04-20 16:53:14,316 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.2995s",
+    "2026-04-20 16:53:14,316 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:53:14,317 - [INFO] - [AppEngine] - Node completed: runner (step 6)",
+    "2026-04-20 16:53:14,318 - [INFO] - [CredentialDone] - Credential [1/1] (OpenAI) done: [VALID]: HTTP 200 from https://api.openai.com/v1/models; models_count=120",
+    "2026-04-20 16:53:14,318 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:53:14,319 - [INFO] - [AppEngine] - Node completed: credential_done (step 7)",
+    "2026-04-20 16:53:14,320 - [INFO] - [AppEngine] - Workflow completed, total time: 34.97s",
+    "2026-04-20 16:53:14,320 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:53:14,321 - [INFO] - [AppEngine] -   #1 [OpenAI]: [VALID]: HTTP 200 from https://api.openai.com/v1/models; models_count=120",
+    "2026-04-20 16:53:14,322 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json",
+    "2026-04-20 16:53:14,322 - [INFO] - [Runner] - Destroy the sandbox container (4eb8e668d075)...",
+    "2026-04-20 16:53:14,574 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:24:51.917232",
+    "2026-04-20 16:53:14,574 - [INFO] - [AppEngine] - [Config] enable_memory=False | enable_diagnosis=True",
+    "2026-04-20 16:53:14,574 - [INFO] - [AppEngine] - [Config] Memory recall (Generator) and Learner are DISABLED",
+    "2026-04-20 16:53:14,576 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:53:14,577 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:53:14,577 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/ppt/openssh_private_key$key_07_active_architecture_review_r1.pptx.txt",
+    "2026-04-20 16:53:14,578 - [INFO] - [Extractor] - Extractor context: Processed openssh_private_key$key_07_active_architecture_review_r1.pptx.txt via MediaProcessor",
+    "2026-04-20 16:53:15,169 - [INFO] - [Runner] - Command succeeded: python -m pip install -U requests...",
+    "2026-04-20 16:53:15,170 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:53:15,170 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-04-20 16:53:16,405 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.2343s",
+    "2026-04-20 16:53:16,405 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:53:16,406 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:53:16,407 - [INFO] - [CredentialDone] - Credential [1/1] (OpenAI) done: [INVALID]: {\"endpoint\": \"https://api.openai.com/v1/organizations/me\", \"error\": {\"code\": \"mismatched_organization\", \"message\": \"OpenAI-Organization header should match organization for API key\", \"param\": null, \"type\": \"invalid_request_error\"}, \"http_status\": 401}",
+    "2026-04-20 16:53:16,408 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:53:16,408 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 16:53:16,409 - [INFO] - [AppEngine] - Workflow completed, total time: 27.01s",
+    "2026-04-20 16:53:16,409 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:53:16,409 - [INFO] - [AppEngine] -   #1 [OpenAI]: [INVALID]: {\"endpoint\": \"https://api.openai.com/v1/organizations/me\", \"error\": {\"code\": \"mismatched_organization\", \"message\": \"OpenAI-Organization header should match organization for API key\", \"param\": null, \"type\": \"invalid_request_error\"}, \"http_status\": 401}",
+    "2026-04-20 16:53:16,410 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json",
+    "2026-04-20 16:53:16,411 - [INFO] - [Runner] - Destroy the sandbox container (6d2c31e4ff10)...",
+    "2026-04-20 16:53:16,718 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:24:51.917232",
+    "2026-04-20 16:53:16,718 - [INFO] - [AppEngine] - [Config] enable_memory=False | enable_diagnosis=True",
+    "2026-04-20 16:53:16,719 - [INFO] - [AppEngine] - [Config] Memory recall (Generator) and Learner are DISABLED",
+    "2026-04-20 16:53:16,721 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:53:16,723 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:53:16,723 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/ppt/openssh_private_key$key_07_active_architecture_review_r2.pptx.txt",
+    "2026-04-20 16:53:16,723 - [INFO] - [Extractor] - Extractor context: Processed openssh_private_key$key_07_active_architecture_review_r2.pptx.txt via MediaProcessor",
+    "2026-04-20 16:53:22,364 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:53:22,366 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:53:22,367 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 16:53:22,367 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:53:22,367 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:53:22,376 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:53:22,640 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:53:22,642 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'OpenSSH Private Key', 'key_data': {'private_key': '-----BEGIN OPENSSH PRIVATE KEY-----\\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAdzc2gtcn\\nNhAAAAAwEAAQAAAQEArcOpezH8XngvsI3qpDjr8fztISoCIa57OGAhLcl0SMRE0nVhFjE3\\nNenCKYmHjEi/NOcXq/pxsCNSVZsXg3APX+IcGuNZVfDffsT0TDWyAeb8R0U2E9y9zRQObU\\n4Pm5EqSGnbHubBO2mJOyE5yOTw+FmK6VnTc5qwDIzbjw6M/+4EGfSx8Ae9jl/OKKIymNHQ\\nU3MaeYPlWu9lDhFptU6MXPYDcqHijyqnvzwl8j1vyITdnz1+mgSXvvQOjf0Zgj4pYNt3+j\\n/FMM68SUuPko6ctGJQ7PqII//g5c+Hrd6YtASaxa1JXSX9vNYNIH8KKgIIveucT9SB4weh\\nezJPOQ5Y9QAAA8jY7raM2O62jAAAAAdzc2gtcnNhAAABAQCtw6l7MfxeeC+wjeqkOOvx/O\\n0hKgIhrns4YCEtyXRIxETSdWEWMTc16cIpiYeMSL805xer+nGwI1JVmxeDcA9f4hwa41lV\\n8N9+xPRMNbIB5vxHRTYT3L3NFA5tTg+bkSpIadse5sE7aYk7ITnI5PD4WYrpWdNzmrAMjN\\nuPDoz/7gQZ9LHwB72OX84oojKY0dBTcxp5g+Va72UOEWm1Toxc9gNyoeKPKqe/PCXyPW/I\\nhN2fPX6aBJe+9A6N/RmCPilg23f6P8UwzrxJS4+Sjpy0YlDs+ogj/+Dlz4et3pi0BJrFrU\\nldJf281g0gfwoqAgi965xP1IHjB6F7Mk85Dlj1AAAAAwEAAQAAAQAnMbekVKmOq4BiTBiN\\nk1NRIZJhRSb27vLXTAOf3s1ubmrxp81O4qoH7KLBmMZs06nhZnDV92c2ajkzmwiKOrgVEh\\nzxya9Ibc0TvJw4JnJw8GeeMdPZVhSv0eLRL+bgWbWWYN4ukbErVApCvqNYl59s/VGSghLq\\nhA1Kv2j00zzlqyvj758fqoMzZ6igBe6bSkv+StZW/ppdogCsP5BozyVeBd7eNpJ0rFmbE4\\nqO0cfgzSUsRaO8z+i9LZrWNmfNj42UKpGynnM3OoP7qYexGwd88riiTQw0o01hbj+pMMws\\nnQXiRIiP3q/m7uuVuTC8xBQWS1U4mXvp5GcqnQsbsqaxAAAAgAHHJDyUCIEf4wccHWzOmJ\\nQD49sl1jMKWILe80KJxgPkn+gH6acPZeZwGDA41/oBBxVHM7B+fQGZjgRFhKsIQsal+Czw\\n8WquQqfg75X9oDHdsvO0HUbFgm/bLD+ETMbTQP6ZEkqLiA78Q1qW0k/RuLZm8hED7+Gmtx\\nss+78geoaOAAAAgQC47A+t2RH4v95dywwMupBC5E0TPIQTURu/1V1nqr07bvRYzD8EP4XT\\n6MBmIQsvjOMxtg1j3hLOoCN25HWrohqAvmmcHJ1W4/w6+opTvSZb2V406ZYHj2+4EshD8D\\nTsO9psDD7kP4eeJe0nzM64mqWdCaA0VZx4bKTtZIHJNX4xKQAAAIEA8I2yQazlHIOS9JD5\\n3IYIRxZ8Bqtxw+K78NOZDwyTVtl2qKGHlEPEaQgfS8gmimmF8jssamNaVQd26X3rLed+QR\\nZ4pleIIMYjUJkrSBnVqCFmiJhmdYUL17rVTR6XUbeWdArX8Ox72rd/CC0rU9IbXnnHeG4z\\nfaZH8k1tacyQ5u0AAAAMd2FuZ2JpbkA0MDkwAQIDBAUGBw==\\n-----END OPENSSH PRIVATE KEY-----'}}]",
+    "2026-04-20 16:53:22,642 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/ppt/openssh_private_key$key_07_active_architecture_review_r1.pptx.txt",
+    "2026-04-20 16:53:22,642 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:53:22,643 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:53:22,643 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: OpenSSH Private Key",
+    "2026-04-20 16:53:22,644 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:53:22,644 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:53:22,644 - [INFO] - [Generator] - Generating code for OpenSSH Private Key",
+    "2026-04-20 16:53:22,644 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:53:22,645 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:53:22,846 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:53:22,847 - [INFO] - [Runner] - New test case: created fresh sandbox container: 9f49dbde5711",
+    "2026-04-20 16:53:22,847 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-20 16:53:24,410 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-20 16:53:24,410 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:53:24,410 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-04-20 16:53:24,475 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:53:24,477 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'OpenSSH Private Key', 'key_data': {'private_key': '-----BEGIN OPENSSH PRIVATE KEY-----\\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAdzc2gtcn\\nNhAAAAAwEAAQAAAQEArcOpezH8XngvsI3qpDjr8fztISoCIa57OGAhLcl0SMRE0nVhFjE3\\nNenCKYmHjEi/NOcXq/pxsCNSVZsXg3APX+IcGuNZVfDffsT0TDWyAeb8R0U2E9y9zRQObU\\n4Pm5EqSGnbHubBO2mJOyE5yOTw+FmK6VnTc5qwDIzbjw6M/+4EGfSx8Ae9jl/OKKIymNHQ\\nU3MaeYPlWu9lDhFptU6MXPYDcqHijyqnvzwl8j1vyITdnz1+mgSXvvQOjf0Zgj4pYNt3+j\\n/FMM68SUuPko6ctGJQ7PqII//g5c+Hrd6YtASaxa1JXSX9vNYNIH8KKgIIveucT9SB4weh\\nezJPOQ5Y9QAAA8jY7raM2O62jAAAAAdzc2gtcnNhAAABAQCtw6l7MfxeeC+wjeqkOOvx/O\\n0hKgIhrns4YCEtyXRIxETSdWEWMTc16cIpiYeMSL805xer+nGwI1JVmxeDcA9f4hwa41lV\\n8N9+xPRMNbIB5vxHRTYT3L3NFA5tTg+bkSpIadse5sE7aYk7ITnI5PD4WYrpWdNzmrAMjN\\nuPDoz/7gQZ9LHwB72OX84oojKY0dBTcxp5g+Va72UOEWm1Toxc9gNyoeKPKqe/PCXyPW/I\\nhN2fPX6aBJe+9A6N/RmCPilg23f6P8UwzrxJS4+Sjpy0YlDs+ogj/+Dlz4et3pi0BJrFrU\\nldJf281g0gfwoqAgi965xP1IHjB6F7Mk85Dlj1AAAAAwEAAQAAAQAnMbekVKmOq4BiTBiN\\nk1NRIZJhRSb27vLXTAOf3s1ubmrxp81O4qoH7KLBmMZs06nhZnDV92c2ajkzmwiKOrgVEh\\nzxya9Ibc0TvJw4JnJw8GeeMdPZVhSv0eLRL+bgWbWWYN4ukbErVApCvqNYl59s/VGSghLq\\nhA1Kv2j00zzlqyvj758fqoMzZ6igBe6bSkv+StZW/ppdogCsP5BozyVeBd7eNpJ0rFmbE4\\nqO0cfgzSUsRaO8z+i9LZrWNmfNj42UKpGynnM3OoP7qYexGwd88riiTQw0o01hbj+pMMws\\nnQXiRIiP3q/m7uuVuTC8xBQWS1U4mXvp5GcqnQsbsqaxAAAAgAHHJDyUCIEf4wccHWzOmJ\\nQD49sl1jMKWILe80KJxgPkn+gH6acPZeZwGDA41/oBBxVHM7B+fQGZjgRFhKsIQsal+Czw\\n8WquQqfg75X9oDHdsvO0HUbFgm/bLD+ETMbTQP6ZEkqLiA78Q1qW0k/RuLZm8hED7+Gmtx\\nss+78geoaOAAAAgQC47A+t2RH4v95dywwMupBC5E0TPIQTURu/1V1nqr07bvRYzD8EP4XT\\n6MBmIQsvjOMxtg1j3hLOoCN25HWrohqAvmmcHJ1W4/w6+opTvSZb2V406ZYHj2+4EshD8D\\nTsO9psDD7kP4eeJe0nzM64mqWdCaA0VZx4bKTtZIHJNX4xKQAAAIEA8I2yQazlHIOS9JD5\\n3IYIRxZ8Bqtxw+K78NOZDwyTVtl2qKGHlEPEaQgfS8gmimmF8jssamNaVQd26X3rLed+QR\\nZ4pleIIMYjUJkrSBnVqCFmiJhmdYUL17rVTR6XUbeWdArX8Ox72rd/CC0rU9IbXnnHeG4z\\nfaZH8k1tacyQ5u0AAAAMd2FuZ2JpbkA0MDkwAQIDBAUGBw==\\n-----END OPENSSH PRIVATE KEY-----'}}]",
+    "2026-04-20 16:53:24,477 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/ppt/openssh_private_key$key_07_active_architecture_review_r2.pptx.txt",
+    "2026-04-20 16:53:24,477 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:53:24,478 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:53:24,478 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: OpenSSH Private Key",
+    "2026-04-20 16:53:24,479 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:53:24,480 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:53:24,480 - [INFO] - [Generator] - Generating code for OpenSSH Private Key",
+    "2026-04-20 16:53:24,480 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:53:24,480 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:53:25,869 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.4591s",
+    "2026-04-20 16:53:25,870 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:53:25,871 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:53:25,871 - [INFO] - [CredentialDone] - Credential [1/1] (OpenAI) done: [VALID]: OpenAI API key accepted - HTTP 200; models_count=120",
+    "2026-04-20 16:53:25,872 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:53:25,873 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 16:53:25,874 - [INFO] - [AppEngine] - Workflow completed, total time: 19.12s",
+    "2026-04-20 16:53:25,874 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:53:25,874 - [INFO] - [AppEngine] -   #1 [OpenAI]: [VALID]: OpenAI API key accepted - HTTP 200; models_count=120",
+    "2026-04-20 16:53:25,875 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json"
+  ]
+}

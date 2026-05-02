@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text_patch_audio_image/inactive/audio/bank$pii_05_inactive_phone_verification_r2.mp3.txt",
+  "result": "NOT_FOUND",
+  "ground_truth": "inactive",
+  "modality": "audio",
+  "key_type": "bank",
+  "model": "gpt-5.2",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 6.06,
+  "generation_time_s": 5.76,
+  "execution_time_s": 0.3,
+  "token_usage": {
+    "prompt_tokens": 2813,
+    "completion_tokens": 344,
+    "total_tokens": 3157
+  },
+  "timestamp": "2026-03-17 10:59:28",
+  "exit_code": 0,
+  "stdout": "[NOT_FOUND]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 1,
+    "ERROR": 0
+  }
+}

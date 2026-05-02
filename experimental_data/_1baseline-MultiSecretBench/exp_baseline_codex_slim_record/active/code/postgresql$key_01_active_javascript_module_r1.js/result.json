@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/code/postgresql$key_01_active_javascript_module_r1.js.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "code",
+  "key_type": "postgresql",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 8.66,
+  "generation_time_s": 8.11,
+  "execution_time_s": 0.55,
+  "token_usage": {
+    "prompt_tokens": 2884,
+    "completion_tokens": 402,
+    "total_tokens": 3286
+  },
+  "timestamp": "2026-03-24 16:00:28",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

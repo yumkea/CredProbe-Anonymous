@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/Postgres/collect-238__Proxmox__2ba4434fe072d2aa21fcd671f24fd3b4$README.md",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "collect-238__Proxmox__2ba4434fe072d2aa21fcd671f24fd3b4",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 8.55,
+  "generation_time_s": 7.75,
+  "execution_time_s": 0.79,
+  "token_usage": {
+    "prompt_tokens": 23750,
+    "completion_tokens": 532,
+    "total_tokens": 24282
+  },
+  "timestamp": "2026-04-12 14:58:37",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 4, in <module>\n    import psycopg2\nModuleNotFoundError: No module named 'psycopg2'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

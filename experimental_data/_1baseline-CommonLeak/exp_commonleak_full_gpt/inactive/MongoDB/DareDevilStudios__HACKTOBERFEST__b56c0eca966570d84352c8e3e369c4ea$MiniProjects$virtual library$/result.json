@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/MongoDB/DareDevilStudios__HACKTOBERFEST__b56c0eca966570d84352c8e3e369c4ea$MiniProjects$virtual library$.env",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "DareDevilStudios__HACKTOBERFEST__b56c0eca966570d84352c8e3e369c4ea",
+  "model": "gpt-5.2",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 8.28,
+  "generation_time_s": 7.03,
+  "execution_time_s": 1.25,
+  "token_usage": {
+    "prompt_tokens": 2823,
+    "completion_tokens": 428,
+    "total_tokens": 3251
+  },
+  "timestamp": "2026-04-12 16:24:57",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

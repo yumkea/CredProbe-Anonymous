@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/Postgres/elliotxkim__sneakersmith__445ebe29a6cb2b0685d2e35becba1b65$.env",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "elliotxkim__sneakersmith__445ebe29a6cb2b0685d2e35becba1b65",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10",
+  "total_time_s": 9.31,
+  "generation_time_s": 8.52,
+  "execution_time_s": 0.8,
+  "token_usage": {
+    "prompt_tokens": 2847,
+    "completion_tokens": 631,
+    "total_tokens": 3478
+  },
+  "timestamp": "2026-04-12 17:25:09",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 7, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

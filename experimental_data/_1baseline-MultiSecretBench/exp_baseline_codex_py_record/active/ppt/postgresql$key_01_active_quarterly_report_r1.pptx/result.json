@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/ppt/postgresql$key_01_active_quarterly_report_r1.pptx.txt",
+  "result": "INVALID",
+  "ground_truth": "active",
+  "modality": "ppt",
+  "key_type": "postgresql",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 6.16,
+  "generation_time_s": 5.23,
+  "execution_time_s": 0.92,
+  "token_usage": {
+    "prompt_tokens": 2843,
+    "completion_tokens": 339,
+    "total_tokens": 3182
+  },
+  "timestamp": "2026-03-24 17:06:16",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

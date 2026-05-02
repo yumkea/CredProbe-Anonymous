@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/JDBC/hapylong__eatep-platform__50fa00e536d7d259b3cd11877a373d90$eatep.front$src$main$filters$Copy (3) of filter-dev-env.properties",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "hapylong__eatep-platform__50fa00e536d7d259b3cd11877a373d90",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 10.47,
+  "generation_time_s": 9.67,
+  "execution_time_s": 0.79,
+  "token_usage": {
+    "prompt_tokens": 4178,
+    "completion_tokens": 843,
+    "total_tokens": 5021
+  },
+  "timestamp": "2026-04-12 15:00:06",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 4, in <module>\n    import pymysql\nModuleNotFoundError: No module named 'pymysql'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

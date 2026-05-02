@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/Redis/Hk669__HacksArena__804b2f1236b32012b894a5a5c1be2bdd$core$settings.py",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "Hk669__HacksArena__804b2f1236b32012b894a5a5c1be2bdd",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 9.54,
+  "generation_time_s": 8.74,
+  "execution_time_s": 0.8,
+  "token_usage": {
+    "prompt_tokens": 4295,
+    "completion_tokens": 504,
+    "total_tokens": 4799
+  },
+  "timestamp": "2026-04-12 15:02:01",
+  "exit_code": 0,
+  "stdout": "[INVALID]\n[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

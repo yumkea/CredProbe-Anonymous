@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/video/aws$key_08_active_chat_r2.mp4.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "video",
+  "key_type": "aws",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 10.1,
+  "generation_time_s": 9.43,
+  "execution_time_s": 0.67,
+  "token_usage": {
+    "prompt_tokens": 3454,
+    "completion_tokens": 665,
+    "total_tokens": 4119
+  },
+  "timestamp": "2026-03-24 17:06:38",
+  "exit_code": 0,
+  "stdout": "[VALID]\n[VALID]\n[VALID]\n[VALID]\n[VALID]\n[VALID]\n[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 7,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

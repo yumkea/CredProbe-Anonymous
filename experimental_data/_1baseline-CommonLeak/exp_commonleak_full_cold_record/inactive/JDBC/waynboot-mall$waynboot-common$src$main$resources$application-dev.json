@@ -1,0 +1,711 @@
+{
+  "summary": {
+    "audit_file": "_dataset/commonleak/inactive/JDBC/waynboot-mall$waynboot-common$src$main$resources$application-dev.yml",
+    "media_type": "text",
+    "total_credentials": 4,
+    "workflow_time_seconds": 75.44,
+    "timestamp": "2026-04-09T10:38:45.842614"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "MySQL",
+      "key_data": {
+        "host": "219.223.206.186",
+        "port": "3307",
+        "database": "testdb",
+        "user": "testuser",
+        "password": "TestPass124!"
+      }
+    },
+    {
+      "id": 1,
+      "key_type": "MySQL",
+      "key_data": {
+        "user": "root",
+        "password": "123456"
+      }
+    },
+    {
+      "id": 2,
+      "key_type": "RabbitMQ",
+      "key_data": {
+        "host": "127.0.0.1",
+        "port": "5672",
+        "user": "guest",
+        "password": "guest"
+      }
+    },
+    {
+      "id": 3,
+      "key_type": "Elasticsearch",
+      "key_data": {
+        "host": "127.0.0.1",
+        "port": "9200",
+        "user": "elastic",
+        "password": "123456"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "MySQL",
+      "key_data": {
+        "host": "219.223.206.186",
+        "port": "3307",
+        "database": "testdb",
+        "user": "testuser",
+        "password": "TestPass124!"
+      },
+      "verification_result": "[WARNING]: Service reachable at 219.223.206.186:3307; MySQL authentication rejected for user=testuser (error 1045)",
+      "timestamp": "2026-04-09T10:37:36.009350"
+    },
+    {
+      "id": 1,
+      "key_type": "MySQL",
+      "key_data": {
+        "user": "root",
+        "password": "123456"
+      },
+      "verification_result": "[INVALID]: Missing required field(s) for MySQL verification: host, port",
+      "timestamp": "2026-04-09T10:37:50.101287"
+    },
+    {
+      "id": 2,
+      "key_type": "RabbitMQ",
+      "key_data": {
+        "host": "127.0.0.1",
+        "port": "5672",
+        "user": "guest",
+        "password": "guest"
+      },
+      "verification_result": "[INVALID]: TCP connection refused to 127.0.0.1:5672 - service not accepting connections",
+      "timestamp": "2026-04-09T10:38:22.045649"
+    },
+    {
+      "id": 3,
+      "key_type": "Elasticsearch",
+      "key_data": {
+        "host": "127.0.0.1",
+        "port": "9200",
+        "user": "elastic",
+        "password": "123456"
+      },
+      "verification_result": "[INVALID]: Connection refused",
+      "timestamp": "2026-04-09T10:38:45.836120"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 3.8304,
+    "llm_record": {
+      "created_at": "2026-04-09T10:37:34.229608",
+      "model_name": "gpt-5.2",
+      "duration_time": 3.8287,
+      "total_tokens": 3356,
+      "prompt_tokens": 3134,
+      "completion_tokens": 222
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "MySQL",
+        "key_data": {
+          "host": "219.223.206.186",
+          "port": "3307",
+          "database": "testdb",
+          "user": "testuser",
+          "password": "TestPass124!"
+        }
+      },
+      "verification_result": "[WARNING]: Service reachable at 219.223.206.186:3307; MySQL authentication rejected for user=testuser (error 1045)",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.001,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-04-09T10:37:34.236572",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install pymysql\nimport errno\nimport socket\nimport sys\n\nimport pymysql\n\n# region key_info\nhost = \"219.223.206.186\"\nport = 3307\ndatabase = \"testdb\"\nuser = \"testuser\"\npassword = \"TestPass124!\"\n# endregion\n\n\ndef _tcp_connect_test(target_host: str, target_port: int, timeout: float = 6.0) -> None:\n    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n    sock.settimeout(timeout)\n    try:\n        sock.connect((target_host, target_port))\n    except TimeoutError:\n        raise\n    except socket.timeout:\n        raise\n    except ConnectionRefusedError:\n        print(f\"[INVALID]: TCP connection refused to {target_host}:{target_port}\")\n        sys.exit(0)\n    except OSError as e:\n        if e.errno in (errno.ENETUNREACH, errno.EHOSTUNREACH):\n            print(\n                f\"[INVALID]: Network/host unreachable when connecting to {target_host}:{target_port} ({e})\"\n            )\n            sys.exit(0)\n        raise\n    finally:\n        try:\n            sock.close()\n        except Exception:\n            pass\n\n\ndef _mysql_auth_test(\n    target_host: str,\n    target_port: int,\n    target_user: str,\n    target_password: str,\n    target_db: str,\n    timeout: int = 6,\n) -> None:\n    conn = None\n    try:\n        conn = pymysql.connect(\n            host=target_host,\n            port=target_port,\n            user=target_user,\n            password=target_password,\n            database=target_db,\n            connect_timeout=timeout,\n            read_timeout=timeout,\n            write_timeout=timeout,\n            charset=\"utf8mb4\",\n            autocommit=True,\n            ssl=None,\n        )\n\n        with conn.cursor() as cur:\n            cur.execute(\"SELECT VERSION()\")\n            ver = cur.fetchone()\n            version_str = str(ver[0]) if ver and len(ver) > 0 else \"unknown\"\n\n        print(\n            f\"[VALID]: MySQL authentication succeeded to {target_host}:{target_port} db={target_db} user={target_user}; server_version={version_str}\"\n        )\n        sys.exit(0)\n\n    except (TimeoutError, socket.timeout) as e:\n        raise e\n\n    except pymysql.err.OperationalError as e:\n        code = None\n        msg = str(e)\n        if isinstance(e.args, tuple) and len(e.args) >= 1 and isinstance(e.args[0], int):\n            code = e.args[0]\n\n        if code in (1045,):\n            print(\n                f\"[WARNING]: Service reachable at {target_host}:{target_port}; MySQL authentication rejected for user={target_user} (error {code})\"\n            )\n            sys.exit(0)\n\n        if code in (1049,):\n            print(\n                f\"[WARNING]: MySQL authenticated/handshake reached at {target_host}:{target_port} but database not found db={target_db} (error {code})\"\n            )\n            sys.exit(0)\n\n        if code in (2003,):\n            if \"Connection refused\" in msg or \"Can't connect\" in msg:\n                print(f\"[INVALID]: Unable to connect to MySQL at {target_host}:{target_port} ({msg})\")\n                sys.exit(0)\n            raise\n\n        if code in (2013, 2006):\n            raise\n\n        raise\n\n    finally:\n        if conn is not None:\n            try:\n                conn.close()\n            except Exception:\n                pass\n\n\ndef main() -> None:\n    _tcp_connect_test(host, port, timeout=6.0)\n    _mysql_auth_test(host, port, user, password, database, timeout=6)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install pymysql"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[WARNING]: Service reachable at 219.223.206.186:3307; MySQL authentication rejected for user=testuser (error 1045)"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:37:35.773724",
+          "end_time": "2026-04-09T10:37:36.005162",
+          "duration": 1.1926,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: Service reachable at 219.223.206.186:3307; MySQL authentication rejected for user=testuser (error 1045)",
+          "error_msg": null,
+          "container_id": "8e3d055ea867",
+          "commands_execution_time": 0.9606,
+          "script_execution_time": 0.2312,
+          "executed_commands": [
+            {
+              "command": "pip install pymysql",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 1,
+      "key_info": {
+        "key_type": "MySQL",
+        "key_data": {
+          "user": "root",
+          "password": "123456"
+        }
+      },
+      "verification_result": "[INVALID]: Missing required field(s) for MySQL verification: host, port",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 10.4405,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-09T10:37:46.456113",
+          "model_name": "gpt-5.2",
+          "duration_time": 10.4398,
+          "total_tokens": 2761,
+          "prompt_tokens": 2010,
+          "completion_tokens": 751
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install pymysql\nimport socket\nimport sys\nfrom typing import Optional\n\nimport pymysql\n\n# region key_info\nuser = \"root\"\npassword = \"123456\"\n# endregion\n\n\ndef _is_private_host(h: str) -> bool:\n    hl = h.lower().strip().rstrip(\".\")\n    if hl.endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")):\n        return True\n    try:\n        ip = socket.gethostbyname(hl)\n    except socket.gaierror:\n        return False\n    parts = ip.split(\".\")\n    if len(parts) != 4:\n        return False\n    a, b = int(parts[0]), int(parts[1])\n    if a == 10:\n        return True\n    if a == 192 and b == 168:\n        return True\n    if a == 172 and 16 <= b <= 31:\n        return True\n    return False\n\n\ndef main() -> None:\n    # Missing required fields for real MySQL authentication (host, port).\n    # Per rules: do not supplement/guess non-default fields; cannot effectively verify => INVALID.\n    missing = []\n    host: Optional[str] = None\n    port: Optional[int] = None\n\n    if host is None:\n        missing.append(\"host\")\n    if port is None:\n        missing.append(\"port\")\n\n    if missing:\n        print(f\"[INVALID]: Missing required field(s) for MySQL verification: {', '.join(missing)}\")\n        return\n\n    # Unreachable in this task input, but kept for completeness if fields are later provided.\n    timeout_sec = 6\n    try:\n        sock = socket.create_connection((host, port), timeout=timeout_sec)\n        sock.close()\n    except ConnectionRefusedError:\n        print(f\"[INVALID]: Connection refused to {host}:{port} - service not accepting connections\")\n        return\n    except socket.timeout:\n        raise\n    except socket.gaierror as e:\n        if _is_private_host(host):\n            print(f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\")\n            return\n        raise e\n\n    try:\n        conn = pymysql.connect(\n            host=host,\n            port=port,\n            user=user,\n            password=password,\n            connect_timeout=timeout_sec,\n            read_timeout=timeout_sec,\n            write_timeout=timeout_sec,\n            ssl=None,\n        )\n        conn.close()\n        print(f\"[VALID]: MySQL authentication succeeded for user '{user}' on {host}:{port}\")\n        return\n    except pymysql.err.OperationalError as e:\n        msg = str(e)\n        # Authentication failure patterns\n        if \"Access denied\" in msg or \"access denied\" in msg:\n            print(f\"[WARNING]: MySQL service reachable at {host}:{port}; authentication rejected for user '{user}'\")\n            return\n        # Other operational errors are environment/service issues; do not disguise.\n        raise\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install pymysql"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: Missing required field(s) for MySQL verification: host, port"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:37:49.870280",
+          "end_time": "2026-04-09T10:37:50.096071",
+          "duration": 2.8094,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: Missing required field(s) for MySQL verification: host, port",
+          "error_msg": null,
+          "container_id": "1abcb52aa1e0",
+          "commands_execution_time": 2.5827,
+          "script_execution_time": 0.2256,
+          "executed_commands": [
+            {
+              "command": "pip install pymysql",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 2,
+      "key_info": {
+        "key_type": "RabbitMQ",
+        "key_data": {
+          "host": "127.0.0.1",
+          "port": "5672",
+          "user": "guest",
+          "password": "guest"
+        }
+      },
+      "verification_result": "[INVALID]: TCP connection refused to 127.0.0.1:5672 - service not accepting connections",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 30.9593,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-09T10:38:21.065621",
+          "model_name": "gpt-5.2",
+          "duration_time": 30.9586,
+          "total_tokens": 4503,
+          "prompt_tokens": 2028,
+          "completion_tokens": 2475
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "import json\nimport socket\nimport sys\nimport time\n\n# region key_info\nhost = \"127.0.0.1\"\nport = 5672\nuser = \"guest\"\npassword = \"guest\"\n# endregion\n\n\ndef _tcp_connect_check(target_host: str, target_port: int, timeout: float = 6.0) -> None:\n    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n    s.settimeout(timeout)\n    try:\n        s.connect((target_host, target_port))\n    except ConnectionRefusedError:\n        print(f\"[INVALID]: TCP connection refused to {target_host}:{target_port} - service not accepting connections\")\n        sys.exit(0)\n    except socket.timeout:\n        raise\n    finally:\n        try:\n            s.close()\n        except Exception:\n            pass\n\n\ndef _recv_exact(sock: socket.socket, n: int, timeout: float = 6.0) -> bytes:\n    sock.settimeout(timeout)\n    buf = b\"\"\n    while len(buf) < n:\n        chunk = sock.recv(n - len(buf))\n        if not chunk:\n            raise ConnectionError(\"Socket closed while reading\")\n        buf += chunk\n    return buf\n\n\ndef _amqp_plain_auth_probe(\n    target_host: str,\n    target_port: int,\n    username: str,\n    passwd: str,\n    timeout: float = 6.0,\n) -> None:\n    # Minimal AMQP 0-9-1 handshake to validate credentials (PLAIN mechanism)\n    # 1) protocol header\n    # 2) read Connection.Start\n    # 3) send Connection.Start-Ok with PLAIN\n    # 4) read Connection.Tune\n    # 5) send Connection.Tune-Ok\n    # 6) send Connection.Open\n    # 7) read either Connection.Open-Ok (success) or Connection.Close (auth failure/denied)\n\n    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n    sock.settimeout(timeout)\n    start_ts = time.time()\n\n    def remaining_timeout() -> float:\n        left = timeout - (time.time() - start_ts)\n        return max(0.5, min(timeout, left))\n\n    try:\n        sock.connect((target_host, target_port))\n\n        # AMQP protocol header\n        sock.sendall(b\"AMQP\\x00\\x00\\x09\\x01\")\n\n        # Read first frame (expect Connection.Start)\n        hdr = _recv_exact(sock, 7, timeout=remaining_timeout())\n        frame_type = hdr[0]\n        channel = int.from_bytes(hdr[1:3], \"big\")\n        size = int.from_bytes(hdr[3:7], \"big\")\n        payload = _recv_exact(sock, size, timeout=remaining_timeout())\n        frame_end = _recv_exact(sock, 1, timeout=remaining_timeout())\n        if frame_end != b\"\\xce\":\n            raise ValueError(\"Invalid AMQP frame end\")\n        if frame_type != 1 or channel != 0:\n            raise ValueError(\"Unexpected AMQP frame type/channel\")\n        if len(payload) < 4:\n            raise ValueError(\"AMQP method payload too short\")\n        class_id = int.from_bytes(payload[0:2], \"big\")\n        method_id = int.from_bytes(payload[2:4], \"big\")\n        if (class_id, method_id) != (10, 10):\n            raise ValueError(f\"Unexpected first method: class={class_id} method={method_id}\")\n\n        # Build Connection.Start-Ok\n        def shortstr(b: bytes) -> bytes:\n            if len(b) > 255:\n                raise ValueError(\"shortstr too long\")\n            return bytes([len(b)]) + b\n\n        # client-properties: empty table\n        client_props = b\"\\x00\\x00\\x00\\x00\"\n        mechanism = shortstr(b\"PLAIN\")\n        response_str = b\"\\x00\" + username.encode(\"utf-8\") + b\"\\x00\" + passwd.encode(\"utf-8\")\n        response = len(response_str).to_bytes(4, \"big\") + response_str\n        locale = shortstr(b\"en_US\")\n        start_ok_args = client_props + mechanism + response + locale\n        start_ok_method = (10).to_bytes(2, \"big\") + (11).to_bytes(2, \"big\") + start_ok_args\n        start_ok_frame = (\n            b\"\\x01\" + (0).to_bytes(2, \"big\") + len(start_ok_method).to_bytes(4, \"big\") + start_ok_method + b\"\\xce\"\n        )\n        sock.sendall(start_ok_frame)\n\n        # Read next frame (expect Connection.Tune)\n        hdr = _recv_exact(sock, 7, timeout=remaining_timeout())\n        frame_type = hdr[0]\n        channel = int.from_bytes(hdr[1:3], \"big\")\n        size = int.from_bytes(hdr[3:7], \"big\")\n        payload = _recv_exact(sock, size, timeout=remaining_timeout())\n        frame_end = _recv_exact(sock, 1, timeout=remaining_timeout())\n        if frame_end != b\"\\xce\":\n            raise ValueError(\"Invalid AMQP frame end (tune)\")\n        if frame_type != 1 or channel != 0:\n            raise ValueError(\"Unexpected AMQP frame type/channel (tune)\")\n        if len(payload) < 4:\n            raise ValueError(\"AMQP tune payload too short\")\n        class_id = int.from_bytes(payload[0:2], \"big\")\n        method_id = int.from_bytes(payload[2:4], \"big\")\n        if (class_id, method_id) != (10, 30):\n            raise ValueError(f\"Unexpected method after Start-Ok: class={class_id} method={method_id}\")\n        if len(payload) < 4 + 2 + 4 + 2:\n            raise ValueError(\"AMQP tune args too short\")\n        channel_max = int.from_bytes(payload[4:6], \"big\")\n        frame_max = int.from_bytes(payload[6:10], \"big\")\n        heartbeat = int.from_bytes(payload[10:12], \"big\")\n\n        # Send Connection.Tune-Ok\n        tune_ok_args = channel_max.to_bytes(2, \"big\") + frame_max.to_bytes(4, \"big\") + heartbeat.to_bytes(2, \"big\")\n        tune_ok_method = (10).to_bytes(2, \"big\") + (31).to_bytes(2, \"big\") + tune_ok_args\n        tune_ok_frame = (\n            b\"\\x01\" + (0).to_bytes(2, \"big\") + len(tune_ok_method).to_bytes(4, \"big\") + tune_ok_method + b\"\\xce\"\n        )\n        sock.sendall(tune_ok_frame)\n\n        # Send Connection.Open (vhost \"/\")\n        vhost = shortstr(b\"/\")\n        reserved_1 = shortstr(b\"\")\n        reserved_2 = b\"\\x00\"\n        open_args = vhost + reserved_1 + reserved_2\n        open_method = (10).to_bytes(2, \"big\") + (40).to_bytes(2, \"big\") + open_args\n        open_frame = b\"\\x01\" + (0).to_bytes(2, \"big\") + len(open_method).to_bytes(4, \"big\") + open_method + b\"\\xce\"\n        sock.sendall(open_frame)\n\n        # Read response: Open-Ok or Close\n        hdr = _recv_exact(sock, 7, timeout=remaining_timeout())\n        frame_type = hdr[0]\n        channel = int.from_bytes(hdr[1:3], \"big\")\n        size = int.from_bytes(hdr[3:7], \"big\")\n        payload = _recv_exact(sock, size, timeout=remaining_timeout())\n        frame_end = _recv_exact(sock, 1, timeout=remaining_timeout())\n        if frame_end != b\"\\xce\":\n            raise ValueError(\"Invalid AMQP frame end (open response)\")\n        if frame_type != 1 or channel != 0:\n            raise ValueError(\"Unexpected AMQP frame type/channel (open response)\")\n        if len(payload) < 4:\n            raise ValueError(\"AMQP open response payload too short\")\n        class_id = int.from_bytes(payload[0:2], \"big\")\n        method_id = int.from_bytes(payload[2:4], \"big\")\n\n        if (class_id, method_id) == (10, 41):\n            print(f\"[VALID]: AMQP auth succeeded to {target_host}:{target_port} as user='{username}' (Connection.Open-Ok)\")\n            sys.exit(0)\n\n        if (class_id, method_id) == (10, 50):\n            # Connection.Close; parse reply-code and reply-text\n            if len(payload) < 4 + 2 + 1:\n                print(\n                    f\"[WARNING]: TCP reachable and AMQP responded, but authentication was rejected/closed (unable to parse close reason)\"\n                )\n                sys.exit(0)\n            reply_code = int.from_bytes(payload[4:6], \"big\")\n            text_len = payload[6]\n            reply_text = payload[7 : 7 + text_len].decode(\"utf-8\", errors=\"replace\")\n            print(\n                f\"[WARNING]: TCP reachable and RabbitMQ AMQP responded, but authentication failed/denied for user='{username}' (reply_code={reply_code}, reply_text='{reply_text}')\"\n            )\n            sys.exit(0)\n\n        print(\n            f\"[WARNING]: TCP reachable and AMQP responded, but unexpected method after Connection.Open: class={class_id} method={method_id}\"\n        )\n        sys.exit(0)\n\n    finally:\n        try:\n            sock.close()\n        except Exception:\n            pass\n\n\ndef main() -> None:\n    if host is None or port is None:\n        print(\"[INVALID]: Missing host or port - cannot verify service reachability\")\n        return\n\n    _tcp_connect_check(host, int(port), timeout=6.0)\n\n    if user is None or password is None:\n        print(f\"[WARNING]: TCP reachable at {host}:{port} but missing username/password - cannot authenticate\")\n        return\n\n    _amqp_plain_auth_probe(host, int(port), user, password, timeout=6.0)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: TCP connection refused to 127.0.0.1:5672 - service not accepting connections"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:38:21.865571",
+          "end_time": "2026-04-09T10:38:22.038634",
+          "duration": 0.1732,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: TCP connection refused to 127.0.0.1:5672 - service not accepting connections",
+          "error_msg": null,
+          "container_id": "e28f0db991bd",
+          "commands_execution_time": 0.0,
+          "script_execution_time": 0.1725,
+          "executed_commands": []
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 3,
+      "key_info": {
+        "key_type": "Elasticsearch",
+        "key_data": {
+          "host": "127.0.0.1",
+          "port": "9200",
+          "user": "elastic",
+          "password": "123456"
+        }
+      },
+      "verification_result": "[INVALID]: Connection refused",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 21.5144,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-09T10:38:43.566324",
+          "model_name": "gpt-5.2",
+          "duration_time": 21.5138,
+          "total_tokens": 3589,
+          "prompt_tokens": 2029,
+          "completion_tokens": 1560
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport socket\nimport sys\nfrom typing import Tuple\n\nimport requests\n\n# region key_info\nhost = \"127.0.0.1\"\nport = 9200\nuser = \"elastic\"\npassword = \"123456\"\n# endregion\n\n\nTIMEOUT_SECONDS = 6\n\n\ndef is_private_or_internal_host(h: str) -> bool:\n    h_low = h.strip().lower()\n    if any(h_low.endswith(suf) for suf in (\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")):\n        return True\n    try:\n        ip = socket.gethostbyname(h_low)\n    except socket.gaierror:\n        # If it looks like an RFC1918 literal but still fails resolution, treat as private.\n        if h_low.startswith((\"10.\", \"192.168.\")):\n            return True\n        if h_low.startswith(\"172.\"):\n            parts = h_low.split(\".\")\n            if len(parts) >= 2:\n                try:\n                    second = int(parts[1])\n                    if 16 <= second <= 31:\n                        return True\n                except ValueError:\n                    pass\n        # Otherwise unknown\n        return False\n\n    return (\n        ip.startswith(\"10.\")\n        or ip.startswith(\"192.168.\")\n        or ip.startswith(\"127.\")\n        or ip.startswith(\"169.254.\")\n        or (\n            ip.startswith(\"172.\")\n            and 16 <= int(ip.split(\".\")[1]) <= 31\n        )\n    )\n\n\ndef tcp_check(h: str, p: int) -> Tuple[bool, str]:\n    try:\n        with socket.create_connection((h, p), timeout=TIMEOUT_SECONDS):\n            return True, \"TCP connect ok\"\n    except ConnectionRefusedError:\n        return False, \"Connection refused\"\n    except socket.timeout:\n        # Network timeout is allowed to be caught; treat as environment reachability issue => raise\n        raise\n    except socket.gaierror as e:\n        if is_private_or_internal_host(h):\n            return False, f\"DNS resolution failed for private/internal host {h} - target unreachable\"\n        raise e\n\n\ndef http_check(base_url: str) -> requests.Response:\n    # Use requests with default proxy behavior (environment proxies are honored).\n    # Keep TLS verification default (verify=True); SSL issues must raise.\n    s = requests.Session()\n    headers = {\n        \"Accept\": \"application/json\",\n        \"User-Agent\": \"cred-verify/1.0\",\n    }\n    return s.get(\n        f\"{base_url}/\",\n        auth=(user, password),\n        headers=headers,\n        timeout=TIMEOUT_SECONDS,\n        allow_redirects=False,\n    )\n\n\ndef main() -> None:\n    # Step 1: TCP reachability\n    ok, tcp_evidence = tcp_check(host, port)\n    if not ok:\n        print(f\"[INVALID]: {tcp_evidence}\")\n        return\n\n    base_url = f\"http://{host}:{port}\"\n\n    # Step 2 & 3: service identity + authentication via HTTP\n    try:\n        resp = http_check(base_url)\n    except requests.exceptions.ConnectTimeout as e:\n        # Network timeout allowed to be caught; raise to expose environment issues\n        raise e\n    except requests.exceptions.ReadTimeout as e:\n        raise e\n    except requests.exceptions.SSLError as e:\n        # Must raise directly\n        raise e\n    except requests.exceptions.ConnectionError as e:\n        # Distinguish DNS failure for private/internal host\n        msg = str(e)\n        if any(s in msg for s in (\"Name or service not known\", \"Temporary failure in name resolution\", \"nodename nor servname provided\", \"getaddrinfo failed\")):\n            if is_private_or_internal_host(host):\n                print(f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\")\n                return\n        # Otherwise environment/system network issue; must raise\n        raise e\n\n    status = resp.status_code\n\n    # Try to extract auditable evidence\n    server = resp.headers.get(\"X-Elastic-Product\") or resp.headers.get(\"Server\") or \"\"\n    body_snippet = \"\"\n    try:\n        j = resp.json()\n        if isinstance(j, dict):\n            # Common ES root response contains version.number and tagline\n            v = None\n            tagline = None\n            if isinstance(j.get(\"version\"), dict):\n                v = j[\"version\"].get(\"number\")\n            tagline = j.get(\"tagline\")\n            cluster = j.get(\"cluster_name\")\n            parts = []\n            if cluster:\n                parts.append(f\"cluster_name={cluster}\")\n            if v:\n                parts.append(f\"version={v}\")\n            if tagline:\n                parts.append(f\"tagline={tagline}\")\n            if parts:\n                body_snippet = \"; \".join(parts)\n    except ValueError:\n        # Non-JSON is fine; keep empty\n        pass\n\n    evidence_bits = [f\"tcp={tcp_evidence}\", f\"http_status={status}\"]\n    if server:\n        evidence_bits.append(f\"server={server}\")\n    if body_snippet:\n        evidence_bits.append(body_snippet)\n    evidence = \", \".join(evidence_bits)\n\n    if 200 <= status <= 299:\n        print(f\"[VALID]: {evidence}\")\n        return\n    if status == 401:\n        print(f\"[WARNING]: {evidence}, authentication rejected (401)\")\n        return\n    if status == 403:\n        print(f\"[WARNING]: {evidence}, access forbidden (403)\")\n        return\n    if 300 <= status <= 399:\n        loc = resp.headers.get(\"Location\", \"\")\n        extra = f\", redirect_location={loc}\" if loc else \"\"\n        print(f\"[WARNING]: {evidence}, redirection (3xx){extra}\")\n        return\n    if 500 <= status <= 599:\n        print(f\"[INVALID]: {evidence}, server-side error (5xx)\")\n        return\n\n    # Other 4xx: uncertain client error (could be endpoint/proxy/security plugin)\n    if 400 <= status <= 499:\n        print(f\"[WARNING]: {evidence}, client error ({status})\")\n        return\n\n    print(f\"[WARNING]: {evidence}, unexpected HTTP status\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip -q install requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: Connection refused"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:38:45.507249",
+          "end_time": "2026-04-09T10:38:45.827611",
+          "duration": 1.429,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: Connection refused",
+          "error_msg": null,
+          "container_id": "40f7e184b377",
+          "commands_execution_time": 1.1081,
+          "script_execution_time": 0.3198,
+          "executed_commands": [
+            {
+              "command": "pip -q install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-04-09 10:37:30,399 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:37:30,399 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:37:30,399 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/JDBC/waynboot-mall$waynboot-common$src$main$resources$application-dev.yml, default to 'text'",
+    "2026-04-09 10:37:30,399 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/JDBC/waynboot-mall$waynboot-common$src$main$resources$application-dev.yml",
+    "2026-04-09 10:37:30,399 - [INFO] - [Extractor] - Extractor context: Processed waynboot-mall$waynboot-common$src$main$resources$application-dev.yml via MediaProcessor",
+    "2026-04-09 10:37:34,225 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:37:34,229 - [INFO] - [Extractor] - success, Found 4 credential(s): [{'key_type': 'MySQL', 'key_data': {'host': '219.223.206.186', 'port': '3307', 'database': 'testdb', 'user': 'testuser', 'password': 'TestPass124!'}}, {'key_type': 'MySQL', 'key_data': {'user': 'root', 'password': '123456'}}, {'key_type': 'RabbitMQ', 'key_data': {'host': '127.0.0.1', 'port': '5672', 'user': 'guest', 'password': 'guest'}}, {'key_type': 'Elasticsearch', 'key_data': {'host': '127.0.0.1', 'port': '9200', 'user': 'elastic', 'password': '123456'}}]",
+    "2026-04-09 10:37:34,229 - [INFO] - [Extractor] - Extracted 4 credential(s) from _dataset/commonleak/inactive/JDBC/waynboot-mall$waynboot-common$src$main$resources$application-dev.yml",
+    "2026-04-09 10:37:34,230 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/JDBC/waynboot-mall$waynboot-common$src$main$resources$application-dev.yml, default to 'text'",
+    "2026-04-09 10:37:34,232 - [INFO] - [Workflow] - Extracted 4 credential(s), dispatching",
+    "2026-04-09 10:37:34,233 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:37:34,234 - [INFO] - [CredentialDispatcher] - Processing credential [1/4]: MySQL",
+    "2026-04-09 10:37:34,234 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:37:34,235 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:37:34,235 - [INFO] - [Generator] - Generating code for MySQL",
+    "2026-04-09 10:37:34,235 - [INFO] - [RecipeStore] - Hit recipe for MySQL",
+    "2026-04-09 10:37:34,236 - [INFO] - [Generator] - [memory_hit] Using recipe for MySQL",
+    "2026-04-09 10:37:34,236 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:37:34,237 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:37:34,237 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:37:34,238 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:37:34,248 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:37:34,811 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:37:34,812 - [INFO] - [Runner] - New test case: created fresh sandbox container: 8e3d055ea867",
+    "2026-04-09 10:37:34,812 - [INFO] - [Runner] - Executing command: pip install pymysql",
+    "2026-04-09 10:37:35,131 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:37:35,137 - [INFO] - [AppEngine] - Node completed: generator (step 8)",
+    "2026-04-09 10:37:35,139 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred1_v2.py",
+    "2026-04-09 10:37:35,141 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-04-09 10:37:35,141 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:37:35,141 - [INFO] - [Runner] - Destroy the sandbox container (b8806ced8c87)...",
+    "2026-04-09 10:37:35,352 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:37:35,773 - [INFO] - [Runner] - Command succeeded: pip install pymysql...",
+    "2026-04-09 10:37:35,773 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:37:35,773 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymysql import errno import socket i...",
+    "2026-04-09 10:37:35,862 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:37:35,863 - [INFO] - [Runner] - New test case: created fresh sandbox container: 38a89c317743",
+    "2026-04-09 10:37:35,863 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:37:35,863 - [INFO] - [Runner] - Executing Python code in sandbox: import json import os import socket import sys  #...",
+    "2026-04-09 10:37:36,004 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2312s",
+    "2026-04-09 10:37:36,005 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:37:36,006 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:37:36,007 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:37:36,008 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:37:36,009 - [INFO] - [CredentialDone] - Credential [1/4] (MySQL) done: [WARNING]: Service reachable at 219.223.206.186:3307; MySQL authentication rejected for user=testuser (error 1045)",
+    "2026-04-09 10:37:36,009 - [INFO] - [Workflow] - Moving to credential [2/4]",
+    "2026-04-09 10:37:36,010 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:37:36,011 - [INFO] - [CredentialDispatcher] - Processing credential [2/4]: MySQL",
+    "2026-04-09 10:37:36,012 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 7)",
+    "2026-04-09 10:37:36,013 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:37:36,015 - [INFO] - [Generator] - Generating code for MySQL",
+    "2026-04-09 10:37:36,015 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:37:36,019 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1561s",
+    "2026-04-09 10:37:36,020 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:37:36,020 - [INFO] - [AppEngine] - Node completed: runner (step 9)",
+    "2026-04-09 10:37:36,022 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:37:36,022 - [INFO] - [AppEngine] - Node completed: learner (step 10)",
+    "2026-04-09 10:37:36,024 - [INFO] - [CredentialDone] - Credential [2/2] (MySQL) done: [INVALID]: insufficient parameters for MySQL verification; missing host, port. Provide MYSQL_HOST (and optionally MYSQL_PORT) environment variables.",
+    "2026-04-09 10:37:36,024 - [INFO] - [Workflow] - All 2 credential(s) processed, ending workflow",
+    "2026-04-09 10:37:36,025 - [INFO] - [AppEngine] - Node completed: credential_done (step 11)",
+    "2026-04-09 10:37:36,026 - [INFO] - [AppEngine] - Workflow completed, total time: 18.49s",
+    "2026-04-09 10:37:36,026 - [INFO] - [AppEngine] - Credentials verified: 2",
+    "2026-04-09 10:37:36,026 - [INFO] - [AppEngine] -   #1 [MySQL]: [WARNING]: TCP connect OK to 219.223.206.186:3307 in 2ms; Service reachable; MySQL authentication rejected (1045): (1045, \"Access denied for user 'testuser'@'10.119.6.129' (using password: YES)\")",
+    "2026-04-09 10:37:36,026 - [INFO] - [AppEngine] -   #2 [MySQL]: [INVALID]: insufficient parameters for MySQL verification; missing host, port. Provide MYSQL_HOST (and optionally MYSQL_PORT) environment variables.",
+    "2026-04-09 10:37:36,028 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json",
+    "2026-04-09 10:37:36,028 - [INFO] - [Runner] - Destroy the sandbox container (38a89c317743)...",
+    "2026-04-09 10:37:36,223 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-09T10:13:45.021200",
+    "2026-04-09 10:37:36,224 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-04-09 10:37:36,226 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:37:36,227 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:37:36,227 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/JDBC/xmc1993__StoryServer__af39724be157cd142b858c068e9104c7$user-spring$src$main$resources$datasource.properties, default to 'text'",
+    "2026-04-09 10:37:36,227 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/JDBC/xmc1993__StoryServer__af39724be157cd142b858c068e9104c7$user-spring$src$main$resources$datasource.properties",
+    "2026-04-09 10:37:36,228 - [INFO] - [Extractor] - Extractor context: Processed xmc1993__StoryServer__af39724be157cd142b858c068e9104c7$user-spring$src$main$resources$datasource.properties via MediaProcessor",
+    "2026-04-09 10:37:38,145 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:37:38,154 - [INFO] - [Fixer] - NodeFixer.process completed",
+    "2026-04-09 10:37:38,155 - [INFO] - [AppEngine] - Node completed: fixer (step 12)",
+    "2026-04-09 10:37:38,157 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/fixed_script_cred1_v2.py",
+    "2026-04-09 10:37:38,157 - [INFO] - [AppEngine] - Saved fixed script: fixed_script_cred1_v2.py",
+    "2026-04-09 10:37:38,157 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:37:38,157 - [INFO] - [Runner] - Fixer retry 1: reusing existing container: a7dee3b04ee0",
+    "2026-04-09 10:37:38,157 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:37:38,158 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymongo import ipaddress import sock...",
+    "2026-04-09 10:37:38,969 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:37:38,977 - [INFO] - [Extractor] - success, Found 3 credential(s): [{'key_type': 'MySQL', 'key_data': {'host': '47.93.242.215', 'port': '3306', 'database': 'story', 'user': 'root', 'password': 'xmc117014'}}, {'key_type': 'MySQL', 'key_data': {'host': '219.223.206.186', 'port': '3307', 'database': 'testdb', 'user': 'testuser', 'password': 'TestPass124!'}}, {'key_type': 'MySQL', 'key_data': {'host': 'localhost', 'port': '3306', 'database': 'story2', 'password': 'liuyu1994'}}]",
+    "2026-04-09 10:37:38,977 - [INFO] - [Extractor] - Extracted 3 credential(s) from _dataset/commonleak/inactive/JDBC/xmc1993__StoryServer__af39724be157cd142b858c068e9104c7$user-spring$src$main$resources$datasource.properties",
+    "2026-04-09 10:37:38,978 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/JDBC/xmc1993__StoryServer__af39724be157cd142b858c068e9104c7$user-spring$src$main$resources$datasource.properties, default to 'text'",
+    "2026-04-09 10:37:38,978 - [INFO] - [Workflow] - Extracted 3 credential(s), dispatching",
+    "2026-04-09 10:37:38,979 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:37:38,980 - [INFO] - [CredentialDispatcher] - Processing credential [1/3]: MySQL",
+    "2026-04-09 10:37:38,980 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:37:38,981 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:37:38,981 - [INFO] - [Generator] - Generating code for MySQL",
+    "2026-04-09 10:37:38,981 - [INFO] - [RecipeStore] - Hit recipe for MySQL",
+    "2026-04-09 10:37:38,982 - [INFO] - [Generator] - [memory_hit] Using recipe for MySQL",
+    "2026-04-09 10:37:38,983 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:37:38,984 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:37:38,984 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:37:38,984 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:37:38,993 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:37:39,565 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:37:39,566 - [INFO] - [Runner] - New test case: created fresh sandbox container: 3a7075af0935",
+    "2026-04-09 10:37:39,567 - [INFO] - [Runner] - Executing command: pip install pymysql",
+    "2026-04-09 10:37:40,832 - [INFO] - [Runner] - Command succeeded: pip install pymysql...",
+    "2026-04-09 10:37:40,832 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:37:40,832 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymysql import ipaddress import sock...",
+    "2026-04-09 10:37:44,499 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=6.341s",
+    "2026-04-09 10:37:44,500 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:37:44,501 - [INFO] - [AppEngine] - Node completed: runner (step 13)",
+    "2026-04-09 10:37:44,507 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:37:44,508 - [INFO] - [AppEngine] - Node completed: learner (step 14)",
+    "2026-04-09 10:37:44,510 - [INFO] - [CredentialDone] - Credential [2/4] (MongoDB) done: [WARNING]: TCP connection to 114.55.248.70:27017 timed out - unable to verify credentials: timed out",
+    "2026-04-09 10:37:44,511 - [INFO] - [Workflow] - Moving to credential [3/4]",
+    "2026-04-09 10:37:44,511 - [INFO] - [AppEngine] - Node completed: credential_done (step 15)",
+    "2026-04-09 10:37:44,514 - [INFO] - [CredentialDispatcher] - Processing credential [3/4]: MySQL",
+    "2026-04-09 10:37:44,515 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 16)",
+    "2026-04-09 10:37:44,518 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:37:44,518 - [INFO] - [Generator] - Generating code for MySQL",
+    "2026-04-09 10:37:44,518 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:37:46,451 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:37:46,457 - [INFO] - [AppEngine] - Node completed: generator (step 8)",
+    "2026-04-09 10:37:46,460 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred1_v2.py",
+    "2026-04-09 10:37:46,461 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-04-09 10:37:46,461 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:37:46,461 - [INFO] - [Runner] - Destroy the sandbox container (8e3d055ea867)...",
+    "2026-04-09 10:37:46,711 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:37:47,044 - [INFO] - [Runner] - Task execution completed: success=False, elapsed_time=6.2121s",
+    "2026-04-09 10:37:47,046 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:37:47,047 - [INFO] - [Fixer] - NodeFixer.process called",
+    "2026-04-09 10:37:47,047 - [INFO] - [Fixer] - Executing Code Fixer...",
+    "2026-04-09 10:37:47,047 - [INFO] - [Fixer] - Error diagnosis: type=env, detail=matched: timed out, timeout",
+    "2026-04-09 10:37:47,047 - [INFO] - [Fixer] - Calling LLM for repair...",
+    "2026-04-09 10:37:47,285 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:37:47,286 - [INFO] - [Runner] - New test case: created fresh sandbox container: 1abcb52aa1e0",
+    "2026-04-09 10:37:47,286 - [INFO] - [Runner] - Executing command: pip install pymysql",
+    "2026-04-09 10:37:49,869 - [INFO] - [Runner] - Command succeeded: pip install pymysql...",
+    "2026-04-09 10:37:49,869 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:37:49,870 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymysql import socket import sys fro...",
+    "2026-04-09 10:37:50,095 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2256s",
+    "2026-04-09 10:37:50,096 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:37:50,097 - [INFO] - [AppEngine] - Node completed: runner (step 9)",
+    "2026-04-09 10:37:50,098 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:37:50,099 - [INFO] - [AppEngine] - Node completed: learner (step 10)",
+    "2026-04-09 10:37:50,101 - [INFO] - [CredentialDone] - Credential [2/4] (MySQL) done: [INVALID]: Missing required field(s) for MySQL verification: host, port",
+    "2026-04-09 10:37:50,101 - [INFO] - [Workflow] - Moving to credential [3/4]",
+    "2026-04-09 10:37:50,102 - [INFO] - [AppEngine] - Node completed: credential_done (step 11)",
+    "2026-04-09 10:37:50,103 - [INFO] - [CredentialDispatcher] - Processing credential [3/4]: RabbitMQ",
+    "2026-04-09 10:37:50,104 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 12)",
+    "2026-04-09 10:37:50,106 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:37:50,106 - [INFO] - [Generator] - Generating code for RabbitMQ",
+    "2026-04-09 10:37:50,106 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:37:59,253 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:37:59,259 - [INFO] - [Fixer] - NodeFixer.process completed",
+    "2026-04-09 10:37:59,263 - [INFO] - [AppEngine] - Node completed: fixer (step 5)",
+    "2026-04-09 10:37:59,264 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/fixed_script_cred0_v1.py",
+    "2026-04-09 10:37:59,264 - [INFO] - [AppEngine] - Saved fixed script: fixed_script_cred0_v1.py",
+    "2026-04-09 10:37:59,265 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:37:59,265 - [INFO] - [Runner] - Fixer retry 1: reusing existing container: 3a7075af0935",
+    "2026-04-09 10:37:59,265 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:37:59,265 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymysql import ipaddress import sock...",
+    "2026-04-09 10:38:05,508 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=6.2432s",
+    "2026-04-09 10:38:05,510 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:38:05,511 - [INFO] - [AppEngine] - Node completed: runner (step 6)",
+    "2026-04-09 10:38:05,512 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:38:05,513 - [INFO] - [AppEngine] - Node completed: learner (step 7)",
+    "2026-04-09 10:38:05,514 - [INFO] - [CredentialDone] - Credential [1/3] (MySQL) done: [WARNING]: TCP connection to 47.93.242.215:3306 timed out; cannot verify MySQL authentication",
+    "2026-04-09 10:38:05,514 - [INFO] - [Workflow] - Moving to credential [2/3]",
+    "2026-04-09 10:38:05,515 - [INFO] - [AppEngine] - Node completed: credential_done (step 8)",
+    "2026-04-09 10:38:05,517 - [INFO] - [CredentialDispatcher] - Processing credential [2/3]: MySQL",
+    "2026-04-09 10:38:05,517 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 9)",
+    "2026-04-09 10:38:05,519 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:38:05,519 - [INFO] - [Generator] - Generating code for MySQL",
+    "2026-04-09 10:38:05,520 - [INFO] - [RecipeStore] - Hit recipe for MySQL",
+    "2026-04-09 10:38:05,520 - [INFO] - [Generator] - [memory_hit] Using recipe for MySQL",
+    "2026-04-09 10:38:05,521 - [INFO] - [AppEngine] - Node completed: generator (step 10)",
+    "2026-04-09 10:38:05,523 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred1_v2.py",
+    "2026-04-09 10:38:05,523 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-04-09 10:38:05,523 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:38:05,524 - [INFO] - [Runner] - Destroy the sandbox container (3a7075af0935)...",
+    "2026-04-09 10:38:05,751 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:38:06,305 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:38:06,306 - [INFO] - [Runner] - New test case: created fresh sandbox container: f821aa33b376",
+    "2026-04-09 10:38:06,306 - [INFO] - [Runner] - Executing command: pip install pymysql",
+    "2026-04-09 10:38:08,944 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:38:09,413 - [INFO] - [Runner] - Command succeeded: pip install pymysql...",
+    "2026-04-09 10:38:09,414 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:38:09,414 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymysql import ipaddress import sock...",
+    "2026-04-09 10:38:09,517 - [INFO] - [AppEngine] - Node completed: generator (step 17)",
+    "2026-04-09 10:38:09,523 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred2_v3.py",
+    "2026-04-09 10:38:09,523 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred2_v3.py",
+    "2026-04-09 10:38:09,524 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:38:09,524 - [INFO] - [Runner] - Destroy the sandbox container (a7dee3b04ee0)...",
+    "2026-04-09 10:38:09,696 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2819s",
+    "2026-04-09 10:38:09,696 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:38:09,697 - [INFO] - [AppEngine] - Node completed: runner (step 11)",
+    "2026-04-09 10:38:09,700 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:38:09,703 - [INFO] - [AppEngine] - Node completed: learner (step 12)",
+    "2026-04-09 10:38:09,706 - [INFO] - [CredentialDone] - Credential [2/3] (MySQL) done: [WARNING]: TCP reachable 219.223.206.186:3307; MySQL auth/privilege rejected (error_code=1045): (1045, \"Access denied for user 'testuser'@'10.119.6.129' (using password: YES)\")",
+    "2026-04-09 10:38:09,706 - [INFO] - [Workflow] - Moving to credential [3/3]",
+    "2026-04-09 10:38:09,706 - [INFO] - [AppEngine] - Node completed: credential_done (step 13)",
+    "2026-04-09 10:38:09,709 - [INFO] - [CredentialDispatcher] - Processing credential [3/3]: MySQL",
+    "2026-04-09 10:38:09,710 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 14)",
+    "2026-04-09 10:38:09,712 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:38:09,712 - [INFO] - [Generator] - Generating code for MySQL",
+    "2026-04-09 10:38:09,712 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:38:09,808 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:38:10,387 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:38:10,388 - [INFO] - [Runner] - New test case: created fresh sandbox container: 9ca56821e1c5",
+    "2026-04-09 10:38:10,388 - [INFO] - [Runner] - Executing command: python -m pip install -U pymysql",
+    "2026-04-09 10:38:12,911 - [INFO] - [Runner] - Command succeeded: python -m pip install -U pymysql...",
+    "2026-04-09 10:38:12,911 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:38:12,912 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymysql import json import socket im...",
+    "2026-04-09 10:38:13,176 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2648s",
+    "2026-04-09 10:38:13,177 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:38:13,178 - [INFO] - [AppEngine] - Node completed: runner (step 18)",
+    "2026-04-09 10:38:13,180 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:38:13,181 - [INFO] - [AppEngine] - Node completed: learner (step 19)",
+    "2026-04-09 10:38:13,184 - [INFO] - [CredentialDone] - Credential [3/4] (MySQL) done: [WARNING]: TCP connect OK to 219.223.206.186:3307; MySQL reachable but authentication failed for user 'root' (1045): (1045, \"Access denied for user 'root'@'10.119.6.129' (using password: YES)\"); elapsed=0.023s",
+    "2026-04-09 10:38:13,184 - [INFO] - [Workflow] - Moving to credential [4/4]",
+    "2026-04-09 10:38:13,184 - [INFO] - [AppEngine] - Node completed: credential_done (step 20)",
+    "2026-04-09 10:38:13,187 - [INFO] - [CredentialDispatcher] - Processing credential [4/4]: ActiveMQ",
+    "2026-04-09 10:38:13,187 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 21)",
+    "2026-04-09 10:38:13,190 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:38:13,190 - [INFO] - [Generator] - Generating code for ActiveMQ",
+    "2026-04-09 10:38:13,190 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:38:21,059 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:38:21,066 - [INFO] - [AppEngine] - Node completed: generator (step 13)",
+    "2026-04-09 10:38:21,070 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred2_v3.py",
+    "2026-04-09 10:38:21,070 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred2_v3.py",
+    "2026-04-09 10:38:21,070 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:38:21,070 - [INFO] - [Runner] - Destroy the sandbox container (1abcb52aa1e0)...",
+    "2026-04-09 10:38:21,304 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:38:21,864 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:38:21,865 - [INFO] - [Runner] - New test case: created fresh sandbox container: e28f0db991bd",
+    "2026-04-09 10:38:21,865 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:38:21,865 - [INFO] - [Runner] - Executing Python code in sandbox: import json import socket import sys import time...",
+    "2026-04-09 10:38:22,038 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1725s",
+    "2026-04-09 10:38:22,039 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:38:22,040 - [INFO] - [AppEngine] - Node completed: runner (step 14)",
+    "2026-04-09 10:38:22,042 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:38:22,043 - [INFO] - [AppEngine] - Node completed: learner (step 15)",
+    "2026-04-09 10:38:22,045 - [INFO] - [CredentialDone] - Credential [3/4] (RabbitMQ) done: [INVALID]: TCP connection refused to 127.0.0.1:5672 - service not accepting connections",
+    "2026-04-09 10:38:22,045 - [INFO] - [Workflow] - Moving to credential [4/4]",
+    "2026-04-09 10:38:22,046 - [INFO] - [AppEngine] - Node completed: credential_done (step 16)",
+    "2026-04-09 10:38:22,048 - [INFO] - [CredentialDispatcher] - Processing credential [4/4]: Elasticsearch",
+    "2026-04-09 10:38:22,049 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 17)",
+    "2026-04-09 10:38:22,051 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:38:22,051 - [INFO] - [Generator] - Generating code for Elasticsearch",
+    "2026-04-09 10:38:22,052 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:38:26,770 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:38:27,342 - [INFO] - [AppEngine] - Node completed: generator (step 15)",
+    "2026-04-09 10:38:27,346 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred2_v3.py",
+    "2026-04-09 10:38:27,346 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred2_v3.py",
+    "2026-04-09 10:38:27,347 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:38:27,347 - [INFO] - [Runner] - Destroy the sandbox container (f821aa33b376)...",
+    "2026-04-09 10:38:27,604 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:38:28,178 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:38:28,178 - [INFO] - [Runner] - New test case: created fresh sandbox container: 421b0b70ef46",
+    "2026-04-09 10:38:28,178 - [INFO] - [Runner] - Executing command: pip install pymysql",
+    "2026-04-09 10:38:29,975 - [INFO] - [Runner] - Command succeeded: pip install pymysql...",
+    "2026-04-09 10:38:29,975 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:38:29,975 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymysql import json import socket im...",
+    "2026-04-09 10:38:30,211 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2362s",
+    "2026-04-09 10:38:30,212 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:38:30,213 - [INFO] - [AppEngine] - Node completed: runner (step 16)",
+    "2026-04-09 10:38:30,215 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:38:30,216 - [INFO] - [AppEngine] - Node completed: learner (step 17)",
+    "2026-04-09 10:38:30,219 - [INFO] - [CredentialDone] - Credential [3/3] (MySQL) done: [INVALID]: Connection refused to localhost:3306",
+    "2026-04-09 10:38:30,219 - [INFO] - [Workflow] - All 3 credential(s) processed, ending workflow",
+    "2026-04-09 10:38:30,220 - [INFO] - [AppEngine] - Node completed: credential_done (step 18)",
+    "2026-04-09 10:38:30,222 - [INFO] - [AppEngine] - Workflow completed, total time: 54.00s",
+    "2026-04-09 10:38:30,223 - [INFO] - [AppEngine] - Credentials verified: 3",
+    "2026-04-09 10:38:30,223 - [INFO] - [AppEngine] -   #1 [MySQL]: [WARNING]: TCP connection to 47.93.242.215:3306 timed out; cannot verify MySQL authentication",
+    "2026-04-09 10:38:30,223 - [INFO] - [AppEngine] -   #2 [MySQL]: [WARNING]: TCP reachable 219.223.206.186:3307; MySQL auth/privilege rejected (error_code=1045): (1045, \"Access denied for user 'testuser'@'10.119.6.129' (using password: YES)\")",
+    "2026-04-09 10:38:30,223 - [INFO] - [AppEngine] -   #3 [MySQL]: [INVALID]: Connection refused to localhost:3306",
+    "2026-04-09 10:38:30,226 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json",
+    "2026-04-09 10:38:30,226 - [INFO] - [Runner] - Destroy the sandbox container (421b0b70ef46)...",
+    "2026-04-09 10:38:30,434 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-09T10:13:45.021200",
+    "2026-04-09 10:38:30,434 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-04-09 10:38:30,435 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:38:30,435 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:38:30,436 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/MongoDB/AlSajid__DIU-exam-management-app__02f16e9223b3f2a1c95dda36971b8ea9$.env, default to 'text'",
+    "2026-04-09 10:38:30,436 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/MongoDB/AlSajid__DIU-exam-management-app__02f16e9223b3f2a1c95dda36971b8ea9$.env",
+    "2026-04-09 10:38:30,436 - [INFO] - [Extractor] - Extractor context: Processed AlSajid__DIU-exam-management-app__02f16e9223b3f2a1c95dda36971b8ea9$.env via MediaProcessor",
+    "2026-04-09 10:38:33,806 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:38:33,809 - [INFO] - [Extractor] - success, Found 2 credential(s): [{'key_type': 'Firebase Web API Key', 'key_data': {'api_key': 'AIzaSyCVl3TJ0afZnkpsGAMRctfEzn9jMaTHup8'}}, {'key_type': 'MongoDB', 'key_data': {'host': '219.223.206.186', 'port': '27018', 'user': 'testuser', 'password': 'TestPass124!', 'raw_uri': 'mongodb://testuser:TestPass124!@219.223.206.186:27018/?authSource=admin'}}]",
+    "2026-04-09 10:38:33,810 - [INFO] - [Extractor] - Extracted 2 credential(s) from _dataset/commonleak/inactive/MongoDB/AlSajid__DIU-exam-management-app__02f16e9223b3f2a1c95dda36971b8ea9$.env",
+    "2026-04-09 10:38:33,810 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/MongoDB/AlSajid__DIU-exam-management-app__02f16e9223b3f2a1c95dda36971b8ea9$.env, default to 'text'",
+    "2026-04-09 10:38:33,810 - [INFO] - [Workflow] - Extracted 2 credential(s), dispatching",
+    "2026-04-09 10:38:33,811 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:38:33,812 - [INFO] - [CredentialDispatcher] - Processing credential [1/2]: Firebase Web API Key",
+    "2026-04-09 10:38:33,812 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:38:33,813 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:38:33,813 - [INFO] - [Generator] - Generating code for Firebase Web API Key",
+    "2026-04-09 10:38:33,813 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:38:40,318 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:38:40,325 - [INFO] - [AppEngine] - Node completed: generator (step 22)",
+    "2026-04-09 10:38:40,328 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred3_v4.py",
+    "2026-04-09 10:38:40,328 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred3_v4.py",
+    "2026-04-09 10:38:40,328 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:38:40,328 - [INFO] - [Runner] - Destroy the sandbox container (9ca56821e1c5)...",
+    "2026-04-09 10:38:40,554 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:38:41,099 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:38:41,100 - [INFO] - [Runner] - New test case: created fresh sandbox container: f824c2ca05a9",
+    "2026-04-09 10:38:41,100 - [INFO] - [Runner] - Executing command: pip -q install stomp.py",
+    "2026-04-09 10:38:43,555 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:38:43,566 - [INFO] - [AppEngine] - Node completed: generator (step 18)",
+    "2026-04-09 10:38:43,569 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred3_v4.py",
+    "2026-04-09 10:38:43,570 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred3_v4.py",
+    "2026-04-09 10:38:43,570 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:38:43,570 - [INFO] - [Runner] - Destroy the sandbox container (e28f0db991bd)...",
+    "2026-04-09 10:38:43,827 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:38:44,397 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:38:44,398 - [INFO] - [Runner] - New test case: created fresh sandbox container: 40f7e184b377",
+    "2026-04-09 10:38:44,398 - [INFO] - [Runner] - Executing command: pip -q install requests",
+    "2026-04-09 10:38:45,506 - [INFO] - [Runner] - Command succeeded: pip -q install requests...",
+    "2026-04-09 10:38:45,507 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:38:45,507 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket i...",
+    "2026-04-09 10:38:45,827 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.3198s",
+    "2026-04-09 10:38:45,828 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:38:45,829 - [INFO] - [AppEngine] - Node completed: runner (step 19)",
+    "2026-04-09 10:38:45,833 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:38:45,833 - [INFO] - [AppEngine] - Node completed: learner (step 20)",
+    "2026-04-09 10:38:45,835 - [INFO] - [CredentialDone] - Credential [4/4] (Elasticsearch) done: [INVALID]: Connection refused",
+    "2026-04-09 10:38:45,836 - [INFO] - [Workflow] - All 4 credential(s) processed, ending workflow",
+    "2026-04-09 10:38:45,836 - [INFO] - [AppEngine] - Node completed: credential_done (step 21)",
+    "2026-04-09 10:38:45,839 - [INFO] - [AppEngine] - Workflow completed, total time: 75.44s",
+    "2026-04-09 10:38:45,839 - [INFO] - [AppEngine] - Credentials verified: 4",
+    "2026-04-09 10:38:45,839 - [INFO] - [AppEngine] -   #1 [MySQL]: [WARNING]: Service reachable at 219.223.206.186:3307; MySQL authentication rejected for user=testuser (error 1045)",
+    "2026-04-09 10:38:45,839 - [INFO] - [AppEngine] -   #2 [MySQL]: [INVALID]: Missing required field(s) for MySQL verification: host, port",
+    "2026-04-09 10:38:45,839 - [INFO] - [AppEngine] -   #3 [RabbitMQ]: [INVALID]: TCP connection refused to 127.0.0.1:5672 - service not accepting connections",
+    "2026-04-09 10:38:45,839 - [INFO] - [AppEngine] -   #4 [Elasticsearch]: [INVALID]: Connection refused",
+    "2026-04-09 10:38:45,842 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json"
+  ]
+}

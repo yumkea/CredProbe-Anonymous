@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/HuggingFace/shreya1313__llm-unlearning__6ed79974948d32a01778eb282deb9da6$harmful$evaluator$evaluate_dataset_opt2.py",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "shreya1313__llm-unlearning__6ed79974948d32a01778eb282deb9da6",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 18.15,
+  "generation_time_s": 17.24,
+  "execution_time_s": 0.91,
+  "token_usage": {
+    "prompt_tokens": 3854,
+    "completion_tokens": 1629,
+    "total_tokens": 5483
+  },
+  "timestamp": "2026-04-12 17:02:04",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 4, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

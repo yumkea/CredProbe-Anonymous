@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/JDBC/automation-gateway$doc$yaml-json-schema.json",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "automation-gateway",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 4.87,
+  "generation_time_s": 4.43,
+  "execution_time_s": 0.44,
+  "token_usage": {
+    "prompt_tokens": 8692,
+    "completion_tokens": 230,
+    "total_tokens": 8922
+  },
+  "timestamp": "2026-04-12 15:49:49",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

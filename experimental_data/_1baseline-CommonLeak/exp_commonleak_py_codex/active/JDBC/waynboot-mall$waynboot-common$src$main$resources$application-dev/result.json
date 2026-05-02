@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/JDBC/waynboot-mall$waynboot-common$src$main$resources$application-dev.yml",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "waynboot-mall",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 10.73,
+  "generation_time_s": 10.06,
+  "execution_time_s": 0.67,
+  "token_usage": {
+    "prompt_tokens": 3442,
+    "completion_tokens": 793,
+    "total_tokens": 4235
+  },
+  "timestamp": "2026-04-12 14:57:04",
+  "exit_code": 0,
+  "stdout": "[VALID]\n[INVALID]\n[INVALID]\n[INVALID]\n[INVALID]\n[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 5,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

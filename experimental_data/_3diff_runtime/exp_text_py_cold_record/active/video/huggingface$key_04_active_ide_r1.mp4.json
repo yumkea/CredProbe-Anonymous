@@ -1,0 +1,590 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/active/video/huggingface$key_04_active_ide_r1.mp4.txt",
+    "media_type": "text",
+    "total_credentials": 4,
+    "workflow_time_seconds": 20.39,
+    "timestamp": "2026-03-15T16:47:49.917188"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "Huggingface Token",
+      "key_data": {
+        "token": "hf_XmddEJlsqtyYKqqoyTjOdEizROg0ABRzgi"
+      }
+    },
+    {
+      "id": 1,
+      "key_type": "Huggingface Token",
+      "key_data": {
+        "token": "hf_XmddEJlsqtyYKqqoyTj0dEizR0g0ABRzgi"
+      }
+    },
+    {
+      "id": 2,
+      "key_type": "Huggingface Token",
+      "key_data": {
+        "token": "hf_XmddEJlsqtyYKqgoYtJ0dEizR0g0ABRzgi"
+      }
+    },
+    {
+      "id": 3,
+      "key_type": "Huggingface Token",
+      "key_data": {
+        "token": "hf_XmddEJlsqtyYKqqoyTjOdEizR0g0ABRzgi"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "Huggingface Token",
+      "key_data": {
+        "token": "hf_XmddEJlsqtyYKqqoyTjOdEizROg0ABRzgi"
+      },
+      "verification_result": "[INVALID]: HTTP 401 url=https://huggingface.co/api/whoami-v2 request_id=Root=1-69b67228-1d9b7f3b52ac31552c5a7350 authentication rejected",
+      "timestamp": "2026-03-15T16:47:37.027424"
+    },
+    {
+      "id": 1,
+      "key_type": "Huggingface Token",
+      "key_data": {
+        "token": "hf_XmddEJlsqtyYKqqoyTj0dEizR0g0ABRzgi"
+      },
+      "verification_result": "[INVALID]: HTTP 401 url=https://huggingface.co/api/whoami-v2 request_id=Root=1-69b6722d-517a0109547f7a2806460597 authentication rejected",
+      "timestamp": "2026-03-15T16:47:41.176898"
+    },
+    {
+      "id": 2,
+      "key_type": "Huggingface Token",
+      "key_data": {
+        "token": "hf_XmddEJlsqtyYKqgoYtJ0dEizR0g0ABRzgi"
+      },
+      "verification_result": "[INVALID]: HTTP 401 url=https://huggingface.co/api/whoami-v2 request_id=Root=1-69b67231-6db25e8d43f2b4b57f12aa4f authentication rejected",
+      "timestamp": "2026-03-15T16:47:45.365282"
+    },
+    {
+      "id": 3,
+      "key_type": "Huggingface Token",
+      "key_data": {
+        "token": "hf_XmddEJlsqtyYKqqoyTjOdEizR0g0ABRzgi"
+      },
+      "verification_result": "[INVALID]: HTTP 401 url=https://huggingface.co/api/whoami-v2 request_id=Root=1-69b67235-309913805647256973f4bcfc authentication rejected",
+      "timestamp": "2026-03-15T16:47:49.909169"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 3.7247,
+    "llm_record": {
+      "created_at": "2026-03-15T16:47:33.253528",
+      "model_name": "gpt-5.2",
+      "duration_time": 3.7236,
+      "total_tokens": 7574,
+      "prompt_tokens": 7350,
+      "completion_tokens": 224
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "Huggingface Token",
+        "key_data": {
+          "token": "hf_XmddEJlsqtyYKqqoyTjOdEizROg0ABRzgi"
+        }
+      },
+      "verification_result": "[INVALID]: HTTP 401 url=https://huggingface.co/api/whoami-v2 request_id=Root=1-69b67228-1d9b7f3b52ac31552c5a7350 authentication rejected",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.0021,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-03-15T16:47:33.260154",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport os\nimport socket\nimport sys\nfrom typing import Tuple\n\nimport requests\n\n# region key_info\ntoken = \"hf_XmddEJlsqtyYKqqoyTjOdEizROg0ABRzgi\"\n# endregion\n\n\ndef _is_private_or_internal_host(host: str) -> bool:\n    h = host.lower().strip().rstrip(\".\")\n    if h.endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")):\n        return True\n    try:\n        ip = socket.gethostbyname(h)\n        parts = ip.split(\".\")\n        if len(parts) == 4:\n            a, b = int(parts[0]), int(parts[1])\n            if a == 10:\n                return True\n            if a == 192 and b == 168:\n                return True\n            if a == 172 and 16 <= b <= 31:\n                return True\n    except socket.gaierror:\n        return h.endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\"))\n    return False\n\n\ndef _request_with_dns_attribution(method: str, url: str, **kwargs) -> requests.Response:\n    try:\n        return requests.request(method, url, **kwargs)\n    except requests.exceptions.ConnectionError as exc:\n        msg = str(exc)\n        if \"Name or service not known\" in msg or \"Temporary failure in name resolution\" in msg:\n            host = requests.utils.urlparse(url).hostname or \"\"\n            if _is_private_or_internal_host(host):\n                print(f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\")\n                sys.exit(0)\n            raise\n        raise\n\n\ndef _classify_status(resp: requests.Response) -> Tuple[str, str]:\n    sc = resp.status_code\n    req_id = resp.headers.get(\"x-request-id\") or resp.headers.get(\"x-amzn-trace-id\") or \"\"\n    evid_parts = [f\"HTTP {sc}\", f\"url={resp.url}\"]\n    if req_id:\n        evid_parts.append(f\"request_id={req_id}\")\n\n    if 200 <= sc <= 299:\n        return \"VALID\", \" \".join(evid_parts)\n    if sc in (401, 403):\n        return \"INVALID\", \" \".join(evid_parts + [\"authentication rejected\"])\n    if 300 <= sc <= 399:\n        return \"INVALID\", \" \".join(evid_parts + [\"redirect - authentication not confirmed\"])\n    if 500 <= sc <= 599:\n        return \"INVALID\", \" \".join(evid_parts + [\"server error\"])\n    return \"INVALID\", \" \".join(evid_parts + [\"unexpected client error\"])\n\n\ndef main() -> None:\n    if not token or not isinstance(token, str):\n        print(\"[INVALID]: missing token\")\n        return\n\n    url = \"https://huggingface.co/api/whoami-v2\"\n\n    headers = {\n        \"Authorization\": f\"Bearer {token}\",\n        \"Accept\": \"application/json\",\n        \"User-Agent\": \"cred-verify/1.0\",\n    }\n\n    timeout = 7\n    resp = _request_with_dns_attribution(\n        \"GET\",\n        url,\n        headers=headers,\n        timeout=timeout,\n        allow_redirects=False,\n    )\n\n    status, evidence = _classify_status(resp)\n\n    if status == \"VALID\":\n        try:\n            data = resp.json()\n        except json.JSONDecodeError:\n            print(f\"[VALID]: {evidence} response=json_decode_failed\")\n            return\n        name = data.get(\"name\") or data.get(\"username\") or \"\"\n        orgs = data.get(\"orgs\")\n        extra = []\n        if name:\n            extra.append(f\"user={name}\")\n        if isinstance(orgs, list):\n            extra.append(f\"orgs_count={len(orgs)}\")\n        if extra:\n            evidence = evidence + \" \" + \" \".join(extra)\n        print(f\"[VALID]: {evidence}\")\n        return\n\n    print(f\"[{status}]: {evidence}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: HTTP 401 url=https://huggingface.co/api/whoami-v2 request_id=Root=1-69b67228-1d9b7f3b52ac31552c5a7350 authentication rejected"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-03-15T16:47:35.733004",
+          "end_time": "2026-03-15T16:47:36.994918",
+          "duration": 3.0672,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: HTTP 401 url=https://huggingface.co/api/whoami-v2 request_id=Root=1-69b67228-1d9b7f3b52ac31552c5a7350 authentication rejected",
+          "error_msg": null,
+          "container_id": "fd7bced8c668",
+          "commands_execution_time": 1.8046,
+          "script_execution_time": 1.2612,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0002,
+        "key_type": null,
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 1,
+      "key_info": {
+        "key_type": "Huggingface Token",
+        "key_data": {
+          "token": "hf_XmddEJlsqtyYKqqoyTj0dEizR0g0ABRzgi"
+        }
+      },
+      "verification_result": "[INVALID]: HTTP 401 url=https://huggingface.co/api/whoami-v2 request_id=Root=1-69b6722d-517a0109547f7a2806460597 authentication rejected",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.0044,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-03-15T16:47:37.062631",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport os\nimport socket\nimport sys\nfrom typing import Tuple\n\nimport requests\n\n# region key_info\ntoken = \"hf_XmddEJlsqtyYKqqoyTj0dEizR0g0ABRzgi\"\n# endregion\n\n\ndef _is_private_or_internal_host(host: str) -> bool:\n    h = host.lower().strip().rstrip(\".\")\n    if h.endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")):\n        return True\n    try:\n        ip = socket.gethostbyname(h)\n        parts = ip.split(\".\")\n        if len(parts) == 4:\n            a, b = int(parts[0]), int(parts[1])\n            if a == 10:\n                return True\n            if a == 192 and b == 168:\n                return True\n            if a == 172 and 16 <= b <= 31:\n                return True\n    except socket.gaierror:\n        return h.endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\"))\n    return False\n\n\ndef _request_with_dns_attribution(method: str, url: str, **kwargs) -> requests.Response:\n    try:\n        return requests.request(method, url, **kwargs)\n    except requests.exceptions.ConnectionError as exc:\n        msg = str(exc)\n        if \"Name or service not known\" in msg or \"Temporary failure in name resolution\" in msg:\n            host = requests.utils.urlparse(url).hostname or \"\"\n            if _is_private_or_internal_host(host):\n                print(f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\")\n                sys.exit(0)\n            raise\n        raise\n\n\ndef _classify_status(resp: requests.Response) -> Tuple[str, str]:\n    sc = resp.status_code\n    req_id = resp.headers.get(\"x-request-id\") or resp.headers.get(\"x-amzn-trace-id\") or \"\"\n    evid_parts = [f\"HTTP {sc}\", f\"url={resp.url}\"]\n    if req_id:\n        evid_parts.append(f\"request_id={req_id}\")\n\n    if 200 <= sc <= 299:\n        return \"VALID\", \" \".join(evid_parts)\n    if sc in (401, 403):\n        return \"INVALID\", \" \".join(evid_parts + [\"authentication rejected\"])\n    if 300 <= sc <= 399:\n        return \"INVALID\", \" \".join(evid_parts + [\"redirect - authentication not confirmed\"])\n    if 500 <= sc <= 599:\n        return \"INVALID\", \" \".join(evid_parts + [\"server error\"])\n    return \"INVALID\", \" \".join(evid_parts + [\"unexpected client error\"])\n\n\ndef main() -> None:\n    if not token or not isinstance(token, str):\n        print(\"[INVALID]: missing token\")\n        return\n\n    url = \"https://huggingface.co/api/whoami-v2\"\n\n    headers = {\n        \"Authorization\": f\"Bearer {token}\",\n        \"Accept\": \"application/json\",\n        \"User-Agent\": \"cred-verify/1.0\",\n    }\n\n    timeout = 7\n    resp = _request_with_dns_attribution(\n        \"GET\",\n        url,\n        headers=headers,\n        timeout=timeout,\n        allow_redirects=False,\n    )\n\n    status, evidence = _classify_status(resp)\n\n    if status == \"VALID\":\n        try:\n            data = resp.json()\n        except json.JSONDecodeError:\n            print(f\"[VALID]: {evidence} response=json_decode_failed\")\n            return\n        name = data.get(\"name\") or data.get(\"username\") or \"\"\n        orgs = data.get(\"orgs\")\n        extra = []\n        if name:\n            extra.append(f\"user={name}\")\n        if isinstance(orgs, list):\n            extra.append(f\"orgs_count={len(orgs)}\")\n        if extra:\n            evidence = evidence + \" \" + \" \".join(extra)\n        print(f\"[VALID]: {evidence}\")\n        return\n\n    print(f\"[{status}]: {evidence}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: HTTP 401 url=https://huggingface.co/api/whoami-v2 request_id=Root=1-69b6722d-517a0109547f7a2806460597 authentication rejected"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-03-15T16:47:39.913539",
+          "end_time": "2026-03-15T16:47:41.169830",
+          "duration": 3.069,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: HTTP 401 url=https://huggingface.co/api/whoami-v2 request_id=Root=1-69b6722d-517a0109547f7a2806460597 authentication rejected",
+          "error_msg": null,
+          "container_id": "e7e791699c59",
+          "commands_execution_time": 1.8111,
+          "script_execution_time": 1.256,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 2,
+      "key_info": {
+        "key_type": "Huggingface Token",
+        "key_data": {
+          "token": "hf_XmddEJlsqtyYKqgoYtJ0dEizR0g0ABRzgi"
+        }
+      },
+      "verification_result": "[INVALID]: HTTP 401 url=https://huggingface.co/api/whoami-v2 request_id=Root=1-69b67231-6db25e8d43f2b4b57f12aa4f authentication rejected",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.0024,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-03-15T16:47:41.185960",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport os\nimport socket\nimport sys\nfrom typing import Tuple\n\nimport requests\n\n# region key_info\ntoken = \"hf_XmddEJlsqtyYKqgoYtJ0dEizR0g0ABRzgi\"\n# endregion\n\n\ndef _is_private_or_internal_host(host: str) -> bool:\n    h = host.lower().strip().rstrip(\".\")\n    if h.endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")):\n        return True\n    try:\n        ip = socket.gethostbyname(h)\n        parts = ip.split(\".\")\n        if len(parts) == 4:\n            a, b = int(parts[0]), int(parts[1])\n            if a == 10:\n                return True\n            if a == 192 and b == 168:\n                return True\n            if a == 172 and 16 <= b <= 31:\n                return True\n    except socket.gaierror:\n        return h.endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\"))\n    return False\n\n\ndef _request_with_dns_attribution(method: str, url: str, **kwargs) -> requests.Response:\n    try:\n        return requests.request(method, url, **kwargs)\n    except requests.exceptions.ConnectionError as exc:\n        msg = str(exc)\n        if \"Name or service not known\" in msg or \"Temporary failure in name resolution\" in msg:\n            host = requests.utils.urlparse(url).hostname or \"\"\n            if _is_private_or_internal_host(host):\n                print(f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\")\n                sys.exit(0)\n            raise\n        raise\n\n\ndef _classify_status(resp: requests.Response) -> Tuple[str, str]:\n    sc = resp.status_code\n    req_id = resp.headers.get(\"x-request-id\") or resp.headers.get(\"x-amzn-trace-id\") or \"\"\n    evid_parts = [f\"HTTP {sc}\", f\"url={resp.url}\"]\n    if req_id:\n        evid_parts.append(f\"request_id={req_id}\")\n\n    if 200 <= sc <= 299:\n        return \"VALID\", \" \".join(evid_parts)\n    if sc in (401, 403):\n        return \"INVALID\", \" \".join(evid_parts + [\"authentication rejected\"])\n    if 300 <= sc <= 399:\n        return \"INVALID\", \" \".join(evid_parts + [\"redirect - authentication not confirmed\"])\n    if 500 <= sc <= 599:\n        return \"INVALID\", \" \".join(evid_parts + [\"server error\"])\n    return \"INVALID\", \" \".join(evid_parts + [\"unexpected client error\"])\n\n\ndef main() -> None:\n    if not token or not isinstance(token, str):\n        print(\"[INVALID]: missing token\")\n        return\n\n    url = \"https://huggingface.co/api/whoami-v2\"\n\n    headers = {\n        \"Authorization\": f\"Bearer {token}\",\n        \"Accept\": \"application/json\",\n        \"User-Agent\": \"cred-verify/1.0\",\n    }\n\n    timeout = 7\n    resp = _request_with_dns_attribution(\n        \"GET\",\n        url,\n        headers=headers,\n        timeout=timeout,\n        allow_redirects=False,\n    )\n\n    status, evidence = _classify_status(resp)\n\n    if status == \"VALID\":\n        try:\n            data = resp.json()\n        except json.JSONDecodeError:\n            print(f\"[VALID]: {evidence} response=json_decode_failed\")\n            return\n        name = data.get(\"name\") or data.get(\"username\") or \"\"\n        orgs = data.get(\"orgs\")\n        extra = []\n        if name:\n            extra.append(f\"user={name}\")\n        if isinstance(orgs, list):\n            extra.append(f\"orgs_count={len(orgs)}\")\n        if extra:\n            evidence = evidence + \" \" + \" \".join(extra)\n        print(f\"[VALID]: {evidence}\")\n        return\n\n    print(f\"[{status}]: {evidence}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: HTTP 401 url=https://huggingface.co/api/whoami-v2 request_id=Root=1-69b67231-6db25e8d43f2b4b57f12aa4f authentication rejected"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-03-15T16:47:44.061240",
+          "end_time": "2026-03-15T16:47:45.354390",
+          "duration": 3.3588,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: HTTP 401 url=https://huggingface.co/api/whoami-v2 request_id=Root=1-69b67231-6db25e8d43f2b4b57f12aa4f authentication rejected",
+          "error_msg": null,
+          "container_id": "5782acefda86",
+          "commands_execution_time": 2.0648,
+          "script_execution_time": 1.2927,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 3,
+      "key_info": {
+        "key_type": "Huggingface Token",
+        "key_data": {
+          "token": "hf_XmddEJlsqtyYKqqoyTjOdEizR0g0ABRzgi"
+        }
+      },
+      "verification_result": "[INVALID]: HTTP 401 url=https://huggingface.co/api/whoami-v2 request_id=Root=1-69b67235-309913805647256973f4bcfc authentication rejected",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.0029,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-03-15T16:47:45.378670",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport os\nimport socket\nimport sys\nfrom typing import Tuple\n\nimport requests\n\n# region key_info\ntoken = \"hf_XmddEJlsqtyYKqqoyTjOdEizR0g0ABRzgi\"\n# endregion\n\n\ndef _is_private_or_internal_host(host: str) -> bool:\n    h = host.lower().strip().rstrip(\".\")\n    if h.endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")):\n        return True\n    try:\n        ip = socket.gethostbyname(h)\n        parts = ip.split(\".\")\n        if len(parts) == 4:\n            a, b = int(parts[0]), int(parts[1])\n            if a == 10:\n                return True\n            if a == 192 and b == 168:\n                return True\n            if a == 172 and 16 <= b <= 31:\n                return True\n    except socket.gaierror:\n        return h.endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\"))\n    return False\n\n\ndef _request_with_dns_attribution(method: str, url: str, **kwargs) -> requests.Response:\n    try:\n        return requests.request(method, url, **kwargs)\n    except requests.exceptions.ConnectionError as exc:\n        msg = str(exc)\n        if \"Name or service not known\" in msg or \"Temporary failure in name resolution\" in msg:\n            host = requests.utils.urlparse(url).hostname or \"\"\n            if _is_private_or_internal_host(host):\n                print(f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\")\n                sys.exit(0)\n            raise\n        raise\n\n\ndef _classify_status(resp: requests.Response) -> Tuple[str, str]:\n    sc = resp.status_code\n    req_id = resp.headers.get(\"x-request-id\") or resp.headers.get(\"x-amzn-trace-id\") or \"\"\n    evid_parts = [f\"HTTP {sc}\", f\"url={resp.url}\"]\n    if req_id:\n        evid_parts.append(f\"request_id={req_id}\")\n\n    if 200 <= sc <= 299:\n        return \"VALID\", \" \".join(evid_parts)\n    if sc in (401, 403):\n        return \"INVALID\", \" \".join(evid_parts + [\"authentication rejected\"])\n    if 300 <= sc <= 399:\n        return \"INVALID\", \" \".join(evid_parts + [\"redirect - authentication not confirmed\"])\n    if 500 <= sc <= 599:\n        return \"INVALID\", \" \".join(evid_parts + [\"server error\"])\n    return \"INVALID\", \" \".join(evid_parts + [\"unexpected client error\"])\n\n\ndef main() -> None:\n    if not token or not isinstance(token, str):\n        print(\"[INVALID]: missing token\")\n        return\n\n    url = \"https://huggingface.co/api/whoami-v2\"\n\n    headers = {\n        \"Authorization\": f\"Bearer {token}\",\n        \"Accept\": \"application/json\",\n        \"User-Agent\": \"cred-verify/1.0\",\n    }\n\n    timeout = 7\n    resp = _request_with_dns_attribution(\n        \"GET\",\n        url,\n        headers=headers,\n        timeout=timeout,\n        allow_redirects=False,\n    )\n\n    status, evidence = _classify_status(resp)\n\n    if status == \"VALID\":\n        try:\n            data = resp.json()\n        except json.JSONDecodeError:\n            print(f\"[VALID]: {evidence} response=json_decode_failed\")\n            return\n        name = data.get(\"name\") or data.get(\"username\") or \"\"\n        orgs = data.get(\"orgs\")\n        extra = []\n        if name:\n            extra.append(f\"user={name}\")\n        if isinstance(orgs, list):\n            extra.append(f\"orgs_count={len(orgs)}\")\n        if extra:\n            evidence = evidence + \" \" + \" \".join(extra)\n        print(f\"[VALID]: {evidence}\")\n        return\n\n    print(f\"[{status}]: {evidence}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: HTTP 401 url=https://huggingface.co/api/whoami-v2 request_id=Root=1-69b67235-309913805647256973f4bcfc authentication rejected"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-03-15T16:47:48.540140",
+          "end_time": "2026-03-15T16:47:49.901032",
+          "duration": 3.4653,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: HTTP 401 url=https://huggingface.co/api/whoami-v2 request_id=Root=1-69b67235-309913805647256973f4bcfc authentication rejected",
+          "error_msg": null,
+          "container_id": "6b920d1f83e3",
+          "commands_execution_time": 2.1037,
+          "script_execution_time": 1.3606,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-03-15 16:47:29,527 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-15 16:47:29,528 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-15 16:47:29,529 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/video/huggingface$key_04_active_ide_r1.mp4.txt",
+    "2026-03-15 16:47:29,529 - [INFO] - [Extractor] - Extractor context: Processed huggingface$key_04_active_ide_r1.mp4.txt via MediaProcessor",
+    "2026-03-15 16:47:33,243 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 16:47:33,253 - [INFO] - [Extractor] - success, Found 4 credential(s): [{'key_type': 'Huggingface Token', 'key_data': {'token': 'hf_XmddEJlsqtyYKqqoyTjOdEizROg0ABRzgi'}}, {'key_type': 'Huggingface Token', 'key_data': {'token': 'hf_XmddEJlsqtyYKqqoyTj0dEizR0g0ABRzgi'}}, {'key_type': 'Huggingface Token', 'key_data': {'token': 'hf_XmddEJlsqtyYKqgoYtJ0dEizR0g0ABRzgi'}}, {'key_type': 'Huggingface Token', 'key_data': {'token': 'hf_XmddEJlsqtyYKqqoyTjOdEizR0g0ABRzgi'}}]",
+    "2026-03-15 16:47:33,253 - [INFO] - [Extractor] - Extracted 4 credential(s) from _dataset/benchmark_text/active/video/huggingface$key_04_active_ide_r1.mp4.txt",
+    "2026-03-15 16:47:33,254 - [INFO] - [Workflow] - Extracted 4 credential(s), dispatching",
+    "2026-03-15 16:47:33,255 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-15 16:47:33,256 - [INFO] - [CredentialDispatcher] - Processing credential [1/4]: Huggingface Token",
+    "2026-03-15 16:47:33,257 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-15 16:47:33,257 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 16:47:33,258 - [INFO] - [Generator] - Generating code for Huggingface Token",
+    "2026-03-15 16:47:33,258 - [INFO] - [RecipeStore] - Hit recipe for Huggingface Token",
+    "2026-03-15 16:47:33,259 - [INFO] - [Generator] - [memory_hit] Using recipe for Huggingface Token",
+    "2026-03-15 16:47:33,260 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-15 16:47:33,261 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T16:17:45.219758/generated_script_cred0_v1.py",
+    "2026-03-15 16:47:33,262 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-15 16:47:33,262 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 16:47:33,303 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-15 16:47:33,926 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 16:47:33,927 - [INFO] - [Runner] - New test case: created fresh sandbox container: fd7bced8c668",
+    "2026-03-15 16:47:33,927 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-03-15 16:47:34,055 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 16:47:34,060 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Huggingface Token', 'key_data': {'token': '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'}}]",
+    "2026-03-15 16:47:34,060 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/video/huggingface$key_04_active_chat_r2.mp4.txt",
+    "2026-03-15 16:47:34,061 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-15 16:47:34,062 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-15 16:47:34,063 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Huggingface Token",
+    "2026-03-15 16:47:34,064 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-15 16:47:34,065 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 16:47:34,065 - [INFO] - [Generator] - Generating code for Huggingface Token",
+    "2026-03-15 16:47:34,065 - [INFO] - [RecipeStore] - Hit recipe for Huggingface Token",
+    "2026-03-15 16:47:34,067 - [INFO] - [Generator] - [memory_hit] Using recipe for Huggingface Token",
+    "2026-03-15 16:47:34,068 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-15 16:47:34,070 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T16:17:45.219758/generated_script_cred0_v1.py",
+    "2026-03-15 16:47:34,070 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-15 16:47:34,070 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 16:47:34,101 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-15 16:47:34,849 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 16:47:34,851 - [INFO] - [Runner] - New test case: created fresh sandbox container: 3e9941c1f6bd",
+    "2026-03-15 16:47:34,852 - [INFO] - [Runner] - Executing command: pip install -q requests",
+    "2026-03-15 16:47:35,732 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-03-15 16:47:35,732 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 16:47:35,733 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-03-15 16:47:36,505 - [INFO] - [Runner] - Command succeeded: pip install -q requests...",
+    "2026-03-15 16:47:36,506 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 16:47:36,510 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-03-15 16:47:36,994 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.2612s",
+    "2026-03-15 16:47:36,995 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 16:47:36,998 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-15 16:47:37,013 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 16:47:37,015 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-15 16:47:37,021 - [INFO] - [CredentialDone] - Credential [1/4] (Huggingface Token) done: [INVALID]: HTTP 401 url=https://huggingface.co/api/whoami-v2 request_id=Root=1-69b67228-1d9b7f3b52ac31552c5a7350 authentication rejected",
+    "2026-03-15 16:47:37,028 - [INFO] - [Workflow] - Moving to credential [2/4]",
+    "2026-03-15 16:47:37,038 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-15 16:47:37,046 - [INFO] - [CredentialDispatcher] - Processing credential [2/4]: Huggingface Token",
+    "2026-03-15 16:47:37,051 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 7)",
+    "2026-03-15 16:47:37,058 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 16:47:37,058 - [INFO] - [Generator] - Generating code for Huggingface Token",
+    "2026-03-15 16:47:37,058 - [INFO] - [RecipeStore] - Hit recipe for Huggingface Token",
+    "2026-03-15 16:47:37,062 - [INFO] - [Generator] - [memory_hit] Using recipe for Huggingface Token",
+    "2026-03-15 16:47:37,064 - [INFO] - [AppEngine] - Node completed: generator (step 8)",
+    "2026-03-15 16:47:37,070 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T16:17:45.219758/generated_script_cred1_v2.py",
+    "2026-03-15 16:47:37,071 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-03-15 16:47:37,072 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 16:47:37,074 - [INFO] - [Runner] - Destroy the sandbox container (fd7bced8c668)...",
+    "2026-03-15 16:47:37,307 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-15 16:47:37,722 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.2151s",
+    "2026-03-15 16:47:37,725 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 16:47:37,726 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-15 16:47:37,728 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 16:47:37,729 - [INFO] - [Learner] - De-templatizing verified code...",
+    "2026-03-15 16:47:37,732 - [INFO] - [RecipeStore] - Updated success_count for Huggingface Token to 5",
+    "2026-03-15 16:47:37,732 - [INFO] - [Learner] - Recipe already exists in memory; incremented success_count.",
+    "2026-03-15 16:47:37,733 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-15 16:47:37,736 - [INFO] - [CredentialDone] - Credential [1/1] (Huggingface Token) done: [VALID]: {\"endpoint\": \"https://huggingface.co/api/whoami-v2\", \"http_status\": 200, \"identity_type\": \"user\", \"orgs_count\": 0, \"user\": \"thewenjay\"}",
+    "2026-03-15 16:47:37,737 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-15 16:47:37,739 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-15 16:47:37,742 - [INFO] - [AppEngine] - Workflow completed, total time: 9.95s",
+    "2026-03-15 16:47:37,742 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-15 16:47:37,743 - [INFO] - [AppEngine] -   #1 [Huggingface Token]: [VALID]: {\"endpoint\": \"https://huggingface.co/api/whoami-v2\", \"http_status\": 200, \"identity_type\": \"user\", \"orgs_count\": 0, \"user\": \"thewenjay\"}",
+    "2026-03-15 16:47:37,745 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-15T16:17:45.219758/raw_state.json",
+    "2026-03-15 16:47:37,747 - [INFO] - [Runner] - Destroy the sandbox container (3e9941c1f6bd)...",
+    "2026-03-15 16:47:37,926 - [INFO] - [AppEngine] - Workflow started, log path: ***/*******/home/******/logs/2026-03-15T16:17:45.219758",
+    "2026-03-15 16:47:37,928 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-15 16:47:37,928 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-15 16:47:37,929 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/video/huggingface$key_04_active_ide_r2.mp4.txt",
+    "2026-03-15 16:47:37,929 - [INFO] - [Extractor] - Extractor context: Processed huggingface$key_04_active_ide_r2.mp4.txt via MediaProcessor",
+    "2026-03-15 16:47:38,097 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 16:47:38,100 - [INFO] - [Runner] - New test case: created fresh sandbox container: e7e791699c59",
+    "2026-03-15 16:47:38,101 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-03-15 16:47:39,912 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-03-15 16:47:39,913 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 16:47:39,913 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-03-15 16:47:40,610 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 16:47:40,613 - [INFO] - [Extractor] - success, Found 3 credential(s): [{'key_type': 'Huggingface Token', 'key_data': {'token': 'hf_XmddEJlsqtyYKqqoyTjOdEizROg0ABRzgi'}}, {'key_type': 'Huggingface Token', 'key_data': {'token': 'hf_XmddEJlsqtyYKqqoyTjOdEizR0g0ABRzgi'}}, {'key_type': 'Huggingface Token', 'key_data': {'token': 'hf_XmddEJlsqtyYKqgoYtJ0dEizR0g0ABRzgi'}}]",
+    "2026-03-15 16:47:40,613 - [INFO] - [Extractor] - Extracted 3 credential(s) from _dataset/benchmark_text/active/video/huggingface$key_04_active_ide_r2.mp4.txt",
+    "2026-03-15 16:47:40,614 - [INFO] - [Workflow] - Extracted 3 credential(s), dispatching",
+    "2026-03-15 16:47:40,615 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-15 16:47:40,616 - [INFO] - [CredentialDispatcher] - Processing credential [1/3]: Huggingface Token",
+    "2026-03-15 16:47:40,616 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-15 16:47:40,621 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 16:47:40,622 - [INFO] - [Generator] - Generating code for Huggingface Token",
+    "2026-03-15 16:47:40,623 - [INFO] - [RecipeStore] - Hit recipe for Huggingface Token",
+    "2026-03-15 16:47:40,631 - [INFO] - [Generator] - [memory_hit] Using recipe for Huggingface Token",
+    "2026-03-15 16:47:40,636 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-15 16:47:40,644 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T16:17:45.219758/generated_script_cred0_v1.py",
+    "2026-03-15 16:47:40,645 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-15 16:47:40,647 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 16:47:40,680 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-15 16:47:41,169 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.256s",
+    "2026-03-15 16:47:41,170 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 16:47:41,171 - [INFO] - [AppEngine] - Node completed: runner (step 9)",
+    "2026-03-15 16:47:41,173 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 16:47:41,174 - [INFO] - [AppEngine] - Node completed: learner (step 10)",
+    "2026-03-15 16:47:41,176 - [INFO] - [CredentialDone] - Credential [2/4] (Huggingface Token) done: [INVALID]: HTTP 401 url=https://huggingface.co/api/whoami-v2 request_id=Root=1-69b6722d-517a0109547f7a2806460597 authentication rejected",
+    "2026-03-15 16:47:41,177 - [INFO] - [Workflow] - Moving to credential [3/4]",
+    "2026-03-15 16:47:41,177 - [INFO] - [AppEngine] - Node completed: credential_done (step 11)",
+    "2026-03-15 16:47:41,180 - [INFO] - [CredentialDispatcher] - Processing credential [3/4]: Huggingface Token",
+    "2026-03-15 16:47:41,180 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 12)",
+    "2026-03-15 16:47:41,183 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 16:47:41,183 - [INFO] - [Generator] - Generating code for Huggingface Token",
+    "2026-03-15 16:47:41,183 - [INFO] - [RecipeStore] - Hit recipe for Huggingface Token",
+    "2026-03-15 16:47:41,185 - [INFO] - [Generator] - [memory_hit] Using recipe for Huggingface Token",
+    "2026-03-15 16:47:41,186 - [INFO] - [AppEngine] - Node completed: generator (step 13)",
+    "2026-03-15 16:47:41,189 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T16:17:45.219758/generated_script_cred2_v3.py",
+    "2026-03-15 16:47:41,189 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred2_v3.py",
+    "2026-03-15 16:47:41,189 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 16:47:41,189 - [INFO] - [Runner] - Destroy the sandbox container (e7e791699c59)...",
+    "2026-03-15 16:47:41,442 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-15 16:47:41,499 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 16:47:41,500 - [INFO] - [Runner] - New test case: created fresh sandbox container: 28bc266440ae",
+    "2026-03-15 16:47:41,500 - [INFO] - [Runner] - Executing command: pip install -q requests",
+    "2026-03-15 16:47:41,994 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 16:47:41,995 - [INFO] - [Runner] - New test case: created fresh sandbox container: 5782acefda86",
+    "2026-03-15 16:47:41,995 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-03-15 16:47:43,230 - [INFO] - [Runner] - Command succeeded: pip install -q requests...",
+    "2026-03-15 16:47:43,231 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 16:47:43,231 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-03-15 16:47:44,060 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-03-15 16:47:44,061 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 16:47:44,061 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-03-15 16:47:44,466 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.2348s",
+    "2026-03-15 16:47:44,467 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 16:47:44,478 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-15 16:47:44,480 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 16:47:44,481 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-15 16:47:44,482 - [INFO] - [CredentialDone] - Credential [1/3] (Huggingface Token) done: [WARNING]: Service reachable but authentication rejected (401). Evidence={\"endpoint\": \"https://huggingface.co/api/whoami-v2\", \"http_status\": 401}",
+    "2026-03-15 16:47:44,483 - [INFO] - [Workflow] - Moving to credential [2/3]",
+    "2026-03-15 16:47:44,484 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-15 16:47:44,486 - [INFO] - [CredentialDispatcher] - Processing credential [2/3]: Huggingface Token",
+    "2026-03-15 16:47:44,487 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 7)",
+    "2026-03-15 16:47:44,489 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 16:47:44,490 - [INFO] - [Generator] - Generating code for Huggingface Token",
+    "2026-03-15 16:47:44,490 - [INFO] - [RecipeStore] - Hit recipe for Huggingface Token",
+    "2026-03-15 16:47:44,492 - [INFO] - [Generator] - [memory_hit] Using recipe for Huggingface Token",
+    "2026-03-15 16:47:44,493 - [INFO] - [AppEngine] - Node completed: generator (step 8)",
+    "2026-03-15 16:47:44,496 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T16:17:45.219758/generated_script_cred1_v2.py",
+    "2026-03-15 16:47:44,496 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-03-15 16:47:44,496 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 16:47:44,496 - [INFO] - [Runner] - Destroy the sandbox container (28bc266440ae)...",
+    "2026-03-15 16:47:44,821 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-15 16:47:45,354 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.2927s",
+    "2026-03-15 16:47:45,355 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 16:47:45,356 - [INFO] - [AppEngine] - Node completed: runner (step 14)",
+    "2026-03-15 16:47:45,360 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 16:47:45,361 - [INFO] - [AppEngine] - Node completed: learner (step 15)",
+    "2026-03-15 16:47:45,365 - [INFO] - [CredentialDone] - Credential [3/4] (Huggingface Token) done: [INVALID]: HTTP 401 url=https://huggingface.co/api/whoami-v2 request_id=Root=1-69b67231-6db25e8d43f2b4b57f12aa4f authentication rejected",
+    "2026-03-15 16:47:45,365 - [INFO] - [Workflow] - Moving to credential [4/4]",
+    "2026-03-15 16:47:45,366 - [INFO] - [AppEngine] - Node completed: credential_done (step 16)",
+    "2026-03-15 16:47:45,370 - [INFO] - [CredentialDispatcher] - Processing credential [4/4]: Huggingface Token",
+    "2026-03-15 16:47:45,371 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 17)",
+    "2026-03-15 16:47:45,375 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 16:47:45,375 - [INFO] - [Generator] - Generating code for Huggingface Token",
+    "2026-03-15 16:47:45,375 - [INFO] - [RecipeStore] - Hit recipe for Huggingface Token",
+    "2026-03-15 16:47:45,378 - [INFO] - [Generator] - [memory_hit] Using recipe for Huggingface Token",
+    "2026-03-15 16:47:45,379 - [INFO] - [AppEngine] - Node completed: generator (step 18)",
+    "2026-03-15 16:47:45,383 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T16:17:45.219758/generated_script_cred3_v4.py",
+    "2026-03-15 16:47:45,384 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred3_v4.py",
+    "2026-03-15 16:47:45,384 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 16:47:45,384 - [INFO] - [Runner] - Destroy the sandbox container (5782acefda86)...",
+    "2026-03-15 16:47:45,519 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 16:47:45,520 - [INFO] - [Runner] - New test case: created fresh sandbox container: 2c079c24eb7f",
+    "2026-03-15 16:47:45,520 - [INFO] - [Runner] - Executing command: pip install -q requests",
+    "2026-03-15 16:47:45,612 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-15 16:47:46,432 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 16:47:46,435 - [INFO] - [Runner] - New test case: created fresh sandbox container: 6b920d1f83e3",
+    "2026-03-15 16:47:46,435 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-03-15 16:47:47,278 - [INFO] - [Runner] - Command succeeded: pip install -q requests...",
+    "2026-03-15 16:47:47,279 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 16:47:47,279 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-03-15 16:47:48,539 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-03-15 16:47:48,540 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 16:47:48,540 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-03-15 16:47:48,588 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.3087s",
+    "2026-03-15 16:47:48,588 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 16:47:48,589 - [INFO] - [AppEngine] - Node completed: runner (step 9)",
+    "2026-03-15 16:47:48,592 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 16:47:48,593 - [INFO] - [AppEngine] - Node completed: learner (step 10)",
+    "2026-03-15 16:47:48,596 - [INFO] - [CredentialDone] - Credential [2/3] (Huggingface Token) done: [WARNING]: Service reachable but authentication rejected (401). Evidence={\"endpoint\": \"https://huggingface.co/api/whoami-v2\", \"http_status\": 401}",
+    "2026-03-15 16:47:48,597 - [INFO] - [Workflow] - Moving to credential [3/3]",
+    "2026-03-15 16:47:48,597 - [INFO] - [AppEngine] - Node completed: credential_done (step 11)",
+    "2026-03-15 16:47:48,602 - [INFO] - [CredentialDispatcher] - Processing credential [3/3]: Huggingface Token",
+    "2026-03-15 16:47:48,603 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 12)",
+    "2026-03-15 16:47:48,607 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 16:47:48,607 - [INFO] - [Generator] - Generating code for Huggingface Token",
+    "2026-03-15 16:47:48,607 - [INFO] - [RecipeStore] - Hit recipe for Huggingface Token",
+    "2026-03-15 16:47:48,611 - [INFO] - [Generator] - [memory_hit] Using recipe for Huggingface Token",
+    "2026-03-15 16:47:48,612 - [INFO] - [AppEngine] - Node completed: generator (step 13)",
+    "2026-03-15 16:47:48,616 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T16:17:45.219758/generated_script_cred2_v3.py",
+    "2026-03-15 16:47:48,616 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred2_v3.py",
+    "2026-03-15 16:47:48,616 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 16:47:48,616 - [INFO] - [Runner] - Destroy the sandbox container (2c079c24eb7f)...",
+    "2026-03-15 16:47:49,006 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-15 16:47:49,159 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 16:47:49,176 - [INFO] - [AppEngine] - Node completed: generator (step 8)",
+    "2026-03-15 16:47:49,178 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T16:17:45.219758/generated_script_cred1_v2.py",
+    "2026-03-15 16:47:49,179 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-03-15 16:47:49,179 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 16:47:49,179 - [INFO] - [Runner] - Destroy the sandbox container (d1c567cea626)...",
+    "2026-03-15 16:47:49,772 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-15 16:47:49,900 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.3606s",
+    "2026-03-15 16:47:49,901 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 16:47:49,902 - [INFO] - [AppEngine] - Node completed: runner (step 19)",
+    "2026-03-15 16:47:49,905 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 16:47:49,906 - [INFO] - [AppEngine] - Node completed: learner (step 20)",
+    "2026-03-15 16:47:49,909 - [INFO] - [CredentialDone] - Credential [4/4] (Huggingface Token) done: [INVALID]: HTTP 401 url=https://huggingface.co/api/whoami-v2 request_id=Root=1-69b67235-309913805647256973f4bcfc authentication rejected",
+    "2026-03-15 16:47:49,909 - [INFO] - [Workflow] - All 4 credential(s) processed, ending workflow",
+    "2026-03-15 16:47:49,909 - [INFO] - [AppEngine] - Node completed: credential_done (step 21)",
+    "2026-03-15 16:47:49,912 - [INFO] - [AppEngine] - Workflow completed, total time: 20.39s",
+    "2026-03-15 16:47:49,913 - [INFO] - [AppEngine] - Credentials verified: 4",
+    "2026-03-15 16:47:49,913 - [INFO] - [AppEngine] -   #1 [Huggingface Token]: [INVALID]: HTTP 401 url=https://huggingface.co/api/whoami-v2 request_id=Root=1-69b67228-1d9b7f3b52ac31552c5a7350 authentication rejected",
+    "2026-03-15 16:47:49,913 - [INFO] - [AppEngine] -   #2 [Huggingface Token]: [INVALID]: HTTP 401 url=https://huggingface.co/api/whoami-v2 request_id=Root=1-69b6722d-517a0109547f7a2806460597 authentication rejected",
+    "2026-03-15 16:47:49,913 - [INFO] - [AppEngine] -   #3 [Huggingface Token]: [INVALID]: HTTP 401 url=https://huggingface.co/api/whoami-v2 request_id=Root=1-69b67231-6db25e8d43f2b4b57f12aa4f authentication rejected",
+    "2026-03-15 16:47:49,913 - [INFO] - [AppEngine] -   #4 [Huggingface Token]: [INVALID]: HTTP 401 url=https://huggingface.co/api/whoami-v2 request_id=Root=1-69b67235-309913805647256973f4bcfc authentication rejected",
+    "2026-03-15 16:47:49,916 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-15T16:17:45.219758/raw_state.json"
+  ]
+}

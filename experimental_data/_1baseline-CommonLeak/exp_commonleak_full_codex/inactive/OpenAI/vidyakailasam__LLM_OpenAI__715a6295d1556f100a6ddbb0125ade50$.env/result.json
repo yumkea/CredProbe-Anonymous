@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/OpenAI/vidyakailasam__LLM_OpenAI__715a6295d1556f100a6ddbb0125ade50$.env.txt",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "vidyakailasam__LLM_OpenAI__715a6295d1556f100a6ddbb0125ade50",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 7.74,
+  "generation_time_s": 6.2,
+  "execution_time_s": 1.54,
+  "token_usage": {
+    "prompt_tokens": 2888,
+    "completion_tokens": 473,
+    "total_tokens": 3361
+  },
+  "timestamp": "2026-04-12 15:55:16",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

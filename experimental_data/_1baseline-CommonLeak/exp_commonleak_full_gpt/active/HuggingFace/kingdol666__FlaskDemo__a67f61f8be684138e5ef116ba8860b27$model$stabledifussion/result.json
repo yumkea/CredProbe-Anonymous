@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/HuggingFace/kingdol666__FlaskDemo__a67f61f8be684138e5ef116ba8860b27$model$stabledifussion.py",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "kingdol666__FlaskDemo__a67f61f8be684138e5ef116ba8860b27",
+  "model": "gpt-5.2",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 8.64,
+  "generation_time_s": 7.14,
+  "execution_time_s": 1.5,
+  "token_usage": {
+    "prompt_tokens": 2927,
+    "completion_tokens": 527,
+    "total_tokens": 3454
+  },
+  "timestamp": "2026-04-12 16:17:02",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

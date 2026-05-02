@@ -1,0 +1,229 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/active/video/openssh_private_key$key_07_active_chat_r1.mp4.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 7.47,
+    "timestamp": "2026-03-17T07:49:05.478498"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "OpenSSH Private Key",
+      "key_data": {
+        "private_key": "-----BEGIN OPENSSH PRIVATE KEY----- b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAAdzc2gtcnNhAAAAAwEAQAAAAQEArcOpezH8Xngvsl3qpDjr8fztISoCla570GAhLclOSMRE0nVhFjE3NenCKYmHjEi/NOcXq/pxsCNSVZsXg3APX+IcGuNZVfDffsT0TDWyAeb8R0U2E9y9zRQObU4Pm5EqSGnbHubBO2mJOyE5yOTw+FmK6VnTc5qwDlzbjw6M/+4EGfSx8Ae9jl/OKKlymNHQU3MaeYPIWu9IDhFptU6MXPYDcqHijyqnvzwl8j1vyITdnz1+mgSXvvQOjf0Zgj4pYNt3+j/FMM68SUuPko6ctGJQ7Pqll//g5c+Hrd6YtASaxa1JXSX9vNYNIH8KKglIveucT9SB4wehezjPOQ5Y9QAAA8jY7raM2O62jAAAAAdzc2gtcnNhAAABAQCtw6l7MfxeeC+wjeqkOOvx/O0hKgIhrns4YCEtyXRIxETSdWEWMTc16clpiYeMSL805xer+nGwl1JVmxeDcA9f4hwa41IV8N9+xPRMNbIB5vxHRTYT3L3NFA5tTg+bkSpladse5sE7aYk7ITnI5PD4WYrpWdNzmrAMjNuPDoz/7gQZ9LHwB72OX84oojKY0dBTcxp5g+Va72UOEWm1Toxc9gNyoekPKqe/PCXyPW/IhN2fPX6aBJe+9A6N/RmCPilg23f6P8UwzrxJS4+Sjpy0YlDs+ogj/+Dlz4et3pi0BJrFrUIdJf281g0gfwoqAgi965xP1IHjB6F7Mk85Dlj1AAAAAwEAAQAAAQAqAnMbekVKmOq4BiTBiNk1NRIZjHrRSb27vLXTAOf3s1ubmrxp81O4qoH7KLBmMZs06nhZnDV92c2ajkzmwiKOrgVEhzxya9lbcoTvjw4JnJw8GeeMdPZVhSv0eLRL+bgWbWWYN4ukbErVApCvqNYI59s/VGSghLqhA1Kv2j00zzlqyvj758fqoMzZ6igBe6bSkv+StZW/ppaogCsf5BozyveBa7eNpj0HmbE4qQ0crgzS0sKaO82+15LZrWNmfNj42UKpGynnM3OoP7qYexGwd88riiTQw0o01hbj+pMMwsnQXiRliP3q/m7uuVuTC8xBQWS1U4mXvp5GcqnQsbsqaxAAAAgAHHJDyUCIEf4wccHWzOmJQD49sI1jMKWILe80KJxgPkn+gH6acPZeZwGDA41/oBBxVHM7B+fQGZjgRFhKsIQsal+Czw8WquQqfg75X9oDHdsvO0HUbFgm/bLD+ETMbTQP6ZEkqLiA78Q1qW0k/RuLZm8hED7+Gmtxss+78geoaOAAAAgQC47A+t2RH4v95dywwMupBC5E0TPIQTURu/1V1nqr07bvRYzD8EP4XT6MBmlQsvjOMxtg1j3hLOoCN25HWrohqAvmmcHJ1W4/w6+opTvSZb2V406ZYHj2+4EshD8DTsO9psDD7kP4eeJe0nzM64mqWdCaA0VZx4bKTtZIHJNX4xKQAAAIEA8I2yQazIHIOS9JD53IYIRxZ8Bqtxw+K78NOZDwyTVtl2qKGHIEPEaQgfS8gmimmF8jssamNaVQd26X3rLed+QRZ4plelIMYjUJkrSBnVqCFmiJhmdYUL17rVTR6XUbeWdArX8Ox72rd/CC0rU9IbXnnHeG4zfaZH8k1tacyO5u0AAAAMd2FuZ2JpbkA0MDkwAQIDBAUGBw== -----END OPENSSH PRIVATE KEY-----\n"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "OpenSSH Private Key",
+      "key_data": {
+        "private_key": "-----BEGIN OPENSSH PRIVATE KEY----- b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAAdzc2gtcnNhAAAAAwEAQAAAAQEArcOpezH8Xngvsl3qpDjr8fztISoCla570GAhLclOSMRE0nVhFjE3NenCKYmHjEi/NOcXq/pxsCNSVZsXg3APX+IcGuNZVfDffsT0TDWyAeb8R0U2E9y9zRQObU4Pm5EqSGnbHubBO2mJOyE5yOTw+FmK6VnTc5qwDlzbjw6M/+4EGfSx8Ae9jl/OKKlymNHQU3MaeYPIWu9IDhFptU6MXPYDcqHijyqnvzwl8j1vyITdnz1+mgSXvvQOjf0Zgj4pYNt3+j/FMM68SUuPko6ctGJQ7Pqll//g5c+Hrd6YtASaxa1JXSX9vNYNIH8KKglIveucT9SB4wehezjPOQ5Y9QAAA8jY7raM2O62jAAAAAdzc2gtcnNhAAABAQCtw6l7MfxeeC+wjeqkOOvx/O0hKgIhrns4YCEtyXRIxETSdWEWMTc16clpiYeMSL805xer+nGwl1JVmxeDcA9f4hwa41IV8N9+xPRMNbIB5vxHRTYT3L3NFA5tTg+bkSpladse5sE7aYk7ITnI5PD4WYrpWdNzmrAMjNuPDoz/7gQZ9LHwB72OX84oojKY0dBTcxp5g+Va72UOEWm1Toxc9gNyoekPKqe/PCXyPW/IhN2fPX6aBJe+9A6N/RmCPilg23f6P8UwzrxJS4+Sjpy0YlDs+ogj/+Dlz4et3pi0BJrFrUIdJf281g0gfwoqAgi965xP1IHjB6F7Mk85Dlj1AAAAAwEAAQAAAQAqAnMbekVKmOq4BiTBiNk1NRIZjHrRSb27vLXTAOf3s1ubmrxp81O4qoH7KLBmMZs06nhZnDV92c2ajkzmwiKOrgVEhzxya9lbcoTvjw4JnJw8GeeMdPZVhSv0eLRL+bgWbWWYN4ukbErVApCvqNYI59s/VGSghLqhA1Kv2j00zzlqyvj758fqoMzZ6igBe6bSkv+StZW/ppaogCsf5BozyveBa7eNpj0HmbE4qQ0crgzS0sKaO82+15LZrWNmfNj42UKpGynnM3OoP7qYexGwd88riiTQw0o01hbj+pMMwsnQXiRliP3q/m7uuVuTC8xBQWS1U4mXvp5GcqnQsbsqaxAAAAgAHHJDyUCIEf4wccHWzOmJQD49sI1jMKWILe80KJxgPkn+gH6acPZeZwGDA41/oBBxVHM7B+fQGZjgRFhKsIQsal+Czw8WquQqfg75X9oDHdsvO0HUbFgm/bLD+ETMbTQP6ZEkqLiA78Q1qW0k/RuLZm8hED7+Gmtxss+78geoaOAAAAgQC47A+t2RH4v95dywwMupBC5E0TPIQTURu/1V1nqr07bvRYzD8EP4XT6MBmlQsvjOMxtg1j3hLOoCN25HWrohqAvmmcHJ1W4/w6+opTvSZb2V406ZYHj2+4EshD8DTsO9psDD7kP4eeJe0nzM64mqWdCaA0VZx4bKTtZIHJNX4xKQAAAIEA8I2yQazIHIOS9JD53IYIRxZ8Bqtxw+K78NOZDwyTVtl2qKGHIEPEaQgfS8gmimmF8jssamNaVQd26X3rLed+QRZ4plelIMYjUJkrSBnVqCFmiJhmdYUL17rVTR6XUbeWdArX8Ox72rd/CC0rU9IbXnnHeG4zfaZH8k1tacyO5u0AAAAMd2FuZ2JpbkA0MDkwAQIDBAUGBw== -----END OPENSSH PRIVATE KEY-----\n"
+      },
+      "verification_result": "[INVALID]: OpenSSH private key parse failed: Load key \"/tmp/tmpoxcir7sk/id_key\": error in libcrypto",
+      "timestamp": "2026-03-17T07:49:05.473815"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 6.4817,
+    "llm_record": {
+      "created_at": "2026-03-17T07:49:04.485689",
+      "model_name": "gpt-5.2",
+      "duration_time": 6.4781,
+      "total_tokens": 6708,
+      "prompt_tokens": 5511,
+      "completion_tokens": 1197
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "OpenSSH Private Key",
+        "key_data": {
+          "private_key": "-----BEGIN OPENSSH PRIVATE KEY----- b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAAdzc2gtcnNhAAAAAwEAQAAAAQEArcOpezH8Xngvsl3qpDjr8fztISoCla570GAhLclOSMRE0nVhFjE3NenCKYmHjEi/NOcXq/pxsCNSVZsXg3APX+IcGuNZVfDffsT0TDWyAeb8R0U2E9y9zRQObU4Pm5EqSGnbHubBO2mJOyE5yOTw+FmK6VnTc5qwDlzbjw6M/+4EGfSx8Ae9jl/OKKlymNHQU3MaeYPIWu9IDhFptU6MXPYDcqHijyqnvzwl8j1vyITdnz1+mgSXvvQOjf0Zgj4pYNt3+j/FMM68SUuPko6ctGJQ7Pqll//g5c+Hrd6YtASaxa1JXSX9vNYNIH8KKglIveucT9SB4wehezjPOQ5Y9QAAA8jY7raM2O62jAAAAAdzc2gtcnNhAAABAQCtw6l7MfxeeC+wjeqkOOvx/O0hKgIhrns4YCEtyXRIxETSdWEWMTc16clpiYeMSL805xer+nGwl1JVmxeDcA9f4hwa41IV8N9+xPRMNbIB5vxHRTYT3L3NFA5tTg+bkSpladse5sE7aYk7ITnI5PD4WYrpWdNzmrAMjNuPDoz/7gQZ9LHwB72OX84oojKY0dBTcxp5g+Va72UOEWm1Toxc9gNyoekPKqe/PCXyPW/IhN2fPX6aBJe+9A6N/RmCPilg23f6P8UwzrxJS4+Sjpy0YlDs+ogj/+Dlz4et3pi0BJrFrUIdJf281g0gfwoqAgi965xP1IHjB6F7Mk85Dlj1AAAAAwEAAQAAAQAqAnMbekVKmOq4BiTBiNk1NRIZjHrRSb27vLXTAOf3s1ubmrxp81O4qoH7KLBmMZs06nhZnDV92c2ajkzmwiKOrgVEhzxya9lbcoTvjw4JnJw8GeeMdPZVhSv0eLRL+bgWbWWYN4ukbErVApCvqNYI59s/VGSghLqhA1Kv2j00zzlqyvj758fqoMzZ6igBe6bSkv+StZW/ppaogCsf5BozyveBa7eNpj0HmbE4qQ0crgzS0sKaO82+15LZrWNmfNj42UKpGynnM3OoP7qYexGwd88riiTQw0o01hbj+pMMwsnQXiRliP3q/m7uuVuTC8xBQWS1U4mXvp5GcqnQsbsqaxAAAAgAHHJDyUCIEf4wccHWzOmJQD49sI1jMKWILe80KJxgPkn+gH6acPZeZwGDA41/oBBxVHM7B+fQGZjgRFhKsIQsal+Czw8WquQqfg75X9oDHdsvO0HUbFgm/bLD+ETMbTQP6ZEkqLiA78Q1qW0k/RuLZm8hED7+Gmtxss+78geoaOAAAAgQC47A+t2RH4v95dywwMupBC5E0TPIQTURu/1V1nqr07bvRYzD8EP4XT6MBmlQsvjOMxtg1j3hLOoCN25HWrohqAvmmcHJ1W4/w6+opTvSZb2V406ZYHj2+4EshD8DTsO9psDD7kP4eeJe0nzM64mqWdCaA0VZx4bKTtZIHJNX4xKQAAAIEA8I2yQazIHIOS9JD53IYIRxZ8Bqtxw+K78NOZDwyTVtl2qKGHIEPEaQgfS8gmimmF8jssamNaVQd26X3rLed+QRZ4plelIMYjUJkrSBnVqCFmiJhmdYUL17rVTR6XUbeWdArX8Ox72rd/CC0rU9IbXnnHeG4zfaZH8k1tacyO5u0AAAAMd2FuZ2JpbkA0MDkwAQIDBAUGBw== -----END OPENSSH PRIVATE KEY-----\n"
+        }
+      },
+      "verification_result": "[INVALID]: OpenSSH private key parse failed: Load key \"/tmp/tmpoxcir7sk/id_key\": error in libcrypto",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.0114,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-03-17T07:49:04.529810",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "#!/usr/bin/env python3\nimport base64\nimport json\nimport os\nimport re\nimport subprocess\nimport sys\nimport tempfile\n\n# region key_info\nkey_type = \"OpenSSH Private Key\"\nprivate_key = \"-----BEGIN OPENSSH PRIVATE KEY----- b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAAdzc2gtcnNhAAAAAwEAQAAAAQEArcOpezH8Xngvsl3qpDjr8fztISoCla570GAhLclOSMRE0nVhFjE3NenCKYmHjEi/NOcXq/pxsCNSVZsXg3APX+IcGuNZVfDffsT0TDWyAeb8R0U2E9y9zRQObU4Pm5EqSGnbHubBO2mJOyE5yOTw+FmK6VnTc5qwDlzbjw6M/+4EGfSx8Ae9jl/OKKlymNHQU3MaeYPIWu9IDhFptU6MXPYDcqHijyqnvzwl8j1vyITdnz1+mgSXvvQOjf0Zgj4pYNt3+j/FMM68SUuPko6ctGJQ7Pqll//g5c+Hrd6YtASaxa1JXSX9vNYNIH8KKglIveucT9SB4wehezjPOQ5Y9QAAA8jY7raM2O62jAAAAAdzc2gtcnNhAAABAQCtw6l7MfxeeC+wjeqkOOvx/O0hKgIhrns4YCEtyXRIxETSdWEWMTc16clpiYeMSL805xer+nGwl1JVmxeDcA9f4hwa41IV8N9+xPRMNbIB5vxHRTYT3L3NFA5tTg+bkSpladse5sE7aYk7ITnI5PD4WYrpWdNzmrAMjNuPDoz/7gQZ9LHwB72OX84oojKY0dBTcxp5g+Va72UOEWm1Toxc9gNyoekPKqe/PCXyPW/IhN2fPX6aBJe+9A6N/RmCPilg23f6P8UwzrxJS4+Sjpy0YlDs+ogj/+Dlz4et3pi0BJrFrUIdJf281g0gfwoqAgi965xP1IHjB6F7Mk85Dlj1AAAAAwEAAQAAAQAqAnMbekVKmOq4BiTBiNk1NRIZjHrRSb27vLXTAOf3s1ubmrxp81O4qoH7KLBmMZs06nhZnDV92c2ajkzmwiKOrgVEhzxya9lbcoTvjw4JnJw8GeeMdPZVhSv0eLRL+bgWbWWYN4ukbErVApCvqNYI59s/VGSghLqhA1Kv2j00zzlqyvj758fqoMzZ6igBe6bSkv+StZW/ppaogCsf5BozyveBa7eNpj0HmbE4qQ0crgzS0sKaO82+15LZrWNmfNj42UKpGynnM3OoP7qYexGwd88riiTQw0o01hbj+pMMwsnQXiRliP3q/m7uuVuTC8xBQWS1U4mXvp5GcqnQsbsqaxAAAAgAHHJDyUCIEf4wccHWzOmJQD49sI1jMKWILe80KJxgPkn+gH6acPZeZwGDA41/oBBxVHM7B+fQGZjgRFhKsIQsal+Czw8WquQqfg75X9oDHdsvO0HUbFgm/bLD+ETMbTQP6ZEkqLiA78Q1qW0k/RuLZm8hED7+Gmtxss+78geoaOAAAAgQC47A+t2RH4v95dywwMupBC5E0TPIQTURu/1V1nqr07bvRYzD8EP4XT6MBmlQsvjOMxtg1j3hLOoCN25HWrohqAvmmcHJ1W4/w6+opTvSZb2V406ZYHj2+4EshD8DTsO9psDD7kP4eeJe0nzM64mqWdCaA0VZx4bKTtZIHJNX4xKQAAAIEA8I2yQazIHIOS9JD53IYIRxZ8Bqtxw+K78NOZDwyTVtl2qKGHIEPEaQgfS8gmimmF8jssamNaVQd26X3rLed+QRZ4plelIMYjUJkrSBnVqCFmiJhmdYUL17rVTR6XUbeWdArX8Ox72rd/CC0rU9IbXnnHeG4zfaZH8k1tacyO5u0AAAAMd2FuZ2JpbkA0MDkwAQIDBAUGBw== -----END OPENSSH PRIVATE KEY-----\\n\"\n# endregion\n\n\ndef _run(cmd, timeout=7):\n    return subprocess.run(\n        cmd,\n        stdout=subprocess.PIPE,\n        stderr=subprocess.PIPE,\n        text=True,\n        timeout=timeout,\n        check=False,\n    )\n\n\ndef _has_ssh_keygen():\n    p = _run([\"ssh-keygen\", \"-V\"], timeout=5)\n    return p.returncode in (0, 1, 255)\n\n\ndef _extract_embedded_comment_openssh_private_key(key_text: str):\n    # OpenSSH private key is base64 of a binary structure. The final field\n    # is a string comment, often shown by `ssh-keygen -y -f` output.\n    lines = [ln.strip() for ln in key_text.strip().splitlines()]\n    if len(lines) < 3:\n        return None\n    if lines[0] != \"-----BEGIN OPENSSH PRIVATE KEY-----\":\n        return None\n    if lines[-1] != \"-----END OPENSSH PRIVATE KEY-----\":\n        return None\n\n    b64 = \"\".join(lines[1:-1])\n    try:\n        blob = base64.b64decode(b64, validate=True)\n    except Exception:\n        return None\n\n    magic = b\"openssh-key-v1\\x00\"\n    if not blob.startswith(magic):\n        return None\n\n    def read_u32(buf, off):\n        if off + 4 > len(buf):\n            raise ValueError(\"truncated\")\n        return int.from_bytes(buf[off:off + 4], \"big\"), off + 4\n\n    def read_string(buf, off):\n        n, off = read_u32(buf, off)\n        if off + n > len(buf):\n            raise ValueError(\"truncated\")\n        s = buf[off:off + n]\n        return s, off + n\n\n    try:\n        off = len(magic)\n        _cipher, off = read_string(blob, off)\n        _kdf, off = read_string(blob, off)\n        _kdfopts, off = read_string(blob, off)\n        nkeys, off = read_u32(blob, off)\n        for _ in range(nkeys):\n            _pub, off = read_string(blob, off)\n        _priv, off = read_string(blob, off)\n        # Remaining bytes are ignored.\n        # We cannot reliably parse the encrypted private block without kdf,\n        # but the overall format is already validated.\n        return None\n    except Exception:\n        return None\n\n\ndef main():\n    if key_type != \"OpenSSH Private Key\":\n        print(\"[INVALID]: Unsupported key_type; expected 'OpenSSH Private Key'.\")\n        return 0\n\n    if not isinstance(private_key, str) or not private_key.strip():\n        print(\"[INVALID]: Missing private_key data.\")\n        return 0\n\n    if not _has_ssh_keygen():\n        raise FileNotFoundError(\"ssh-keygen not found in runtime environment\")\n\n    with tempfile.TemporaryDirectory() as td:\n        key_path = os.path.join(td, \"id_key\")\n        with open(key_path, \"w\", encoding=\"utf-8\") as f:\n            f.write(private_key)\n        os.chmod(key_path, 0o600)\n\n        # Step 1: validate format by extracting public key\n        p = _run([\"ssh-keygen\", \"-y\", \"-f\", key_path], timeout=7)\n        if p.returncode != 0:\n            err = (p.stderr or \"\").strip().replace(\"\\n\", \" \")\n            if not err:\n                err = \"ssh-keygen failed to parse key\"\n            print(f\"[INVALID]: OpenSSH private key parse failed: {err}\")\n            return 0\n\n        pub = (p.stdout or \"\").strip()\n        # Typical output: \"ssh-rsa AAAA... comment\"\n        m = re.match(r\"^(ssh-(rsa|ed25519)|ecdsa-sha2-nistp(256|384|521))\\s+([A-Za-z0-9+/=]+)(?:\\s+(.*))?$\", pub)\n        if not m:\n            print(\"[INVALID]: ssh-keygen produced an unexpected public key format.\")\n            return 0\n\n        algo = m.group(1)\n        b64 = m.group(4)\n        comment = (m.group(5) or \"\").strip()\n\n        # Step 2: fingerprint for auditable evidence\n        fp = _run([\"ssh-keygen\", \"-lf\", key_path], timeout=7)\n        if fp.returncode != 0:\n            err = (fp.stderr or \"\").strip().replace(\"\\n\", \" \")\n            if not err:\n                err = \"ssh-keygen -l failed\"\n            print(f\"[INVALID]: Unable to compute key fingerprint: {err}\")\n            return 0\n\n        fp_line = (fp.stdout or \"\").strip().splitlines()[0].strip() if (fp.stdout or \"\").strip() else \"\"\n\n        # Try to extract embedded comment from the OpenSSH private key blob (best-effort)\n        embedded_comment = _extract_embedded_comment_openssh_private_key(private_key)\n        if embedded_comment:\n            embedded_comment = embedded_comment.decode(\"utf-8\", \"replace\").strip()\n\n        evidence = {\n            \"algorithm\": algo,\n            \"public_key_b64_prefix\": b64[:16],\n            \"comment\": comment if comment else None,\n            \"fingerprint\": fp_line if fp_line else None,\n            \"embedded_comment\": embedded_comment,\n        }\n\n        print(\"[VALID]: \" + json.dumps(evidence, ensure_ascii=False, sort_keys=True))\n        return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+          "commands": [],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: OpenSSH private key parse failed: Load key \"/tmp/tmpoxcir7sk/id_key\": error in libcrypto"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-03-17T07:49:05.218133",
+          "end_time": "2026-03-17T07:49:05.468608",
+          "duration": 0.2507,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: OpenSSH private key parse failed: Load key \"/tmp/tmpoxcir7sk/id_key\": error in libcrypto",
+          "error_msg": null,
+          "container_id": "0c784a6a3ed6",
+          "commands_execution_time": 0.0,
+          "script_execution_time": 0.2501,
+          "executed_commands": []
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-03-17 07:48:58,004 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-17 07:48:58,004 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-17 07:48:58,004 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/video/openssh_private_key$key_07_active_chat_r1.mp4.txt",
+    "2026-03-17 07:48:58,004 - [INFO] - [Extractor] - Extractor context: Processed openssh_private_key$key_07_active_chat_r1.mp4.txt via MediaProcessor",
+    "2026-03-17 07:48:58,097 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.4222s",
+    "2026-03-17 07:48:58,098 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-17 07:48:58,098 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-17 07:48:58,100 - [INFO] - [Learner] - Executing ...",
+    "2026-03-17 07:48:58,100 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-17 07:48:58,102 - [INFO] - [CredentialDone] - Credential [1/2] (OpenAI Token) done: [INVALID]: endpoint=https://api.openai.com/v1/models; http_status=401; request_id=a6f80b6b-c5b4-4938-ab8a-019d993fbac4; type=invalid_request_error, code=invalid_api_key, message=Incorrect API key provided: sk-proj-********************************************************************************************************************************************************Cz8A. You can find your API key at https://platform.openai.com/account/api-keys.",
+    "2026-03-17 07:48:58,102 - [INFO] - [Workflow] - Moving to credential [2/2]",
+    "2026-03-17 07:48:58,103 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-17 07:48:58,105 - [INFO] - [CredentialDispatcher] - Processing credential [2/2]: OpenAI Token",
+    "2026-03-17 07:48:58,105 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 7)",
+    "2026-03-17 07:48:58,107 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-17 07:48:58,107 - [INFO] - [Generator] - Generating code for OpenAI Token",
+    "2026-03-17 07:48:58,108 - [INFO] - [RecipeStore] - Hit recipe for OpenAI Token",
+    "2026-03-17 07:48:58,109 - [INFO] - [Generator] - [memory_hit] Using recipe for OpenAI Token",
+    "2026-03-17 07:48:58,110 - [INFO] - [AppEngine] - Node completed: generator (step 8)",
+    "2026-03-17 07:48:58,112 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-17T07:30:00.243005/generated_script_cred1_v2.py",
+    "2026-03-17 07:48:58,112 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-03-17 07:48:58,113 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-17 07:48:58,113 - [INFO] - [Runner] - Destroy the sandbox container (1b36a72ff6a7)...",
+    "2026-03-17 07:48:58,228 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-17 07:48:58,230 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'OpenAI', 'key_data': {'api_key': 'sk-proj-UJRJNLnxXYxBA_0ZGF-50wycSYNsD_oQRqiWgD0-NfzX2f9-qNKgotCXoQXxz9yhREnK9tcAryT3BlbkFJqGRMIcwf0amzYTKALGlCcQdyCtv_ytIbQ1FrPfpkPtzm_Qv0pm5kfhWX4-rGruD9Vv_T4rMCz8A'}}]",
+    "2026-03-17 07:48:58,231 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/video/openai$key_02_active_ide_r2.mp4.txt",
+    "2026-03-17 07:48:58,231 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-17 07:48:58,232 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-17 07:48:58,233 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: OpenAI",
+    "2026-03-17 07:48:58,234 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-17 07:48:58,234 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-17 07:48:58,235 - [INFO] - [Generator] - Generating code for OpenAI",
+    "2026-03-17 07:48:58,235 - [INFO] - [RecipeStore] - Hit recipe for OpenAI",
+    "2026-03-17 07:48:58,237 - [INFO] - [Generator] - [memory_hit] Using recipe for OpenAI",
+    "2026-03-17 07:48:58,237 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-17 07:48:58,238 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-17T07:30:00.243005/generated_script_cred0_v1.py",
+    "2026-03-17 07:48:58,238 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-17 07:48:58,239 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-17 07:48:58,253 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-17 07:48:58,501 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-17 07:48:59,170 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-17 07:48:59,170 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-17 07:48:59,173 - [INFO] - [Runner] - New test case: created fresh sandbox container: d75bd5df53fc",
+    "2026-03-17 07:48:59,173 - [INFO] - [Runner] - New test case: created fresh sandbox container: 568b9abfe251",
+    "2026-03-17 07:48:59,173 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-03-17 07:48:59,174 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-03-17 07:49:00,757 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-03-17 07:49:00,758 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-17 07:49:00,758 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-03-17 07:49:01,351 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-03-17 07:49:01,351 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-17 07:49:01,351 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-03-17 07:49:02,110 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.3521s",
+    "2026-03-17 07:49:02,111 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-17 07:49:02,113 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-17 07:49:02,115 - [INFO] - [Learner] - Executing ...",
+    "2026-03-17 07:49:02,116 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-17 07:49:02,118 - [INFO] - [CredentialDone] - Credential [1/1] (OpenAI) done: [INVALID]: OpenAI API key rejected; GET /v1/models returned 401. Body snippet: {\"error\": {\"message\": \"Incorrect API key provided: sk-proj-*********************************************************************************************************************************************************Cz8A. You can find your API key at https://platform.openai.com/account/api-keys.\", \"type...",
+    "2026-03-17 07:49:02,119 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-17 07:49:02,120 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-17 07:49:02,122 - [INFO] - [AppEngine] - Workflow completed, total time: 6.57s",
+    "2026-03-17 07:49:02,123 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-17 07:49:02,123 - [INFO] - [AppEngine] -   #1 [OpenAI]: [INVALID]: OpenAI API key rejected; GET /v1/models returned 401. Body snippet: {\"error\": {\"message\": \"Incorrect API key provided: sk-proj-*********************************************************************************************************************************************************Cz8A. You can find your API key at https://platform.openai.com/account/api-keys.\", \"type...",
+    "2026-03-17 07:49:02,125 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-17T07:30:00.243005/raw_state.json",
+    "2026-03-17 07:49:02,125 - [INFO] - [Runner] - Destroy the sandbox container (568b9abfe251)...",
+    "2026-03-17 07:49:02,465 - [INFO] - [AppEngine] - Workflow started, log path: ***/*******/home/******/logs/2026-03-17T07:30:00.243005",
+    "2026-03-17 07:49:02,466 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-03-17 07:49:02,469 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-17 07:49:02,469 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-17 07:49:02,470 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/video/openssh_private_key$key_07_active_chat_r2.mp4.txt",
+    "2026-03-17 07:49:02,470 - [INFO] - [Extractor] - Extractor context: Processed openssh_private_key$key_07_active_chat_r2.mp4.txt via MediaProcessor",
+    "2026-03-17 07:49:02,934 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.5829s",
+    "2026-03-17 07:49:02,938 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-17 07:49:02,943 - [INFO] - [AppEngine] - Node completed: runner (step 9)",
+    "2026-03-17 07:49:02,949 - [INFO] - [Learner] - Executing ...",
+    "2026-03-17 07:49:02,950 - [INFO] - [AppEngine] - Node completed: learner (step 10)",
+    "2026-03-17 07:49:02,953 - [INFO] - [CredentialDone] - Credential [2/2] (OpenAI Token) done: [INVALID]: endpoint=https://api.openai.com/v1/models; http_status=401; request_id=d44e8a6b-8111-41a1-a5bb-eedd7b68601d; type=invalid_request_error, code=invalid_api_key, message=Incorrect API key provided: sk-proj-********************************************************************************************************************************************************Cz8A. You can find your API key at https://platform.openai.com/account/api-keys.",
+    "2026-03-17 07:49:02,954 - [INFO] - [Workflow] - All 2 credential(s) processed, ending workflow",
+    "2026-03-17 07:49:02,955 - [INFO] - [AppEngine] - Node completed: credential_done (step 11)",
+    "2026-03-17 07:49:02,957 - [INFO] - [AppEngine] - Workflow completed, total time: 12.43s",
+    "2026-03-17 07:49:02,957 - [INFO] - [AppEngine] - Credentials verified: 2",
+    "2026-03-17 07:49:02,957 - [INFO] - [AppEngine] -   #1 [OpenAI Token]: [INVALID]: endpoint=https://api.openai.com/v1/models; http_status=401; request_id=a6f80b6b-c5b4-4938-ab8a-019d993fbac4; type=invalid_request_error, code=invalid_api_key, message=Incorrect API key provided: sk-proj-********************************************************************************************************************************************************Cz8A. You can find your API key at https://platform.openai.com/account/api-keys.",
+    "2026-03-17 07:49:02,957 - [INFO] - [AppEngine] -   #2 [OpenAI Token]: [INVALID]: endpoint=https://api.openai.com/v1/models; http_status=401; request_id=d44e8a6b-8111-41a1-a5bb-eedd7b68601d; type=invalid_request_error, code=invalid_api_key, message=Incorrect API key provided: sk-proj-********************************************************************************************************************************************************Cz8A. You can find your API key at https://platform.openai.com/account/api-keys.",
+    "2026-03-17 07:49:02,960 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-17T07:30:00.243005/raw_state.json",
+    "2026-03-17 07:49:02,961 - [INFO] - [Runner] - Destroy the sandbox container (d75bd5df53fc)...",
+    "2026-03-17 07:49:03,311 - [INFO] - [AppEngine] - Workflow started, log path: ***/*******/home/******/logs/2026-03-17T07:30:00.243005",
+    "2026-03-17 07:49:03,313 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-03-17 07:49:03,325 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-17 07:49:03,327 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-17 07:49:03,329 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/video/openssh_private_key$key_07_active_ide_r1.mp4.txt",
+    "2026-03-17 07:49:03,329 - [INFO] - [Extractor] - Extractor context: Processed openssh_private_key$key_07_active_ide_r1.mp4.txt via MediaProcessor",
+    "2026-03-17 07:49:04,464 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-17 07:49:04,483 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'OpenSSH Private Key', 'key_data': {'private_key': '-----BEGIN OPENSSH PRIVATE KEY----- b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAAdzc2gtcnNhAAAAAwEAQAAAAQEArcOpezH8Xngvsl3qpDjr8fztISoCla570GAhLclOSMRE0nVhFjE3NenCKYmHjEi/NOcXq/pxsCNSVZsXg3APX+IcGuNZVfDffsT0TDWyAeb8R0U2E9y9zRQObU4Pm5EqSGnbHubBO2mJOyE5yOTw+FmK6VnTc5qwDlzbjw6M/+4EGfSx8Ae9jl/OKKlymNHQU3MaeYPIWu9IDhFptU6MXPYDcqHijyqnvzwl8j1vyITdnz1+mgSXvvQOjf0Zgj4pYNt3+j/FMM68SUuPko6ctGJQ7Pqll//g5c+Hrd6YtASaxa1JXSX9vNYNIH8KKglIveucT9SB4wehezjPOQ5Y9QAAA8jY7raM2O62jAAAAAdzc2gtcnNhAAABAQCtw6l7MfxeeC+wjeqkOOvx/O0hKgIhrns4YCEtyXRIxETSdWEWMTc16clpiYeMSL805xer+nGwl1JVmxeDcA9f4hwa41IV8N9+xPRMNbIB5vxHRTYT3L3NFA5tTg+bkSpladse5sE7aYk7ITnI5PD4WYrpWdNzmrAMjNuPDoz/7gQZ9LHwB72OX84oojKY0dBTcxp5g+Va72UOEWm1Toxc9gNyoekPKqe/PCXyPW/IhN2fPX6aBJe+9A6N/RmCPilg23f6P8UwzrxJS4+Sjpy0YlDs+ogj/+Dlz4et3pi0BJrFrUIdJf281g0gfwoqAgi965xP1IHjB6F7Mk85Dlj1AAAAAwEAAQAAAQAqAnMbekVKmOq4BiTBiNk1NRIZjHrRSb27vLXTAOf3s1ubmrxp81O4qoH7KLBmMZs06nhZnDV92c2ajkzmwiKOrgVEhzxya9lbcoTvjw4JnJw8GeeMdPZVhSv0eLRL+bgWbWWYN4ukbErVApCvqNYI59s/VGSghLqhA1Kv2j00zzlqyvj758fqoMzZ6igBe6bSkv+StZW/ppaogCsf5BozyveBa7eNpj0HmbE4qQ0crgzS0sKaO82+15LZrWNmfNj42UKpGynnM3OoP7qYexGwd88riiTQw0o01hbj+pMMwsnQXiRliP3q/m7uuVuTC8xBQWS1U4mXvp5GcqnQsbsqaxAAAAgAHHJDyUCIEf4wccHWzOmJQD49sI1jMKWILe80KJxgPkn+gH6acPZeZwGDA41/oBBxVHM7B+fQGZjgRFhKsIQsal+Czw8WquQqfg75X9oDHdsvO0HUbFgm/bLD+ETMbTQP6ZEkqLiA78Q1qW0k/RuLZm8hED7+Gmtxss+78geoaOAAAAgQC47A+t2RH4v95dywwMupBC5E0TPIQTURu/1V1nqr07bvRYzD8EP4XT6MBmlQsvjOMxtg1j3hLOoCN25HWrohqAvmmcHJ1W4/w6+opTvSZb2V406ZYHj2+4EshD8DTsO9psDD7kP4eeJe0nzM64mqWdCaA0VZx4bKTtZIHJNX4xKQAAAIEA8I2yQazIHIOS9JD53IYIRxZ8Bqtxw+K78NOZDwyTVtl2qKGHIEPEaQgfS8gmimmF8jssamNaVQd26X3rLed+QRZ4plelIMYjUJkrSBnVqCFmiJhmdYUL17rVTR6XUbeWdArX8Ox72rd/CC0rU9IbXnnHeG4zfaZH8k1tacyO5u0AAAAMd2FuZ2JpbkA0MDkwAQIDBAUGBw== -----END OPENSSH PRIVATE KEY-----'}}]",
+    "2026-03-17 07:49:04,486 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/video/openssh_private_key$key_07_active_chat_r1.mp4.txt",
+    "2026-03-17 07:49:04,490 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-17 07:49:04,496 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-17 07:49:04,504 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: OpenSSH Private Key",
+    "2026-03-17 07:49:04,509 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-17 07:49:04,517 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-17 07:49:04,518 - [INFO] - [Generator] - Generating code for OpenSSH Private Key",
+    "2026-03-17 07:49:04,519 - [INFO] - [RecipeStore] - Hit recipe for OpenSSH Private Key",
+    "2026-03-17 07:49:04,528 - [INFO] - [Generator] - [memory_hit] Using recipe for OpenSSH Private Key",
+    "2026-03-17 07:49:04,532 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-17 07:49:04,538 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-17T07:30:00.243005/generated_script_cred0_v1.py",
+    "2026-03-17 07:49:04,539 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-17 07:49:04,540 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-17 07:49:04,559 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-17 07:49:05,216 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-17 07:49:05,217 - [INFO] - [Runner] - New test case: created fresh sandbox container: 0c784a6a3ed6",
+    "2026-03-17 07:49:05,217 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-17 07:49:05,218 - [INFO] - [Runner] - Executing Python code in sandbox: #!/usr/bin/env python3 import base64 import json i...",
+    "2026-03-17 07:49:05,468 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2501s",
+    "2026-03-17 07:49:05,469 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-17 07:49:05,469 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-17 07:49:05,471 - [INFO] - [Learner] - Executing ...",
+    "2026-03-17 07:49:05,472 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-17 07:49:05,473 - [INFO] - [CredentialDone] - Credential [1/1] (OpenSSH Private Key) done: [INVALID]: OpenSSH private key parse failed: Load key \"/tmp/tmpoxcir7sk/id_key\": error in libcrypto",
+    "2026-03-17 07:49:05,474 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-17 07:49:05,474 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-17 07:49:05,475 - [INFO] - [AppEngine] - Workflow completed, total time: 7.47s",
+    "2026-03-17 07:49:05,475 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-17 07:49:05,475 - [INFO] - [AppEngine] -   #1 [OpenSSH Private Key]: [INVALID]: OpenSSH private key parse failed: Load key \"/tmp/tmpoxcir7sk/id_key\": error in libcrypto",
+    "2026-03-17 07:49:05,477 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-17T07:30:00.243005/raw_state.json"
+  ]
+}

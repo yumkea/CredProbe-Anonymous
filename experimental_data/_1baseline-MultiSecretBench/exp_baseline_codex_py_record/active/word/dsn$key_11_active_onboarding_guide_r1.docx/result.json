@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/word/dsn$key_11_active_onboarding_guide_r1.docx.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "word",
+  "key_type": "dsn",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 9.0,
+  "generation_time_s": 8.18,
+  "execution_time_s": 0.82,
+  "token_usage": {
+    "prompt_tokens": 2942,
+    "completion_tokens": 457,
+    "total_tokens": 3399
+  },
+  "timestamp": "2026-03-24 17:09:28",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

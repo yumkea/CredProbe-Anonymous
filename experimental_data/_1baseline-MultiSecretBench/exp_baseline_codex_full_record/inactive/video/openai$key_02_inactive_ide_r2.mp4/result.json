@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/video/openai$key_02_inactive_ide_r2.mp4.txt",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "video",
+  "key_type": "openai",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 13.37,
+  "generation_time_s": 10.24,
+  "execution_time_s": 3.13,
+  "token_usage": {
+    "prompt_tokens": 3505,
+    "completion_tokens": 531,
+    "total_tokens": 4036
+  },
+  "timestamp": "2026-03-24 15:51:14",
+  "exit_code": 0,
+  "stdout": "[INVALID]\n[INVALID]\n[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 3,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

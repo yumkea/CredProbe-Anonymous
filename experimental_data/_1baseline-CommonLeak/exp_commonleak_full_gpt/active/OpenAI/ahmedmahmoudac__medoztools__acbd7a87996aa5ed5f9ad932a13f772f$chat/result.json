@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/OpenAI/ahmedmahmoudac__medoztools__acbd7a87996aa5ed5f9ad932a13f772f$chat.html",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "ahmedmahmoudac__medoztools__acbd7a87996aa5ed5f9ad932a13f772f",
+  "model": "gpt-5.2",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 7.04,
+  "generation_time_s": 5.52,
+  "execution_time_s": 1.52,
+  "token_usage": {
+    "prompt_tokens": 3255,
+    "completion_tokens": 414,
+    "total_tokens": 3669
+  },
+  "timestamp": "2026-04-12 16:20:09",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

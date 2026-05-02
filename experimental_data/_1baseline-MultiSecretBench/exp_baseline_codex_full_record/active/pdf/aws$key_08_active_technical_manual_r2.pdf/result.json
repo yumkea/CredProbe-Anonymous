@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/pdf/aws$key_08_active_technical_manual_r2.pdf.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "pdf",
+  "key_type": "aws",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 8.86,
+  "generation_time_s": 8.54,
+  "execution_time_s": 0.32,
+  "token_usage": {
+    "prompt_tokens": 2936,
+    "completion_tokens": 449,
+    "total_tokens": 3385
+  },
+  "timestamp": "2026-03-24 15:26:48",
+  "exit_code": 0,
+  "stdout": "[VALID]\n[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 2,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

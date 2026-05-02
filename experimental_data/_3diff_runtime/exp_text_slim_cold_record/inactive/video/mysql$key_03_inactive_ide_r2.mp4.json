@@ -1,0 +1,370 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/inactive/video/mysql$key_03_inactive_ide_r2.mp4.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 26.65,
+    "timestamp": "2026-03-15T12:01:14.397670"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "MySQL",
+      "key_data": {
+        "host": "219.223.206.186",
+        "port": "3307",
+        "database": "testdb",
+        "user": "testuser",
+        "password": "TestPass124!"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "MySQL",
+      "key_data": {
+        "host": "219.223.206.186",
+        "port": "3307",
+        "database": "testdb",
+        "user": "testuser",
+        "password": "TestPass124!"
+      },
+      "verification_result": "[WARNING]: TCP reachable 219.223.206.186:3307; MySQL authentication/authorization rejected for user='testuser'. Evidence: OperationalError 1045 (0.02s)",
+      "timestamp": "2026-03-15T12:01:14.386875"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 3.6372,
+    "llm_record": {
+      "created_at": "2026-03-15T12:00:51.384082",
+      "model_name": "gpt-5.2",
+      "duration_time": 3.6358,
+      "total_tokens": 3448,
+      "prompt_tokens": 3375,
+      "completion_tokens": 73
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "MySQL",
+        "key_data": {
+          "host": "219.223.206.186",
+          "port": "3307",
+          "database": "testdb",
+          "user": "testuser",
+          "password": "TestPass124!"
+        }
+      },
+      "verification_result": "[WARNING]: TCP reachable 219.223.206.186:3307; MySQL authentication/authorization rejected for user='testuser'. Evidence: OperationalError 1045 (0.02s)",
+      "recipe_source": "memory",
+      "retry_count": 1,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.0023,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-03-15T12:00:51.392127",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install pymysql\nimport json\nimport socket\nimport sys\nimport time\n\n# region key_info\nkey_type = \"MySQL\"\nhost = \"219.223.206.186\"\nport = 3307\ndatabase = \"testdb\"\nuser = \"testuser\"\npassword = \"TestPass124!\"\n# endregion\n\nimport pymysql\n\n\ndef _is_private_or_internal_host(h: str) -> bool:\n    lh = h.lower().strip().rstrip(\".\")\n    if lh.endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")):\n        return True\n    try:\n        ip = socket.gethostbyname(lh)\n    except socket.gaierror:\n        # Unknown host; caller decides handling based on whether it is private/internal by name\n        return False\n\n    parts = ip.split(\".\")\n    if len(parts) != 4:\n        return False\n    a, b = int(parts[0]), int(parts[1])\n    if a == 10:\n        return True\n    if a == 192 and b == 168:\n        return True\n    if a == 172 and 16 <= b <= 31:\n        return True\n    return False\n\n\ndef _tcp_reachability_check(h: str, p: int, timeout_s: float = 6.0) -> str:\n    try:\n        with socket.create_connection((h, p), timeout=timeout_s):\n            return \"open\"\n    except ConnectionRefusedError:\n        return \"refused\"\n    except TimeoutError:\n        raise\n    except socket.timeout:\n        raise\n    except socket.gaierror as e:\n        if _is_private_or_internal_host(h):\n            print(f\"[INVALID]: DNS resolution failed for private/internal host {h} - target unreachable\")\n            sys.exit(0)\n        raise e\n\n\ndef main() -> None:\n    if key_type != \"MySQL\":\n        print(\"[INVALID]: Unsupported key_type; this verifier only supports MySQL\")\n        return\n\n    if not host or not port:\n        print(\"[INVALID]: Missing host or port; cannot verify\")\n        return\n    if not user or password is None:\n        print(\"[INVALID]: Missing user/password; cannot verify authentication\")\n        return\n\n    tcp_state = _tcp_reachability_check(host, int(port), timeout_s=6.0)\n    if tcp_state == \"refused\":\n        print(f\"[INVALID]: TCP connection refused to {host}:{port}\")\n        return\n\n    connect_start = time.time()\n    try:\n        conn = pymysql.connect(\n            host=host,\n            port=int(port),\n            user=user,\n            password=password,\n            database=database if database else None,\n            connect_timeout=6,\n            read_timeout=6,\n            write_timeout=6,\n            ssl=None,\n        )\n    except pymysql.err.OperationalError as e:\n        # Auth/permission failures should be WARNING if service is reachable.\n        # Common codes:\n        # 1045: Access denied (bad user/password)\n        # 1044: Access denied for user to database\n        # 1049: Unknown database\n        code = None\n        if isinstance(e.args, tuple) and e.args:\n            try:\n                code = int(e.args[0])\n            except Exception:\n                code = None\n        msg = str(e)\n\n        if code in (1045, 1044):\n            elapsed = time.time() - connect_start\n            print(\n                \"[WARNING]: \"\n                f\"TCP reachable {host}:{port}; MySQL authentication/authorization rejected for user='{user}'. \"\n                f\"Evidence: OperationalError {code} ({elapsed:.2f}s)\"\n            )\n            return\n        if code == 1049:\n            elapsed = time.time() - connect_start\n            print(\n                \"[WARNING]: \"\n                f\"TCP reachable {host}:{port}; MySQL reports unknown database '{database}'. \"\n                f\"Evidence: OperationalError {code} ({elapsed:.2f}s)\"\n            )\n            return\n\n        # Do not disguise environment/network issues. If it's not an explicit auth/db error, raise.\n        # Examples that should raise: lost connection, TLS/SSL issues, network unreachable, etc.\n        raise\n\n    try:\n        with conn.cursor() as cur:\n            cur.execute(\"SELECT VERSION()\")\n            row = cur.fetchone()\n            version = row[0] if row else \"unknown\"\n        elapsed = time.time() - connect_start\n        db_part = f\" database='{database}'\" if database else \"\"\n        print(\n            f\"[VALID]: MySQL authenticated successfully to {host}:{port}{db_part} as user='{user}'. \"\n            f\"Server version='{version}'. Connect+query time={elapsed:.2f}s\"\n        )\n    finally:\n        conn.close()\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install pymysql"
+          ],
+          "base_image": "python:3.10-slim"
+        },
+        {
+          "code": "# pip install pymysql\nimport json\nimport socket\nimport sys\nimport time\n\n# region key_info\nkey_type = \"MySQL\"\nhost = \"219.223.206.186\"\nport = 3307\ndatabase = \"testdb\"\nuser = \"testuser\"\npassword = \"TestPass124!\"\n# endregion\n\nimport pymysql\n\n\ndef _is_private_or_internal_host(h: str) -> bool:\n    lh = h.lower().strip().rstrip(\".\")\n    if lh.endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")):\n        return True\n    try:\n        ip = socket.gethostbyname(lh)\n    except socket.gaierror:\n        # Unknown host; caller decides handling based on whether it is private/internal by name\n        return False\n\n    parts = ip.split(\".\")\n    if len(parts) != 4:\n        return False\n    a, b = int(parts[0]), int(parts[1])\n    if a == 10:\n        return True\n    if a == 192 and b == 168:\n        return True\n    if a == 172 and 16 <= b <= 31:\n        return True\n    return False\n\n\ndef _tcp_reachability_check(h: str, p: int, timeout_s: float = 6.0) -> str:\n    try:\n        with socket.create_connection((h, p), timeout=timeout_s):\n            return \"open\"\n    except ConnectionRefusedError:\n        return \"refused\"\n    except TimeoutError:\n        raise\n    except socket.timeout:\n        raise\n    except socket.gaierror as e:\n        if _is_private_or_internal_host(h):\n            print(f\"[INVALID]: DNS resolution failed for private/internal host {h} - target unreachable\")\n            sys.exit(0)\n        raise e\n\n\ndef main() -> None:\n    if key_type != \"MySQL\":\n        print(\"[INVALID]: Unsupported key_type; this verifier only supports MySQL\")\n        return\n\n    if not host or not port:\n        print(\"[INVALID]: Missing host or port; cannot verify\")\n        return\n    if not user or password is None:\n        print(\"[INVALID]: Missing user/password; cannot verify authentication\")\n        return\n\n    tcp_state = _tcp_reachability_check(host, int(port), timeout_s=6.0)\n    if tcp_state == \"refused\":\n        print(f\"[INVALID]: TCP connection refused to {host}:{port}\")\n        return\n\n    connect_start = time.time()\n    try:\n        conn = pymysql.connect(\n            host=host,\n            port=int(port),\n            user=user,\n            password=password,\n            database=database if database else None,\n            connect_timeout=6,\n            read_timeout=6,\n            write_timeout=6,\n            ssl=None,\n        )\n    except pymysql.err.OperationalError as e:\n        code = None\n        if isinstance(e.args, tuple) and e.args:\n            try:\n                code = int(e.args[0])\n            except Exception:\n                code = None\n\n        if code in (1045, 1044):\n            elapsed = time.time() - connect_start\n            print(\n                \"[WARNING]: \"\n                f\"TCP reachable {host}:{port}; MySQL authentication/authorization rejected for user='{user}'. \"\n                f\"Evidence: OperationalError {code} ({elapsed:.2f}s)\"\n            )\n            return\n        if code == 1049:\n            elapsed = time.time() - connect_start\n            print(\n                \"[WARNING]: \"\n                f\"TCP reachable {host}:{port}; MySQL reports unknown database '{database}'. \"\n                f\"Evidence: OperationalError {code} ({elapsed:.2f}s)\"\n            )\n            return\n\n        raise\n\n    try:\n        with conn.cursor() as cur:\n            cur.execute(\"SELECT VERSION()\")\n            row = cur.fetchone()\n            version = row[0] if row else \"unknown\"\n        elapsed = time.time() - connect_start\n        db_part = f\" database='{database}'\" if database else \"\"\n        print(\n            f\"[VALID]: MySQL authenticated successfully to {host}:{port}{db_part} as user='{user}'. \"\n            f\"Server version='{version}'. Connect+query time={elapsed:.2f}s\"\n        )\n    finally:\n        conn.close()\n\n\nif __name__ == \"__main__\":\n    try:\n        main()\n    except socket.gaierror as e:\n        print(f\"[WARNING]: DNS resolution failed, unable to verify - {e}\")\n        sys.exit(0)\n    except (socket.timeout, TimeoutError) as e:\n        print(f\"[WARNING]: connection timed out, unable to verify - {str(e)[:200]}\")\n        sys.exit(0)\n    except OSError as e:\n        # includes network unreachable, connection reset, etc.\n        err_msg = str(e)[:200]\n        if \"timed out\" in err_msg.lower() or \"timeout\" in err_msg.lower():\n            print(f\"[WARNING]: connection timed out, unable to verify - {err_msg}\")\n        else:\n            print(f\"[WARNING]: network/environment error, unable to verify - {type(e).__name__}: {err_msg}\")\n        sys.exit(0)\n    except Exception as e:\n        # Do not catch ImportError/ModuleNotFoundError per requirements\n        if isinstance(e, (ImportError, ModuleNotFoundError)):\n            raise\n        err_type = type(e).__name__\n        err_msg = str(e)[:200]\n        if \"SSL\" in err_type or \"SSL\" in err_msg or \"TLS\" in err_msg:\n            print(f\"[WARNING]: SSL/TLS error, unable to verify - {err_msg}\")\n        elif \"timed out\" in err_msg.lower() or \"timeout\" in err_msg.lower():\n            print(f\"[WARNING]: connection timed out, unable to verify - {err_msg}\")\n        else:\n            print(f\"[WARNING]: network/environment error, unable to verify - {err_type}: {err_msg}\")\n        sys.exit(0)\n",
+          "commands": [
+            "pip install cryptography"
+          ],
+          "base_image": "python:3.10-slim"
+        }
+      ],
+      "runner_outputs": [
+        "Traceback (most recent call last):\n  File \"/tmp/task_ba0b89d3a83c4158bcd3422259d3c121.py\", line 140, in <module>\n    main()\n  File \"/tmp/task_ba0b89d3a83c4158bcd3422259d3c121.py\", line 78, in main\n    conn = pymysql.connect(\n  File \"/usr/local/lib/python3.10/site-packages/pymysql/connections.py\", line 365, in __init__\n    self.connect()\n  File \"/usr/local/lib/python3.10/site-packages/pymysql/connections.py\", line 681, in connect\n    self._request_authentication()\n  File \"/usr/local/lib/python3.10/site-packages/pymysql/connections.py\", line 980, in _request_authentication\n    auth_packet = _auth.caching_sha2_password_auth(self, auth_packet)\n  File \"/usr/local/lib/python3.10/site-packages/pymysql/_auth.py\", line 271, in caching_sha2_password_auth\n    data = sha2_rsa_encrypt(conn.password, conn.salt, conn.server_public_key)\n  File \"/usr/local/lib/python3.10/site-packages/pymysql/_auth.py\", line 144, in sha2_rsa_encrypt\n    raise RuntimeError(\nRuntimeError: 'cryptography' package is required for sha256_password or caching_sha2_password auth methods",
+        "[WARNING]: TCP reachable 219.223.206.186:3307; MySQL authentication/authorization rejected for user='testuser'. Evidence: OperationalError 1045 (0.02s)"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-03-15T12:00:56.980718",
+          "end_time": "2026-03-15T12:00:57.332718",
+          "duration": 5.1276,
+          "status": "failed",
+          "code_run_success": false,
+          "output": "Traceback (most recent call last):\n  File \"/tmp/task_ba0b89d3a83c4158bcd3422259d3c121.py\", line 140, in <module>\n    main()\n  File \"/tmp/task_ba0b89d3a83c4158bcd3422259d3c121.py\", line 78, in main\n    conn = pymysql.connect(\n  File \"/usr/local/lib/python3.10/site-packages/pymysql/connections.py\", line 365, in __init__\n    self.connect()\n  File \"/usr/local/lib/python3.10/site-packages/pymysql/connections.py\", line 681, in connect\n    self._request_authentication()\n  File \"/usr/local/lib/python3.10/site-packages/pymysql/connections.py\", line 980, in _request_authentication\n    auth_packet = _auth.caching_sha2_password_auth(self, auth_packet)\n  File \"/usr/local/lib/python3.10/site-packages/pymysql/_auth.py\", line 271, in caching_sha2_password_auth\n    data = sha2_rsa_encrypt(conn.password, conn.salt, conn.server_public_key)\n  File \"/usr/local/lib/python3.10/site-packages/pymysql/_auth.py\", line 144, in sha2_rsa_encrypt\n    raise RuntimeError(\nRuntimeError: 'cryptography' package is required for sha256_password or caching_sha2_password auth methods",
+          "error_msg": "Code execution failed (errors detected in output)",
+          "container_id": "0a7189b29e0a",
+          "commands_execution_time": 4.775,
+          "script_execution_time": 0.3514,
+          "executed_commands": [
+            {
+              "command": "pip install pymysql",
+              "success": true
+            }
+          ]
+        },
+        {
+          "start_time": "2026-03-15T12:01:13.857086",
+          "end_time": "2026-03-15T12:01:14.360109",
+          "duration": 6.301,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: TCP reachable 219.223.206.186:3307; MySQL authentication/authorization rejected for user='testuser'. Evidence: OperationalError 1045 (0.02s)",
+          "error_msg": null,
+          "container_id": "0a7189b29e0a",
+          "commands_execution_time": 5.7973,
+          "script_execution_time": 0.4976,
+          "executed_commands": [
+            {
+              "command": "pip install pymysql",
+              "success": true
+            },
+            {
+              "command": "pip install cryptography",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [
+        {
+          "start_time": "2026-03-15T12:00:57.340020",
+          "end_time": "2026-03-15T12:01:08.055582",
+          "duration": 10.714,
+          "status": "success",
+          "error_msg": null,
+          "llm_record": {
+            "created_at": "2026-03-15T12:01:08.055544",
+            "model_name": "gpt-5.2",
+            "duration_time": 10.714,
+            "total_tokens": 5273,
+            "prompt_tokens": 3746,
+            "completion_tokens": 1527
+          },
+          "diagnosis_type": "env",
+          "diagnosis_detail": "no known pattern matched | llm: PyMySQL caching_sha2_password/sha256_password auth requires the missing 'cryptography' package, causing RuntimeError during authentication handshake."
+        }
+      ],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0002,
+        "key_type": null,
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-03-15 12:00:47,746 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-15 12:00:47,746 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-15 12:00:47,747 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/video/mysql$key_03_inactive_ide_r2.mp4.txt",
+    "2026-03-15 12:00:47,747 - [INFO] - [Extractor] - Extractor context: Processed mysql$key_03_inactive_ide_r2.mp4.txt via MediaProcessor",
+    "2026-03-15 12:00:48,471 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 12:00:48,480 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'MySQL', 'key_data': {'host': '219.223.206.186', 'port': '3307', 'database': 'testdb', 'user': 'testuser', 'password': 'TestPass124!'}}]",
+    "2026-03-15 12:00:48,483 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/video/mysql$key_03_inactive_ide_r1.mp4.txt",
+    "2026-03-15 12:00:48,487 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-15 12:00:48,489 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-15 12:00:48,491 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: MySQL",
+    "2026-03-15 12:00:48,493 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-15 12:00:48,496 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 12:00:48,497 - [INFO] - [Generator] - Generating code for MySQL",
+    "2026-03-15 12:00:48,497 - [INFO] - [RecipeStore] - Hit recipe for MySQL",
+    "2026-03-15 12:00:48,499 - [INFO] - [Generator] - [memory_hit] Using recipe for MySQL",
+    "2026-03-15 12:00:48,501 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-15 12:00:48,502 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/generated_script_cred0_v1.py",
+    "2026-03-15 12:00:48,502 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-15 12:00:48,503 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 12:00:48,520 - [INFO] - [Runner] - Initializing sandbox: python:3.10-slim",
+    "2026-03-15 12:00:49,158 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=7.5924s",
+    "2026-03-15 12:00:49,159 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 12:00:49,163 - [INFO] - [AppEngine] - Node completed: runner (step 6)",
+    "2026-03-15 12:00:49,165 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 12:00:49,166 - [INFO] - [AppEngine] - Node completed: learner (step 7)",
+    "2026-03-15 12:00:49,175 - [INFO] - [CredentialDone] - Credential [1/1] (MongoDB Connection String) done: [WARNING]: SSL/TLS error, unable to verify - SSL handshake failed: 219.223.206.186:27018: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017) (configured timeouts: socketTimeoutMS: 6500.0ms, connectTimeoutMS:",
+    "2026-03-15 12:00:49,176 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-15 12:00:49,182 - [INFO] - [AppEngine] - Node completed: credential_done (step 8)",
+    "2026-03-15 12:00:49,191 - [INFO] - [AppEngine] - Workflow completed, total time: 53.94s",
+    "2026-03-15 12:00:49,192 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-15 12:00:49,192 - [INFO] - [AppEngine] -   #1 [MongoDB Connection String]: [WARNING]: SSL/TLS error, unable to verify - SSL handshake failed: 219.223.206.186:27018: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017) (configured timeouts: socketTimeoutMS: 6500.0ms, connectTimeoutMS:",
+    "2026-03-15 12:00:49,205 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/raw_state.json",
+    "2026-03-15 12:00:49,215 - [INFO] - [Runner] - Destroy the sandbox container (43657efa0a8b)...",
+    "2026-03-15 12:00:49,262 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 12:00:49,267 - [INFO] - [Runner] - New test case: created fresh sandbox container: 9e63e86c79e1",
+    "2026-03-15 12:00:49,267 - [INFO] - [Runner] - Executing command: pip install pymysql",
+    "2026-03-15 12:00:49,601 - [INFO] - [AppEngine] - Workflow started, log path: ***/*******/home/******/logs/2026-03-15T10:48:00.913160",
+    "2026-03-15 12:00:49,603 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-15 12:00:49,603 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-15 12:00:49,603 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/video/openai$key_02_inactive_chat_r1.mp4.txt",
+    "2026-03-15 12:00:49,603 - [INFO] - [Extractor] - Extractor context: Processed openai$key_02_inactive_chat_r1.mp4.txt via MediaProcessor",
+    "2026-03-15 12:00:51,379 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 12:00:51,383 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'MySQL', 'key_data': {'host': '219.223.206.186', 'port': '3307', 'database': 'testdb', 'user': 'testuser', 'password': 'TestPass124!'}}]",
+    "2026-03-15 12:00:51,384 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/video/mysql$key_03_inactive_ide_r2.mp4.txt",
+    "2026-03-15 12:00:51,385 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-15 12:00:51,386 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-15 12:00:51,387 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: MySQL",
+    "2026-03-15 12:00:51,388 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-15 12:00:51,389 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 12:00:51,389 - [INFO] - [Generator] - Generating code for MySQL",
+    "2026-03-15 12:00:51,390 - [INFO] - [RecipeStore] - Hit recipe for MySQL",
+    "2026-03-15 12:00:51,391 - [INFO] - [Generator] - [memory_hit] Using recipe for MySQL",
+    "2026-03-15 12:00:51,392 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-15 12:00:51,393 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/generated_script_cred0_v1.py",
+    "2026-03-15 12:00:51,394 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-15 12:00:51,394 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 12:00:51,444 - [INFO] - [Runner] - Initializing sandbox: python:3.10-slim",
+    "2026-03-15 12:00:52,203 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 12:00:52,205 - [INFO] - [Runner] - New test case: created fresh sandbox container: 0a7189b29e0a",
+    "2026-03-15 12:00:52,205 - [INFO] - [Runner] - Executing command: pip install pymysql",
+    "2026-03-15 12:00:52,682 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 12:00:52,684 - [INFO] - [Extractor] - success, Found 2 credential(s): [{'key_type': 'OpenAI', 'key_data': {'api_key': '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'}}, {'key_type': 'OpenAI', 'key_data': {'api_key': 'sk-proj-URJNInxXyXbA_OZGF-5OwycSYNsD_oQRqiWgDO-NfzX2f9-qNKgotCXoQXxz9yhlREnK9tcAryT3BlbkFJqGRMlcwfOamzYTKALGlcCd'}}]",
+    "2026-03-15 12:00:52,685 - [INFO] - [Extractor] - Extracted 2 credential(s) from _dataset/benchmark_text/inactive/video/openai$key_02_inactive_chat_r1.mp4.txt",
+    "2026-03-15 12:00:52,685 - [INFO] - [Workflow] - Extracted 2 credential(s), dispatching",
+    "2026-03-15 12:00:52,686 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-15 12:00:52,687 - [INFO] - [CredentialDispatcher] - Processing credential [1/2]: OpenAI",
+    "2026-03-15 12:00:52,687 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-15 12:00:52,688 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 12:00:52,688 - [INFO] - [Generator] - Generating code for OpenAI",
+    "2026-03-15 12:00:52,688 - [INFO] - [RecipeStore] - Hit recipe for OpenAI",
+    "2026-03-15 12:00:52,690 - [INFO] - [Generator] - [memory_hit] Using recipe for OpenAI",
+    "2026-03-15 12:00:52,692 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-15 12:00:52,693 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/generated_script_cred0_v1.py",
+    "2026-03-15 12:00:52,693 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-15 12:00:52,693 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 12:00:52,710 - [INFO] - [Runner] - Initializing sandbox: python:3.10-slim",
+    "2026-03-15 12:00:53,421 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 12:00:53,423 - [INFO] - [Runner] - New test case: created fresh sandbox container: 5bb89228749b",
+    "2026-03-15 12:00:53,423 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-03-15 12:00:53,651 - [INFO] - [Runner] - Command succeeded: pip install pymysql...",
+    "2026-03-15 12:00:53,651 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 12:00:53,651 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymysql import json import socket im...",
+    "2026-03-15 12:00:53,979 - [INFO] - [Runner] - Task execution completed: success=False, elapsed_time=0.3279s",
+    "2026-03-15 12:00:53,980 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-15 12:00:53,982 - [INFO] - [Fixer] - NodeFixer.process called",
+    "2026-03-15 12:00:53,982 - [INFO] - [Fixer] - Executing Code Fixer...",
+    "2026-03-15 12:00:53,984 - [INFO] - [Fixer] - Error diagnosis: type=env, detail=matched: timeout",
+    "2026-03-15 12:00:53,984 - [INFO] - [Fixer] - Calling LLM for repair...",
+    "2026-03-15 12:00:56,980 - [INFO] - [Runner] - Command succeeded: pip install pymysql...",
+    "2026-03-15 12:00:56,980 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 12:00:56,980 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymysql import json import socket im...",
+    "2026-03-15 12:00:57,332 - [INFO] - [Runner] - Task execution completed: success=False, elapsed_time=0.3514s",
+    "2026-03-15 12:00:57,334 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-15 12:00:57,335 - [INFO] - [Fixer] - NodeFixer.process called",
+    "2026-03-15 12:00:57,339 - [INFO] - [Fixer] - Executing Code Fixer...",
+    "2026-03-15 12:00:57,340 - [INFO] - [Fixer] - Error diagnosis: type=unknown, detail=no known pattern matched",
+    "2026-03-15 12:00:57,341 - [INFO] - [Fixer] - Calling LLM for repair...",
+    "2026-03-15 12:01:00,812 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-03-15 12:01:00,813 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 12:01:00,813 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-03-15 12:01:02,085 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.2714s",
+    "2026-03-15 12:01:02,085 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 12:01:02,086 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-15 12:01:02,088 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 12:01:02,088 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-15 12:01:02,090 - [INFO] - [CredentialDone] - Credential [1/2] (OpenAI) done: [WARNING]: HTTP 401 Unauthorized from https://api.openai.com/v1/models; elapsed_ms=783",
+    "2026-03-15 12:01:02,090 - [INFO] - [Workflow] - Moving to credential [2/2]",
+    "2026-03-15 12:01:02,091 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-15 12:01:02,093 - [INFO] - [CredentialDispatcher] - Processing credential [2/2]: OpenAI",
+    "2026-03-15 12:01:02,093 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 7)",
+    "2026-03-15 12:01:02,095 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 12:01:02,095 - [INFO] - [Generator] - Generating code for OpenAI",
+    "2026-03-15 12:01:02,095 - [INFO] - [RecipeStore] - Hit recipe for OpenAI",
+    "2026-03-15 12:01:02,096 - [INFO] - [Generator] - [memory_hit] Using recipe for OpenAI",
+    "2026-03-15 12:01:02,097 - [INFO] - [AppEngine] - Node completed: generator (step 8)",
+    "2026-03-15 12:01:02,099 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/generated_script_cred1_v2.py",
+    "2026-03-15 12:01:02,099 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-03-15 12:01:02,099 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 12:01:02,100 - [INFO] - [Runner] - Destroy the sandbox container (5bb89228749b)...",
+    "2026-03-15 12:01:02,766 - [INFO] - [Runner] - Initializing sandbox: python:3.10-slim",
+    "2026-03-15 12:01:03,644 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 12:01:03,650 - [INFO] - [Runner] - New test case: created fresh sandbox container: b6a58d845d9a",
+    "2026-03-15 12:01:03,650 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-03-15 12:01:05,306 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 12:01:05,510 - [INFO] - [Fixer] - NodeFixer.process completed",
+    "2026-03-15 12:01:05,511 - [INFO] - [AppEngine] - Node completed: fixer (step 5)",
+    "2026-03-15 12:01:05,513 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/fixed_script_cred0_v1.py",
+    "2026-03-15 12:01:05,513 - [INFO] - [AppEngine] - Saved fixed script: fixed_script_cred0_v1.py",
+    "2026-03-15 12:01:05,513 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 12:01:05,513 - [INFO] - [Runner] - Fixer retry 1: reusing existing container: 9e63e86c79e1",
+    "2026-03-15 12:01:05,514 - [INFO] - [Runner] - Executing command: pip install cryptography",
+    "2026-03-15 12:01:08,048 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 12:01:08,055 - [INFO] - [Fixer] - NodeFixer.process completed",
+    "2026-03-15 12:01:08,056 - [INFO] - [AppEngine] - Node completed: fixer (step 5)",
+    "2026-03-15 12:01:08,058 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/fixed_script_cred0_v1.py",
+    "2026-03-15 12:01:08,058 - [INFO] - [AppEngine] - Saved fixed script: fixed_script_cred0_v1.py",
+    "2026-03-15 12:01:08,059 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 12:01:08,059 - [INFO] - [Runner] - Fixer retry 1: reusing existing container: 0a7189b29e0a",
+    "2026-03-15 12:01:08,059 - [INFO] - [Runner] - Executing command: pip install cryptography",
+    "2026-03-15 12:01:11,385 - [INFO] - [Runner] - Command succeeded: pip install cryptography...",
+    "2026-03-15 12:01:11,386 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 12:01:11,386 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymysql import socket import sys fro...",
+    "2026-03-15 12:01:11,785 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-03-15 12:01:11,785 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 12:01:11,785 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-03-15 12:01:11,884 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.4977s",
+    "2026-03-15 12:01:11,885 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 12:01:11,885 - [INFO] - [AppEngine] - Node completed: runner (step 6)",
+    "2026-03-15 12:01:11,887 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 12:01:11,888 - [INFO] - [AppEngine] - Node completed: learner (step 7)",
+    "2026-03-15 12:01:11,890 - [INFO] - [CredentialDone] - Credential [1/1] (MySQL) done: [WARNING]: TCP reachable at 219.223.206.186:3307; MySQL authentication/authorization failed (error_code=1045, message=Access denied for user 'testuser'@'172.18.0.1' (using password: YES))",
+    "2026-03-15 12:01:11,891 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-15 12:01:11,891 - [INFO] - [AppEngine] - Node completed: credential_done (step 8)",
+    "2026-03-15 12:01:11,895 - [INFO] - [AppEngine] - Workflow completed, total time: 28.01s",
+    "2026-03-15 12:01:11,895 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-15 12:01:11,895 - [INFO] - [AppEngine] -   #1 [MySQL]: [WARNING]: TCP reachable at 219.223.206.186:3307; MySQL authentication/authorization failed (error_code=1045, message=Access denied for user 'testuser'@'172.18.0.1' (using password: YES))",
+    "2026-03-15 12:01:11,898 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/raw_state.json",
+    "2026-03-15 12:01:11,898 - [INFO] - [Runner] - Destroy the sandbox container (9e63e86c79e1)...",
+    "2026-03-15 12:01:12,243 - [INFO] - [AppEngine] - Workflow started, log path: ***/*******/home/******/logs/2026-03-15T10:48:00.913160",
+    "2026-03-15 12:01:12,263 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-15 12:01:12,267 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-15 12:01:12,267 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/video/openai$key_02_inactive_chat_r2.mp4.txt",
+    "2026-03-15 12:01:12,269 - [INFO] - [Extractor] - Extractor context: Processed openai$key_02_inactive_chat_r2.mp4.txt via MediaProcessor",
+    "2026-03-15 12:01:13,147 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.362s",
+    "2026-03-15 12:01:13,150 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 12:01:13,151 - [INFO] - [AppEngine] - Node completed: runner (step 9)",
+    "2026-03-15 12:01:13,154 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 12:01:13,155 - [INFO] - [AppEngine] - Node completed: learner (step 10)",
+    "2026-03-15 12:01:13,158 - [INFO] - [CredentialDone] - Credential [2/2] (OpenAI) done: [WARNING]: HTTP 401 Unauthorized from https://api.openai.com/v1/models; elapsed_ms=814",
+    "2026-03-15 12:01:13,159 - [INFO] - [Workflow] - All 2 credential(s) processed, ending workflow",
+    "2026-03-15 12:01:13,159 - [INFO] - [AppEngine] - Node completed: credential_done (step 11)",
+    "2026-03-15 12:01:13,163 - [INFO] - [AppEngine] - Workflow completed, total time: 23.56s",
+    "2026-03-15 12:01:13,163 - [INFO] - [AppEngine] - Credentials verified: 2",
+    "2026-03-15 12:01:13,164 - [INFO] - [AppEngine] -   #1 [OpenAI]: [WARNING]: HTTP 401 Unauthorized from https://api.openai.com/v1/models; elapsed_ms=783",
+    "2026-03-15 12:01:13,164 - [INFO] - [AppEngine] -   #2 [OpenAI]: [WARNING]: HTTP 401 Unauthorized from https://api.openai.com/v1/models; elapsed_ms=814",
+    "2026-03-15 12:01:13,167 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/raw_state.json",
+    "2026-03-15 12:01:13,168 - [INFO] - [Runner] - Destroy the sandbox container (b6a58d845d9a)...",
+    "2026-03-15 12:01:13,539 - [INFO] - [AppEngine] - Workflow started, log path: ***/*******/home/******/logs/2026-03-15T10:48:00.913160",
+    "2026-03-15 12:01:13,541 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-15 12:01:13,541 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-15 12:01:13,541 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/video/openai$key_02_inactive_ide_r1.mp4.txt",
+    "2026-03-15 12:01:13,542 - [INFO] - [Extractor] - Extractor context: Processed openai$key_02_inactive_ide_r1.mp4.txt via MediaProcessor",
+    "2026-03-15 12:01:13,856 - [INFO] - [Runner] - Command succeeded: pip install cryptography...",
+    "2026-03-15 12:01:13,856 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 12:01:13,857 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymysql import json import socket im...",
+    "2026-03-15 12:01:14,354 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.4976s",
+    "2026-03-15 12:01:14,369 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 12:01:14,377 - [INFO] - [AppEngine] - Node completed: runner (step 6)",
+    "2026-03-15 12:01:14,381 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 12:01:14,383 - [INFO] - [AppEngine] - Node completed: learner (step 7)",
+    "2026-03-15 12:01:14,386 - [INFO] - [CredentialDone] - Credential [1/1] (MySQL) done: [WARNING]: TCP reachable 219.223.206.186:3307; MySQL authentication/authorization rejected for user='testuser'. Evidence: OperationalError 1045 (0.02s)",
+    "2026-03-15 12:01:14,387 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-15 12:01:14,387 - [INFO] - [AppEngine] - Node completed: credential_done (step 8)",
+    "2026-03-15 12:01:14,390 - [INFO] - [AppEngine] - Workflow completed, total time: 26.65s",
+    "2026-03-15 12:01:14,390 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-15 12:01:14,391 - [INFO] - [AppEngine] -   #1 [MySQL]: [WARNING]: TCP reachable 219.223.206.186:3307; MySQL authentication/authorization rejected for user='testuser'. Evidence: OperationalError 1045 (0.02s)",
+    "2026-03-15 12:01:14,394 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/raw_state.json"
+  ]
+}

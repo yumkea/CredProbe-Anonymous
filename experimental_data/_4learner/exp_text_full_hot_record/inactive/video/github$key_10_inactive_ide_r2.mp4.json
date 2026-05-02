@@ -1,0 +1,237 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/inactive/video/github$key_10_inactive_ide_r2.mp4.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 27.91,
+    "timestamp": "2026-03-16T15:31:40.750860"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "GitHub Personal Access Token",
+      "key_data": {
+        "token": "ghp_T30p6KMUiyP0PtW7ZGwrorKieq0D3139T6ma"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "GitHub Personal Access Token",
+      "key_data": {
+        "token": "ghp_T30p6KMUiyP0PtW7ZGwrorKieq0D3139T6ma"
+      },
+      "verification_result": "[WARNING]: GitHub API reachable; authentication rejected (401 Unauthorized)",
+      "timestamp": "2026-03-16T15:31:40.742899"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 4.6309,
+    "llm_record": {
+      "created_at": "2026-03-16T15:31:17.468377",
+      "model_name": "gpt-5.2",
+      "duration_time": 4.626,
+      "total_tokens": 3719,
+      "prompt_tokens": 3486,
+      "completion_tokens": 233
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "GitHub Personal Access Token",
+        "key_data": {
+          "token": "ghp_T30p6KMUiyP0PtW7ZGwrorKieq0D3139T6ma"
+        }
+      },
+      "verification_result": "[WARNING]: GitHub API reachable; authentication rejected (401 Unauthorized)",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 14.4826,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-03-16T15:31:31.964828",
+          "model_name": "gpt-5.2",
+          "duration_time": 14.4816,
+          "total_tokens": 3211,
+          "prompt_tokens": 2032,
+          "completion_tokens": 1179
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport os\nimport socket\nimport sys\nfrom typing import Any, Dict\n\nimport requests\n\n# region key_info\ngithub_pat_token = \"ghp_T30p6KMUiyP0PtW7ZGwrorKieq0D3139T6ma\"\n# endregion\n\n\ndef _is_private_or_internal_host(host: str) -> bool:\n    h = host.lower().strip()\n    internal_suffixes = (\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")\n    if h.endswith(internal_suffixes):\n        return True\n    try:\n        ip = socket.gethostbyname(h)\n    except socket.gaierror:\n        # Caller decides how to handle DNS errors\n        return False\n\n    if ip.startswith(\"10.\") or ip.startswith(\"192.168.\"):\n        return True\n    if ip.startswith(\"172.\"):\n        try:\n            second = int(ip.split(\".\")[1])\n            return 16 <= second <= 31\n        except Exception:\n            return False\n    return False\n\n\ndef _request_json(url: str, headers: Dict[str, str], timeout: float) -> requests.Response:\n    # Use environment proxies by default; do not disable SSL verification.\n    return requests.get(\n        url,\n        headers=headers,\n        timeout=timeout,\n        allow_redirects=False,\n    )\n\n\ndef main() -> None:\n    timeout = 6.5\n    api_url = \"https://api.github.com/user\"\n\n    headers = {\n        \"Authorization\": f\"token {github_pat_token}\",\n        \"Accept\": \"application/vnd.github+json\",\n        \"User-Agent\": \"cred-verify-script\",\n    }\n\n    try:\n        resp = _request_json(api_url, headers=headers, timeout=timeout)\n    except requests.exceptions.Timeout:\n        raise\n    except requests.exceptions.ConnectionError as e:\n        # Distinguish private/internal DNS failures (INVALID) vs public DNS/env issues (raise)\n        msg = str(e)\n        lowered = msg.lower()\n        dns_markers = (\n            \"name or service not known\",\n            \"temporary failure in name resolution\",\n            \"nodename nor servname provided\",\n            \"failed to resolve\",\n            \"getaddrinfo failed\",\n        )\n        if any(m in lowered for m in dns_markers):\n            host = \"api.github.com\"\n            if _is_private_or_internal_host(host):\n                print(f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\")\n                return\n            # Public DNS failure => environment issue\n            raise\n        # Other connection errors are environment/execution issues\n        raise\n\n    status = resp.status_code\n\n    if 200 <= status <= 299:\n        try:\n            data: Dict[str, Any] = resp.json()\n        except json.JSONDecodeError:\n            data = {}\n        login = data.get(\"login\")\n        user_id = data.get(\"id\")\n        if login is not None and user_id is not None:\n            print(f\"[VALID]: GitHub API /user authenticated as login={login}, id={user_id}\")\n        else:\n            # Still authenticated; evidence is 2xx from /user\n            print(f\"[VALID]: GitHub API /user returned {status}\")\n        return\n\n    if status == 401:\n        print(\"[WARNING]: GitHub API reachable; authentication rejected (401 Unauthorized)\")\n        return\n\n    if status == 403:\n        # Could be forbidden, SSO required, or rate limiting; treat as WARNING per rules.\n        # Provide auditable evidence from headers when available.\n        rl_remaining = resp.headers.get(\"X-RateLimit-Remaining\")\n        rl_reset = resp.headers.get(\"X-RateLimit-Reset\")\n        details = []\n        if rl_remaining is not None:\n            details.append(f\"rate_remaining={rl_remaining}\")\n        if rl_reset is not None:\n            details.append(f\"rate_reset={rl_reset}\")\n        extra = (\"; \" + \", \".join(details)) if details else \"\"\n        print(f\"[WARNING]: GitHub API reachable; access forbidden (403 Forbidden){extra}\")\n        return\n\n    if 300 <= status <= 399:\n        loc = resp.headers.get(\"Location\")\n        if loc:\n            print(f\"[WARNING]: GitHub API returned redirect {status} to {loc}; result uncertain\")\n        else:\n            print(f\"[WARNING]: GitHub API returned redirect {status}; result uncertain\")\n        return\n\n    if 500 <= status <= 599:\n        print(f\"[INVALID]: GitHub API server-side error {status}\")\n        return\n\n    # Other 4xx: client-side errors; treat as WARNING with evidence.\n    print(f\"[WARNING]: GitHub API returned unexpected status {status}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[WARNING]: GitHub API reachable; authentication rejected (401 Unauthorized)"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-03-16T15:31:39.504186",
+          "end_time": "2026-03-16T15:31:40.731139",
+          "duration": 7.8734,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: GitHub API reachable; authentication rejected (401 Unauthorized)",
+          "error_msg": null,
+          "container_id": "e1d78aba6363",
+          "commands_execution_time": 6.6453,
+          "script_execution_time": 1.2254,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-03-16 15:31:12,836 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-16 15:31:12,837 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-16 15:31:12,838 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/video/github$key_10_inactive_ide_r2.mp4.txt",
+    "2026-03-16 15:31:12,839 - [INFO] - [Extractor] - Extractor context: Processed github$key_10_inactive_ide_r2.mp4.txt via MediaProcessor",
+    "2026-03-16 15:31:13,354 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-16 15:31:13,359 - [INFO] - [Runner] - New test case: created fresh sandbox container: f17af89e1695",
+    "2026-03-16 15:31:13,360 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-03-16 15:31:17,465 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-16 15:31:17,467 - [INFO] - [Extractor] - success, Found 4 credential(s): [{'key_type': 'GitHub Personal Access Token', 'key_data': {'token': 'ghp_T30p6KMUiyP0PtW7ZGwrorKieq0D3139T6ma'}}, {'key_type': 'GitHub Personal Access Token', 'key_data': {'token': 'ghp_T30p6KMUIyP0PtW7ZGwrorKieq0D3139T6ma'}}, {'key_type': 'GitHub Personal Access Token', 'key_data': {'token': 'ghp_T30p6KMUiyP0PtW7ZGwrOrKieq0D3139T6ma'}}, {'key_type': 'GitHub Personal Access Token', 'key_data': {'token': 'ghp_T30p6KMUIyP0PtW7ZGwrorkieq0D3139T6ma'}}]",
+    "2026-03-16 15:31:17,468 - [INFO] - [Extractor] - Deduplicated credentials: 4 -> 1",
+    "2026-03-16 15:31:17,468 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/video/github$key_10_inactive_ide_r2.mp4.txt",
+    "2026-03-16 15:31:17,469 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-16 15:31:17,470 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-16 15:31:17,471 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: GitHub Personal Access Token",
+    "2026-03-16 15:31:17,476 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-16 15:31:17,481 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-16 15:31:17,482 - [INFO] - [Generator] - Generating code for GitHub Personal Access Token",
+    "2026-03-16 15:31:17,482 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-03-16 15:31:19,661 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-03-16 15:31:19,661 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-16 15:31:19,662 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket i...",
+    "2026-03-16 15:31:21,856 - [INFO] - [Runner] - Task execution completed: success=False, elapsed_time=2.1948s",
+    "2026-03-16 15:31:21,861 - [INFO] - [AppEngine] - Node completed: runner (step 18)",
+    "2026-03-16 15:31:21,885 - [INFO] - [Fixer] - NodeFixer.process called",
+    "2026-03-16 15:31:21,886 - [INFO] - [Fixer] - Executing Code Fixer...",
+    "2026-03-16 15:31:21,887 - [INFO] - [Fixer] - Error diagnosis: type=env, detail=matched: SSLError, SSL:",
+    "2026-03-16 15:31:21,887 - [INFO] - [Fixer] - Calling LLM for repair...",
+    "2026-03-16 15:31:23,851 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-16 15:31:23,853 - [INFO] - [Fixer] - NodeFixer.process completed",
+    "2026-03-16 15:31:23,858 - [INFO] - [AppEngine] - Node completed: fixer (step 19)",
+    "2026-03-16 15:31:23,871 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-16T14:42:28.476904/fixed_script_cred2_v3.py",
+    "2026-03-16 15:31:23,872 - [INFO] - [AppEngine] - Saved fixed script: fixed_script_cred2_v3.py",
+    "2026-03-16 15:31:23,875 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-16 15:31:23,876 - [INFO] - [Runner] - Fixer retry 1: reusing existing container: 2ec8bca7dcb5",
+    "2026-03-16 15:31:23,876 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-16 15:31:23,876 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket i...",
+    "2026-03-16 15:31:25,928 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=2.0516s",
+    "2026-03-16 15:31:25,930 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-16 15:31:25,931 - [INFO] - [AppEngine] - Node completed: runner (step 20)",
+    "2026-03-16 15:31:25,946 - [INFO] - [Learner] - Executing ...",
+    "2026-03-16 15:31:25,947 - [INFO] - [AppEngine] - Node completed: learner (step 21)",
+    "2026-03-16 15:31:25,980 - [INFO] - [CredentialDone] - Credential [3/5] (Sentry DSN) done: [WARNING]: SSL/TLS error, unable to verify - HTTPSConnectionPool(host='o45107367512320.inges.us.sentry.io', port=443): Max retries exceeded with url: /api/451073658931455/envelope/ (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_R",
+    "2026-03-16 15:31:25,981 - [INFO] - [Workflow] - Moving to credential [4/5]",
+    "2026-03-16 15:31:25,982 - [INFO] - [AppEngine] - Node completed: credential_done (step 22)",
+    "2026-03-16 15:31:26,004 - [INFO] - [CredentialDispatcher] - Processing credential [4/5]: Sentry DSN",
+    "2026-03-16 15:31:26,005 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 23)",
+    "2026-03-16 15:31:26,050 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-16 15:31:26,051 - [INFO] - [Generator] - Generating code for Sentry DSN",
+    "2026-03-16 15:31:26,051 - [INFO] - [RecipeStore] - Hit recipe for Sentry DSN",
+    "2026-03-16 15:31:26,073 - [INFO] - [Generator] - [memory_hit] Using recipe for Sentry DSN",
+    "2026-03-16 15:31:26,073 - [INFO] - [AppEngine] - Node completed: generator (step 24)",
+    "2026-03-16 15:31:26,108 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-16T14:42:28.476904/generated_script_cred3_v4.py",
+    "2026-03-16 15:31:26,108 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred3_v4.py",
+    "2026-03-16 15:31:26,108 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-16 15:31:26,108 - [INFO] - [Runner] - Destroy the sandbox container (2ec8bca7dcb5)...",
+    "2026-03-16 15:31:26,325 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-16 15:31:26,941 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-16 15:31:26,943 - [INFO] - [Runner] - New test case: created fresh sandbox container: a89cb9cfd6b9",
+    "2026-03-16 15:31:26,944 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-03-16 15:31:31,952 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-16 15:31:31,965 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-16 15:31:31,971 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-16T14:42:28.476904/generated_script_cred0_v1.py",
+    "2026-03-16 15:31:31,971 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-16 15:31:31,972 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-16 15:31:31,989 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-16 15:31:32,856 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-16 15:31:32,857 - [INFO] - [Runner] - New test case: created fresh sandbox container: e1d78aba6363",
+    "2026-03-16 15:31:32,857 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-03-16 15:31:33,444 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-03-16 15:31:33,445 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-16 15:31:33,451 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket i...",
+    "2026-03-16 15:31:35,556 - [INFO] - [Runner] - Task execution completed: success=False, elapsed_time=2.1063s",
+    "2026-03-16 15:31:35,558 - [INFO] - [AppEngine] - Node completed: runner (step 25)",
+    "2026-03-16 15:31:35,581 - [INFO] - [Fixer] - NodeFixer.process called",
+    "2026-03-16 15:31:35,583 - [INFO] - [Fixer] - Executing Code Fixer...",
+    "2026-03-16 15:31:35,587 - [INFO] - [Fixer] - Error diagnosis: type=env, detail=matched: SSLError, SSL:",
+    "2026-03-16 15:31:35,587 - [INFO] - [Fixer] - Calling LLM for repair...",
+    "2026-03-16 15:31:36,822 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-16 15:31:36,837 - [INFO] - [Fixer] - NodeFixer.process completed",
+    "2026-03-16 15:31:36,838 - [INFO] - [AppEngine] - Node completed: fixer (step 19)",
+    "2026-03-16 15:31:36,855 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-16T14:42:28.476904/fixed_script_cred2_v3.py",
+    "2026-03-16 15:31:36,855 - [INFO] - [AppEngine] - Saved fixed script: fixed_script_cred2_v3.py",
+    "2026-03-16 15:31:36,855 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-16 15:31:36,855 - [INFO] - [Runner] - Fixer retry 1: reusing existing container: f17af89e1695",
+    "2026-03-16 15:31:36,855 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-16 15:31:36,859 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket i...",
+    "2026-03-16 15:31:38,886 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=2.0309s",
+    "2026-03-16 15:31:38,893 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-16 15:31:38,897 - [INFO] - [AppEngine] - Node completed: runner (step 20)",
+    "2026-03-16 15:31:38,915 - [INFO] - [Learner] - Executing ...",
+    "2026-03-16 15:31:38,918 - [INFO] - [AppEngine] - Node completed: learner (step 21)",
+    "2026-03-16 15:31:38,946 - [INFO] - [CredentialDone] - Credential [3/4] (Sentry DSN) done: [WARNING]: SSL/TLS error, unable to verify - HTTPSConnectionPool(host='045107367512320.inges.us.sentry.io', port=443): Max retries exceeded with url: /api/451073658931455/envelope/ (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_R",
+    "2026-03-16 15:31:38,964 - [INFO] - [Workflow] - Moving to credential [4/4]",
+    "2026-03-16 15:31:38,968 - [INFO] - [AppEngine] - Node completed: credential_done (step 22)",
+    "2026-03-16 15:31:38,988 - [INFO] - [CredentialDispatcher] - Processing credential [4/4]: Sentry DSN",
+    "2026-03-16 15:31:38,992 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 23)",
+    "2026-03-16 15:31:39,008 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-16 15:31:39,012 - [INFO] - [Generator] - Generating code for Sentry DSN",
+    "2026-03-16 15:31:39,012 - [INFO] - [RecipeStore] - Hit recipe for Sentry DSN",
+    "2026-03-16 15:31:39,018 - [INFO] - [Generator] - [memory_hit] Using recipe for Sentry DSN",
+    "2026-03-16 15:31:39,019 - [INFO] - [AppEngine] - Node completed: generator (step 24)",
+    "2026-03-16 15:31:39,032 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-16T14:42:28.476904/generated_script_cred3_v4.py",
+    "2026-03-16 15:31:39,039 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred3_v4.py",
+    "2026-03-16 15:31:39,040 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-16 15:31:39,040 - [INFO] - [Runner] - Destroy the sandbox container (f17af89e1695)...",
+    "2026-03-16 15:31:39,287 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-16 15:31:39,503 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-03-16 15:31:39,503 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-16 15:31:39,504 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-03-16 15:31:40,051 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-16 15:31:40,055 - [INFO] - [Runner] - New test case: created fresh sandbox container: 85992ade5fae",
+    "2026-03-16 15:31:40,055 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-03-16 15:31:40,729 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.2254s",
+    "2026-03-16 15:31:40,731 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-16 15:31:40,735 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-16 15:31:40,736 - [INFO] - [Learner] - Executing ...",
+    "2026-03-16 15:31:40,737 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-16 15:31:40,738 - [INFO] - [CredentialDone] - Credential [1/1] (GitHub Personal Access Token) done: [WARNING]: GitHub API reachable; authentication rejected (401 Unauthorized)",
+    "2026-03-16 15:31:40,743 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-16 15:31:40,743 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-16 15:31:40,745 - [INFO] - [AppEngine] - Workflow completed, total time: 27.91s",
+    "2026-03-16 15:31:40,745 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-16 15:31:40,745 - [INFO] - [AppEngine] -   #1 [GitHub Personal Access Token]: [WARNING]: GitHub API reachable; authentication rejected (401 Unauthorized)",
+    "2026-03-16 15:31:40,750 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-16T14:42:28.476904/raw_state.json"
+  ]
+}

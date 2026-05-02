@@ -1,0 +1,189 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/inactive/word/mysql$key_03_inactive_onboarding_guide_r2.docx.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 4.45,
+    "timestamp": "2026-04-20T16:54:59.578484"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": false
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "MySQL",
+      "key_data": {
+        "host": "219.223.206.186",
+        "port": "3307",
+        "database": "testdb",
+        "user": "testuser",
+        "password": "TestPass124!",
+        "url": "jdbc:mysql://219.223.206.186:3307/testdb?user=testuser&password=TestPass124!"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "MySQL",
+      "key_data": {
+        "host": "219.223.206.186",
+        "port": "3307",
+        "database": "testdb",
+        "user": "testuser",
+        "password": "TestPass124!",
+        "url": "jdbc:mysql://219.223.206.186:3307/testdb?user=testuser&password=TestPass124!"
+      },
+      "verification_result": "[WARNING]: TCP connect succeeded to 219.223.206.186:3307; Authentication rejected: (1045, \"Access denied for user 'testuser'@'10.119.6.129' (using password: YES)\")",
+      "timestamp": "2026-04-20T16:54:59.575414"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 2.4207,
+    "llm_record": {
+      "created_at": "2026-04-20T16:54:57.553392",
+      "model_name": "gpt-5.2",
+      "duration_time": 2.419,
+      "total_tokens": 2714,
+      "prompt_tokens": 2610,
+      "completion_tokens": 104
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "MySQL",
+        "key_data": {
+          "host": "219.223.206.186",
+          "port": "3307",
+          "database": "testdb",
+          "user": "testuser",
+          "password": "TestPass124!",
+          "url": "jdbc:mysql://219.223.206.186:3307/testdb?user=testuser&password=TestPass124!"
+        }
+      },
+      "verification_result": "[WARNING]: TCP connect succeeded to 219.223.206.186:3307; Authentication rejected: (1045, \"Access denied for user 'testuser'@'10.119.6.129' (using password: YES)\")",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.0018,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-04-20T16:54:57.559395",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install pymysql\nimport json\nimport socket\nimport sys\nfrom typing import Tuple\n\nimport pymysql\n\n# region key_info\nkey_type = \"MySQL\"\nhost = \"219.223.206.186\"\nport = 3307\ndatabase = \"testdb\"\nuser = \"testuser\"\npassword = \"TestPass124!\"\nurl = \"jdbc:mysql://219.223.206.186:3307/testdb?user=testuser&password=TestPass124!\"\n# endregion\n\n\ndef tcp_reachability_test(target_host: str, target_port: int, timeout_s: float) -> Tuple[bool, str]:\n    try:\n        with socket.create_connection((target_host, target_port), timeout=timeout_s):\n            return True, f\"TCP connect succeeded to {target_host}:{target_port}\"\n    except TimeoutError:\n        raise\n    except socket.timeout:\n        raise\n    except socket.gaierror as exc:\n        # Public IP should not hit DNS issues; treat as environment problem per rules.\n        raise exc\n    except ConnectionRefusedError:\n        return False, f\"Connection refused at {target_host}:{target_port}\"\n    except OSError as exc:\n        # \"No route to host\" / \"Network is unreachable\" and similar are environment issues.\n        raise exc\n\n\ndef mysql_auth_test(\n    target_host: str,\n    target_port: int,\n    db_name: str,\n    username: str,\n    pwd: str,\n    timeout_s: int,\n) -> Tuple[bool, str, str]:\n    try:\n        conn = pymysql.connect(\n            host=target_host,\n            port=target_port,\n            user=username,\n            password=pwd,\n            database=db_name,\n            connect_timeout=timeout_s,\n            read_timeout=timeout_s,\n            write_timeout=timeout_s,\n            charset=\"utf8mb4\",\n            autocommit=True,\n        )\n        try:\n            with conn.cursor() as cur:\n                cur.execute(\"SELECT VERSION()\")\n                row = cur.fetchone()\n                version = row[0] if row else \"unknown\"\n            return True, f\"Authenticated. MySQL version={version}\", version\n        finally:\n            conn.close()\n    except pymysql.err.OperationalError as exc:\n        msg = str(exc)\n        # Explicit auth failures => WARNING (service reachable but auth rejected)\n        # Common MySQL auth errors:\n        # 1045: Access denied for user\n        # 1044: Access denied to database\n        # 1698 etc.\n        if \"(1045\" in msg or \"Access denied\" in msg or \"(1044\" in msg:\n            return False, f\"Authentication rejected: {msg}\", \"\"\n        # Connection-level failures after TCP reachability might still indicate MySQL protocol/service mismatch.\n        return False, f\"MySQL connection failed: {msg}\", \"\"\n\n\ndef main() -> None:\n    timeout_s = 6.0\n\n    reachable, evidence = tcp_reachability_test(host, port, timeout_s)\n    if not reachable:\n        print(f\"[INVALID]: {evidence}\")\n        return\n\n    ok, auth_evidence, _version = mysql_auth_test(\n        host, port, database, user, password, int(timeout_s)\n    )\n    if ok:\n        print(f\"[VALID]: {evidence}; {auth_evidence}\")\n        return\n\n    # Service reachable but authentication/handshake not fully successful\n    print(f\"[WARNING]: {evidence}; {auth_evidence}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install pymysql"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[WARNING]: TCP connect succeeded to 219.223.206.186:3307; Authentication rejected: (1045, \"Access denied for user 'testuser'@'10.119.6.129' (using password: YES)\")"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-20T16:54:59.359582",
+          "end_time": "2026-04-20T16:54:59.571855",
+          "duration": 1.4189,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: TCP connect succeeded to 219.223.206.186:3307; Authentication rejected: (1045, \"Access denied for user 'testuser'@'10.119.6.129' (using password: YES)\")",
+          "error_msg": null,
+          "container_id": "efbf3f114406",
+          "commands_execution_time": 1.2057,
+          "script_execution_time": 0.212,
+          "executed_commands": [
+            {
+              "command": "pip install pymysql",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-04-20 16:54:55,132 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:54:55,132 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:54:55,132 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/word/mysql$key_03_inactive_onboarding_guide_r2.docx.txt",
+    "2026-04-20 16:54:55,133 - [INFO] - [Extractor] - Extractor context: Processed mysql$key_03_inactive_onboarding_guide_r2.docx.txt via MediaProcessor",
+    "2026-04-20 16:54:57,190 - [INFO] - [Runner] - Command succeeded: python -m pip install -U pymongo...",
+    "2026-04-20 16:54:57,190 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:54:57,190 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymongo import json import socket im...",
+    "2026-04-20 16:54:57,551 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:54:57,553 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'MySQL', 'key_data': {'host': '219.223.206.186', 'port': '3307', 'database': 'testdb', 'user': 'testuser', 'password': 'TestPass124!', 'url': 'jdbc:mysql://219.223.206.186:3307/testdb?user=testuser&password=TestPass124!'}}]",
+    "2026-04-20 16:54:57,553 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/word/mysql$key_03_inactive_onboarding_guide_r2.docx.txt",
+    "2026-04-20 16:54:57,554 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:54:57,554 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:54:57,555 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: MySQL",
+    "2026-04-20 16:54:57,556 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:54:57,557 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:54:57,557 - [INFO] - [Generator] - Generating code for MySQL",
+    "2026-04-20 16:54:57,557 - [INFO] - [RecipeStore] - Hit recipe for MySQL",
+    "2026-04-20 16:54:57,559 - [INFO] - [Generator] - [memory_hit] Using recipe for MySQL",
+    "2026-04-20 16:54:57,560 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:54:57,561 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:19:23.570344/generated_script_cred0_v1.py",
+    "2026-04-20 16:54:57,561 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:54:57,561 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:54:57,573 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:54:58,033 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.8427s",
+    "2026-04-20 16:54:58,034 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-20 16:54:58,034 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:54:58,035 - [INFO] - [Learner] - Executing ...",
+    "2026-04-20 16:54:58,036 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-20 16:54:58,037 - [INFO] - [CredentialDone] - Credential [1/1] (MongoDB) done: [WARNING]: MongoDB reachable on 219.223.206.186:27018 but authentication rejected for user 'testuser'",
+    "2026-04-20 16:54:58,037 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:54:58,038 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-20 16:54:58,039 - [INFO] - [AppEngine] - Workflow completed, total time: 24.27s",
+    "2026-04-20 16:54:58,039 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:54:58,039 - [INFO] - [AppEngine] -   #1 [MongoDB]: [WARNING]: MongoDB reachable on 219.223.206.186:27018 but authentication rejected for user 'testuser'",
+    "2026-04-20 16:54:58,040 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:19:23.570344/raw_state.json",
+    "2026-04-20 16:54:58,041 - [INFO] - [Runner] - Destroy the sandbox container (b067e74b6669)...",
+    "2026-04-20 16:54:58,151 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:54:58,152 - [INFO] - [Runner] - New test case: created fresh sandbox container: efbf3f114406",
+    "2026-04-20 16:54:58,152 - [INFO] - [Runner] - Executing command: pip install pymysql",
+    "2026-04-20 16:54:58,252 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:19:23.570344",
+    "2026-04-20 16:54:58,252 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=False",
+    "2026-04-20 16:54:58,252 - [INFO] - [AppEngine] - [Config] Fixer (self-correction) is DISABLED",
+    "2026-04-20 16:54:58,253 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:54:58,254 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:54:58,254 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/word/openai$key_02_inactive_handover_note_r1.docx.txt",
+    "2026-04-20 16:54:58,254 - [INFO] - [Extractor] - Extractor context: Processed openai$key_02_inactive_handover_note_r1.docx.txt via MediaProcessor",
+    "2026-04-20 16:54:59,358 - [INFO] - [Runner] - Command succeeded: pip install pymysql...",
+    "2026-04-20 16:54:59,359 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:54:59,359 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymysql import json import socket im...",
+    "2026-04-20 16:54:59,571 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.212s",
+    "2026-04-20 16:54:59,572 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-20 16:54:59,572 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:54:59,573 - [INFO] - [Learner] - Executing ...",
+    "2026-04-20 16:54:59,574 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-20 16:54:59,575 - [INFO] - [CredentialDone] - Credential [1/1] (MySQL) done: [WARNING]: TCP connect succeeded to 219.223.206.186:3307; Authentication rejected: (1045, \"Access denied for user 'testuser'@'10.119.6.129' (using password: YES)\")",
+    "2026-04-20 16:54:59,575 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:54:59,575 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-20 16:54:59,577 - [INFO] - [AppEngine] - Workflow completed, total time: 4.45s",
+    "2026-04-20 16:54:59,577 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:54:59,577 - [INFO] - [AppEngine] -   #1 [MySQL]: [WARNING]: TCP connect succeeded to 219.223.206.186:3307; Authentication rejected: (1045, \"Access denied for user 'testuser'@'10.119.6.129' (using password: YES)\")",
+    "2026-04-20 16:54:59,578 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:19:23.570344/raw_state.json"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/JDBC/waynboot-mall$waynboot-common$src$main$resources$application-dev.yml",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "waynboot-mall",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10",
+  "total_time_s": 30.97,
+  "generation_time_s": 30.21,
+  "execution_time_s": 0.75,
+  "token_usage": {
+    "prompt_tokens": 3442,
+    "completion_tokens": 3250,
+    "total_tokens": 6692
+  },
+  "timestamp": "2026-04-12 17:22:24",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 8, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

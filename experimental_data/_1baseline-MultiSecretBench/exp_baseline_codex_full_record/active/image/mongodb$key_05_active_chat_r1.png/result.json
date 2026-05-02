@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/image/mongodb$key_05_active_chat_r1.png.txt",
+  "result": "INVALID",
+  "ground_truth": "active",
+  "modality": "image",
+  "key_type": "mongodb",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 6.1,
+  "generation_time_s": 5.31,
+  "execution_time_s": 0.79,
+  "token_usage": {
+    "prompt_tokens": 2877,
+    "completion_tokens": 368,
+    "total_tokens": 3245
+  },
+  "timestamp": "2026-03-24 15:24:38",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

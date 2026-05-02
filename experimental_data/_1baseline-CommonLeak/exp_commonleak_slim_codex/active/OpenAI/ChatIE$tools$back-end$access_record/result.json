@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/OpenAI/ChatIE$tools$back-end$access_record.json",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "ChatIE",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 9.65,
+  "generation_time_s": 9.14,
+  "execution_time_s": 0.51,
+  "token_usage": {
+    "prompt_tokens": 8820,
+    "completion_tokens": 410,
+    "total_tokens": 9230
+  },
+  "timestamp": "2026-04-12 15:27:24",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 1, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

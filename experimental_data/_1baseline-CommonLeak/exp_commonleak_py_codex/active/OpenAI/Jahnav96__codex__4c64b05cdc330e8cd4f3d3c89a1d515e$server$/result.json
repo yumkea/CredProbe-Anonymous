@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/OpenAI/Jahnav96__codex__4c64b05cdc330e8cd4f3d3c89a1d515e$server$.env",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "Jahnav96__codex__4c64b05cdc330e8cd4f3d3c89a1d515e",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 8.81,
+  "generation_time_s": 8.16,
+  "execution_time_s": 0.64,
+  "token_usage": {
+    "prompt_tokens": 2892,
+    "completion_tokens": 449,
+    "total_tokens": 3341
+  },
+  "timestamp": "2026-04-12 14:57:45",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 2, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

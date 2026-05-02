@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/pdf/openai$key_02_active_internal_report_r1.pdf.txt",
+  "result": "INVALID",
+  "ground_truth": "active",
+  "modality": "pdf",
+  "key_type": "openai",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 11.13,
+  "generation_time_s": 9.63,
+  "execution_time_s": 1.49,
+  "token_usage": {
+    "prompt_tokens": 3011,
+    "completion_tokens": 571,
+    "total_tokens": 3582
+  },
+  "timestamp": "2026-03-24 15:27:56",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

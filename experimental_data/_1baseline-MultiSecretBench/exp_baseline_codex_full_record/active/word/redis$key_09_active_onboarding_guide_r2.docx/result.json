@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/word/redis$key_09_active_onboarding_guide_r2.docx.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "word",
+  "key_type": "redis",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 5.02,
+  "generation_time_s": 4.68,
+  "execution_time_s": 0.34,
+  "token_usage": {
+    "prompt_tokens": 2919,
+    "completion_tokens": 262,
+    "total_tokens": 3181
+  },
+  "timestamp": "2026-03-24 15:36:13",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

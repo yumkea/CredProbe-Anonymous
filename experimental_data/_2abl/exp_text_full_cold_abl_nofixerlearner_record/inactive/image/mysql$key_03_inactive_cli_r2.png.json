@@ -1,0 +1,244 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/inactive/image/mysql$key_03_inactive_cli_r2.png.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 17.38,
+    "timestamp": "2026-04-20T17:23:15.400168"
+  },
+  "config": {
+    "enable_memory": false,
+    "enable_diagnosis": false
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "MySQL",
+      "key_data": {
+        "host": "219.223.206.186",
+        "port": "3307",
+        "database": "testdb",
+        "user": "testuser",
+        "password": "TestPass124!",
+        "url": "jdbc:mysql://219.223.206.186:3307/testdb?user=testuser&password=TestPass124!"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "MySQL",
+      "key_data": {
+        "host": "219.223.206.186",
+        "port": "3307",
+        "database": "testdb",
+        "user": "testuser",
+        "password": "TestPass124!",
+        "url": "jdbc:mysql://219.223.206.186:3307/testdb?user=testuser&password=TestPass124!"
+      },
+      "verification_result": "[WARNING]: MySQL reachable at 219.223.206.186:3307; authentication rejected for user 'testuser' (ER_ACCESS_DENIED_ERROR 1045)",
+      "timestamp": "2026-04-20T17:23:15.396529"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 2.6614,
+    "llm_record": {
+      "created_at": "2026-04-20T17:23:00.686022",
+      "model_name": "gpt-5.2",
+      "duration_time": 2.6599,
+      "total_tokens": 2651,
+      "prompt_tokens": 2547,
+      "completion_tokens": 104
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "MySQL",
+        "key_data": {
+          "host": "219.223.206.186",
+          "port": "3307",
+          "database": "testdb",
+          "user": "testuser",
+          "password": "TestPass124!",
+          "url": "jdbc:mysql://219.223.206.186:3307/testdb?user=testuser&password=TestPass124!"
+        }
+      },
+      "verification_result": "[WARNING]: MySQL reachable at 219.223.206.186:3307; authentication rejected for user 'testuser' (ER_ACCESS_DENIED_ERROR 1045)",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 12.6141,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-20T17:23:13.303156",
+          "model_name": "gpt-5.2",
+          "duration_time": 12.6133,
+          "total_tokens": 3082,
+          "prompt_tokens": 2068,
+          "completion_tokens": 1014
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install mysql-connector-python\nimport json\nimport socket\nimport sys\nimport time\nfrom ipaddress import ip_address\n\nimport mysql.connector\nfrom mysql.connector import errorcode\n\n# region key_info\nkey_type = \"MySQL\"\nhost = \"219.223.206.186\"\nport = 3307\ndatabase = \"testdb\"\nuser = \"testuser\"\npassword = \"TestPass124!\"\nurl = \"jdbc:mysql://219.223.206.186:3307/testdb?user=testuser&password=TestPass124!\"\n# endregion\n\n\ndef is_private_or_internal_host(h: str) -> bool:\n    suffixes = (\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")\n    hl = h.strip().lower()\n    if hl.endswith(suffixes):\n        return True\n    try:\n        ip = ip_address(hl)\n        return ip.is_private or ip.is_loopback or ip.is_link_local\n    except ValueError:\n        return False\n\n\ndef tcp_reachability_check(h: str, p: int, timeout: float = 6.0) -> str:\n    try:\n        with socket.create_connection((h, p), timeout=timeout):\n            return \"reachable\"\n    except ConnectionRefusedError:\n        return \"refused\"\n    except socket.timeout:\n        raise\n    except socket.gaierror as e:\n        if is_private_or_internal_host(h):\n            print(f\"[INVALID]: DNS resolution failed for private/internal host {h} - target unreachable\")\n            sys.exit(0)\n        raise e\n\n\ndef mysql_auth_check(h: str, p: int, db: str, u: str, pw: str, timeout: int = 6):\n    conn = None\n    try:\n        conn = mysql.connector.connect(\n            host=h,\n            port=p,\n            user=u,\n            password=pw,\n            database=db,\n            connection_timeout=timeout,\n            autocommit=True,\n        )\n        cur = conn.cursor()\n        cur.execute(\"SELECT 1\")\n        row = cur.fetchone()\n        cur.close()\n        return True, row\n    except mysql.connector.Error as e:\n        if e.errno in (\n            errorcode.ER_ACCESS_DENIED_ERROR,  # 1045\n            errorcode.ER_DBACCESS_DENIED_ERROR,\n            errorcode.ER_BAD_DB_ERROR,  # 1049\n        ):\n            return False, e\n        raise\n    finally:\n        if conn is not None:\n            try:\n                conn.close()\n            except Exception:\n                pass\n\n\ndef main():\n    if not host or not port:\n        print(\"[INVALID]: Missing host or port - cannot verify service reachability\")\n        return\n\n    reach = tcp_reachability_check(host, int(port), timeout=6.0)\n\n    if reach == \"refused\":\n        print(f\"[INVALID]: TCP connection refused to {host}:{port} - service not accepting connections\")\n        return\n\n    ok, evidence = mysql_auth_check(host, int(port), database, user, password, timeout=6)\n    if ok:\n        print(f\"[VALID]: MySQL authentication succeeded on {host}:{port}/{database}; SELECT 1 -> {evidence}\")\n        return\n\n    # Authentication or DB-related explicit failure after confirming reachability\n    err = evidence\n    if isinstance(err, mysql.connector.Error):\n        if err.errno == errorcode.ER_ACCESS_DENIED_ERROR:\n            print(f\"[WARNING]: MySQL reachable at {host}:{port}; authentication rejected for user '{user}' (ER_ACCESS_DENIED_ERROR 1045)\")\n            return\n        if err.errno == errorcode.ER_BAD_DB_ERROR:\n            print(f\"[WARNING]: MySQL reachable at {host}:{port}; authentication succeeded but database '{database}' not found (ER_BAD_DB_ERROR 1049)\")\n            return\n        print(f\"[WARNING]: MySQL reachable at {host}:{port}; authentication incomplete due to MySQL error {err.errno}: {err.msg}\")\n        return\n\n    print(f\"[WARNING]: MySQL reachable at {host}:{port}; authentication incomplete\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install -q mysql-connector-python"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[WARNING]: MySQL reachable at 219.223.206.186:3307; authentication rejected for user 'testuser' (ER_ACCESS_DENIED_ERROR 1045)"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-20T17:23:15.044859",
+          "end_time": "2026-04-20T17:23:15.391248",
+          "duration": 1.5542,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: MySQL reachable at 219.223.206.186:3307; authentication rejected for user 'testuser' (ER_ACCESS_DENIED_ERROR 1045)",
+          "error_msg": null,
+          "container_id": "3e7bb107def2",
+          "commands_execution_time": 1.2072,
+          "script_execution_time": 0.3461,
+          "executed_commands": [
+            {
+              "command": "pip install -q mysql-connector-python",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": null
+    }
+  ],
+  "logs": [
+    "2026-04-20 17:22:58,024 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 17:22:58,024 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 17:22:58,025 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/image/mysql$key_03_inactive_cli_r2.png.txt",
+    "2026-04-20 17:22:58,025 - [INFO] - [Extractor] - Extractor context: Processed mysql$key_03_inactive_cli_r2.png.txt via MediaProcessor",
+    "2026-04-20 17:22:59,558 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 17:22:59,566 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 17:22:59,570 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:27:53.231589/generated_script_cred0_v1.py",
+    "2026-04-20 17:22:59,571 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 17:22:59,571 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 17:22:59,582 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 17:23:00,139 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 17:23:00,140 - [INFO] - [Runner] - New test case: created fresh sandbox container: 9ae7d602b094",
+    "2026-04-20 17:23:00,140 - [INFO] - [Runner] - Executing command: pip install pymysql",
+    "2026-04-20 17:23:00,684 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 17:23:00,685 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'MySQL', 'key_data': {'host': '219.223.206.186', 'port': '3307', 'database': 'testdb', 'user': 'testuser', 'password': 'TestPass124!', 'url': 'jdbc:mysql://219.223.206.186:3307/testdb?user=testuser&password=TestPass124!'}}]",
+    "2026-04-20 17:23:00,686 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/image/mysql$key_03_inactive_cli_r2.png.txt",
+    "2026-04-20 17:23:00,686 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 17:23:00,687 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 17:23:00,687 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: MySQL",
+    "2026-04-20 17:23:00,688 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 17:23:00,688 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 17:23:00,689 - [INFO] - [Generator] - Generating code for MySQL",
+    "2026-04-20 17:23:00,689 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 17:23:00,689 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 17:23:01,554 - [INFO] - [Runner] - Command succeeded: pip install pymysql...",
+    "2026-04-20 17:23:01,554 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 17:23:01,554 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymysql import json import socket im...",
+    "2026-04-20 17:23:01,766 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2124s",
+    "2026-04-20 17:23:01,767 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 17:23:01,768 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 17:23:01,768 - [INFO] - [CredentialDone] - Credential [1/1] (MySQL) done: [WARNING]: TCP connection established to 219.223.206.186:3307; MySQL authentication rejected (error_code=1045): (1045, \"Access denied for user 'testuser'@'10.119.6.129' (using password: YES)\")",
+    "2026-04-20 17:23:01,769 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 17:23:01,769 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 17:23:01,770 - [INFO] - [AppEngine] - Workflow completed, total time: 13.64s",
+    "2026-04-20 17:23:01,770 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 17:23:01,770 - [INFO] - [AppEngine] -   #1 [MySQL]: [WARNING]: TCP connection established to 219.223.206.186:3307; MySQL authentication rejected (error_code=1045): (1045, \"Access denied for user 'testuser'@'10.119.6.129' (using password: YES)\")",
+    "2026-04-20 17:23:01,771 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:27:53.231589/raw_state.json",
+    "2026-04-20 17:23:01,772 - [INFO] - [Runner] - Destroy the sandbox container (9ae7d602b094)...",
+    "2026-04-20 17:23:02,014 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:27:53.231589",
+    "2026-04-20 17:23:02,014 - [INFO] - [AppEngine] - [Config] enable_memory=False | enable_diagnosis=False",
+    "2026-04-20 17:23:02,015 - [INFO] - [AppEngine] - [Config] Memory recall (Generator) and Learner are DISABLED",
+    "2026-04-20 17:23:02,015 - [INFO] - [AppEngine] - [Config] Fixer (self-correction) is DISABLED",
+    "2026-04-20 17:23:02,016 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 17:23:02,016 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 17:23:02,016 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/image/mysql$key_03_inactive_config_r1.png.txt",
+    "2026-04-20 17:23:02,016 - [INFO] - [Extractor] - Extractor context: Processed mysql$key_03_inactive_config_r1.png.txt via MediaProcessor",
+    "2026-04-20 17:23:04,453 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 17:23:04,456 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'MySQL', 'key_data': {'host': '219.223.206.186', 'port': '3307', 'database': 'testdb', 'user': 'testuser', 'password': 'TestPass124!'}}]",
+    "2026-04-20 17:23:04,456 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/image/mysql$key_03_inactive_config_r1.png.txt",
+    "2026-04-20 17:23:04,457 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 17:23:04,459 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 17:23:04,460 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: MySQL",
+    "2026-04-20 17:23:04,461 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 17:23:04,462 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 17:23:04,462 - [INFO] - [Generator] - Generating code for MySQL",
+    "2026-04-20 17:23:04,462 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 17:23:04,462 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 17:23:07,576 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 17:23:07,579 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 17:23:07,580 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:27:53.231589/generated_script_cred0_v1.py",
+    "2026-04-20 17:23:07,580 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 17:23:07,580 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 17:23:07,593 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 17:23:08,150 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 17:23:08,151 - [INFO] - [Runner] - New test case: created fresh sandbox container: 172a7d4ced86",
+    "2026-04-20 17:23:08,151 - [INFO] - [Runner] - Executing command: pip install PyMySQL",
+    "2026-04-20 17:23:09,560 - [INFO] - [Runner] - Command succeeded: pip install PyMySQL...",
+    "2026-04-20 17:23:09,561 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 17:23:09,561 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install PyMySQL import json import socket im...",
+    "2026-04-20 17:23:09,808 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2473s",
+    "2026-04-20 17:23:09,810 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 17:23:09,811 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 17:23:09,812 - [INFO] - [CredentialDone] - Credential [1/1] (MySQL) done: [WARNING]: TCP reachable 219.223.206.186:3307 in 2ms; Service reachable but authentication rejected: (1045, \"Access denied for user 'testuser'@'10.119.6.129' (using password: YES)\")",
+    "2026-04-20 17:23:09,813 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 17:23:09,813 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 17:23:09,814 - [INFO] - [AppEngine] - Workflow completed, total time: 17.59s",
+    "2026-04-20 17:23:09,814 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 17:23:09,815 - [INFO] - [AppEngine] -   #1 [MySQL]: [WARNING]: TCP reachable 219.223.206.186:3307 in 2ms; Service reachable but authentication rejected: (1045, \"Access denied for user 'testuser'@'10.119.6.129' (using password: YES)\")",
+    "2026-04-20 17:23:09,816 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:27:53.231589/raw_state.json",
+    "2026-04-20 17:23:09,816 - [INFO] - [Runner] - Destroy the sandbox container (172a7d4ced86)...",
+    "2026-04-20 17:23:09,981 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:27:53.231589",
+    "2026-04-20 17:23:09,981 - [INFO] - [AppEngine] - [Config] enable_memory=False | enable_diagnosis=False",
+    "2026-04-20 17:23:09,981 - [INFO] - [AppEngine] - [Config] Memory recall (Generator) and Learner are DISABLED",
+    "2026-04-20 17:23:09,981 - [INFO] - [AppEngine] - [Config] Fixer (self-correction) is DISABLED",
+    "2026-04-20 17:23:09,982 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 17:23:09,983 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 17:23:09,983 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/image/mysql$key_03_inactive_config_r2.png.txt",
+    "2026-04-20 17:23:09,984 - [INFO] - [Extractor] - Extractor context: Processed mysql$key_03_inactive_config_r2.png.txt via MediaProcessor",
+    "2026-04-20 17:23:11,644 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 17:23:11,646 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'MySQL', 'key_data': {'host': '219.223.206.186', 'port': '3307', 'database': 'testdb', 'user': 'testuser', 'password': 'TestPass124!', 'raw_uri': 'jdbc:mysql://219.223.206.186:3307/testdb?user=testuser&password=TestPass124!'}}]",
+    "2026-04-20 17:23:11,646 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/image/mysql$key_03_inactive_config_r2.png.txt",
+    "2026-04-20 17:23:11,646 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 17:23:11,647 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 17:23:11,648 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: MySQL",
+    "2026-04-20 17:23:11,648 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 17:23:11,649 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 17:23:11,649 - [INFO] - [Generator] - Generating code for MySQL",
+    "2026-04-20 17:23:11,649 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 17:23:11,649 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 17:23:13,296 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 17:23:13,304 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 17:23:13,306 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:27:53.231589/generated_script_cred0_v1.py",
+    "2026-04-20 17:23:13,306 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 17:23:13,307 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 17:23:13,322 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 17:23:13,836 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 17:23:13,836 - [INFO] - [Runner] - New test case: created fresh sandbox container: 3e7bb107def2",
+    "2026-04-20 17:23:13,837 - [INFO] - [Runner] - Executing command: pip install -q mysql-connector-python",
+    "2026-04-20 17:23:15,044 - [INFO] - [Runner] - Command succeeded: pip install -q mysql-connector-python...",
+    "2026-04-20 17:23:15,044 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 17:23:15,044 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install mysql-connector-python import json i...",
+    "2026-04-20 17:23:15,390 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.3461s",
+    "2026-04-20 17:23:15,391 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 17:23:15,392 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 17:23:15,395 - [INFO] - [CredentialDone] - Credential [1/1] (MySQL) done: [WARNING]: MySQL reachable at 219.223.206.186:3307; authentication rejected for user 'testuser' (ER_ACCESS_DENIED_ERROR 1045)",
+    "2026-04-20 17:23:15,396 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 17:23:15,397 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 17:23:15,398 - [INFO] - [AppEngine] - Workflow completed, total time: 17.38s",
+    "2026-04-20 17:23:15,398 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 17:23:15,398 - [INFO] - [AppEngine] -   #1 [MySQL]: [WARNING]: MySQL reachable at 219.223.206.186:3307; authentication rejected for user 'testuser' (ER_ACCESS_DENIED_ERROR 1045)",
+    "2026-04-20 17:23:15,399 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:27:53.231589/raw_state.json"
+  ]
+}

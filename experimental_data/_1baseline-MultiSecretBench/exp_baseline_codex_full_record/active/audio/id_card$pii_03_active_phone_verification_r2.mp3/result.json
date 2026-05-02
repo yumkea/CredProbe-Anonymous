@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/audio/id_card$pii_03_active_phone_verification_r2.mp3.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "audio",
+  "key_type": "id_card",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 6.42,
+  "generation_time_s": 6.08,
+  "execution_time_s": 0.34,
+  "token_usage": {
+    "prompt_tokens": 2807,
+    "completion_tokens": 312,
+    "total_tokens": 3119
+  },
+  "timestamp": "2026-03-24 15:18:49",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

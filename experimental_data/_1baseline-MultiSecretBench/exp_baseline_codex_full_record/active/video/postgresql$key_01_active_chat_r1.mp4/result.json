@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/video/postgresql$key_01_active_chat_r1.mp4.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "video",
+  "key_type": "postgresql",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 14.71,
+  "generation_time_s": 14.23,
+  "execution_time_s": 0.48,
+  "token_usage": {
+    "prompt_tokens": 3328,
+    "completion_tokens": 927,
+    "total_tokens": 4255
+  },
+  "timestamp": "2026-03-24 15:33:20",
+  "exit_code": 0,
+  "stdout": "[INVALID]\n[INVALID]\n[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 2,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

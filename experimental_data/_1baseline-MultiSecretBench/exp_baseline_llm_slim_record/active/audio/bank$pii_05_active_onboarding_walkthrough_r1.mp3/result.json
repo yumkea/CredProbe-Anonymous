@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text_patch_audio_image/active/audio/bank$pii_05_active_onboarding_walkthrough_r1.mp3.txt",
+  "result": "NOT_FOUND",
+  "ground_truth": "active",
+  "modality": "audio",
+  "key_type": "bank",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 7.07,
+  "generation_time_s": 6.51,
+  "execution_time_s": 0.56,
+  "token_usage": {
+    "prompt_tokens": 2810,
+    "completion_tokens": 437,
+    "total_tokens": 3247
+  },
+  "timestamp": "2026-03-17 11:05:55",
+  "exit_code": 0,
+  "stdout": "[NOT_FOUND]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 1,
+    "ERROR": 0
+  }
+}

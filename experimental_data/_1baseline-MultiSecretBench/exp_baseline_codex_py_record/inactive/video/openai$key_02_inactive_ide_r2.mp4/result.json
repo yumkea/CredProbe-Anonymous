@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/video/openai$key_02_inactive_ide_r2.mp4.txt",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "video",
+  "key_type": "openai",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 10.34,
+  "generation_time_s": 9.84,
+  "execution_time_s": 0.51,
+  "token_usage": {
+    "prompt_tokens": 3505,
+    "completion_tokens": 531,
+    "total_tokens": 4036
+  },
+  "timestamp": "2026-03-24 17:25:48",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 1, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

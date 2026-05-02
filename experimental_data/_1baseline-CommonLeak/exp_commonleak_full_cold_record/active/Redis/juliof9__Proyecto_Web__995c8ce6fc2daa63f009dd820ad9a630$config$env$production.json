@@ -1,0 +1,811 @@
+{
+  "summary": {
+    "audit_file": "_dataset/commonleak/active/Redis/juliof9__Proyecto_Web__995c8ce6fc2daa63f009dd820ad9a630$config$env$production.js",
+    "media_type": "text",
+    "total_credentials": 4,
+    "workflow_time_seconds": 84.53,
+    "timestamp": "2026-04-09T10:31:36.461817"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "MySQL",
+      "key_data": {
+        "raw_uri": "mysql://admin:myc00lpAssw2D@db.example.com:3306/my_prod_db",
+        "user": "admin",
+        "password": "myc00lpAssw2D",
+        "host": "db.example.com",
+        "port": "3306",
+        "database": "my_prod_db"
+      }
+    },
+    {
+      "id": 1,
+      "key_type": "Redis",
+      "key_data": {
+        "raw_uri": "redis://:TestPass123!@219.223.206.186:6380/0",
+        "password": "TestPass123!",
+        "host": "219.223.206.186",
+        "port": "6380",
+        "database": "0"
+      }
+    },
+    {
+      "id": 2,
+      "key_type": "Mailgun",
+      "key_data": {
+        "client_secret": "key-prod_fake_bd32301385130a0bafe030c"
+      }
+    },
+    {
+      "id": 3,
+      "key_type": "Stripe",
+      "key_data": {
+        "api_key": "sk_prod__fake_Nfgh82401348jaDa3lkZ0d9Hm"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "MySQL",
+      "key_data": {
+        "raw_uri": "mysql://admin:myc00lpAssw2D@db.example.com:3306/my_prod_db",
+        "user": "admin",
+        "password": "myc00lpAssw2D",
+        "host": "db.example.com",
+        "port": "3306",
+        "database": "my_prod_db"
+      },
+      "verification_result": "[WARNING]: DNS resolution failed for host db.example.com; cannot verify reachability/authentication",
+      "timestamp": "2026-04-09T10:30:55.156908"
+    },
+    {
+      "id": 1,
+      "key_type": "Redis",
+      "key_data": {
+        "raw_uri": "redis://:TestPass123!@219.223.206.186:6380/0",
+        "password": "TestPass123!",
+        "host": "219.223.206.186",
+        "port": "6380",
+        "database": "0"
+      },
+      "verification_result": "[VALID]: TCP connect ok to 219.223.206.186:6380; AUTH+PING ok; redis_version=7.4.7; redis_mode=standalone",
+      "timestamp": "2026-04-09T10:31:10.320938"
+    },
+    {
+      "id": 2,
+      "key_type": "Mailgun",
+      "key_data": {
+        "client_secret": "key-prod_fake_bd32301385130a0bafe030c"
+      },
+      "verification_result": "[WARNING]: {\"endpoint\": \"https://api.mailgun.net/v3/domains\", \"http_status\": 401, \"message\": \"Invalid private key\", \"x_request_id\": null}",
+      "timestamp": "2026-04-09T10:31:23.471501"
+    },
+    {
+      "id": 3,
+      "key_type": "Stripe",
+      "key_data": {
+        "api_key": "sk_prod__fake_Nfgh82401348jaDa3lkZ0d9Hm"
+      },
+      "verification_result": "[INVALID]: HTTP 401; message=Invalid API Key provided: sk_prod_***************************d9Hm",
+      "timestamp": "2026-04-09T10:31:36.452988"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 4.5189,
+    "llm_record": {
+      "created_at": "2026-04-09T10:30:16.447585",
+      "model_name": "gpt-5.2",
+      "duration_time": 4.518,
+      "total_tokens": 6181,
+      "prompt_tokens": 5906,
+      "completion_tokens": 275
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "MySQL",
+        "key_data": {
+          "raw_uri": "mysql://admin:myc00lpAssw2D@db.example.com:3306/my_prod_db",
+          "user": "admin",
+          "password": "myc00lpAssw2D",
+          "host": "db.example.com",
+          "port": "3306",
+          "database": "my_prod_db"
+        }
+      },
+      "verification_result": "[WARNING]: DNS resolution failed for host db.example.com; cannot verify reachability/authentication",
+      "recipe_source": "llm",
+      "retry_count": 1,
+      "generator_record": {
+        "status": "success",
+        "duration": 21.1796,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-09T10:30:37.630342",
+          "model_name": "gpt-5.2",
+          "duration_time": 21.179,
+          "total_tokens": 3740,
+          "prompt_tokens": 2067,
+          "completion_tokens": 1673
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install PyMySQL\nimport json\nimport os\nimport socket\nimport sys\nfrom urllib.parse import urlparse\n\nimport pymysql\n\n# region key_info\nkey_type = \"MySQL\"\nraw_uri = \"mysql://admin:myc00lpAssw2D@db.example.com:3306/my_prod_db\"\nuser = \"admin\"\npassword = \"myc00lpAssw2D\"\nhost = \"db.example.com\"\nport = 3306\ndatabase = \"my_prod_db\"\n# endregion\n\n\ndef is_private_or_internal_host(hostname: str) -> bool:\n    hn = (hostname or \"\").strip().lower().rstrip(\".\")\n    if not hn:\n        return False\n\n    internal_suffixes = (\n        \".local\",\n        \".internal\",\n        \".corp\",\n        \".lan\",\n        \".intra\",\n        \".home\",\n    )\n    if any(hn.endswith(suf) for suf in internal_suffixes):\n        return True\n\n    try:\n        ip = socket.gethostbyname(hn)\n    except socket.gaierror:\n        return any(hn.endswith(suf) for suf in internal_suffixes)\n\n    try:\n        packed = socket.inet_aton(ip)\n        ip_int = int.from_bytes(packed, \"big\")\n        ten = int.from_bytes(socket.inet_aton(\"10.0.0.0\"), \"big\")\n        ten_end = int.from_bytes(socket.inet_aton(\"10.255.255.255\"), \"big\")\n        one_nine_two = int.from_bytes(socket.inet_aton(\"192.168.0.0\"), \"big\")\n        one_nine_two_end = int.from_bytes(socket.inet_aton(\"192.168.255.255\"), \"big\")\n        one_seven_two = int.from_bytes(socket.inet_aton(\"172.16.0.0\"), \"big\")\n        one_seven_two_end = int.from_bytes(socket.inet_aton(\"172.31.255.255\"), \"big\")\n        if ten <= ip_int <= ten_end:\n            return True\n        if one_nine_two <= ip_int <= one_nine_two_end:\n            return True\n        if one_seven_two <= ip_int <= one_seven_two_end:\n            return True\n    except OSError:\n        return False\n\n    return False\n\n\ndef tcp_reachability_check(target_host: str, target_port: int, timeout: float = 6.0) -> str:\n    try:\n        with socket.create_connection((target_host, target_port), timeout=timeout):\n            return \"open\"\n    except socket.gaierror as e:\n        if is_private_or_internal_host(target_host):\n            print(f\"[INVALID]: DNS resolution failed for private/internal host {target_host} - target unreachable\")\n            sys.exit(0)\n        raise e\n    except TimeoutError as e:\n        raise e\n    except socket.timeout as e:\n        raise e\n    except ConnectionRefusedError:\n        print(f\"[INVALID]: TCP connection refused to {target_host}:{target_port} (service not accepting connections)\")\n        sys.exit(0)\n    except OSError as e:\n        if getattr(e, \"errno\", None) in (101, 113):\n            print(f\"[INVALID]: Network unreachable when connecting to {target_host}:{target_port}\")\n            sys.exit(0)\n        raise e\n\n\ndef parse_and_validate_uri(uri: str) -> None:\n    parsed = urlparse(uri)\n    if parsed.scheme and parsed.scheme.lower() not in (\"mysql\", \"mariadb\"):\n        print(f\"[WARNING]: URI scheme '{parsed.scheme}' is not MySQL; proceeding with provided discrete fields\")\n\n\ndef mysql_auth_check(\n    target_host: str,\n    target_port: int,\n    username: str,\n    passwd: str,\n    dbname: str,\n    timeout: int = 6,\n) -> None:\n    try:\n        conn = pymysql.connect(\n            host=target_host,\n            port=target_port,\n            user=username,\n            password=passwd,\n            database=dbname,\n            connect_timeout=timeout,\n            read_timeout=timeout,\n            write_timeout=timeout,\n            charset=\"utf8mb4\",\n            ssl=None,\n        )\n    except pymysql.err.OperationalError as e:\n        msg = str(e)\n        errno = e.args[0] if e.args else None\n\n        if errno in (1045,):\n            print(\n                \"[WARNING]: TCP reachable and MySQL responded, but authentication was rejected \"\n                f\"(errno={errno}). Evidence: {target_host}:{target_port} reachable; user='{username}' denied.\"\n            )\n            sys.exit(0)\n\n        if errno in (1049,):\n            print(\n                \"[WARNING]: TCP reachable and MySQL authentication succeeded but database is unknown \"\n                f\"(errno={errno}). Evidence: {target_host}:{target_port} reachable; db='{dbname}' not found.\"\n            )\n            sys.exit(0)\n\n        if errno in (2003, 2005):\n            raise e\n\n        if errno in (2013, 2055):\n            raise e\n\n        print(\n            \"[WARNING]: TCP reachable but MySQL connection/auth could not be fully verified due to server response. \"\n            f\"Evidence: {target_host}:{target_port} reachable; error={msg}\"\n        )\n        sys.exit(0)\n\n    try:\n        with conn.cursor() as cur:\n            cur.execute(\"SELECT VERSION()\")\n            row = cur.fetchone()\n            version = row[0] if row else \"unknown\"\n        print(\n            f\"[VALID]: MySQL authentication succeeded. Evidence: connected to {target_host}:{target_port}, \"\n            f\"db='{dbname}', user='{username}', server_version='{version}'\"\n        )\n    finally:\n        conn.close()\n\n\ndef main() -> None:\n    if key_type != \"MySQL\":\n        print(f\"[INVALID]: Unsupported key_type '{key_type}' for this verifier\")\n        sys.exit(0)\n\n    if not host or not port:\n        print(\"[INVALID]: Missing host or port; cannot perform reachability or authentication verification\")\n        sys.exit(0)\n\n    if not user or password is None or not database:\n        tcp_reachability_check(host, int(port), timeout=6.0)\n        print(\n            \"[WARNING]: TCP reachable but missing required authentication fields (user/password/database); \"\n            f\"Evidence: {host}:{int(port)} reachable\"\n        )\n        sys.exit(0)\n\n    parse_and_validate_uri(raw_uri)\n\n    tcp_reachability_check(host, int(port), timeout=6.0)\n    mysql_auth_check(host, int(port), user, password, database, timeout=6)\n\n\nif __name__ == \"__main__\":\n    if os.environ.get(\"PYTHONUNBUFFERED\") != \"1\":\n        pass\n    main()\n",
+          "commands": [
+            "python -m pip install --no-cache-dir PyMySQL"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        },
+        {
+          "code": "# pip install PyMySQL\nimport os\nimport socket\nimport sys\nfrom urllib.parse import urlparse\n\nimport pymysql\n\n# region key_info\nkey_type = \"MySQL\"\nraw_uri = \"mysql://admin:myc00lpAssw2D@db.example.com:3306/my_prod_db\"\nuser = \"admin\"\npassword = \"myc00lpAssw2D\"\nhost = \"db.example.com\"\nport = 3306\ndatabase = \"my_prod_db\"\n# endregion\n\n\ndef is_private_or_internal_host(hostname: str) -> bool:\n    hn = (hostname or \"\").strip().lower().rstrip(\".\")\n    if not hn:\n        return False\n\n    internal_suffixes = (\n        \".local\",\n        \".internal\",\n        \".corp\",\n        \".lan\",\n        \".intra\",\n        \".home\",\n    )\n    if any(hn.endswith(suf) for suf in internal_suffixes):\n        return True\n\n    try:\n        ip = socket.gethostbyname(hn)\n    except socket.gaierror:\n        return any(hn.endswith(suf) for suf in internal_suffixes)\n\n    try:\n        packed = socket.inet_aton(ip)\n        ip_int = int.from_bytes(packed, \"big\")\n        ten = int.from_bytes(socket.inet_aton(\"10.0.0.0\"), \"big\")\n        ten_end = int.from_bytes(socket.inet_aton(\"10.255.255.255\"), \"big\")\n        one_nine_two = int.from_bytes(socket.inet_aton(\"192.168.0.0\"), \"big\")\n        one_nine_two_end = int.from_bytes(socket.inet_aton(\"192.168.255.255\"), \"big\")\n        one_seven_two = int.from_bytes(socket.inet_aton(\"172.16.0.0\"), \"big\")\n        one_seven_two_end = int.from_bytes(socket.inet_aton(\"172.31.255.255\"), \"big\")\n        if ten <= ip_int <= ten_end:\n            return True\n        if one_nine_two <= ip_int <= one_nine_two_end:\n            return True\n        if one_seven_two <= ip_int <= one_seven_two_end:\n            return True\n    except OSError:\n        return False\n\n    return False\n\n\ndef tcp_reachability_check(target_host: str, target_port: int, timeout: float = 6.0) -> str:\n    try:\n        with socket.create_connection((target_host, target_port), timeout=timeout):\n            return \"open\"\n    except socket.gaierror:\n        # DNS failures are environment/network issues and cannot prove invalid credentials\n        if is_private_or_internal_host(target_host):\n            print(\n                f\"[INVALID]: DNS resolution failed for private/internal host {target_host} - target unreachable\"\n            )\n            sys.exit(0)\n        print(\n            f\"[WARNING]: DNS resolution failed for host {target_host}; cannot verify reachability/authentication\"\n        )\n        sys.exit(0)\n    except (TimeoutError, socket.timeout):\n        print(\n            f\"[WARNING]: TCP connection timed out to {target_host}:{target_port}; cannot verify authentication\"\n        )\n        sys.exit(0)\n    except ConnectionRefusedError:\n        print(\n            f\"[INVALID]: TCP connection refused to {target_host}:{target_port} (service not accepting connections)\"\n        )\n        sys.exit(0)\n    except OSError as e:\n        if getattr(e, \"errno\", None) in (101, 113):\n            print(\n                f\"[WARNING]: Network unreachable when connecting to {target_host}:{target_port}; cannot verify authentication\"\n            )\n            sys.exit(0)\n        print(\n            f\"[WARNING]: Network error when connecting to {target_host}:{target_port}; cannot verify authentication. Evidence: {e}\"\n        )\n        sys.exit(0)\n\n\ndef parse_and_validate_uri(uri: str) -> None:\n    parsed = urlparse(uri)\n    if parsed.scheme and parsed.scheme.lower() not in (\"mysql\", \"mariadb\"):\n        print(\n            f\"[WARNING]: URI scheme '{parsed.scheme}' is not MySQL; proceeding with provided discrete fields\"\n        )\n\n\ndef mysql_auth_check(\n    target_host: str,\n    target_port: int,\n    username: str,\n    passwd: str,\n    dbname: str,\n    timeout: int = 6,\n) -> None:\n    try:\n        conn = pymysql.connect(\n            host=target_host,\n            port=target_port,\n            user=username,\n            password=passwd,\n            database=dbname,\n            connect_timeout=timeout,\n            read_timeout=timeout,\n            write_timeout=timeout,\n            charset=\"utf8mb4\",\n            ssl=None,\n        )\n    except pymysql.err.OperationalError as e:\n        msg = str(e)\n        errno = e.args[0] if e.args else None\n\n        if errno in (1045,):\n            print(\n                \"[WARNING]: TCP reachable and MySQL responded, but authentication was rejected \"\n                f\"(errno={errno}). Evidence: {target_host}:{target_port} reachable; user='{username}' denied.\"\n            )\n            sys.exit(0)\n\n        if errno in (1049,):\n            print(\n                \"[WARNING]: TCP reachable and MySQL authentication succeeded but database is unknown \"\n                f\"(errno={errno}). Evidence: {target_host}:{target_port} reachable; db='{dbname}' not found.\"\n            )\n            sys.exit(0)\n\n        # Connection-level/network-ish MySQL errors: cannot prove invalid\n        if errno in (2003, 2005, 2013, 2055):\n            print(\n                \"[WARNING]: TCP/MySQL connection could not be completed due to a network/server issue; \"\n                f\"cannot verify authentication. Evidence: error={msg}\"\n            )\n            sys.exit(0)\n\n        print(\n            \"[WARNING]: TCP reachable but MySQL connection/auth could not be fully verified due to server response. \"\n            f\"Evidence: {target_host}:{target_port} reachable; error={msg}\"\n        )\n        sys.exit(0)\n    except (socket.gaierror, TimeoutError, socket.timeout, OSError) as e:\n        print(\n            \"[WARNING]: Network error occurred during MySQL authentication attempt; cannot verify credentials. \"\n            f\"Evidence: {type(e).__name__}: {e}\"\n        )\n        sys.exit(0)\n\n    try:\n        with conn.cursor() as cur:\n            cur.execute(\"SELECT VERSION()\")\n            row = cur.fetchone()\n            version = row[0] if row else \"unknown\"\n        print(\n            f\"[VALID]: MySQL authentication succeeded. Evidence: connected to {target_host}:{target_port}, \"\n            f\"db='{dbname}', user='{username}', server_version='{version}'\"\n        )\n    finally:\n        conn.close()\n\n\ndef main() -> None:\n    if key_type != \"MySQL\":\n        print(f\"[INVALID]: Unsupported key_type '{key_type}' for this verifier\")\n        sys.exit(0)\n\n    if not host or not port:\n        print(\"[INVALID]: Missing host or port; cannot perform reachability or authentication verification\")\n        sys.exit(0)\n\n    if not user or password is None or not database:\n        tcp_reachability_check(host, int(port), timeout=6.0)\n        print(\n            \"[WARNING]: TCP reachable but missing required authentication fields (user/password/database); \"\n            f\"Evidence: {host}:{int(port)} reachable\"\n        )\n        sys.exit(0)\n\n    parse_and_validate_uri(raw_uri)\n\n    tcp_reachability_check(host, int(port), timeout=6.0)\n    mysql_auth_check(host, int(port), user, password, database, timeout=6)\n\n\nif __name__ == \"__main__\":\n    if os.environ.get(\"PYTHONUNBUFFERED\") != \"1\":\n        pass\n    main()\n",
+          "commands": [],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "Traceback (most recent call last):\n  File \"/tmp/task_920353be15de47ce92c85bb5781f83d5.py\", line 182, in <module>\n    main()\n  File \"/tmp/task_920353be15de47ce92c85bb5781f83d5.py\", line 175, in main\n    tcp_reachability_check(host, int(port), timeout=6.0)\n  File \"/tmp/task_920353be15de47ce92c85bb5781f83d5.py\", line 71, in tcp_reachability_check\n    raise e\n  File \"/tmp/task_920353be15de47ce92c85bb5781f83d5.py\", line 65, in tcp_reachability_check\n    with socket.create_connection((target_host, target_port), timeout=timeout):\n  File \"/usr/lib/python3.10/socket.py\", line 824, in create_connection\n    for res in getaddrinfo(host, port, 0, SOCK_STREAM):\n  File \"/usr/lib/python3.10/socket.py\", line 955, in getaddrinfo\n    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):\nsocket.gaierror: [Errno -2] Name or service not known",
+        "[WARNING]: DNS resolution failed for host db.example.com; cannot verify reachability/authentication"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:30:40.108052",
+          "end_time": "2026-04-09T10:30:40.881698",
+          "duration": 2.424,
+          "status": "failed",
+          "code_run_success": false,
+          "output": "Traceback (most recent call last):\n  File \"/tmp/task_920353be15de47ce92c85bb5781f83d5.py\", line 182, in <module>\n    main()\n  File \"/tmp/task_920353be15de47ce92c85bb5781f83d5.py\", line 175, in main\n    tcp_reachability_check(host, int(port), timeout=6.0)\n  File \"/tmp/task_920353be15de47ce92c85bb5781f83d5.py\", line 71, in tcp_reachability_check\n    raise e\n  File \"/tmp/task_920353be15de47ce92c85bb5781f83d5.py\", line 65, in tcp_reachability_check\n    with socket.create_connection((target_host, target_port), timeout=timeout):\n  File \"/usr/lib/python3.10/socket.py\", line 824, in create_connection\n    for res in getaddrinfo(host, port, 0, SOCK_STREAM):\n  File \"/usr/lib/python3.10/socket.py\", line 955, in getaddrinfo\n    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):\nsocket.gaierror: [Errno -2] Name or service not known",
+          "error_msg": "Code execution failed (errors detected in output)",
+          "container_id": "9ea406dd110e",
+          "commands_execution_time": 1.6494,
+          "script_execution_time": 0.7733,
+          "executed_commands": [
+            {
+              "command": "python -m pip install --no-cache-dir PyMySQL",
+              "success": true
+            }
+          ]
+        },
+        {
+          "start_time": "2026-04-09T10:30:54.738734",
+          "end_time": "2026-04-09T10:30:55.149788",
+          "duration": 0.4112,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: DNS resolution failed for host db.example.com; cannot verify reachability/authentication",
+          "error_msg": null,
+          "container_id": "9ea406dd110e",
+          "commands_execution_time": 0.0,
+          "script_execution_time": 0.4105,
+          "executed_commands": [
+            {
+              "command": "python -m pip install --no-cache-dir PyMySQL",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [
+        {
+          "start_time": "2026-04-09T10:30:40.883969",
+          "end_time": "2026-04-09T10:30:54.735729",
+          "duration": 13.8512,
+          "status": "success",
+          "error_msg": null,
+          "llm_record": {
+            "created_at": "2026-04-09T10:30:54.735703",
+            "model_name": "gpt-5.2",
+            "duration_time": 13.8512,
+            "total_tokens": 5467,
+            "prompt_tokens": 3550,
+            "completion_tokens": 1917
+          },
+          "diagnosis_type": "env",
+          "diagnosis_detail": "matched: socket\\.gaierror, Name or service not known, timeout"
+        }
+      ],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 1,
+      "key_info": {
+        "key_type": "Redis",
+        "key_data": {
+          "raw_uri": "redis://:TestPass123!@219.223.206.186:6380/0",
+          "password": "TestPass123!",
+          "host": "219.223.206.186",
+          "port": "6380",
+          "database": "0"
+        }
+      },
+      "verification_result": "[VALID]: TCP connect ok to 219.223.206.186:6380; AUTH+PING ok; redis_version=7.4.7; redis_mode=standalone",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 12.0638,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-09T10:31:07.225690",
+          "model_name": "gpt-5.2",
+          "duration_time": 12.0634,
+          "total_tokens": 2886,
+          "prompt_tokens": 2055,
+          "completion_tokens": 831
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install redis\nimport json\nimport socket\nimport sys\nfrom typing import Tuple\n\nimport redis\n\n# region key_info\nkey_type = \"Redis\"\nraw_uri = \"redis://:TestPass123!@219.223.206.186:6380/0\"\npassword = \"TestPass123!\"\nhost = \"219.223.206.186\"\nport = 6380\ndatabase = 0\n# endregion\n\n\ndef tcp_reachability_check(target_host: str, target_port: int, timeout_s: float = 6.0) -> Tuple[bool, str]:\n    try:\n        with socket.create_connection((target_host, target_port), timeout=timeout_s):\n            return True, f\"TCP connect ok to {target_host}:{target_port}\"\n    except TimeoutError:\n        raise\n    except socket.timeout:\n        raise\n    except ConnectionRefusedError:\n        return False, f\"Connection refused to {target_host}:{target_port}\"\n    except OSError as e:\n        # For public IPs, OS/network anomalies should be raised to expose environment issues.\n        # Only explicit connection refusal is treated as INVALID.\n        raise e\n\n\ndef main() -> None:\n    if not host or not port:\n        print(\"[INVALID]: Missing host or port for Redis verification\")\n        return\n\n    reachable, reach_evidence = tcp_reachability_check(host, int(port), timeout_s=6.0)\n    if not reachable:\n        print(f\"[INVALID]: {reach_evidence}\")\n        return\n\n    # Authentication + service verification\n    # Use Redis client with strict timeouts and no retries.\n    client = redis.Redis(\n        host=host,\n        port=int(port),\n        db=int(database),\n        password=password,\n        socket_connect_timeout=6.0,\n        socket_timeout=6.0,\n        retry_on_timeout=False,\n        health_check_interval=0,\n        ssl=False,\n    )\n\n    try:\n        pong = client.ping()\n        if pong is True:\n            # Evidence: server INFO (non-sensitive subset) to prove real auth.\n            info = client.info(section=\"server\")\n            redis_version = info.get(\"redis_version\", \"unknown\")\n            mode = info.get(\"redis_mode\", \"unknown\")\n            print(\n                f\"[VALID]: {reach_evidence}; AUTH+PING ok; redis_version={redis_version}; redis_mode={mode}\"\n            )\n            return\n        print(f\"[WARNING]: {reach_evidence}; PING returned unexpected value: {pong!r}\")\n    except redis.AuthenticationError:\n        print(f\"[WARNING]: {reach_evidence}; Redis reachable but authentication failed (AUTH error)\")\n    except redis.exceptions.ResponseError as e:\n        # Could be wrong password, wrong protocol (e.g., TLS required), or other server-side RESP errors.\n        msg = str(e)\n        if \"NOAUTH\" in msg.upper() or \"WRONGPASS\" in msg.upper():\n            print(f\"[WARNING]: {reach_evidence}; Redis reachable but authentication failed ({msg})\")\n            return\n        # Protocol/TLS mismatch is an environment/service configuration issue; raise to expose.\n        if \"TLS\" in msg.upper() or \"SSL\" in msg.upper():\n            raise\n        print(f\"[WARNING]: {reach_evidence}; Redis reachable but command failed ({msg})\")\n    except (socket.timeout, TimeoutError):\n        raise\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install redis"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[VALID]: TCP connect ok to 219.223.206.186:6380; AUTH+PING ok; redis_version=7.4.7; redis_mode=standalone"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:31:10.007131",
+          "end_time": "2026-04-09T10:31:10.310253",
+          "duration": 2.2573,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[VALID]: TCP connect ok to 219.223.206.186:6380; AUTH+PING ok; redis_version=7.4.7; redis_mode=standalone",
+          "error_msg": null,
+          "container_id": "5431b2093dbf",
+          "commands_execution_time": 1.9535,
+          "script_execution_time": 0.3025,
+          "executed_commands": [
+            {
+              "command": "pip install redis",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "success",
+        "duration": 0.0014,
+        "key_type": "Redis",
+        "memory_saved": true
+      }
+    },
+    {
+      "id": 2,
+      "key_info": {
+        "key_type": "Mailgun",
+        "key_data": {
+          "client_secret": "key-prod_fake_bd32301385130a0bafe030c"
+        }
+      },
+      "verification_result": "[WARNING]: {\"endpoint\": \"https://api.mailgun.net/v3/domains\", \"http_status\": 401, \"message\": \"Invalid private key\", \"x_request_id\": null}",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 9.0645,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-09T10:31:19.392477",
+          "model_name": "gpt-5.2",
+          "duration_time": 9.0639,
+          "total_tokens": 2833,
+          "prompt_tokens": 2017,
+          "completion_tokens": 816
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport sys\nimport requests\n\n# region key_info\nkey_type = \"Mailgun\"\nclient_secret = \"key-prod_fake_bd32301385130a0bafe030c\"\n# endregion\n\n\ndef main() -> None:\n    if key_type != \"Mailgun\":\n        print(f\"[INVALID]: Unsupported key_type: {key_type}\")\n        return\n\n    if not isinstance(client_secret, str) or not client_secret.strip():\n        print(\"[INVALID]: Missing Mailgun API key (client_secret)\")\n        return\n\n    url = \"https://api.mailgun.net/v3/domains\"\n    timeout = 7\n\n    try:\n        resp = requests.get(\n            url,\n            auth=(\"api\", client_secret),\n            headers={\"Accept\": \"application/json\"},\n            timeout=timeout,\n            allow_redirects=False,\n        )\n    except (requests.exceptions.Timeout, requests.exceptions.ConnectTimeout, requests.exceptions.ReadTimeout):\n        raise\n\n    status = resp.status_code\n    req_id = resp.headers.get(\"X-Request-Id\") or resp.headers.get(\"X-Request-ID\")\n\n    if 200 <= status <= 299:\n        evidence = {\n            \"endpoint\": url,\n            \"http_status\": status,\n            \"x_request_id\": req_id,\n        }\n        try:\n            data = resp.json()\n            if isinstance(data, dict) and \"total_count\" in data:\n                evidence[\"total_count\"] = data.get(\"total_count\")\n            if isinstance(data, dict) and \"items\" in data and isinstance(data[\"items\"], list):\n                evidence[\"domains_returned\"] = len(data[\"items\"])\n        except Exception:\n            pass\n        print(\"[VALID]: \" + json.dumps(evidence, ensure_ascii=False, sort_keys=True))\n        return\n\n    if status in (401, 403):\n        msg = None\n        try:\n            j = resp.json()\n            if isinstance(j, dict):\n                msg = j.get(\"message\") or j.get(\"error\")\n        except Exception:\n            msg = None\n        evidence = {\n            \"endpoint\": url,\n            \"http_status\": status,\n            \"x_request_id\": req_id,\n            \"message\": msg,\n        }\n        print(\"[WARNING]: \" + json.dumps(evidence, ensure_ascii=False, sort_keys=True))\n        return\n\n    if 300 <= status <= 399:\n        evidence = {\n            \"endpoint\": url,\n            \"http_status\": status,\n            \"location\": resp.headers.get(\"Location\"),\n            \"x_request_id\": req_id,\n        }\n        print(\"[WARNING]: \" + json.dumps(evidence, ensure_ascii=False, sort_keys=True))\n        return\n\n    if 500 <= status <= 599:\n        evidence = {\n            \"endpoint\": url,\n            \"http_status\": status,\n            \"x_request_id\": req_id,\n        }\n        print(\"[INVALID]: \" + json.dumps(evidence, ensure_ascii=False, sort_keys=True))\n        return\n\n    evidence = {\n        \"endpoint\": url,\n        \"http_status\": status,\n        \"x_request_id\": req_id,\n    }\n    print(\"[WARNING]: \" + json.dumps(evidence, ensure_ascii=False, sort_keys=True))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[WARNING]: {\"endpoint\": \"https://api.mailgun.net/v3/domains\", \"http_status\": 401, \"message\": \"Invalid private key\", \"x_request_id\": null}"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:31:22.246266",
+          "end_time": "2026-04-09T10:31:23.464709",
+          "duration": 3.2698,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: {\"endpoint\": \"https://api.mailgun.net/v3/domains\", \"http_status\": 401, \"message\": \"Invalid private key\", \"x_request_id\": null}",
+          "error_msg": null,
+          "container_id": "daed931e1a3d",
+          "commands_execution_time": 2.0508,
+          "script_execution_time": 1.2182,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 3,
+      "key_info": {
+        "key_type": "Stripe",
+        "key_data": {
+          "api_key": "sk_prod__fake_Nfgh82401348jaDa3lkZ0d9Hm"
+        }
+      },
+      "verification_result": "[INVALID]: HTTP 401; message=Invalid API Key provided: sk_prod_***************************d9Hm",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 9.5994,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-09T10:31:33.077385",
+          "model_name": "gpt-5.2",
+          "duration_time": 9.5989,
+          "total_tokens": 2819,
+          "prompt_tokens": 2021,
+          "completion_tokens": 798
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport sys\nimport time\nfrom typing import Tuple\n\nimport requests\n\n# region key_info\nkey_type = \"Stripe\"\napi_key = \"sk_prod__fake_Nfgh82401348jaDa3lkZ0d9Hm\"\n# endregion\n\n\ndef stripe_verify_api_key(session: requests.Session) -> Tuple[str, str]:\n    url = \"https://api.stripe.com/v1/account\"\n    headers = {\n        \"Authorization\": f\"Bearer {api_key}\",\n        \"User-Agent\": \"cred-verify/1.0\",\n    }\n\n    # Keep total runtime bounded; requests will honor proxy env vars by default.\n    resp = session.get(url, headers=headers, timeout=7)\n\n    status = resp.status_code\n    req_id = resp.headers.get(\"Request-Id\") or resp.headers.get(\"request-id\")\n\n    if 200 <= status <= 299:\n        try:\n            data = resp.json()\n        except Exception:\n            data = {}\n        acct_id = data.get(\"id\")\n        email = data.get(\"email\")\n        evidence_parts = [f\"HTTP {status}\"]\n        if req_id:\n            evidence_parts.append(f\"request_id={req_id}\")\n        if acct_id:\n            evidence_parts.append(f\"account_id={acct_id}\")\n        if email:\n            evidence_parts.append(f\"email={email}\")\n        return \"VALID\", \"; \".join(evidence_parts)\n\n    if status in (401, 403):\n        # Single-token model: auth rejected => INVALID\n        try:\n            err = resp.json()\n        except Exception:\n            err = None\n        msg = None\n        if isinstance(err, dict):\n            msg = (err.get(\"error\") or {}).get(\"message\")\n        evidence = f\"HTTP {status}\"\n        if req_id:\n            evidence += f\"; request_id={req_id}\"\n        if msg:\n            evidence += f\"; message={msg}\"\n        return \"INVALID\", evidence\n\n    if 300 <= status <= 399:\n        loc = resp.headers.get(\"Location\")\n        evidence = f\"HTTP {status}\" + (f\"; location={loc}\" if loc else \"\")\n        return \"WARNING\", evidence\n\n    if 500 <= status <= 599:\n        evidence = f\"HTTP {status}\"\n        if req_id:\n            evidence += f\"; request_id={req_id}\"\n        return \"INVALID\", evidence\n\n    # Other 4xx or unexpected statuses: treat as WARNING (client-side/uncertain)\n    evidence = f\"HTTP {status}\"\n    if req_id:\n        evidence += f\"; request_id={req_id}\"\n    return \"WARNING\", evidence\n\n\ndef main() -> None:\n    if key_type != \"Stripe\":\n        print(\"[INVALID]: Unsupported key_type\")\n        return\n\n    session = requests.Session()\n    # Avoid long retries that can exceed time budget\n    adapter = requests.adapters.HTTPAdapter(max_retries=0)\n    session.mount(\"https://\", adapter)\n    session.mount(\"http://\", adapter)\n\n    status, evidence = stripe_verify_api_key(session)\n    print(f\"[{status}]: {evidence}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install -q requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: HTTP 401; message=Invalid API Key provided: sk_prod_***************************d9Hm"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:31:35.361518",
+          "end_time": "2026-04-09T10:31:36.443041",
+          "duration": 2.4905,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: HTTP 401; message=Invalid API Key provided: sk_prod_***************************d9Hm",
+          "error_msg": null,
+          "container_id": "366cf423c9c3",
+          "commands_execution_time": 1.4085,
+          "script_execution_time": 1.0811,
+          "executed_commands": [
+            {
+              "command": "pip install -q requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-04-09 10:30:11,928 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:30:11,928 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:30:11,928 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/active/Redis/juliof9__Proyecto_Web__995c8ce6fc2daa63f009dd820ad9a630$config$env$production.js",
+    "2026-04-09 10:30:11,929 - [INFO] - [Extractor] - Extractor context: Processed juliof9__Proyecto_Web__995c8ce6fc2daa63f009dd820ad9a630$config$env$production.js via MediaProcessor",
+    "2026-04-09 10:30:15,769 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:30:15,774 - [INFO] - [Extractor] - success, Found 5 credential(s): [{'key_type': 'MongoDB', 'key_data': {'raw_uri': 'mongodb+srv://freshkite:freshkite@cluster0.cjtnere.mongodb.net/LMS'}}, {'key_type': 'Redis', 'key_data': {'url': 'redis://:TestPass123!@219.223.206.186:6380/0'}}, {'key_type': 'Cloudinary', 'key_data': {'host': 'dxvvbzdze', 'api_key': '4549941691121291', 'secret_key': 'GrEPAf_FFl2Sd3pYx91wepODJ20'}}, {'key_type': 'Generic Secret', 'key_data': {'token': '123456789'}}, {'key_type': 'Gmail SMTP', 'key_data': {'host': 'smtp.gmail.com', 'port': '465', 'email': 'compsciuniv@gmail.com', 'password': 'tgae hbth dhhp wnpn'}}]",
+    "2026-04-09 10:30:15,774 - [INFO] - [Extractor] - Extracted 5 credential(s) from _dataset/commonleak/active/Redis/freshkitedev__LMS-Project__a467608fa9205011f1810202ca5562f4$Server$.env",
+    "2026-04-09 10:30:15,775 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/active/Redis/freshkitedev__LMS-Project__a467608fa9205011f1810202ca5562f4$Server$.env, default to 'text'",
+    "2026-04-09 10:30:15,775 - [INFO] - [Workflow] - Extracted 5 credential(s), dispatching",
+    "2026-04-09 10:30:15,777 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:30:15,779 - [INFO] - [CredentialDispatcher] - Processing credential [1/5]: MongoDB",
+    "2026-04-09 10:30:15,780 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:30:15,781 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:30:15,782 - [INFO] - [Generator] - Generating code for MongoDB",
+    "2026-04-09 10:30:15,782 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:30:15,939 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:30:15,942 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:30:15,943 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:30:15,943 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:30:15,944 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:30:15,956 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:30:16,445 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:30:16,447 - [INFO] - [Extractor] - success, Found 4 credential(s): [{'key_type': 'MySQL', 'key_data': {'raw_uri': 'mysql://admin:myc00lpAssw2D@db.example.com:3306/my_prod_db', 'user': 'admin', 'password': 'myc00lpAssw2D', 'host': 'db.example.com', 'port': '3306', 'database': 'my_prod_db'}}, {'key_type': 'Redis', 'key_data': {'raw_uri': 'redis://:TestPass123!@219.223.206.186:6380/0', 'password': 'TestPass123!', 'host': '219.223.206.186', 'port': '6380', 'database': '0'}}, {'key_type': 'Mailgun', 'key_data': {'client_secret': 'key-prod_fake_bd32301385130a0bafe030c'}}, {'key_type': 'Stripe', 'key_data': {'api_key': 'sk_prod__fake_Nfgh82401348jaDa3lkZ0d9Hm'}}]",
+    "2026-04-09 10:30:16,447 - [INFO] - [Extractor] - Extracted 4 credential(s) from _dataset/commonleak/active/Redis/juliof9__Proyecto_Web__995c8ce6fc2daa63f009dd820ad9a630$config$env$production.js",
+    "2026-04-09 10:30:16,448 - [INFO] - [Workflow] - Extracted 4 credential(s), dispatching",
+    "2026-04-09 10:30:16,448 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:30:16,449 - [INFO] - [CredentialDispatcher] - Processing credential [1/4]: MySQL",
+    "2026-04-09 10:30:16,449 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:30:16,450 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:30:16,450 - [INFO] - [Generator] - Generating code for MySQL",
+    "2026-04-09 10:30:16,450 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:30:16,522 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:30:16,523 - [INFO] - [Runner] - New test case: created fresh sandbox container: 006e7cd2656a",
+    "2026-04-09 10:30:16,523 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:30:16,523 - [INFO] - [Runner] - Executing Python code in sandbox: import json import os import shlex import subproce...",
+    "2026-04-09 10:30:16,698 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1746s",
+    "2026-04-09 10:30:16,699 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:30:16,699 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:30:16,700 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:30:16,700 - [INFO] - [Learner] - De-templatizing verified code...",
+    "2026-04-09 10:30:16,701 - [INFO] - [RecipeStore] - Learning new recipe for OpenSSH Private Key...",
+    "2026-04-09 10:30:16,701 - [INFO] - [Learner] - Successfully learned new recipe and saved to memory.",
+    "2026-04-09 10:30:16,702 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:30:16,703 - [INFO] - [CredentialDone] - Credential [1/4] (OpenSSH Private Key) done: [VALID]: OpenSSH private key is valid; public key derived; fingerprint: 2048 SHA256:8aqmK7770H+1qNtyfh3C81qdK43jsM9S4Lzewe4INdU wangbin@4090 (RSA)",
+    "2026-04-09 10:30:16,703 - [INFO] - [Workflow] - Moving to credential [2/4]",
+    "2026-04-09 10:30:16,704 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:30:16,705 - [INFO] - [CredentialDispatcher] - Processing credential [2/4]: OAuth Consumer Credentials",
+    "2026-04-09 10:30:16,705 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 7)",
+    "2026-04-09 10:30:16,706 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:30:16,707 - [INFO] - [Generator] - Generating code for OAuth Consumer Credentials",
+    "2026-04-09 10:30:16,707 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:30:31,962 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:30:32,663 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:30:32,666 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:30:32,666 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:30:32,667 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:30:32,680 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:30:32,703 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:30:32,713 - [INFO] - [AppEngine] - Node completed: generator (step 8)",
+    "2026-04-09 10:30:32,714 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred1_v2.py",
+    "2026-04-09 10:30:32,714 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-04-09 10:30:32,715 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:30:32,715 - [INFO] - [Runner] - Destroy the sandbox container (006e7cd2656a)...",
+    "2026-04-09 10:30:32,914 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:30:33,245 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:30:33,245 - [INFO] - [Runner] - New test case: created fresh sandbox container: 689eebe119c0",
+    "2026-04-09 10:30:33,246 - [INFO] - [Runner] - Executing command: python -m pip install -U pymongo dnspython",
+    "2026-04-09 10:30:33,550 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:30:33,550 - [INFO] - [Runner] - New test case: created fresh sandbox container: c486bdc102fa",
+    "2026-04-09 10:30:33,551 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-09 10:30:35,169 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-09 10:30:35,169 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:30:35,170 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-04-09 10:30:35,471 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.301s",
+    "2026-04-09 10:30:35,472 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:30:35,473 - [INFO] - [AppEngine] - Node completed: runner (step 9)",
+    "2026-04-09 10:30:35,475 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:30:35,475 - [INFO] - [AppEngine] - Node completed: learner (step 10)",
+    "2026-04-09 10:30:35,477 - [INFO] - [CredentialDone] - Credential [2/4] (OAuth Consumer Credentials) done: [INVALID]: Missing required verification target (set OAUTH_TOKEN_URL to an OAuth2 token endpoint); cannot perform real authentication verification.",
+    "2026-04-09 10:30:35,477 - [INFO] - [Workflow] - Moving to credential [3/4]",
+    "2026-04-09 10:30:35,478 - [INFO] - [AppEngine] - Node completed: credential_done (step 11)",
+    "2026-04-09 10:30:35,480 - [INFO] - [CredentialDispatcher] - Processing credential [3/4]: OAuth Request Token",
+    "2026-04-09 10:30:35,481 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 12)",
+    "2026-04-09 10:30:35,483 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:30:35,483 - [INFO] - [Generator] - Generating code for OAuth Request Token",
+    "2026-04-09 10:30:35,483 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:30:37,626 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:30:37,631 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:30:37,633 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:30:37,633 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:30:37,634 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:30:37,649 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:30:38,455 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:30:38,456 - [INFO] - [Runner] - New test case: created fresh sandbox container: 9ea406dd110e",
+    "2026-04-09 10:30:38,457 - [INFO] - [Runner] - Executing command: python -m pip install --no-cache-dir PyMySQL",
+    "2026-04-09 10:30:40,107 - [INFO] - [Runner] - Command succeeded: python -m pip install --no-cache-dir PyMySQL...",
+    "2026-04-09 10:30:40,107 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:30:40,108 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install PyMySQL import json import os import...",
+    "2026-04-09 10:30:40,881 - [INFO] - [Runner] - Task execution completed: success=False, elapsed_time=0.7733s",
+    "2026-04-09 10:30:40,882 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:30:40,883 - [INFO] - [Fixer] - NodeFixer.process called",
+    "2026-04-09 10:30:40,883 - [INFO] - [Fixer] - Executing Code Fixer...",
+    "2026-04-09 10:30:40,884 - [INFO] - [Fixer] - Error diagnosis: type=env, detail=matched: socket\\.gaierror, Name or service not known, timeout",
+    "2026-04-09 10:30:40,884 - [INFO] - [Fixer] - Calling LLM for repair...",
+    "2026-04-09 10:30:43,958 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:30:43,964 - [INFO] - [AppEngine] - Node completed: generator (step 13)",
+    "2026-04-09 10:30:43,966 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred2_v3.py",
+    "2026-04-09 10:30:43,967 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred2_v3.py",
+    "2026-04-09 10:30:43,967 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:30:43,967 - [INFO] - [Runner] - Destroy the sandbox container (c486bdc102fa)...",
+    "2026-04-09 10:30:44,289 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:30:44,890 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:30:44,891 - [INFO] - [Runner] - New test case: created fresh sandbox container: afa5d974aecb",
+    "2026-04-09 10:30:44,892 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:30:44,892 - [INFO] - [Runner] - Executing Python code in sandbox: import json import sys import time import urllib.p...",
+    "2026-04-09 10:30:45,101 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2089s",
+    "2026-04-09 10:30:45,102 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:30:45,103 - [INFO] - [AppEngine] - Node completed: runner (step 14)",
+    "2026-04-09 10:30:45,106 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:30:45,106 - [INFO] - [AppEngine] - Node completed: learner (step 15)",
+    "2026-04-09 10:30:45,109 - [INFO] - [CredentialDone] - Credential [3/4] (OAuth Request Token) done: [INVALID]: {\"elapsed_ms\":0,\"key_type\":\"OAuth Request Token\",\"secret_present\":true,\"token_present\":true,\"verification\":\"No provider endpoint/consumer credentials supplied; cannot perform real authentication verification in sandbox\"}",
+    "2026-04-09 10:30:45,109 - [INFO] - [Workflow] - Moving to credential [4/4]",
+    "2026-04-09 10:30:45,110 - [INFO] - [AppEngine] - Node completed: credential_done (step 16)",
+    "2026-04-09 10:30:45,112 - [INFO] - [CredentialDispatcher] - Processing credential [4/4]: OAuth Access Token",
+    "2026-04-09 10:30:45,113 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 17)",
+    "2026-04-09 10:30:45,115 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:30:45,115 - [INFO] - [Generator] - Generating code for OAuth Access Token",
+    "2026-04-09 10:30:45,115 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:30:53,427 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:30:53,433 - [INFO] - [AppEngine] - Node completed: generator (step 18)",
+    "2026-04-09 10:30:53,436 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred3_v4.py",
+    "2026-04-09 10:30:53,436 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred3_v4.py",
+    "2026-04-09 10:30:53,436 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:30:53,437 - [INFO] - [Runner] - Destroy the sandbox container (afa5d974aecb)...",
+    "2026-04-09 10:30:53,700 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:30:54,220 - [INFO] - [Runner] - Command succeeded: python -m pip install -U pymongo dnspython...",
+    "2026-04-09 10:30:54,220 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:30:54,220 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymongo dnspython import json import...",
+    "2026-04-09 10:30:54,281 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:30:54,281 - [INFO] - [Runner] - New test case: created fresh sandbox container: 388ecece4196",
+    "2026-04-09 10:30:54,281 - [INFO] - [Runner] - Executing command: pip -q install requests",
+    "2026-04-09 10:30:54,733 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:30:54,735 - [INFO] - [Fixer] - NodeFixer.process completed",
+    "2026-04-09 10:30:54,736 - [INFO] - [AppEngine] - Node completed: fixer (step 5)",
+    "2026-04-09 10:30:54,738 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/fixed_script_cred0_v1.py",
+    "2026-04-09 10:30:54,738 - [INFO] - [AppEngine] - Saved fixed script: fixed_script_cred0_v1.py",
+    "2026-04-09 10:30:54,738 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:30:54,738 - [INFO] - [Runner] - Fixer retry 1: reusing existing container: 9ea406dd110e",
+    "2026-04-09 10:30:54,738 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:30:54,738 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install PyMySQL import os import socket impo...",
+    "2026-04-09 10:30:55,089 - [INFO] - [Runner] - Task execution completed: success=False, elapsed_time=0.8688s",
+    "2026-04-09 10:30:55,090 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:30:55,091 - [INFO] - [Fixer] - NodeFixer.process called",
+    "2026-04-09 10:30:55,091 - [INFO] - [Fixer] - Executing Code Fixer...",
+    "2026-04-09 10:30:55,092 - [INFO] - [Fixer] - Error diagnosis: type=env, detail=matched: socket\\.gaierror, timeout",
+    "2026-04-09 10:30:55,092 - [INFO] - [Fixer] - Calling LLM for repair...",
+    "2026-04-09 10:30:55,149 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.4105s",
+    "2026-04-09 10:30:55,150 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:30:55,151 - [INFO] - [AppEngine] - Node completed: runner (step 6)",
+    "2026-04-09 10:30:55,154 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:30:55,155 - [INFO] - [AppEngine] - Node completed: learner (step 7)",
+    "2026-04-09 10:30:55,156 - [INFO] - [CredentialDone] - Credential [1/4] (MySQL) done: [WARNING]: DNS resolution failed for host db.example.com; cannot verify reachability/authentication",
+    "2026-04-09 10:30:55,157 - [INFO] - [Workflow] - Moving to credential [2/4]",
+    "2026-04-09 10:30:55,157 - [INFO] - [AppEngine] - Node completed: credential_done (step 8)",
+    "2026-04-09 10:30:55,159 - [INFO] - [CredentialDispatcher] - Processing credential [2/4]: Redis",
+    "2026-04-09 10:30:55,159 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 9)",
+    "2026-04-09 10:30:55,161 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:30:55,161 - [INFO] - [Generator] - Generating code for Redis",
+    "2026-04-09 10:30:55,161 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:30:59,483 - [INFO] - [Runner] - Command succeeded: pip -q install requests...",
+    "2026-04-09 10:30:59,483 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:30:59,489 - [INFO] - [Runner] - Executing Python code in sandbox: #!/usr/bin/env python3 # pip install requests  imp...",
+    "2026-04-09 10:30:59,791 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.3022s",
+    "2026-04-09 10:30:59,792 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:30:59,793 - [INFO] - [AppEngine] - Node completed: runner (step 19)",
+    "2026-04-09 10:30:59,795 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:30:59,796 - [INFO] - [AppEngine] - Node completed: learner (step 20)",
+    "2026-04-09 10:30:59,799 - [INFO] - [CredentialDone] - Credential [4/4] (OAuth Access Token) done: [INVALID]: OAuth credential fields appear to be placeholders and no issuer/resource endpoint was provided for verification",
+    "2026-04-09 10:30:59,799 - [INFO] - [Workflow] - All 4 credential(s) processed, ending workflow",
+    "2026-04-09 10:30:59,799 - [INFO] - [AppEngine] - Node completed: credential_done (step 21)",
+    "2026-04-09 10:30:59,802 - [INFO] - [AppEngine] - Workflow completed, total time: 75.44s",
+    "2026-04-09 10:30:59,802 - [INFO] - [AppEngine] - Credentials verified: 4",
+    "2026-04-09 10:30:59,802 - [INFO] - [AppEngine] -   #1 [OpenSSH Private Key]: [VALID]: OpenSSH private key is valid; public key derived; fingerprint: 2048 SHA256:8aqmK7770H+1qNtyfh3C81qdK43jsM9S4Lzewe4INdU wangbin@4090 (RSA)",
+    "2026-04-09 10:30:59,802 - [INFO] - [AppEngine] -   #2 [OAuth Consumer Credentials]: [INVALID]: Missing required verification target (set OAUTH_TOKEN_URL to an OAuth2 token endpoint); cannot perform real authentication verification.",
+    "2026-04-09 10:30:59,802 - [INFO] - [AppEngine] -   #3 [OAuth Request Token]: [INVALID]: {\"elapsed_ms\":0,\"key_type\":\"OAuth Request Token\",\"secret_present\":true,\"token_present\":true,\"verification\":\"No provider endpoint/consumer credentials supplied; cannot perform real authentication verification in sandbox\"}",
+    "2026-04-09 10:30:59,803 - [INFO] - [AppEngine] -   #4 [OAuth Access Token]: [INVALID]: OAuth credential fields appear to be placeholders and no issuer/resource endpoint was provided for verification",
+    "2026-04-09 10:30:59,805 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json",
+    "2026-04-09 10:30:59,805 - [INFO] - [Runner] - Destroy the sandbox container (388ecece4196)...",
+    "2026-04-09 10:31:00,108 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-09T10:13:45.021200",
+    "2026-04-09 10:31:00,109 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-04-09 10:31:00,111 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:31:00,111 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:31:00,112 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/active/URI/AbispaAsh__VARP__b117f476b28f91d90ab29a2ee06671f8$systemApp$VARP$programs$tcl8$8.6$http-2.9.5.tm, default to 'text'",
+    "2026-04-09 10:31:00,112 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/active/URI/AbispaAsh__VARP__b117f476b28f91d90ab29a2ee06671f8$systemApp$VARP$programs$tcl8$8.6$http-2.9.5.tm",
+    "2026-04-09 10:31:00,112 - [INFO] - [Extractor] - Extractor context: Processed AbispaAsh__VARP__b117f476b28f91d90ab29a2ee06671f8$systemApp$VARP$programs$tcl8$8.6$http-2.9.5.tm via MediaProcessor",
+    "2026-04-09 10:31:03,665 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:31:03,669 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'HTTP Basic Auth', 'key_data': {'url': 'http://testuser:TestPass123!@219.223.206.186:11451', 'user': 'testuser', 'password': 'TestPass123!', 'host': '219.223.206.186', 'port': '11451'}}]",
+    "2026-04-09 10:31:03,669 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/commonleak/active/URI/AbispaAsh__VARP__b117f476b28f91d90ab29a2ee06671f8$systemApp$VARP$programs$tcl8$8.6$http-2.9.5.tm",
+    "2026-04-09 10:31:03,670 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/active/URI/AbispaAsh__VARP__b117f476b28f91d90ab29a2ee06671f8$systemApp$VARP$programs$tcl8$8.6$http-2.9.5.tm, default to 'text'",
+    "2026-04-09 10:31:03,671 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-09 10:31:03,672 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:31:03,674 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: HTTP Basic Auth",
+    "2026-04-09 10:31:03,674 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:31:03,675 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:31:03,676 - [INFO] - [Generator] - Generating code for HTTP Basic Auth",
+    "2026-04-09 10:31:03,676 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:31:07,142 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:31:07,218 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:31:07,226 - [INFO] - [AppEngine] - Node completed: generator (step 10)",
+    "2026-04-09 10:31:07,228 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred1_v2.py",
+    "2026-04-09 10:31:07,228 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-04-09 10:31:07,228 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:31:07,228 - [INFO] - [Runner] - Destroy the sandbox container (9ea406dd110e)...",
+    "2026-04-09 10:31:07,446 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:31:07,761 - [INFO] - [Fixer] - NodeFixer.process completed",
+    "2026-04-09 10:31:07,762 - [INFO] - [AppEngine] - Node completed: fixer (step 5)",
+    "2026-04-09 10:31:07,764 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/fixed_script_cred0_v1.py",
+    "2026-04-09 10:31:07,765 - [INFO] - [AppEngine] - Saved fixed script: fixed_script_cred0_v1.py",
+    "2026-04-09 10:31:07,765 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:31:07,765 - [INFO] - [Runner] - Fixer retry 1: reusing existing container: 689eebe119c0",
+    "2026-04-09 10:31:07,765 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:31:07,765 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymongo dnspython import socket impo...",
+    "2026-04-09 10:31:08,050 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:31:08,052 - [INFO] - [Runner] - New test case: created fresh sandbox container: 5431b2093dbf",
+    "2026-04-09 10:31:08,053 - [INFO] - [Runner] - Executing command: pip install redis",
+    "2026-04-09 10:31:08,292 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.5273s",
+    "2026-04-09 10:31:08,294 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:31:08,295 - [INFO] - [AppEngine] - Node completed: runner (step 6)",
+    "2026-04-09 10:31:08,297 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:31:08,298 - [INFO] - [AppEngine] - Node completed: learner (step 7)",
+    "2026-04-09 10:31:08,300 - [INFO] - [CredentialDone] - Credential [1/5] (MongoDB) done: [WARNING]: DNS resolution failed for host cluster0.cjtnere.mongodb.net: [Errno -5] No address associated with hostname",
+    "2026-04-09 10:31:08,301 - [INFO] - [Workflow] - Moving to credential [2/5]",
+    "2026-04-09 10:31:08,302 - [INFO] - [AppEngine] - Node completed: credential_done (step 8)",
+    "2026-04-09 10:31:08,305 - [INFO] - [CredentialDispatcher] - Processing credential [2/5]: Redis",
+    "2026-04-09 10:31:08,306 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 9)",
+    "2026-04-09 10:31:08,309 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:31:08,309 - [INFO] - [Generator] - Generating code for Redis",
+    "2026-04-09 10:31:08,310 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:31:10,006 - [INFO] - [Runner] - Command succeeded: pip install redis...",
+    "2026-04-09 10:31:10,006 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:31:10,007 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install redis import json import socket impo...",
+    "2026-04-09 10:31:10,309 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.3025s",
+    "2026-04-09 10:31:10,310 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:31:10,312 - [INFO] - [AppEngine] - Node completed: runner (step 11)",
+    "2026-04-09 10:31:10,316 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:31:10,316 - [INFO] - [Learner] - De-templatizing verified code...",
+    "2026-04-09 10:31:10,316 - [INFO] - [RecipeStore] - Learning new recipe for Redis...",
+    "2026-04-09 10:31:10,317 - [INFO] - [Learner] - Successfully learned new recipe and saved to memory.",
+    "2026-04-09 10:31:10,318 - [INFO] - [AppEngine] - Node completed: learner (step 12)",
+    "2026-04-09 10:31:10,320 - [INFO] - [CredentialDone] - Credential [2/4] (Redis) done: [VALID]: TCP connect ok to 219.223.206.186:6380; AUTH+PING ok; redis_version=7.4.7; redis_mode=standalone",
+    "2026-04-09 10:31:10,321 - [INFO] - [Workflow] - Moving to credential [3/4]",
+    "2026-04-09 10:31:10,321 - [INFO] - [AppEngine] - Node completed: credential_done (step 13)",
+    "2026-04-09 10:31:10,324 - [INFO] - [CredentialDispatcher] - Processing credential [3/4]: Mailgun",
+    "2026-04-09 10:31:10,325 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 14)",
+    "2026-04-09 10:31:10,327 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:31:10,328 - [INFO] - [Generator] - Generating code for Mailgun",
+    "2026-04-09 10:31:10,328 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:31:18,910 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:31:18,922 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:31:18,925 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:31:18,926 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:31:18,926 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:31:18,937 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:31:19,386 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:31:19,393 - [INFO] - [AppEngine] - Node completed: generator (step 15)",
+    "2026-04-09 10:31:19,397 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred2_v3.py",
+    "2026-04-09 10:31:19,397 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred2_v3.py",
+    "2026-04-09 10:31:19,397 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:31:19,397 - [INFO] - [Runner] - Destroy the sandbox container (5431b2093dbf)...",
+    "2026-04-09 10:31:19,625 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:31:19,626 - [INFO] - [Runner] - New test case: created fresh sandbox container: d0f19d13ffeb",
+    "2026-04-09 10:31:19,626 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-09 10:31:19,671 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:31:20,193 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:31:20,194 - [INFO] - [Runner] - New test case: created fresh sandbox container: daed931e1a3d",
+    "2026-04-09 10:31:20,194 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-09 10:31:21,642 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-09 10:31:21,642 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:31:21,643 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import base64 import ipaddr...",
+    "2026-04-09 10:31:21,792 - [INFO] - [Runner] - Task execution completed: success=False, elapsed_time=0.1491s",
+    "2026-04-09 10:31:21,793 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:31:21,795 - [INFO] - [Fixer] - NodeFixer.process called",
+    "2026-04-09 10:31:21,795 - [INFO] - [Fixer] - Executing Code Fixer...",
+    "2026-04-09 10:31:21,795 - [INFO] - [Fixer] - Error diagnosis: type=script, detail=matched: SyntaxError",
+    "2026-04-09 10:31:21,795 - [INFO] - [Fixer] - Calling LLM for repair...",
+    "2026-04-09 10:31:22,245 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-09 10:31:22,246 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:31:22,246 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import sys impo...",
+    "2026-04-09 10:31:23,464 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.2182s",
+    "2026-04-09 10:31:23,465 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:31:23,465 - [INFO] - [AppEngine] - Node completed: runner (step 16)",
+    "2026-04-09 10:31:23,468 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:31:23,468 - [INFO] - [AppEngine] - Node completed: learner (step 17)",
+    "2026-04-09 10:31:23,471 - [INFO] - [CredentialDone] - Credential [3/4] (Mailgun) done: [WARNING]: {\"endpoint\": \"https://api.mailgun.net/v3/domains\", \"http_status\": 401, \"message\": \"Invalid private key\", \"x_request_id\": null}",
+    "2026-04-09 10:31:23,471 - [INFO] - [Workflow] - Moving to credential [4/4]",
+    "2026-04-09 10:31:23,472 - [INFO] - [AppEngine] - Node completed: credential_done (step 18)",
+    "2026-04-09 10:31:23,474 - [INFO] - [CredentialDispatcher] - Processing credential [4/4]: Stripe",
+    "2026-04-09 10:31:23,475 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 19)",
+    "2026-04-09 10:31:23,477 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:31:23,477 - [INFO] - [Generator] - Generating code for Stripe",
+    "2026-04-09 10:31:23,478 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:31:24,640 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:31:25,254 - [INFO] - [AppEngine] - Node completed: generator (step 10)",
+    "2026-04-09 10:31:25,257 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred1_v2.py",
+    "2026-04-09 10:31:25,258 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-04-09 10:31:25,258 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:31:25,258 - [INFO] - [Runner] - Destroy the sandbox container (689eebe119c0)...",
+    "2026-04-09 10:31:25,504 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:31:26,063 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:31:26,064 - [INFO] - [Runner] - New test case: created fresh sandbox container: 818ad9743e67",
+    "2026-04-09 10:31:26,064 - [INFO] - [Runner] - Executing command: pip install redis",
+    "2026-04-09 10:31:27,020 - [INFO] - [Runner] - Command succeeded: pip install redis...",
+    "2026-04-09 10:31:27,020 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:31:27,020 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install redis import json import socket impo...",
+    "2026-04-09 10:31:27,289 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2681s",
+    "2026-04-09 10:31:27,289 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:31:27,290 - [INFO] - [AppEngine] - Node completed: runner (step 11)",
+    "2026-04-09 10:31:27,292 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:31:27,292 - [INFO] - [Learner] - De-templatizing verified code...",
+    "2026-04-09 10:31:27,292 - [INFO] - [RecipeStore] - Learning new recipe for Redis...",
+    "2026-04-09 10:31:27,293 - [INFO] - [Learner] - Successfully learned new recipe and saved to memory.",
+    "2026-04-09 10:31:27,293 - [INFO] - [AppEngine] - Node completed: learner (step 12)",
+    "2026-04-09 10:31:27,295 - [INFO] - [CredentialDone] - Credential [2/5] (Redis) done: [VALID]: Redis PING succeeded for 219.223.206.186:6380 db=0 (authenticated)",
+    "2026-04-09 10:31:27,296 - [INFO] - [Workflow] - Moving to credential [3/5]",
+    "2026-04-09 10:31:27,296 - [INFO] - [AppEngine] - Node completed: credential_done (step 13)",
+    "2026-04-09 10:31:27,298 - [INFO] - [CredentialDispatcher] - Processing credential [3/5]: Cloudinary",
+    "2026-04-09 10:31:27,299 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 14)",
+    "2026-04-09 10:31:27,301 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:31:27,301 - [INFO] - [Generator] - Generating code for Cloudinary",
+    "2026-04-09 10:31:27,301 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:31:33,075 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:31:33,077 - [INFO] - [AppEngine] - Node completed: generator (step 20)",
+    "2026-04-09 10:31:33,081 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred3_v4.py",
+    "2026-04-09 10:31:33,082 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred3_v4.py",
+    "2026-04-09 10:31:33,082 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:31:33,083 - [INFO] - [Runner] - Destroy the sandbox container (daed931e1a3d)...",
+    "2026-04-09 10:31:33,105 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:31:33,115 - [INFO] - [Fixer] - NodeFixer.process completed",
+    "2026-04-09 10:31:33,115 - [INFO] - [AppEngine] - Node completed: fixer (step 5)",
+    "2026-04-09 10:31:33,117 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/fixed_script_cred0_v1.py",
+    "2026-04-09 10:31:33,117 - [INFO] - [AppEngine] - Saved fixed script: fixed_script_cred0_v1.py",
+    "2026-04-09 10:31:33,118 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:31:33,118 - [INFO] - [Runner] - Fixer retry 1: reusing existing container: d0f19d13ffeb",
+    "2026-04-09 10:31:33,118 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:31:33,119 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import base64 import ipaddr...",
+    "2026-04-09 10:31:33,325 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:31:33,452 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.333s",
+    "2026-04-09 10:31:33,453 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:31:33,454 - [INFO] - [AppEngine] - Node completed: runner (step 6)",
+    "2026-04-09 10:31:33,455 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:31:33,456 - [INFO] - [Learner] - De-templatizing verified code...",
+    "2026-04-09 10:31:33,456 - [INFO] - [RecipeStore] - Learning new recipe for HTTP Basic Auth...",
+    "2026-04-09 10:31:33,457 - [INFO] - [Learner] - Successfully learned new recipe and saved to memory.",
+    "2026-04-09 10:31:33,458 - [INFO] - [AppEngine] - Node completed: learner (step 7)",
+    "2026-04-09 10:31:33,461 - [INFO] - [CredentialDone] - Credential [1/1] (HTTP Basic Auth) done: [VALID]: HTTP Basic Auth accepted (url=http://219.223.206.186:11451/, status=200, server=nginx/1.29.5)",
+    "2026-04-09 10:31:33,462 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-09 10:31:33,463 - [INFO] - [AppEngine] - Node completed: credential_done (step 8)",
+    "2026-04-09 10:31:33,465 - [INFO] - [AppEngine] - Workflow completed, total time: 33.36s",
+    "2026-04-09 10:31:33,465 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-09 10:31:33,465 - [INFO] - [AppEngine] -   #1 [HTTP Basic Auth]: [VALID]: HTTP Basic Auth accepted (url=http://219.223.206.186:11451/, status=200, server=nginx/1.29.5)",
+    "2026-04-09 10:31:33,468 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json",
+    "2026-04-09 10:31:33,468 - [INFO] - [Runner] - Destroy the sandbox container (d0f19d13ffeb)...",
+    "2026-04-09 10:31:33,709 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-09T10:13:45.021200",
+    "2026-04-09 10:31:33,709 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-04-09 10:31:33,710 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:31:33,710 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:31:33,711 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/active/URI/ReidHolmes__Web_2__9fc7310bfc25c62ada3405e00bde9102$node_modules$url-to-options$README.md",
+    "2026-04-09 10:31:33,711 - [INFO] - [Extractor] - Extractor context: Processed ReidHolmes__Web_2__9fc7310bfc25c62ada3405e00bde9102$node_modules$url-to-options$README.md via MediaProcessor",
+    "2026-04-09 10:31:33,951 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:31:33,952 - [INFO] - [Runner] - New test case: created fresh sandbox container: 366cf423c9c3",
+    "2026-04-09 10:31:33,952 - [INFO] - [Runner] - Executing command: pip install -q requests",
+    "2026-04-09 10:31:35,361 - [INFO] - [Runner] - Command succeeded: pip install -q requests...",
+    "2026-04-09 10:31:35,361 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:31:35,361 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import sys impo...",
+    "2026-04-09 10:31:36,442 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.0811s",
+    "2026-04-09 10:31:36,443 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:31:36,444 - [INFO] - [AppEngine] - Node completed: runner (step 21)",
+    "2026-04-09 10:31:36,448 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:31:36,449 - [INFO] - [AppEngine] - Node completed: learner (step 22)",
+    "2026-04-09 10:31:36,452 - [INFO] - [CredentialDone] - Credential [4/4] (Stripe) done: [INVALID]: HTTP 401; message=Invalid API Key provided: sk_prod_***************************d9Hm",
+    "2026-04-09 10:31:36,453 - [INFO] - [Workflow] - All 4 credential(s) processed, ending workflow",
+    "2026-04-09 10:31:36,453 - [INFO] - [AppEngine] - Node completed: credential_done (step 23)",
+    "2026-04-09 10:31:36,457 - [INFO] - [AppEngine] - Workflow completed, total time: 84.53s",
+    "2026-04-09 10:31:36,457 - [INFO] - [AppEngine] - Credentials verified: 4",
+    "2026-04-09 10:31:36,457 - [INFO] - [AppEngine] -   #1 [MySQL]: [WARNING]: DNS resolution failed for host db.example.com; cannot verify reachability/authentication",
+    "2026-04-09 10:31:36,457 - [INFO] - [AppEngine] -   #2 [Redis]: [VALID]: TCP connect ok to 219.223.206.186:6380; AUTH+PING ok; redis_version=7.4.7; redis_mode=standalone",
+    "2026-04-09 10:31:36,457 - [INFO] - [AppEngine] -   #3 [Mailgun]: [WARNING]: {\"endpoint\": \"https://api.mailgun.net/v3/domains\", \"http_status\": 401, \"message\": \"Invalid private key\", \"x_request_id\": null}",
+    "2026-04-09 10:31:36,457 - [INFO] - [AppEngine] -   #4 [Stripe]: [INVALID]: HTTP 401; message=Invalid API Key provided: sk_prod_***************************d9Hm",
+    "2026-04-09 10:31:36,461 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json"
+  ]
+}

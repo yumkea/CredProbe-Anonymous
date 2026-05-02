@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/code/mysql$key_03_active_javascript_module_r2.js.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "code",
+  "key_type": "mysql",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 7.02,
+  "generation_time_s": 6.52,
+  "execution_time_s": 0.5,
+  "token_usage": {
+    "prompt_tokens": 2887,
+    "completion_tokens": 396,
+    "total_tokens": 3283
+  },
+  "timestamp": "2026-03-24 15:21:37",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/AWS/Vito551__metasploit-framework__af10c8dc0c69ac33aa896e5ef37dcf90$documentation$modules$auxiliary$cloud$aws$enum_s3.md",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "Vito551__metasploit-framework__af10c8dc0c69ac33aa896e5ef37dcf90",
+  "model": "gpt-5.2",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 11.87,
+  "generation_time_s": 11.36,
+  "execution_time_s": 0.5,
+  "token_usage": {
+    "prompt_tokens": 3793,
+    "completion_tokens": 1394,
+    "total_tokens": 5187
+  },
+  "timestamp": "2026-04-12 16:16:14",
+  "exit_code": 0,
+  "stdout": "[VALID]\n[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 2,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

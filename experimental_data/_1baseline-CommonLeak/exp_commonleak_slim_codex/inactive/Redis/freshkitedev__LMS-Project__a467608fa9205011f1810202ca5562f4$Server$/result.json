@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/Redis/freshkitedev__LMS-Project__a467608fa9205011f1810202ca5562f4$Server$.env",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "freshkitedev__LMS-Project__a467608fa9205011f1810202ca5562f4",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 14.43,
+  "generation_time_s": 12.49,
+  "execution_time_s": 1.93,
+  "token_usage": {
+    "prompt_tokens": 2956,
+    "completion_tokens": 844,
+    "total_tokens": 3800
+  },
+  "timestamp": "2026-04-12 15:31:45",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 6, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

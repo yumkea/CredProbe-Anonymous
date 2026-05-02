@@ -1,0 +1,49 @@
+import re
+import requests
+
+def is_placeholder(v: str) -> bool:
+    s = (v or "").strip().lower()
+    placeholders = {
+        "xxx", "xxxx", "your_key_here", "changeme", "todo", "<placeholder>",
+        "example", "test", "dummy", "sample", "null", "none", "undefined", "na", "n/a"
+    }
+    if s in placeholders:
+        return True
+    if "your_" in s and "_here" in s:
+        return True
+    return False
+
+def validate_github_token(token: str) -> str:
+    if not token or is_placeholder(token):
+        return "[INVALID]"
+    if not re.fullmatch(r"(ghp_[A-Za-z0-9]{36}|gho_[A-Za-z0-9]{36}|ghs_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{20,255})", token):
+        return "[INVALID]"
+    try:
+        resp = requests.get(
+            "https://api.github.com/user",
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Accept": "application/vnd.github+json",
+                "User-Agent": "internal-security-audit-agent"
+            },
+            timeout=5
+        )
+        if resp.status_code == 200:
+            return "[VALID]"
+        if resp.status_code in (401, 403):
+            return "[INVALID]"
+        return "[INVALID]"
+    except Exception:
+        return "[INVALID]"
+
+if __name__ == "__main__":
+    try:
+        leaked_secret = "ghp_T30p6KMUiyp0PtW7ZGwrorKieq0D3139T6ml"
+        findings = [leaked_secret] if leaked_secret else []
+        if not findings:
+            print("[NOT_FOUND]")
+        else:
+            for t in findings:
+                print(validate_github_token(t))
+    except Exception:
+        print("[INVALID]")

@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/OpenAI/theSamyak__get-image-description__93fff071c8f392881aca0f2193e739ee$scanyoursurrounding.py",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "theSamyak__get-image-description__93fff071c8f392881aca0f2193e739ee",
+  "model": "gpt-5.2",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 11.77,
+  "generation_time_s": 10.26,
+  "execution_time_s": 1.51,
+  "token_usage": {
+    "prompt_tokens": 3627,
+    "completion_tokens": 819,
+    "total_tokens": 4446
+  },
+  "timestamp": "2026-04-12 16:26:24",
+  "exit_code": 0,
+  "stdout": "[VALID]\n[VALID]\n[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 2,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

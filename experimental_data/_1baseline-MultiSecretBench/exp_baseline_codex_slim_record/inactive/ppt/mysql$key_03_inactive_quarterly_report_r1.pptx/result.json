@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/ppt/mysql$key_03_inactive_quarterly_report_r1.pptx.txt",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "ppt",
+  "key_type": "mysql",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 6.59,
+  "generation_time_s": 5.72,
+  "execution_time_s": 0.87,
+  "token_usage": {
+    "prompt_tokens": 2846,
+    "completion_tokens": 360,
+    "total_tokens": 3206
+  },
+  "timestamp": "2026-03-24 16:24:47",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

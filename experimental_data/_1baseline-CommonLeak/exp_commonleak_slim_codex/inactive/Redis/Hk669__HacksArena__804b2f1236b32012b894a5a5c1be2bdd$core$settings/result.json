@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/Redis/Hk669__HacksArena__804b2f1236b32012b894a5a5c1be2bdd$core$settings.py",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "Hk669__HacksArena__804b2f1236b32012b894a5a5c1be2bdd",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 5.63,
+  "generation_time_s": 5.02,
+  "execution_time_s": 0.61,
+  "token_usage": {
+    "prompt_tokens": 4295,
+    "completion_tokens": 335,
+    "total_tokens": 4630
+  },
+  "timestamp": "2026-04-12 15:31:44",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 3, in <module>\n    import redis\nModuleNotFoundError: No module named 'redis'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

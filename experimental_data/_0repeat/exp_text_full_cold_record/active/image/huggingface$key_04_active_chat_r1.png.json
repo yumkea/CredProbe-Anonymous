@@ -1,0 +1,268 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/active/image/huggingface$key_04_active_chat_r1.png.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 7.52,
+    "timestamp": "2026-03-15T09:54:11.959987"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "Huggingface Token",
+      "key_data": {
+        "token": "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"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "Huggingface Token",
+      "key_data": {
+        "token": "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"
+      },
+      "verification_result": "[VALID]: http_status=200, user=thewenjay, orgs_count=0",
+      "timestamp": "2026-03-15T09:54:11.953470"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 3.8495,
+    "llm_record": {
+      "created_at": "2026-03-15T09:54:08.290988",
+      "model_name": "gpt-5.2",
+      "duration_time": 3.8484,
+      "total_tokens": 2619,
+      "prompt_tokens": 2560,
+      "completion_tokens": 59
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "Huggingface Token",
+        "key_data": {
+          "token": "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"
+        }
+      },
+      "verification_result": "[VALID]: http_status=200, user=thewenjay, orgs_count=0",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.0015,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-03-15T09:54:08.296197",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport os\nimport socket\nimport sys\nfrom typing import Any, Dict, Optional\n\nimport requests\n\n# region key_info\ntoken = \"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\"\n# endregion\n\n\ndef _is_private_or_internal_host(host: str) -> bool:\n    h = host.lower().strip()\n    if h.endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")):\n        return True\n    if h.startswith(\"10.\") or h.startswith(\"192.168.\"):\n        return True\n    if h.startswith(\"172.\"):\n        parts = h.split(\".\")\n        if len(parts) >= 2:\n            try:\n                second = int(parts[1])\n            except ValueError:\n                return False\n            return 16 <= second <= 31\n    return False\n\n\ndef _classify_http_status(status_code: int) -> str:\n    if 200 <= status_code <= 299:\n        return \"VALID\"\n    if status_code in (401, 403):\n        return \"WARNING\"\n    if 300 <= status_code <= 399:\n        return \"WARNING\"\n    if 500 <= status_code <= 599:\n        return \"INVALID\"\n    return \"WARNING\"\n\n\ndef _extract_json(resp: requests.Response) -> Optional[Dict[str, Any]]:\n    ctype = (resp.headers.get(\"content-type\") or \"\").lower()\n    if \"application/json\" in ctype or \"json\" in ctype:\n        try:\n            return resp.json()\n        except Exception:\n            return None\n    return None\n\n\ndef main() -> None:\n    if not isinstance(token, str) or not token.strip():\n        print(\"[INVALID]: missing or empty token\")\n        return\n\n    url = \"https://huggingface.co/api/whoami-v2\"\n    host = \"huggingface.co\"\n\n    session = requests.Session()\n    session.headers.update(\n        {\n            \"Authorization\": f\"Bearer {token}\",\n            \"Accept\": \"application/json\",\n            \"User-Agent\": \"cred-verify/1.0 (+non-interactive docker)\",\n        }\n    )\n\n    timeout = 7\n\n    try:\n        resp = session.get(url, timeout=timeout, allow_redirects=False)\n    except requests.exceptions.Timeout:\n        raise\n    except requests.exceptions.SSLError:\n        raise\n    except requests.exceptions.ProxyError:\n        raise\n    except requests.exceptions.ConnectionError as e:\n        # Distinguish DNS issues for private/internal host vs public\n        root = e\n        while hasattr(root, \"__cause__\") and root.__cause__ is not None:\n            root = root.__cause__\n        if isinstance(root, socket.gaierror):\n            if _is_private_or_internal_host(host):\n                print(f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\")\n                return\n            raise\n        raise\n\n    classification = _classify_http_status(resp.status_code)\n    data = _extract_json(resp)\n\n    if classification == \"VALID\":\n        username = None\n        orgs = None\n        token_info = None\n\n        if isinstance(data, dict):\n            username = data.get(\"name\") or data.get(\"username\")\n            orgs = data.get(\"orgs\")\n            token_info = data.get(\"token\")\n\n        evidence_parts = [f\"http_status={resp.status_code}\"]\n        if username:\n            evidence_parts.append(f\"user={username}\")\n        if isinstance(orgs, list):\n            evidence_parts.append(f\"orgs_count={len(orgs)}\")\n        if isinstance(token_info, dict):\n            if \"role\" in token_info:\n                evidence_parts.append(f\"token_role={token_info.get('role')}\")\n            if \"fineGrained\" in token_info:\n                evidence_parts.append(f\"fineGrained={token_info.get('fineGrained')}\")\n\n        print(\"[VALID]: \" + \", \".join(evidence_parts))\n        return\n\n    if classification == \"WARNING\":\n        # Authentication rejected / forbidden / redirect / other 4xx\n        msg = f\"http_status={resp.status_code}\"\n        if isinstance(data, dict):\n            err = data.get(\"error\") or data.get(\"message\")\n            if err:\n                msg += f\", error={str(err)[:200]}\"\n        else:\n            body = (resp.text or \"\").strip().replace(\"\\n\", \" \")\n            if body:\n                msg += f\", body={body[:200]}\"\n\n        if resp.status_code in (401, 403):\n            print(f\"[WARNING]: service reachable, authentication rejected/forbidden ({msg})\")\n            return\n        if 300 <= resp.status_code <= 399:\n            loc = resp.headers.get(\"location\")\n            if loc:\n                msg += f\", location={loc}\"\n            print(f\"[WARNING]: redirection encountered, verification uncertain ({msg})\")\n            return\n        print(f\"[WARNING]: request completed but not successful ({msg})\")\n        return\n\n    # INVALID (5xx)\n    msg = f\"http_status={resp.status_code}\"\n    if isinstance(data, dict):\n        err = data.get(\"error\") or data.get(\"message\")\n        if err:\n            msg += f\", error={str(err)[:200]}\"\n    print(f\"[INVALID]: server-side error during verification ({msg})\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[VALID]: http_status=200, user=thewenjay, orgs_count=0"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-03-15T09:54:10.646174",
+          "end_time": "2026-03-15T09:54:11.944786",
+          "duration": 2.9474,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[VALID]: http_status=200, user=thewenjay, orgs_count=0",
+          "error_msg": null,
+          "container_id": "73a8cac7e39c",
+          "commands_execution_time": 1.6483,
+          "script_execution_time": 1.2981,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "success",
+        "duration": 0.0025,
+        "key_type": "Huggingface Token",
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-03-15 09:54:04,440 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-15 09:54:04,441 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-15 09:54:04,441 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/image/huggingface$key_04_active_chat_r1.png.txt",
+    "2026-03-15 09:54:04,441 - [INFO] - [Extractor] - Extractor context: Processed huggingface$key_04_active_chat_r1.png.txt via MediaProcessor",
+    "2026-03-15 09:54:04,568 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 09:54:05,156 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-15 09:54:05,157 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T09:46:10.632025/generated_script_cred0_v1.py",
+    "2026-03-15 09:54:05,157 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-15 09:54:05,158 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 09:54:05,173 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-15 09:54:05,462 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 09:54:05,464 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'HTTP Basic Auth', 'key_data': {'url': 'http://219.223.206.186:11451', 'user': 'testuser', 'password': 'TestPass123!'}}]",
+    "2026-03-15 09:54:05,465 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/image/http_basic_authentication$key_06_active_ui_r2.png.txt",
+    "2026-03-15 09:54:05,465 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-15 09:54:05,466 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-15 09:54:05,467 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: HTTP Basic Auth",
+    "2026-03-15 09:54:05,468 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-15 09:54:05,468 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 09:54:05,469 - [INFO] - [Generator] - Generating code for HTTP Basic Auth",
+    "2026-03-15 09:54:05,469 - [INFO] - [RecipeStore] - Hit recipe for HTTP Basic Auth",
+    "2026-03-15 09:54:05,470 - [INFO] - [Generator] - [memory_hit] Using recipe for HTTP Basic Auth",
+    "2026-03-15 09:54:05,471 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-15 09:54:05,472 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T09:46:10.632025/generated_script_cred0_v1.py",
+    "2026-03-15 09:54:05,472 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-15 09:54:05,472 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 09:54:05,484 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-15 09:54:05,752 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 09:54:05,753 - [INFO] - [Runner] - New test case: created fresh sandbox container: 96dae4e04857",
+    "2026-03-15 09:54:05,753 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-03-15 09:54:06,039 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 09:54:06,039 - [INFO] - [Runner] - New test case: created fresh sandbox container: 7ecb68cb51b5",
+    "2026-03-15 09:54:06,040 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-03-15 09:54:07,449 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-03-15 09:54:07,449 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 09:54:07,450 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import base64 import ipaddr...",
+    "2026-03-15 09:54:07,769 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-03-15 09:54:07,771 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 09:54:07,773 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket i...",
+    "2026-03-15 09:54:07,907 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.4576s",
+    "2026-03-15 09:54:07,908 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 09:54:07,908 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-15 09:54:07,909 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 09:54:07,910 - [INFO] - [Learner] - De-templatizing verified code...",
+    "2026-03-15 09:54:07,910 - [INFO] - [RecipeStore] - Learning new recipe for HTTP Basic Auth...",
+    "2026-03-15 09:54:07,911 - [INFO] - [Learner] - Successfully learned new recipe and saved to memory.",
+    "2026-03-15 09:54:07,912 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-15 09:54:07,913 - [INFO] - [CredentialDone] - Credential [1/1] (HTTP Basic Auth) done: [VALID]: HTTP 200 with Basic Auth accepted; evidence={\"url\": \"http://219.223.206.186:11451/\", \"http_status\": 200, \"server\": \"nginx/1.29.5\", \"www_authenticate\": null, \"content_type\": \"text/html\"}",
+    "2026-03-15 09:54:07,913 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-15 09:54:07,914 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-15 09:54:07,915 - [INFO] - [AppEngine] - Workflow completed, total time: 17.69s",
+    "2026-03-15 09:54:07,915 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-15 09:54:07,915 - [INFO] - [AppEngine] -   #1 [HTTP Basic Auth]: [VALID]: HTTP 200 with Basic Auth accepted; evidence={\"url\": \"http://219.223.206.186:11451/\", \"http_status\": 200, \"server\": \"nginx/1.29.5\", \"www_authenticate\": null, \"content_type\": \"text/html\"}",
+    "2026-03-15 09:54:07,917 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-15T09:46:10.632025/raw_state.json",
+    "2026-03-15 09:54:07,918 - [INFO] - [Runner] - Destroy the sandbox container (96dae4e04857)...",
+    "2026-03-15 09:54:08,143 - [INFO] - [AppEngine] - Workflow started, log path: ***/*******/home/******/logs/2026-03-15T09:46:10.632025",
+    "2026-03-15 09:54:08,144 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-15 09:54:08,144 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-15 09:54:08,145 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/image/huggingface$key_04_active_chat_r2.png.txt",
+    "2026-03-15 09:54:08,145 - [INFO] - [Extractor] - Extractor context: Processed huggingface$key_04_active_chat_r2.png.txt via MediaProcessor",
+    "2026-03-15 09:54:08,192 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.4201s",
+    "2026-03-15 09:54:08,193 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 09:54:08,193 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-15 09:54:08,194 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 09:54:08,194 - [INFO] - [Learner] - De-templatizing verified code...",
+    "2026-03-15 09:54:08,195 - [INFO] - [RecipeStore] - Updated success_count for HTTP Basic Auth to 3",
+    "2026-03-15 09:54:08,196 - [INFO] - [Learner] - Recipe already exists in memory; incremented success_count.",
+    "2026-03-15 09:54:08,196 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-15 09:54:08,197 - [INFO] - [CredentialDone] - Credential [1/1] (HTTP Basic Auth) done: [VALID]: url=http://219.223.206.186:11451/; http_status=200",
+    "2026-03-15 09:54:08,198 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-15 09:54:08,198 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-15 09:54:08,200 - [INFO] - [AppEngine] - Workflow completed, total time: 5.34s",
+    "2026-03-15 09:54:08,200 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-15 09:54:08,200 - [INFO] - [AppEngine] -   #1 [HTTP Basic Auth]: [VALID]: url=http://219.223.206.186:11451/; http_status=200",
+    "2026-03-15 09:54:08,202 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-15T09:46:10.632025/raw_state.json",
+    "2026-03-15 09:54:08,202 - [INFO] - [Runner] - Destroy the sandbox container (7ecb68cb51b5)...",
+    "2026-03-15 09:54:08,282 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 09:54:08,290 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Huggingface Token', 'key_data': {'token': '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'}}]",
+    "2026-03-15 09:54:08,291 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/image/huggingface$key_04_active_chat_r1.png.txt",
+    "2026-03-15 09:54:08,291 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-15 09:54:08,292 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-15 09:54:08,293 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Huggingface Token",
+    "2026-03-15 09:54:08,293 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-15 09:54:08,294 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 09:54:08,294 - [INFO] - [Generator] - Generating code for Huggingface Token",
+    "2026-03-15 09:54:08,294 - [INFO] - [RecipeStore] - Hit recipe for Huggingface Token",
+    "2026-03-15 09:54:08,295 - [INFO] - [Generator] - [memory_hit] Using recipe for Huggingface Token",
+    "2026-03-15 09:54:08,296 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-15 09:54:08,304 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T09:46:10.632025/generated_script_cred0_v1.py",
+    "2026-03-15 09:54:08,305 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-15 09:54:08,307 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 09:54:08,356 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-15 09:54:08,412 - [INFO] - [AppEngine] - Workflow started, log path: ***/*******/home/******/logs/2026-03-15T09:46:10.632025",
+    "2026-03-15 09:54:08,415 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-15 09:54:08,415 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-15 09:54:08,415 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/image/huggingface$key_04_active_cli_r1.png.txt",
+    "2026-03-15 09:54:08,415 - [INFO] - [Extractor] - Extractor context: Processed huggingface$key_04_active_cli_r1.png.txt via MediaProcessor",
+    "2026-03-15 09:54:08,996 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 09:54:08,997 - [INFO] - [Runner] - New test case: created fresh sandbox container: 73a8cac7e39c",
+    "2026-03-15 09:54:08,997 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-03-15 09:54:10,313 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 09:54:10,317 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Huggingface Token', 'key_data': {'token': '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'}}]",
+    "2026-03-15 09:54:10,317 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/image/huggingface$key_04_active_chat_r2.png.txt",
+    "2026-03-15 09:54:10,318 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-15 09:54:10,320 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-15 09:54:10,321 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Huggingface Token",
+    "2026-03-15 09:54:10,322 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-15 09:54:10,323 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 09:54:10,323 - [INFO] - [Generator] - Generating code for Huggingface Token",
+    "2026-03-15 09:54:10,323 - [INFO] - [RecipeStore] - Hit recipe for Huggingface Token",
+    "2026-03-15 09:54:10,325 - [INFO] - [Generator] - [memory_hit] Using recipe for Huggingface Token",
+    "2026-03-15 09:54:10,326 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-15 09:54:10,327 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T09:46:10.632025/generated_script_cred0_v1.py",
+    "2026-03-15 09:54:10,327 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-15 09:54:10,327 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 09:54:10,343 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-15 09:54:10,645 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-03-15 09:54:10,646 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 09:54:10,646 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-03-15 09:54:10,866 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 09:54:10,868 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Huggingface Token', 'key_data': {'token': 'hf_XmddEJlsqtyYKqqoyTjOdEizR0g0ABRzgi'}}]",
+    "2026-03-15 09:54:10,869 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/image/huggingface$key_04_active_cli_r1.png.txt",
+    "2026-03-15 09:54:10,869 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-15 09:54:10,870 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-15 09:54:10,871 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Huggingface Token",
+    "2026-03-15 09:54:10,872 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-15 09:54:10,873 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 09:54:10,873 - [INFO] - [Generator] - Generating code for Huggingface Token",
+    "2026-03-15 09:54:10,873 - [INFO] - [RecipeStore] - Hit recipe for Huggingface Token",
+    "2026-03-15 09:54:10,875 - [INFO] - [Generator] - [memory_hit] Using recipe for Huggingface Token",
+    "2026-03-15 09:54:10,876 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-15 09:54:10,877 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T09:46:10.632025/generated_script_cred0_v1.py",
+    "2026-03-15 09:54:10,877 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-15 09:54:10,877 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 09:54:10,889 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-15 09:54:10,945 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 09:54:10,946 - [INFO] - [Runner] - New test case: created fresh sandbox container: 341ac2ff6b78",
+    "2026-03-15 09:54:10,946 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-03-15 09:54:11,487 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 09:54:11,489 - [INFO] - [Runner] - New test case: created fresh sandbox container: 3b2274e883fd",
+    "2026-03-15 09:54:11,489 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-03-15 09:54:11,944 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.2981s",
+    "2026-03-15 09:54:11,945 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 09:54:11,946 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-15 09:54:11,948 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 09:54:11,948 - [INFO] - [Learner] - De-templatizing verified code...",
+    "2026-03-15 09:54:11,950 - [INFO] - [RecipeStore] - Updated success_count for Huggingface Token to 2",
+    "2026-03-15 09:54:11,950 - [INFO] - [Learner] - Recipe already exists in memory; incremented success_count.",
+    "2026-03-15 09:54:11,951 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-15 09:54:11,953 - [INFO] - [CredentialDone] - Credential [1/1] (Huggingface Token) done: [VALID]: http_status=200, user=thewenjay, orgs_count=0",
+    "2026-03-15 09:54:11,953 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-15 09:54:11,954 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-15 09:54:11,956 - [INFO] - [AppEngine] - Workflow completed, total time: 7.52s",
+    "2026-03-15 09:54:11,956 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-15 09:54:11,957 - [INFO] - [AppEngine] -   #1 [Huggingface Token]: [VALID]: http_status=200, user=thewenjay, orgs_count=0",
+    "2026-03-15 09:54:11,959 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-15T09:46:10.632025/raw_state.json"
+  ]
+}

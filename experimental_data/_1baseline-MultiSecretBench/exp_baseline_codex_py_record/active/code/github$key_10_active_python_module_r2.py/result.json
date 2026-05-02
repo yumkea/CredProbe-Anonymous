@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/code/github$key_10_active_python_module_r2.py.txt",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "code",
+  "key_type": "github",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 6.89,
+  "generation_time_s": 6.52,
+  "execution_time_s": 0.37,
+  "token_usage": {
+    "prompt_tokens": 2917,
+    "completion_tokens": 370,
+    "total_tokens": 3287
+  },
+  "timestamp": "2026-03-24 16:56:48",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 1, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

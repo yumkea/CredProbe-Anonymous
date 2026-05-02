@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/pdf/postgresql$key_01_inactive_technical_manual_r2.pdf.txt",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "pdf",
+  "key_type": "postgresql",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 7.78,
+  "generation_time_s": 7.37,
+  "execution_time_s": 0.41,
+  "token_usage": {
+    "prompt_tokens": 2924,
+    "completion_tokens": 449,
+    "total_tokens": 3373
+  },
+  "timestamp": "2026-03-24 15:46:53",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

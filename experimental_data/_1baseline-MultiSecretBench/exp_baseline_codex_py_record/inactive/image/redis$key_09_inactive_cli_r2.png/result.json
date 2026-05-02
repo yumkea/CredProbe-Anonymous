@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/image/redis$key_09_inactive_cli_r2.png.txt",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "image",
+  "key_type": "redis",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 7.17,
+  "generation_time_s": 6.43,
+  "execution_time_s": 0.73,
+  "token_usage": {
+    "prompt_tokens": 2856,
+    "completion_tokens": 358,
+    "total_tokens": 3214
+  },
+  "timestamp": "2026-03-24 17:19:43",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

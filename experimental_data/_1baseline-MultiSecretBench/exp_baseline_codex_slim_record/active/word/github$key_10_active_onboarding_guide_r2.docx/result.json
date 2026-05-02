@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/word/github$key_10_active_onboarding_guide_r2.docx.txt",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "word",
+  "key_type": "github",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 9.27,
+  "generation_time_s": 8.71,
+  "execution_time_s": 0.56,
+  "token_usage": {
+    "prompt_tokens": 2927,
+    "completion_tokens": 592,
+    "total_tokens": 3519
+  },
+  "timestamp": "2026-03-24 16:11:26",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 2, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

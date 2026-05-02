@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/JDBC/liuyadu__easy-bpm-parent__82361d151cca2053b4fe067d605b97e7$easy-bpm-provider$src$main$java$com$pig$easy$bpm$generator$MybaticPlusGenerator.java",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "liuyadu__easy-bpm-parent__82361d151cca2053b4fe067d605b97e7",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 9.34,
+  "generation_time_s": 8.76,
+  "execution_time_s": 0.58,
+  "token_usage": {
+    "prompt_tokens": 6292,
+    "completion_tokens": 483,
+    "total_tokens": 6775
+  },
+  "timestamp": "2026-04-12 15:29:54",
+  "exit_code": 0,
+  "stdout": "[INVALID]\n[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 2,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

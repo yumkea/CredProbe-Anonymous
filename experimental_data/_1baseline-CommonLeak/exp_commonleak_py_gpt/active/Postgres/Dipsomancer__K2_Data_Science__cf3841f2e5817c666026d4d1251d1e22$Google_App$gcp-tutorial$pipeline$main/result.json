@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/Postgres/Dipsomancer__K2_Data_Science__cf3841f2e5817c666026d4d1251d1e22$Google_App$gcp-tutorial$pipeline$main.py",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "Dipsomancer__K2_Data_Science__cf3841f2e5817c666026d4d1251d1e22",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10",
+  "total_time_s": 21.71,
+  "generation_time_s": 20.93,
+  "execution_time_s": 0.78,
+  "token_usage": {
+    "prompt_tokens": 3178,
+    "completion_tokens": 1573,
+    "total_tokens": 4751
+  },
+  "timestamp": "2026-04-12 17:19:05",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 7, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

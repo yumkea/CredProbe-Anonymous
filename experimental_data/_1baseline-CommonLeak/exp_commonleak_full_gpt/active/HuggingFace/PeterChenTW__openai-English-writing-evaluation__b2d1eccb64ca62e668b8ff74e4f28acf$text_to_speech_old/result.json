@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/HuggingFace/PeterChenTW__openai-English-writing-evaluation__b2d1eccb64ca62e668b8ff74e4f28acf$text_to_speech_old.py",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "PeterChenTW__openai-English-writing-evaluation__b2d1eccb64ca62e668b8ff74e4f28acf",
+  "model": "gpt-5.2",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 25.69,
+  "generation_time_s": 24.05,
+  "execution_time_s": 1.63,
+  "token_usage": {
+    "prompt_tokens": 4256,
+    "completion_tokens": 2468,
+    "total_tokens": 6724
+  },
+  "timestamp": "2026-04-12 16:16:36",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

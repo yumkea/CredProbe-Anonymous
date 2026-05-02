@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/Postgres/Dipsomancer__K2_Data_Science__cf3841f2e5817c666026d4d1251d1e22$Google_App$gcp-tutorial$pipeline$main.py",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "Dipsomancer__K2_Data_Science__cf3841f2e5817c666026d4d1251d1e22",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 10.17,
+  "generation_time_s": 9.37,
+  "execution_time_s": 0.8,
+  "token_usage": {
+    "prompt_tokens": 3179,
+    "completion_tokens": 824,
+    "total_tokens": 4003
+  },
+  "timestamp": "2026-04-12 17:11:08",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 5, in <module>\n    import psycopg2\nModuleNotFoundError: No module named 'psycopg2'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

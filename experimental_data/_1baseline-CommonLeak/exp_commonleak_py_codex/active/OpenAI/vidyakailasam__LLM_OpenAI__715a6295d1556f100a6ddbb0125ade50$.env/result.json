@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/OpenAI/vidyakailasam__LLM_OpenAI__715a6295d1556f100a6ddbb0125ade50$.env.txt",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "vidyakailasam__LLM_OpenAI__715a6295d1556f100a6ddbb0125ade50",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 6.51,
+  "generation_time_s": 6.0,
+  "execution_time_s": 0.51,
+  "token_usage": {
+    "prompt_tokens": 2888,
+    "completion_tokens": 408,
+    "total_tokens": 3296
+  },
+  "timestamp": "2026-04-12 14:58:15",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 1, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

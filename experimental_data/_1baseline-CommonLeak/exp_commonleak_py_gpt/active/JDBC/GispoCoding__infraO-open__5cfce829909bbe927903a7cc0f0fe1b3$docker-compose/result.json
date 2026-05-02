@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/JDBC/GispoCoding__infraO-open__5cfce829909bbe927903a7cc0f0fe1b3$docker-compose.yml",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "GispoCoding__infraO-open__5cfce829909bbe927903a7cc0f0fe1b3",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10",
+  "total_time_s": 10.69,
+  "generation_time_s": 10.14,
+  "execution_time_s": 0.55,
+  "token_usage": {
+    "prompt_tokens": 3022,
+    "completion_tokens": 853,
+    "total_tokens": 3875
+  },
+  "timestamp": "2026-04-12 17:16:26",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 5, in <module>\n    import psycopg2\nModuleNotFoundError: No module named 'psycopg2'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/image/postgresql$key_01_inactive_config_r2.png.txt",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "image",
+  "key_type": "postgresql",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 7.81,
+  "generation_time_s": 7.1,
+  "execution_time_s": 0.7,
+  "token_usage": {
+    "prompt_tokens": 2843,
+    "completion_tokens": 394,
+    "total_tokens": 3237
+  },
+  "timestamp": "2026-03-24 17:19:31",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

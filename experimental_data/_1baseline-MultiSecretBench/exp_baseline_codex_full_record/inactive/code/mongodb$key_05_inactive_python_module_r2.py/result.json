@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/code/mongodb$key_05_inactive_python_module_r2.py.txt",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "code",
+  "key_type": "mongodb",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 6.68,
+  "generation_time_s": 6.32,
+  "execution_time_s": 0.35,
+  "token_usage": {
+    "prompt_tokens": 2916,
+    "completion_tokens": 247,
+    "total_tokens": 3163
+  },
+  "timestamp": "2026-03-24 15:39:39",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

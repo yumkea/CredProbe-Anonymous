@@ -1,0 +1,946 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/active/video/dsn$key_11_active_ide_r1.mp4.txt",
+    "media_type": "text",
+    "total_credentials": 5,
+    "workflow_time_seconds": 118.25,
+    "timestamp": "2026-04-20T16:58:03.729095"
+  },
+  "config": {
+    "enable_memory": false,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "Sentry DSN",
+      "key_data": {
+        "url": "https://2f0d5790009a48d545ecd4f74fb197b@0a4510736752312320.ingest.us.sentry.io/4510736758931456"
+      }
+    },
+    {
+      "id": 1,
+      "key_type": "Sentry DSN",
+      "key_data": {
+        "url": "https://2f0d5790009a48d545ecdd4f74fb197b@04510736752312320.ingest.us.sentry.io/4510736758931456"
+      }
+    },
+    {
+      "id": 2,
+      "key_type": "Sentry DSN",
+      "key_data": {
+        "url": "https://2f0d5790009a48d545ecdd4f74fb197b@0a4510736752312320.ingest.us.sentry.io/4510736758931456"
+      }
+    },
+    {
+      "id": 3,
+      "key_type": "Sentry DSN",
+      "key_data": {
+        "url": "https://2f0d5790009a48d545ecd4f74fb197b@o4510736752312320.ingest.us.sentry.io/4510736758931456"
+      }
+    },
+    {
+      "id": 4,
+      "key_type": "Sentry DSN",
+      "key_data": {
+        "url": "https://2f0d5790009a48d545ecedd4f74fb197b@04510736752312320.ingest.us.sentry.io/4510736758931456"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "Sentry DSN",
+      "key_data": {
+        "url": "https://2f0d5790009a48d545ecd4f74fb197b@0a4510736752312320.ingest.us.sentry.io/4510736758931456"
+      },
+      "verification_result": "[INVALID]: endpoint not found; DSN host/path/project may be incorrect (POST https://0a4510736752312320.ingest.us.sentry.io:443/api/4510736758931456/envelope/ -> HTTP 404)",
+      "timestamp": "2026-04-20T16:56:32.141933"
+    },
+    {
+      "id": 1,
+      "key_type": "Sentry DSN",
+      "key_data": {
+        "url": "https://2f0d5790009a48d545ecdd4f74fb197b@04510736752312320.ingest.us.sentry.io/4510736758931456"
+      },
+      "verification_result": "[WARNING]: Service reachable but verification inconclusive - POST https://04510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/ -> HTTP 404",
+      "timestamp": "2026-04-20T16:56:55.980355"
+    },
+    {
+      "id": 2,
+      "key_type": "Sentry DSN",
+      "key_data": {
+        "url": "https://2f0d5790009a48d545ecdd4f74fb197b@0a4510736752312320.ingest.us.sentry.io/4510736758931456"
+      },
+      "verification_result": "[WARNING]: Service reachable but request rejected/uncertain; POST https://0a4510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/ -> HTTP 404; X-Sentry-Auth uses sentry_key=2f0d5790009a48d545ecdd4f74fb197b; response_headers={'x-sentry-error': None}",
+      "timestamp": "2026-04-20T16:57:19.765984"
+    },
+    {
+      "id": 3,
+      "key_type": "Sentry DSN",
+      "key_data": {
+        "url": "https://2f0d5790009a48d545ecd4f74fb197b@o4510736752312320.ingest.us.sentry.io/4510736758931456"
+      },
+      "verification_result": "[WARNING]: Sentry ingest reachable at https://o4510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/ but returned HTTP 400 (client/unexpected response)",
+      "timestamp": "2026-04-20T16:57:41.917067"
+    },
+    {
+      "id": 4,
+      "key_type": "Sentry DSN",
+      "key_data": {
+        "url": "https://2f0d5790009a48d545ecedd4f74fb197b@04510736752312320.ingest.us.sentry.io/4510736758931456"
+      },
+      "verification_result": "[WARNING]: Sentry reachable but result uncertain/client-side response; url=https://04510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/; http_status=404",
+      "timestamp": "2026-04-20T16:58:03.717552"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 4.3701,
+    "llm_record": {
+      "created_at": "2026-04-20T16:56:09.845938",
+      "model_name": "gpt-5.2",
+      "duration_time": 4.3687,
+      "total_tokens": 4268,
+      "prompt_tokens": 3909,
+      "completion_tokens": 359
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "Sentry DSN",
+        "key_data": {
+          "url": "https://2f0d5790009a48d545ecd4f74fb197b@0a4510736752312320.ingest.us.sentry.io/4510736758931456"
+        }
+      },
+      "verification_result": "[INVALID]: endpoint not found; DSN host/path/project may be incorrect (POST https://0a4510736752312320.ingest.us.sentry.io:443/api/4510736758931456/envelope/ -> HTTP 404)",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 18.976,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-20T16:56:28.828649",
+          "model_name": "gpt-5.2",
+          "duration_time": 18.9753,
+          "total_tokens": 3572,
+          "prompt_tokens": 2046,
+          "completion_tokens": 1526
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport socket\nimport sys\nimport time\nfrom urllib.parse import urlparse\n\nimport requests\n\n# region key_info\nsentry_dsn_url = \"https://2f0d5790009a48d545ecd4f74fb197b@0a4510736752312320.ingest.us.sentry.io/4510736758931456\"\n# endregion\n\n\ndef is_private_or_internal_host(host: str) -> bool:\n    if not host:\n        return False\n    h = host.strip().lower()\n    suffixes = (\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")\n    if h.endswith(suffixes):\n        return True\n    try:\n        ip = socket.gethostbyname(h)\n        parts = ip.split(\".\")\n        if len(parts) == 4:\n            a, b = int(parts[0]), int(parts[1])\n            if a == 10:\n                return True\n            if a == 192 and b == 168:\n                return True\n            if a == 172 and 16 <= b <= 31:\n                return True\n    except socket.gaierror:\n        # Caller will decide handling for DNS failures.\n        return h.endswith(suffixes)\n    except Exception:\n        # Environment/socket anomalies must surface.\n        raise\n    return False\n\n\ndef parse_dsn(dsn: str) -> dict:\n    u = urlparse(dsn)\n    if u.scheme not in (\"http\", \"https\"):\n        raise ValueError(\"DSN scheme must be http or https\")\n    if not u.hostname:\n        raise ValueError(\"DSN missing host\")\n    if not u.username:\n        raise ValueError(\"DSN missing public key (username)\")\n    project_id = (u.path or \"\").strip(\"/\")\n    if not project_id.isdigit():\n        raise ValueError(\"DSN missing/invalid project id\")\n    port = u.port\n    if port is None:\n        port = 443 if u.scheme == \"https\" else 80\n    base = f\"{u.scheme}://{u.hostname}:{port}\"\n    # DSN path may contain prefix segments in self-hosted Sentry; keep full path minus project id\n    path_parts = (u.path or \"\").split(\"/\")\n    # find last segment as project id\n    prefix = \"/\".join(path_parts[:-1])\n    if not prefix:\n        prefix = \"\"\n    envelope_path = f\"{prefix}/api/{project_id}/envelope/\".replace(\"//\", \"/\")\n    endpoint = base + envelope_path\n    return {\n        \"scheme\": u.scheme,\n        \"host\": u.hostname,\n        \"port\": port,\n        \"public_key\": u.username,\n        \"project_id\": project_id,\n        \"endpoint\": endpoint,\n    }\n\n\ndef build_minimal_envelope() -> bytes:\n    event_id = \"00000000000000000000000000000000\"\n    now = time.time()\n    hdr = {\"event_id\": event_id, \"sent_at\": time.strftime(\"%Y-%m-%dT%H:%M:%S\", time.gmtime(now)) + \"Z\"}\n    item_hdr = {\"type\": \"event\"}\n    item = {\"event_id\": event_id, \"timestamp\": time.strftime(\"%Y-%m-%dT%H:%M:%S\", time.gmtime(now)) + \"Z\", \"message\": \"credential_check\"}\n    payload = \"\\n\".join([\n        json.dumps(hdr, separators=(\",\", \":\")),\n        json.dumps(item_hdr, separators=(\",\", \":\")),\n        json.dumps(item, separators=(\",\", \":\")),\n        \"\",\n    ])\n    return payload.encode(\"utf-8\")\n\n\ndef main() -> None:\n    info = parse_dsn(sentry_dsn_url)\n\n    # DNS handling rules\n    try:\n        socket.getaddrinfo(info[\"host\"], info[\"port\"], type=socket.SOCK_STREAM)\n    except socket.gaierror:\n        if is_private_or_internal_host(info[\"host\"]):\n            print(f\"[INVALID]: DNS resolution failed for private/internal host {info['host']} - target unreachable\")\n            return\n        raise  # public host DNS failure => environment issue\n\n    # Real verification: send an authenticated envelope to ingest endpoint using DSN public key.\n    # Note: DSN has no secret; acceptance indicates project exists and key recognized.\n    envelope = build_minimal_envelope()\n    headers = {\n        \"Content-Type\": \"application/x-sentry-envelope\",\n        \"User-Agent\": \"cred-verify/1.0\",\n        \"X-Sentry-Auth\": (\n            \"Sentry sentry_version=7, \"\n            \"sentry_client=cred-verify/1.0, \"\n            f\"sentry_key={info['public_key']}\"\n        ),\n    }\n\n    try:\n        resp = requests.post(\n            info[\"endpoint\"],\n            data=envelope,\n            headers=headers,\n            timeout=7,\n            allow_redirects=False,\n        )\n    except requests.exceptions.Timeout:\n        raise\n\n    status = resp.status_code\n    evidence = f\"POST {info['endpoint']} -> HTTP {status}\"\n\n    if 200 <= status <= 299:\n        print(f\"[VALID]: {evidence}\")\n        return\n    if status in (401, 403):\n        print(f\"[WARNING]: service reachable but authentication/authorization failed ({evidence})\")\n        return\n    if 300 <= status <= 399:\n        loc = resp.headers.get(\"Location\", \"\")\n        extra = f\", Location={loc}\" if loc else \"\"\n        print(f\"[WARNING]: redirection returned; result uncertain ({evidence}{extra})\")\n        return\n    if 500 <= status <= 599:\n        print(f\"[INVALID]: server-side error; cannot verify acceptance ({evidence})\")\n        return\n\n    # Other 4xx: treat as WARNING unless clearly indicates bad endpoint\n    if status == 404:\n        print(f\"[INVALID]: endpoint not found; DSN host/path/project may be incorrect ({evidence})\")\n        return\n\n    print(f\"[WARNING]: client-side error; verification inconclusive ({evidence})\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install -q requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: endpoint not found; DSN host/path/project may be incorrect (POST https://0a4510736752312320.ingest.us.sentry.io:443/api/4510736758931456/envelope/ -> HTTP 404)"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-20T16:56:30.984418",
+          "end_time": "2026-04-20T16:56:32.136178",
+          "duration": 2.5657,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: endpoint not found; DSN host/path/project may be incorrect (POST https://0a4510736752312320.ingest.us.sentry.io:443/api/4510736758931456/envelope/ -> HTTP 404)",
+          "error_msg": null,
+          "container_id": "3f687a36e2cd",
+          "commands_execution_time": 1.4133,
+          "script_execution_time": 1.1515,
+          "executed_commands": [
+            {
+              "command": "pip install -q requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": null
+    },
+    {
+      "id": 1,
+      "key_info": {
+        "key_type": "Sentry DSN",
+        "key_data": {
+          "url": "https://2f0d5790009a48d545ecdd4f74fb197b@04510736752312320.ingest.us.sentry.io/4510736758931456"
+        }
+      },
+      "verification_result": "[WARNING]: Service reachable but verification inconclusive - POST https://04510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/ -> HTTP 404",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 19.9595,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-20T16:56:52.111118",
+          "model_name": "gpt-5.2",
+          "duration_time": 19.9547,
+          "total_tokens": 3700,
+          "prompt_tokens": 2045,
+          "completion_tokens": 1655
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport socket\nimport sys\nimport time\nimport urllib.parse\n\nimport requests\n\n# region key_info\nsentry_dsn_url = \"https://2f0d5790009a48d545ecdd4f74fb197b@04510736752312320.ingest.us.sentry.io/4510736758931456\"\n# endregion\n\n\ndef _is_private_or_internal_host(host: str) -> bool:\n    if not host:\n        return False\n\n    h = host.strip().lower().rstrip(\".\")\n    internal_suffixes = (\n        \".local\",\n        \".internal\",\n        \".corp\",\n        \".lan\",\n        \".intra\",\n        \".home\",\n    )\n    if h.endswith(internal_suffixes):\n        return True\n\n    try:\n        ip = socket.gethostbyname(h)\n    except socket.gaierror:\n        # Can't resolve; decide by pattern only.\n        return h.endswith(internal_suffixes) or h.startswith(\"10.\") or h.startswith(\"192.168.\")\n\n    if ip.startswith(\"10.\") or ip.startswith(\"192.168.\"):\n        return True\n    if ip.startswith(\"172.\"):\n        try:\n            second = int(ip.split(\".\")[1])\n            if 16 <= second <= 31:\n                return True\n        except Exception:\n            return False\n    return False\n\n\ndef _classify_http(status_code: int) -> str:\n    if 200 <= status_code <= 299:\n        return \"VALID\"\n    if status_code == 401:\n        return \"WARNING\"\n    if status_code == 403:\n        return \"WARNING\"\n    if 300 <= status_code <= 399:\n        return \"WARNING\"\n    if 500 <= status_code <= 599:\n        return \"INVALID\"\n    # Other 4xx and others: uncertain for DSN ingestion; treat as WARNING unless clearly invalid.\n    return \"WARNING\"\n\n\ndef _parse_dsn(dsn: str) -> dict:\n    u = urllib.parse.urlparse(dsn)\n    if u.scheme not in (\"http\", \"https\"):\n        return {\"ok\": False, \"reason\": f\"Unsupported DSN scheme: {u.scheme}\"}\n    if not u.hostname:\n        return {\"ok\": False, \"reason\": \"Missing hostname in DSN\"}\n    if not u.username:\n        return {\"ok\": False, \"reason\": \"Missing public key (username) in DSN\"}\n\n    # Path should end with /<project_id>\n    path = (u.path or \"\").strip(\"/\")\n    if not path:\n        return {\"ok\": False, \"reason\": \"Missing project_id path in DSN\"}\n\n    project_id = path.split(\"/\")[-1]\n    if not project_id.isdigit():\n        return {\"ok\": False, \"reason\": \"Project ID in DSN path is not numeric\"}\n\n    port = u.port\n    if port is None:\n        port = 443 if u.scheme == \"https\" else 80\n\n    return {\n        \"ok\": True,\n        \"scheme\": u.scheme,\n        \"host\": u.hostname,\n        \"port\": port,\n        \"public_key\": u.username,\n        \"project_id\": project_id,\n    }\n\n\ndef main() -> None:\n    parsed = _parse_dsn(sentry_dsn_url)\n    if not parsed[\"ok\"]:\n        print(f\"[INVALID]: DSN parse failed - {parsed['reason']}\")\n        return\n\n    host = parsed[\"host\"]\n    scheme = parsed[\"scheme\"]\n    project_id = parsed[\"project_id\"]\n\n    # Proactively resolve to distinguish private/internal DNS failures.\n    try:\n        socket.getaddrinfo(host, None)\n    except socket.gaierror:\n        if _is_private_or_internal_host(host):\n            print(f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\")\n            return\n        raise\n\n    # Sentry ingestion endpoint derived from DSN.\n    # Using envelope endpoint; should accept anonymous ingestion with proper DSN key.\n    endpoint = f\"{scheme}://{host}/api/{project_id}/envelope/\"\n\n    # Minimal valid envelope. Uses DSN public key as sentry_key.\n    event_id = \"0\" * 32\n    ts = int(time.time())\n    headers = {\n        \"Content-Type\": \"application/x-sentry-envelope\",\n        \"User-Agent\": \"cred-verify/1.0\",\n    }\n\n    envelope_header = {\n        \"event_id\": event_id,\n        \"sent_at\": time.strftime(\"%Y-%m-%dT%H:%M:%SZ\", time.gmtime(ts)),\n        \"sdk\": {\"name\": \"cred-verify\", \"version\": \"1.0\"},\n        \"dsn\": sentry_dsn_url,\n    }\n    item_header = {\"type\": \"event\"}\n    event_payload = {\n        \"event_id\": event_id,\n        \"timestamp\": time.strftime(\"%Y-%m-%dT%H:%M:%SZ\", time.gmtime(ts)),\n        \"platform\": \"python\",\n        \"level\": \"info\",\n        \"logger\": \"cred-verify\",\n        \"transaction\": \"credential-verification\",\n        \"message\": \"credential verification probe\",\n    }\n\n    body = (\n        json.dumps(envelope_header, separators=(\",\", \":\"))\n        + \"\\n\"\n        + json.dumps(item_header, separators=(\",\", \":\"))\n        + \"\\n\"\n        + json.dumps(event_payload, separators=(\",\", \":\"))\n        + \"\\n\"\n    ).encode(\"utf-8\")\n\n    timeout = 6.5\n\n    try:\n        resp = requests.post(endpoint, data=body, headers=headers, timeout=timeout)\n    except requests.exceptions.Timeout:\n        raise\n    except requests.exceptions.SSLError:\n        raise\n    except requests.exceptions.ConnectionError as e:\n        # If DNS failed here, it should have been caught above; otherwise treat as environment issue.\n        raise e\n\n    classification = _classify_http(resp.status_code)\n\n    evidence = f\"POST {endpoint} -> HTTP {resp.status_code}\"\n    if classification == \"VALID\":\n        print(f\"[VALID]: {evidence}\")\n        return\n    if classification == \"INVALID\":\n        # 5xx indicates server cannot process; for credential verification this is failure.\n        print(f\"[INVALID]: {evidence}\")\n        return\n\n    # WARNING outcomes: reachable but auth/permission uncertain/failed.\n    if resp.status_code in (401, 403):\n        print(f\"[WARNING]: Service reachable; authentication/permission rejected - {evidence}\")\n        return\n\n    print(f\"[WARNING]: Service reachable but verification inconclusive - {evidence}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[WARNING]: Service reachable but verification inconclusive - POST https://04510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/ -> HTTP 404"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-20T16:56:54.913055",
+          "end_time": "2026-04-20T16:56:55.977741",
+          "duration": 2.8893,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: Service reachable but verification inconclusive - POST https://04510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/ -> HTTP 404",
+          "error_msg": null,
+          "container_id": "fdb73c83a346",
+          "commands_execution_time": 1.8241,
+          "script_execution_time": 1.0645,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": null
+    },
+    {
+      "id": 2,
+      "key_info": {
+        "key_type": "Sentry DSN",
+        "key_data": {
+          "url": "https://2f0d5790009a48d545ecdd4f74fb197b@0a4510736752312320.ingest.us.sentry.io/4510736758931456"
+        }
+      },
+      "verification_result": "[WARNING]: Service reachable but request rejected/uncertain; POST https://0a4510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/ -> HTTP 404; X-Sentry-Auth uses sentry_key=2f0d5790009a48d545ecdd4f74fb197b; response_headers={'x-sentry-error': None}",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 20.4819,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-20T16:57:16.467697",
+          "model_name": "gpt-5.2",
+          "duration_time": 20.4813,
+          "total_tokens": 3561,
+          "prompt_tokens": 2047,
+          "completion_tokens": 1514
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport socket\nimport sys\nfrom urllib.parse import urlparse\n\nimport requests\n\n# region key_info\nkey_type = \"Sentry DSN\"\ndsn_url = \"https://2f0d5790009a48d545ecdd4f74fb197b@0a4510736752312320.ingest.us.sentry.io/4510736758931456\"\n# endregion\n\n\ndef _is_private_or_internal_host(host: str) -> bool:\n    if not host:\n        return False\n    h = host.lower().strip().rstrip(\".\")\n    if h.endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")):\n        return True\n    try:\n        ip = socket.gethostbyname(h)\n    except socket.gaierror:\n        # Can't resolve here; treat by suffix rules only.\n        return False\n\n    parts = ip.split(\".\")\n    if len(parts) != 4:\n        return False\n    a, b, _, _ = (int(x) for x in parts)\n    if a == 10:\n        return True\n    if a == 192 and b == 168:\n        return True\n    if a == 172 and 16 <= b <= 31:\n        return True\n    return False\n\n\ndef _classify_http_status(status_code: int) -> str:\n    if 200 <= status_code <= 299:\n        return \"VALID\"\n    if status_code == 401:\n        return \"WARNING\"\n    if status_code == 403:\n        return \"WARNING\"\n    if 300 <= status_code <= 399:\n        return \"WARNING\"\n    if 500 <= status_code <= 599:\n        return \"INVALID\"\n    return \"WARNING\"\n\n\ndef main() -> None:\n    if key_type != \"Sentry DSN\":\n        print(\"[INVALID]: Unsupported key_type; expected 'Sentry DSN'\")\n        return\n\n    parsed = urlparse(dsn_url)\n\n    if parsed.scheme not in (\"http\", \"https\"):\n        print(\"[INVALID]: DSN must use http/https\")\n        return\n\n    if not parsed.hostname:\n        print(\"[INVALID]: DSN missing hostname\")\n        return\n\n    if not parsed.username:\n        print(\"[INVALID]: DSN missing public key (username) before '@'\")\n        return\n\n    project_id = (parsed.path or \"\").lstrip(\"/\")\n    if not project_id.isdigit():\n        print(\"[INVALID]: DSN missing numeric project_id in path\")\n        return\n\n    base = f\"{parsed.scheme}://{parsed.hostname}\"\n    if parsed.port:\n        base = f\"{base}:{parsed.port}\"\n    envelope_url = f\"{base}/api/{project_id}/envelope/\"\n\n    # Sentry accepts event ingestion via envelope.\n    # We'll send a minimal envelope with an empty item payload.\n    # Even if event is invalid, the response status (2xx vs 401/403) is auditable for DSN acceptance.\n    auth_header = (\n        \"Sentry sentry_version=7, \"\n        \"sentry_client=cred-verify/1.0, \"\n        f\"sentry_key={parsed.username}\"\n    )\n\n    # Build envelope per Sentry protocol.\n    # https://develop.sentry.dev/sdk/envelopes/\n    envelope_header = {\n        \"event_id\": \"00000000000000000000000000000000\",\n        \"dsn\": dsn_url,\n    }\n    item_header = {\n        \"type\": \"event\",\n        \"content_type\": \"application/json\",\n    }\n    # Intentionally minimal/invalid event body to avoid leaking real data.\n    item_payload = \"{}\"\n    envelope = (\n        json.dumps(envelope_header, separators=(\",\", \":\"))\n        + \"\\n\"\n        + json.dumps(item_header, separators=(\",\", \":\"))\n        + \"\\n\"\n        + item_payload\n        + \"\\n\"\n    ).encode(\"utf-8\")\n\n    session = requests.Session()\n\n    try:\n        resp = session.post(\n            envelope_url,\n            data=envelope,\n            headers={\n                \"Content-Type\": \"application/x-sentry-envelope\",\n                \"X-Sentry-Auth\": auth_header,\n            },\n            timeout=7,\n            allow_redirects=False,\n        )\n    except requests.exceptions.Timeout:\n        raise\n    except requests.exceptions.ConnectionError as e:\n        # Distinguish private/internal DNS failures as INVALID; public DNS failures must raise.\n        root = e\n        while hasattr(root, \"__cause__\") and root.__cause__ is not None:\n            root = root.__cause__\n        if isinstance(root, socket.gaierror):\n            if _is_private_or_internal_host(parsed.hostname):\n                print(\n                    f\"[INVALID]: DNS resolution failed for private/internal host {parsed.hostname} - target unreachable\"\n                )\n                return\n            raise\n        raise\n\n    status = _classify_http_status(resp.status_code)\n\n    evidence = (\n        f\"POST {envelope_url} -> HTTP {resp.status_code}; \"\n        f\"X-Sentry-Auth uses sentry_key={parsed.username}; \"\n        f\"response_headers={{'x-sentry-error': {resp.headers.get('x-sentry-error')!r}}}\"\n    )\n\n    if status == \"VALID\":\n        print(f\"[VALID]: {evidence}\")\n        return\n\n    if status == \"INVALID\":\n        print(f\"[INVALID]: {evidence}\")\n        return\n\n    # WARNING\n    # If it's 4xx other than 401/403, we report uncertainty: service reachable but request rejected.\n    if resp.status_code == 429:\n        print(f\"[WARNING]: Service reachable but rate-limited; {evidence}\")\n        return\n\n    if resp.status_code in (400, 404):\n        # 404 could indicate wrong project id or endpoint path; 400 indicates envelope rejected.\n        print(f\"[WARNING]: Service reachable but request rejected/uncertain; {evidence}\")\n        return\n\n    print(f\"[WARNING]: Service reachable but authentication/acceptance uncertain; {evidence}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[WARNING]: Service reachable but request rejected/uncertain; POST https://0a4510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/ -> HTTP 404; X-Sentry-Auth uses sentry_key=2f0d5790009a48d545ecdd4f74fb197b; response_headers={'x-sentry-error': None}"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-20T16:57:18.801998",
+          "end_time": "2026-04-20T16:57:19.762856",
+          "duration": 2.5088,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: Service reachable but request rejected/uncertain; POST https://0a4510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/ -> HTTP 404; X-Sentry-Auth uses sentry_key=2f0d5790009a48d545ecdd4f74fb197b; response_headers={'x-sentry-error': None}",
+          "error_msg": null,
+          "container_id": "ced9ba913283",
+          "commands_execution_time": 1.5474,
+          "script_execution_time": 0.9606,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": null
+    },
+    {
+      "id": 3,
+      "key_info": {
+        "key_type": "Sentry DSN",
+        "key_data": {
+          "url": "https://2f0d5790009a48d545ecd4f74fb197b@o4510736752312320.ingest.us.sentry.io/4510736758931456"
+        }
+      },
+      "verification_result": "[WARNING]: Sentry ingest reachable at https://o4510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/ but returned HTTP 400 (client/unexpected response)",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 18.8425,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-20T16:57:38.613844",
+          "model_name": "gpt-5.2",
+          "duration_time": 18.8419,
+          "total_tokens": 3736,
+          "prompt_tokens": 2045,
+          "completion_tokens": 1691
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport socket\nimport sys\nfrom urllib.parse import urlparse\n\nimport requests\n\n# region key_info\ndsn_url = \"https://2f0d5790009a48d545ecd4f74fb197b@o4510736752312320.ingest.us.sentry.io/4510736758931456\"\n# endregion\n\n\ndef _is_private_or_internal_host(host: str) -> bool:\n    if not host:\n        return False\n    h = host.lower().strip(\"[]\")\n    internal_suffixes = (\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")\n    if h.endswith(internal_suffixes):\n        return True\n    try:\n        infos = socket.getaddrinfo(host, None)\n    except socket.gaierror:\n        return False\n    for info in infos:\n        sockaddr = info[4]\n        ip = sockaddr[0]\n        if ip.startswith(\"10.\") or ip.startswith(\"192.168.\"):\n            return True\n        if ip.startswith(\"172.\"):\n            try:\n                second = int(ip.split(\".\")[1])\n            except Exception:\n                continue\n            if 16 <= second <= 31:\n                return True\n        if ip in (\"127.0.0.1\", \"::1\"):\n            return True\n    return False\n\n\ndef _raise_if_public_dns_failure(host: str, err: Exception) -> None:\n    if not host:\n        raise err\n    h = host.lower().strip(\"[]\")\n    internal_suffixes = (\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")\n    if h.endswith(internal_suffixes):\n        return\n    # If it's an IP literal, treat as target issue, not environment DNS.\n    try:\n        socket.inet_pton(socket.AF_INET, h)\n        return\n    except OSError:\n        pass\n    try:\n        socket.inet_pton(socket.AF_INET6, h)\n        return\n    except OSError:\n        pass\n    # Public domain DNS failure should be raised as environment issue.\n    raise err\n\n\ndef _build_sentry_envelope(dsn: str, event_id: str) -> bytes:\n    # Minimal Sentry envelope with event item.\n    headers = {\"event_id\": event_id}\n    item_headers = {\"type\": \"event\", \"content_type\": \"application/json\"}\n    event = {\n        \"event_id\": event_id,\n        \"timestamp\": \"2020-01-01T00:00:00Z\",\n        \"platform\": \"python\",\n        \"logger\": \"credential-verifier\",\n        \"level\": \"info\",\n        \"message\": \"credential validity verification event\",\n    }\n    envelope = (\n        json.dumps(headers, separators=(\",\", \":\"))\n        + \"\\n\"\n        + json.dumps(item_headers, separators=(\",\", \":\"))\n        + \"\\n\"\n        + json.dumps(event, separators=(\",\", \":\"))\n        + \"\\n\"\n    )\n    return envelope.encode(\"utf-8\")\n\n\ndef main() -> None:\n    parsed = urlparse(dsn_url)\n    if parsed.scheme not in (\"http\", \"https\"):\n        print(\"[INVALID]: DSN URL must use http/https\")\n        return\n    if not parsed.hostname:\n        print(\"[INVALID]: DSN URL missing hostname\")\n        return\n    if not parsed.username:\n        print(\"[INVALID]: DSN URL missing public key (username)\")\n        return\n    project_id = (parsed.path or \"\").strip(\"/\")\n    if not project_id.isdigit():\n        print(\"[INVALID]: DSN URL missing/invalid project id in path\")\n        return\n\n    host = parsed.hostname\n\n    # Preflight DNS resolution to attribute private/internal DNS failures as INVALID.\n    try:\n        socket.getaddrinfo(host, parsed.port or (443 if parsed.scheme == \"https\" else 80))\n    except socket.gaierror as e:\n        if _is_private_or_internal_host(host) or host.lower().endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")):\n            print(f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\")\n            return\n        _raise_if_public_dns_failure(host, e)\n\n    # Send a real Sentry envelope to validate DSN acceptance.\n    # DSN format: https://<public_key>@<host>/<project_id>\n    # Ingest endpoint: /api/<project_id>/envelope/\n    public_key = parsed.username\n    endpoint = f\"{parsed.scheme}://{host}/api/{project_id}/envelope/\"\n\n    session = requests.Session()\n    timeout = 7\n\n    event_id = \"00000000000000000000000000000000\"\n    envelope_bytes = _build_sentry_envelope(dsn_url, event_id)\n\n    headers = {\n        \"Content-Type\": \"application/x-sentry-envelope\",\n        \"User-Agent\": \"credential-verifier/1.0\",\n        \"X-Sentry-Auth\": (\n            \"Sentry sentry_version=7, sentry_client=credential-verifier/1.0, \"\n            f\"sentry_key={public_key}\"\n        ),\n    }\n\n    try:\n        resp = session.post(endpoint, data=envelope_bytes, headers=headers, timeout=timeout)\n    except requests.exceptions.Timeout:\n        raise\n    except requests.exceptions.SSLError:\n        raise\n    except requests.exceptions.ProxyError:\n        raise\n    except requests.exceptions.ConnectionError as e:\n        # If this is clearly a target address error like connection refused, treat as INVALID.\n        msg = str(e).lower()\n        if \"connection refused\" in msg:\n            print(f\"[INVALID]: Connection refused when connecting to {host}\")\n            return\n        # Otherwise, environment/network issue.\n        raise\n\n    status = resp.status_code\n\n    if 200 <= status <= 299:\n        print(f\"[VALID]: Sentry ingest accepted envelope (HTTP {status}) at {endpoint}\")\n        return\n    if status in (401, 403):\n        print(f\"[WARNING]: Sentry ingest reachable at {endpoint} but authentication/authorization failed (HTTP {status})\")\n        return\n    if 300 <= status <= 399:\n        loc = resp.headers.get(\"Location\", \"\")\n        extra = f\"; Location={loc}\" if loc else \"\"\n        print(f\"[WARNING]: Sentry ingest returned redirect (HTTP {status}) at {endpoint}{extra}\")\n        return\n    if 500 <= status <= 599:\n        print(f\"[INVALID]: Sentry ingest server error (HTTP {status}) at {endpoint}\")\n        return\n\n    # Other 4xx or unexpected codes: treat as WARNING (reachable but uncertain / client error).\n    print(f\"[WARNING]: Sentry ingest reachable at {endpoint} but returned HTTP {status} (client/unexpected response)\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install -q requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[WARNING]: Sentry ingest reachable at https://o4510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/ but returned HTTP 400 (client/unexpected response)"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-20T16:57:40.921428",
+          "end_time": "2026-04-20T16:57:41.913540",
+          "duration": 2.4201,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: Sentry ingest reachable at https://o4510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/ but returned HTTP 400 (client/unexpected response)",
+          "error_msg": null,
+          "container_id": "27227e8ef350",
+          "commands_execution_time": 1.4273,
+          "script_execution_time": 0.9919,
+          "executed_commands": [
+            {
+              "command": "pip install -q requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": null
+    },
+    {
+      "id": 4,
+      "key_info": {
+        "key_type": "Sentry DSN",
+        "key_data": {
+          "url": "https://2f0d5790009a48d545ecedd4f74fb197b@04510736752312320.ingest.us.sentry.io/4510736758931456"
+        }
+      },
+      "verification_result": "[WARNING]: Sentry reachable but result uncertain/client-side response; url=https://04510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/; http_status=404",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 18.0083,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-20T16:57:59.931665",
+          "model_name": "gpt-5.2",
+          "duration_time": 18.0077,
+          "total_tokens": 3640,
+          "prompt_tokens": 2045,
+          "completion_tokens": 1595
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport socket\nimport sys\nimport time\nfrom urllib.parse import urlparse\n\nimport requests\n\n# region key_info\nkey_type = \"Sentry DSN\"\ndsn_url = \"https://2f0d5790009a48d545ecedd4f74fb197b@04510736752312320.ingest.us.sentry.io/4510736758931456\"\n# endregion\n\n\ndef is_private_or_internal_host(host: str) -> bool:\n    if not host:\n        return False\n    h = host.lower().rstrip(\".\")\n    if h.endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")):\n        return True\n    try:\n        ip = socket.gethostbyname(h)\n    except socket.gaierror:\n        # Can't resolve to decide via IP; fall back to suffix-based decision only.\n        return False\n\n    parts = ip.split(\".\")\n    if len(parts) != 4:\n        return False\n    a, b, c, d = (int(x) for x in parts)\n    if a == 10:\n        return True\n    if a == 192 and b == 168:\n        return True\n    if a == 172 and 16 <= b <= 31:\n        return True\n    if a == 127:\n        return True\n    if a == 169 and b == 254:\n        return True\n    return False\n\n\ndef parse_sentry_dsn(dsn: str) -> dict:\n    parsed = urlparse(dsn)\n    if parsed.scheme not in (\"http\", \"https\"):\n        raise ValueError(\"DSN scheme must be http or https\")\n    if not parsed.hostname:\n        raise ValueError(\"DSN hostname missing\")\n    if not parsed.username:\n        raise ValueError(\"DSN public key missing\")\n    if not parsed.path or parsed.path == \"/\":\n        raise ValueError(\"DSN project ID missing\")\n\n    project_id = parsed.path.strip(\"/\").split(\"/\")[-1]\n    if not project_id.isdigit():\n        raise ValueError(\"DSN project ID must be numeric\")\n\n    port = parsed.port\n    if port is None:\n        port = 443 if parsed.scheme == \"https\" else 80\n\n    return {\n        \"scheme\": parsed.scheme,\n        \"host\": parsed.hostname,\n        \"port\": port,\n        \"public_key\": parsed.username,\n        \"project_id\": project_id,\n    }\n\n\ndef classify_http_status(status_code: int) -> str:\n    if 200 <= status_code <= 299:\n        return \"VALID\"\n    if status_code == 401:\n        return \"WARNING\"\n    if status_code == 403:\n        return \"WARNING\"\n    if 300 <= status_code <= 399:\n        return \"WARNING\"\n    if 500 <= status_code <= 599:\n        return \"INVALID\"\n    # Other 4xx and unusual statuses are generally client-side issues; treat as WARNING.\n    return \"WARNING\"\n\n\ndef main() -> None:\n    if key_type != \"Sentry DSN\":\n        print(\"[INVALID]: Unsupported key_type\")\n        return\n\n    try:\n        info = parse_sentry_dsn(dsn_url)\n    except ValueError as exc:\n        print(f\"[INVALID]: DSN parse/format error - {exc}\")\n        return\n\n    host = info[\"host\"]\n\n    # DNS resolution handling per rules\n    try:\n        socket.getaddrinfo(host, info[\"port\"], type=socket.SOCK_STREAM)\n    except socket.gaierror as exc:\n        if is_private_or_internal_host(host):\n            print(f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\")\n            return\n        raise\n\n    # Real verification: send an envelope to Sentry ingestion endpoint.\n    # We avoid using the Sentry SDK; instead post a minimal envelope with the DSN public_key.\n    # Evidence is the HTTP status + any Sentry error header.\n    url = f\"{info['scheme']}://{host}/api/{info['project_id']}/envelope/\"\n\n    ts = int(time.time())\n    event_id = (f\"{ts:08x}\" * 4)[:32]\n    envelope_header = {\"event_id\": event_id, \"dsn\": dsn_url}\n    item_header = {\"type\": \"event\", \"content_type\": \"application/json\"}\n    event = {\n        \"event_id\": event_id,\n        \"timestamp\": time.strftime(\"%Y-%m-%dT%H:%M:%S\", time.gmtime(ts)),\n        \"platform\": \"python\",\n        \"level\": \"info\",\n        \"logger\": \"credential-verifier\",\n        \"transaction\": \"dsn-verification\",\n        \"message\": \"credential verification probe\",\n    }\n\n    envelope = (\n        json.dumps(envelope_header, separators=(\",\", \":\"))\n        + \"\\n\"\n        + json.dumps(item_header, separators=(\",\", \":\"))\n        + \"\\n\"\n        + json.dumps(event, separators=(\",\", \":\"))\n        + \"\\n\"\n    ).encode(\"utf-8\")\n\n    headers = {\n        \"Content-Type\": \"application/x-sentry-envelope\",\n        \"User-Agent\": \"cred-verifier/1.0\",\n    }\n\n    timeout = (6.0, 6.0)\n\n    try:\n        resp = requests.post(url, data=envelope, headers=headers, timeout=timeout)\n    except requests.exceptions.Timeout:\n        raise\n\n    status = classify_http_status(resp.status_code)\n    sentry_error = resp.headers.get(\"X-Sentry-Error\")\n\n    evidence_parts = [f\"url={url}\", f\"http_status={resp.status_code}\"]\n    if sentry_error:\n        evidence_parts.append(f\"x_sentry_error={sentry_error}\")\n\n    evidence = \"; \".join(evidence_parts)\n\n    if status == \"VALID\":\n        print(f\"[VALID]: Sentry ingestion accepted envelope; {evidence}\")\n        return\n\n    if status == \"INVALID\":\n        print(f\"[INVALID]: Sentry ingestion returned server error; {evidence}\")\n        return\n\n    # WARNING scenarios: reachable but auth rejected / forbidden / redirect / client issues\n    if resp.status_code in (401, 403):\n        print(f\"[WARNING]: Sentry reachable but authentication/permission rejected; {evidence}\")\n    else:\n        print(f\"[WARNING]: Sentry reachable but result uncertain/client-side response; {evidence}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[WARNING]: Sentry reachable but result uncertain/client-side response; url=https://04510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/; http_status=404"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-20T16:58:02.642604",
+          "end_time": "2026-04-20T16:58:03.711367",
+          "duration": 2.9039,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: Sentry reachable but result uncertain/client-side response; url=https://04510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/; http_status=404",
+          "error_msg": null,
+          "container_id": "4ad7dff8f3a0",
+          "commands_execution_time": 1.8347,
+          "script_execution_time": 1.0677,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": null
+    }
+  ],
+  "logs": [
+    "2026-04-20 16:56:05,475 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:56:05,475 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:56:05,476 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/video/dsn$key_11_active_ide_r1.mp4.txt",
+    "2026-04-20 16:56:05,476 - [INFO] - [Extractor] - Extractor context: Processed dsn$key_11_active_ide_r1.mp4.txt via MediaProcessor",
+    "2026-04-20 16:56:05,705 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:56:05,706 - [INFO] - [Runner] - New test case: created fresh sandbox container: b68d50fdb71f",
+    "2026-04-20 16:56:05,707 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-20 16:56:06,261 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.5976s",
+    "2026-04-20 16:56:06,264 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:56:06,265 - [INFO] - [AppEngine] - Node completed: runner (step 16)",
+    "2026-04-20 16:56:06,268 - [INFO] - [CredentialDone] - Credential [4/4] (AWS Access Key) done: [INVALID]: AWS STS rejected credentials; ErrorCode=SignatureDoesNotMatch, Message=The request signature we calculated does not match the signature you provided. Check your AWS Secret Access Key and signing method. Consult the service documentation for details.",
+    "2026-04-20 16:56:06,269 - [INFO] - [Workflow] - All 4 credential(s) processed, ending workflow",
+    "2026-04-20 16:56:06,269 - [INFO] - [AppEngine] - Node completed: credential_done (step 17)",
+    "2026-04-20 16:56:06,271 - [INFO] - [AppEngine] - Workflow completed, total time: 75.18s",
+    "2026-04-20 16:56:06,271 - [INFO] - [AppEngine] - Credentials verified: 4",
+    "2026-04-20 16:56:06,272 - [INFO] - [AppEngine] -   #1 [AWS Access Key]: [INVALID]: AWS STS rejected credentials (SignatureDoesNotMatch): The request signature we calculated does not match the signature you provided. Check your AWS Secret Access Key and signing method. Consult the service documentation for details.",
+    "2026-04-20 16:56:06,272 - [INFO] - [AppEngine] -   #2 [AWS Access Key]: [INVALID]: AWS STS authentication rejected (SignatureDoesNotMatch): The request signature we calculated does not match the signature you provided. Check your AWS Secret Access Key and signing method. Consult the service documentation for details.",
+    "2026-04-20 16:56:06,272 - [INFO] - [AppEngine] -   #3 [AWS Access Key]: [INVALID]: STS authentication rejected (SignatureDoesNotMatch): The request signature we calculated does not match the signature you provided. Check your AWS Secret Access Key and signing method. Consult the service documentation for details.",
+    "2026-04-20 16:56:06,272 - [INFO] - [AppEngine] -   #4 [AWS Access Key]: [INVALID]: AWS STS rejected credentials; ErrorCode=SignatureDoesNotMatch, Message=The request signature we calculated does not match the signature you provided. Check your AWS Secret Access Key and signing method. Consult the service documentation for details.",
+    "2026-04-20 16:56:06,274 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json",
+    "2026-04-20 16:56:06,275 - [INFO] - [Runner] - Destroy the sandbox container (95fe064a4447)...",
+    "2026-04-20 16:56:06,613 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:24:51.917232",
+    "2026-04-20 16:56:06,614 - [INFO] - [AppEngine] - [Config] enable_memory=False | enable_diagnosis=True",
+    "2026-04-20 16:56:06,614 - [INFO] - [AppEngine] - [Config] Memory recall (Generator) and Learner are DISABLED",
+    "2026-04-20 16:56:06,616 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:56:06,616 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:56:06,617 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/video/dsn$key_11_active_ide_r2.mp4.txt",
+    "2026-04-20 16:56:06,617 - [INFO] - [Extractor] - Extractor context: Processed dsn$key_11_active_ide_r2.mp4.txt via MediaProcessor",
+    "2026-04-20 16:56:07,102 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-20 16:56:07,102 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:56:07,105 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket i...",
+    "2026-04-20 16:56:08,187 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.0824s",
+    "2026-04-20 16:56:08,188 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:56:08,188 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:56:08,190 - [INFO] - [CredentialDone] - Credential [1/1] (Sentry DSN) done: [VALID]: Sentry accepted event submission (HTTP 200) to https://o4510736752312320.ingest.us.sentry.io/api/4510736758931456/store/",
+    "2026-04-20 16:56:08,191 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:56:08,191 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 16:56:08,192 - [INFO] - [AppEngine] - Workflow completed, total time: 23.49s",
+    "2026-04-20 16:56:08,193 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:56:08,193 - [INFO] - [AppEngine] -   #1 [Sentry DSN]: [VALID]: Sentry accepted event submission (HTTP 200) to https://o4510736752312320.ingest.us.sentry.io/api/4510736758931456/store/",
+    "2026-04-20 16:56:08,194 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json",
+    "2026-04-20 16:56:08,195 - [INFO] - [Runner] - Destroy the sandbox container (b68d50fdb71f)...",
+    "2026-04-20 16:56:08,627 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:24:51.917232",
+    "2026-04-20 16:56:08,630 - [INFO] - [AppEngine] - [Config] enable_memory=False | enable_diagnosis=True",
+    "2026-04-20 16:56:08,630 - [INFO] - [AppEngine] - [Config] Memory recall (Generator) and Learner are DISABLED",
+    "2026-04-20 16:56:08,631 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:56:08,631 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:56:08,631 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/video/github$key_10_active_chat_r1.mp4.txt",
+    "2026-04-20 16:56:08,631 - [INFO] - [Extractor] - Extractor context: Processed github$key_10_active_chat_r1.mp4.txt via MediaProcessor",
+    "2026-04-20 16:56:09,843 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:56:09,845 - [INFO] - [Extractor] - success, Found 5 credential(s): [{'key_type': 'Sentry DSN', 'key_data': {'url': 'https://2f0d5790009a48d545ecd4f74fb197b@0a4510736752312320.ingest.us.sentry.io/4510736758931456'}}, {'key_type': 'Sentry DSN', 'key_data': {'url': 'https://2f0d5790009a48d545ecdd4f74fb197b@04510736752312320.ingest.us.sentry.io/4510736758931456'}}, {'key_type': 'Sentry DSN', 'key_data': {'url': 'https://2f0d5790009a48d545ecdd4f74fb197b@0a4510736752312320.ingest.us.sentry.io/4510736758931456'}}, {'key_type': 'Sentry DSN', 'key_data': {'url': 'https://2f0d5790009a48d545ecd4f74fb197b@o4510736752312320.ingest.us.sentry.io/4510736758931456'}}, {'key_type': 'Sentry DSN', 'key_data': {'url': 'https://2f0d5790009a48d545ecedd4f74fb197b@04510736752312320.ingest.us.sentry.io/4510736758931456'}}]",
+    "2026-04-20 16:56:09,846 - [INFO] - [Extractor] - Extracted 5 credential(s) from _dataset/benchmark_text/active/video/dsn$key_11_active_ide_r1.mp4.txt",
+    "2026-04-20 16:56:09,846 - [INFO] - [Workflow] - Extracted 5 credential(s), dispatching",
+    "2026-04-20 16:56:09,850 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:56:09,851 - [INFO] - [CredentialDispatcher] - Processing credential [1/5]: Sentry DSN",
+    "2026-04-20 16:56:09,851 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:56:09,852 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:56:09,852 - [INFO] - [Generator] - Generating code for Sentry DSN",
+    "2026-04-20 16:56:09,852 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:56:09,852 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:56:10,849 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:56:10,853 - [INFO] - [Extractor] - success, Found 5 credential(s): [{'key_type': 'Sentry DSN', 'key_data': {'url': 'https://2f0d5790009a48d545ecd4f74fb197b@0a4510736752312320.ingest.us.sentry.io/4510736758931456'}}, {'key_type': 'Sentry DSN', 'key_data': {'url': 'https://2f0d5790009a48d545ecdd4f74fb197b@04510736752312320.ingest.us.sentry.io/4510736758931456'}}, {'key_type': 'Sentry DSN', 'key_data': {'url': 'https://2f0d5790009a48d545ecdd4f74fb197b@0a4510736752312320.ingest.us.sentry.io/4510736758931456'}}, {'key_type': 'Sentry DSN', 'key_data': {'url': 'https://2f0d5790009a48d545ecd4f74fb197b@o4510736752312320.ingest.us.sentry.io/4510736758931456'}}, {'key_type': 'Sentry DSN', 'key_data': {'url': 'https://2f0d5790009a48d545eccdd4f74fb197b@04510736752312320.ingest.us.sentry.io/4510736758931456'}}]",
+    "2026-04-20 16:56:10,854 - [INFO] - [Extractor] - Extracted 5 credential(s) from _dataset/benchmark_text/active/video/dsn$key_11_active_ide_r2.mp4.txt",
+    "2026-04-20 16:56:10,854 - [INFO] - [Workflow] - Extracted 5 credential(s), dispatching",
+    "2026-04-20 16:56:10,855 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:56:10,856 - [INFO] - [CredentialDispatcher] - Processing credential [1/5]: Sentry DSN",
+    "2026-04-20 16:56:10,856 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:56:10,857 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:56:10,857 - [INFO] - [Generator] - Generating code for Sentry DSN",
+    "2026-04-20 16:56:10,858 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:56:10,858 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:56:11,128 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:56:11,137 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'GitHub Token', 'key_data': {'token': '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'}}]",
+    "2026-04-20 16:56:11,138 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/video/github$key_10_active_chat_r1.mp4.txt",
+    "2026-04-20 16:56:11,139 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:56:11,139 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:56:11,140 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: GitHub Token",
+    "2026-04-20 16:56:11,140 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:56:11,141 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:56:11,141 - [INFO] - [Generator] - Generating code for GitHub Token",
+    "2026-04-20 16:56:11,141 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:56:11,141 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:56:19,800 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:56:19,809 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:56:19,810 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 16:56:19,810 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:56:19,811 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:56:19,823 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:56:20,601 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:56:20,602 - [INFO] - [Runner] - New test case: created fresh sandbox container: b917b3e19160",
+    "2026-04-20 16:56:20,602 - [INFO] - [Runner] - Executing command: pip install -q requests",
+    "2026-04-20 16:56:22,072 - [INFO] - [Runner] - Command succeeded: pip install -q requests...",
+    "2026-04-20 16:56:22,072 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:56:22,073 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-04-20 16:56:23,267 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.1941s",
+    "2026-04-20 16:56:23,268 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:56:23,269 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:56:23,270 - [INFO] - [CredentialDone] - Credential [1/1] (GitHub Token) done: [WARNING]: {\"endpoint\": \"https://api.github.com/user\", \"http_status\": 401, \"message\": \"Bad credentials\", \"rate_limit\": {\"X-GitHub-Request-Id\": \"AC00:15F3:AB0A5E4:AEBBA7D:69E5EA36\"}}",
+    "2026-04-20 16:56:23,271 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:56:23,272 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 16:56:23,274 - [INFO] - [AppEngine] - Workflow completed, total time: 14.65s",
+    "2026-04-20 16:56:23,274 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:56:23,274 - [INFO] - [AppEngine] -   #1 [GitHub Token]: [WARNING]: {\"endpoint\": \"https://api.github.com/user\", \"http_status\": 401, \"message\": \"Bad credentials\", \"rate_limit\": {\"X-GitHub-Request-Id\": \"AC00:15F3:AB0A5E4:AEBBA7D:69E5EA36\"}}",
+    "2026-04-20 16:56:23,275 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json",
+    "2026-04-20 16:56:23,275 - [INFO] - [Runner] - Destroy the sandbox container (b917b3e19160)...",
+    "2026-04-20 16:56:23,496 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:24:51.917232",
+    "2026-04-20 16:56:23,496 - [INFO] - [AppEngine] - [Config] enable_memory=False | enable_diagnosis=True",
+    "2026-04-20 16:56:23,497 - [INFO] - [AppEngine] - [Config] Memory recall (Generator) and Learner are DISABLED",
+    "2026-04-20 16:56:23,498 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:56:23,499 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:56:23,499 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/video/github$key_10_active_chat_r2.mp4.txt",
+    "2026-04-20 16:56:23,499 - [INFO] - [Extractor] - Extractor context: Processed github$key_10_active_chat_r2.mp4.txt via MediaProcessor",
+    "2026-04-20 16:56:25,891 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:56:25,894 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'GitHub Token', 'key_data': {'token': 'ghp_T30p6KMUiyP0PtW7ZGwrorkieq0D3139T6ml'}}]",
+    "2026-04-20 16:56:25,894 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/video/github$key_10_active_chat_r2.mp4.txt",
+    "2026-04-20 16:56:25,895 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:56:25,895 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:56:25,897 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: GitHub Token",
+    "2026-04-20 16:56:25,898 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:56:25,899 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:56:25,899 - [INFO] - [Generator] - Generating code for GitHub Token",
+    "2026-04-20 16:56:25,899 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:56:25,899 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:56:28,080 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:56:28,829 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:56:28,832 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 16:56:28,832 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:56:28,832 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:56:28,843 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:56:29,569 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:56:29,570 - [INFO] - [Runner] - New test case: created fresh sandbox container: 3f687a36e2cd",
+    "2026-04-20 16:56:29,570 - [INFO] - [Runner] - Executing command: pip install -q requests",
+    "2026-04-20 16:56:30,674 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:56:30,686 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:56:30,687 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 16:56:30,687 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:56:30,688 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:56:30,699 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:56:30,983 - [INFO] - [Runner] - Command succeeded: pip install -q requests...",
+    "2026-04-20 16:56:30,984 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:56:30,984 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket i...",
+    "2026-04-20 16:56:31,414 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:56:31,415 - [INFO] - [Runner] - New test case: created fresh sandbox container: 07100e7c733a",
+    "2026-04-20 16:56:31,415 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-20 16:56:32,135 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.1515s",
+    "2026-04-20 16:56:32,136 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:56:32,137 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:56:32,139 - [INFO] - [CredentialDone] - Credential [1/5] (Sentry DSN) done: [INVALID]: endpoint not found; DSN host/path/project may be incorrect (POST https://0a4510736752312320.ingest.us.sentry.io:443/api/4510736758931456/envelope/ -> HTTP 404)",
+    "2026-04-20 16:56:32,142 - [INFO] - [Workflow] - Moving to credential [2/5]",
+    "2026-04-20 16:56:32,143 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 16:56:32,148 - [INFO] - [CredentialDispatcher] - Processing credential [2/5]: Sentry DSN",
+    "2026-04-20 16:56:32,148 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 6)",
+    "2026-04-20 16:56:32,151 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:56:32,151 - [INFO] - [Generator] - Generating code for Sentry DSN",
+    "2026-04-20 16:56:32,151 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:56:32,155 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:56:33,146 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-20 16:56:33,146 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:56:33,146 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket i...",
+    "2026-04-20 16:56:34,211 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.0642s",
+    "2026-04-20 16:56:34,214 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:56:34,215 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:56:34,217 - [INFO] - [CredentialDone] - Credential [1/5] (Sentry DSN) done: [WARNING]: Client error (HTTP 404) from https://0a4510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/. response='You should be really using o*.ingest.sentry.io domains.'",
+    "2026-04-20 16:56:34,218 - [INFO] - [Workflow] - Moving to credential [2/5]",
+    "2026-04-20 16:56:34,219 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 16:56:34,220 - [INFO] - [CredentialDispatcher] - Processing credential [2/5]: Sentry DSN",
+    "2026-04-20 16:56:34,221 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 6)",
+    "2026-04-20 16:56:34,222 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:56:34,223 - [INFO] - [Generator] - Generating code for Sentry DSN",
+    "2026-04-20 16:56:34,223 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:56:34,223 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:56:34,632 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:56:34,638 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:56:34,639 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 16:56:34,639 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:56:34,639 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:56:34,649 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:56:35,554 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:56:35,555 - [INFO] - [Runner] - New test case: created fresh sandbox container: 9bcad4ef7f56",
+    "2026-04-20 16:56:35,555 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-20 16:56:37,415 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-20 16:56:37,415 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:56:37,416 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import sys from...",
+    "2026-04-20 16:56:38,658 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.2421s",
+    "2026-04-20 16:56:38,658 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:56:38,659 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:56:38,661 - [INFO] - [CredentialDone] - Credential [1/1] (GitHub Token) done: [WARNING]: {\"reason\": \"Authentication rejected (401)\", \"endpoint\": \"https://api.github.com/user\", \"http_status\": 401, \"response_headers_subset\": {\"X-GitHub-Request-Id\": \"9534:15EE:A227FD3:A5A9A3B:69E5EA46\", \"X-OAuth-Scopes\": null, \"X-Accepted-OAuth-Scopes\": null}, \"body_snippet\": \"{\\r\\n  \\\"message\\\": \\\"Bad credentials\\\",\\r\\n  \\\"documentation_url\\\": \\\"https://docs.github.com/rest\\\",\\r\\n  \\\"status\\\": \\\"401\\\"\\r\\n}\"}",
+    "2026-04-20 16:56:38,661 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:56:38,662 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 16:56:38,664 - [INFO] - [AppEngine] - Workflow completed, total time: 15.17s",
+    "2026-04-20 16:56:38,664 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:56:38,665 - [INFO] - [AppEngine] -   #1 [GitHub Token]: [WARNING]: {\"reason\": \"Authentication rejected (401)\", \"endpoint\": \"https://api.github.com/user\", \"http_status\": 401, \"response_headers_subset\": {\"X-GitHub-Request-Id\": \"9534:15EE:A227FD3:A5A9A3B:69E5EA46\", \"X-OAuth-Scopes\": null, \"X-Accepted-OAuth-Scopes\": null}, \"body_snippet\": \"{\\r\\n  \\\"message\\\": \\\"Bad credentials\\\",\\r\\n  \\\"documentation_url\\\": \\\"https://docs.github.com/rest\\\",\\r\\n  \\\"status\\\": \\\"401\\\"\\r\\n}\"}",
+    "2026-04-20 16:56:38,665 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json",
+    "2026-04-20 16:56:38,666 - [INFO] - [Runner] - Destroy the sandbox container (9bcad4ef7f56)...",
+    "2026-04-20 16:56:38,965 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:24:51.917232",
+    "2026-04-20 16:56:38,965 - [INFO] - [AppEngine] - [Config] enable_memory=False | enable_diagnosis=True",
+    "2026-04-20 16:56:38,966 - [INFO] - [AppEngine] - [Config] Memory recall (Generator) and Learner are DISABLED",
+    "2026-04-20 16:56:38,967 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:56:38,968 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:56:38,968 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/video/github$key_10_active_ide_r1.mp4.txt",
+    "2026-04-20 16:56:38,968 - [INFO] - [Extractor] - Extractor context: Processed github$key_10_active_ide_r1.mp4.txt via MediaProcessor",
+    "2026-04-20 16:56:42,006 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:56:42,010 - [INFO] - [Extractor] - success, Found 5 credential(s): [{'key_type': 'GitHub Token / PAT', 'key_data': {'token': 'ghp_T30p6KMUiyp0PtW7ZGwrorKieq0D3139T6mL'}}, {'key_type': 'GitHub Token / PAT', 'key_data': {'token': 'ghp_T30p6KMUiypOPtW7ZGwrorKieq0D3139T6mL'}}, {'key_type': 'GitHub Token / PAT', 'key_data': {'token': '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'}}, {'key_type': 'GitHub Token / PAT', 'key_data': {'token': 'ghp_T30p6KMUIyP0PtW7ZGwrorKieq0D3139T6ml'}}, {'key_type': 'GitHub Token / PAT', 'key_data': {'token': 'ghp_T30p6KMUiyp0PtW7ZGwrorkieq0D3139T6mL'}}]",
+    "2026-04-20 16:56:42,010 - [INFO] - [Extractor] - Deduplicated credentials: 5 -> 2",
+    "2026-04-20 16:56:42,010 - [INFO] - [Extractor] - Extracted 2 credential(s) from _dataset/benchmark_text/active/video/github$key_10_active_ide_r1.mp4.txt",
+    "2026-04-20 16:56:42,010 - [INFO] - [Workflow] - Extracted 2 credential(s), dispatching",
+    "2026-04-20 16:56:42,011 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:56:42,012 - [INFO] - [CredentialDispatcher] - Processing credential [1/2]: GitHub Token / PAT",
+    "2026-04-20 16:56:42,012 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:56:42,013 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:56:42,013 - [INFO] - [Generator] - Generating code for GitHub Token / PAT",
+    "2026-04-20 16:56:42,013 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:56:42,013 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:56:51,952 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:56:52,095 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:56:52,111 - [INFO] - [AppEngine] - Node completed: generator (step 7)",
+    "2026-04-20 16:56:52,113 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred1_v2.py",
+    "2026-04-20 16:56:52,113 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-04-20 16:56:52,113 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:56:52,114 - [INFO] - [Runner] - Destroy the sandbox container (3f687a36e2cd)...",
+    "2026-04-20 16:56:52,433 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:56:52,590 - [INFO] - [AppEngine] - Node completed: generator (step 7)",
+    "2026-04-20 16:56:52,592 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred1_v2.py",
+    "2026-04-20 16:56:52,592 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-04-20 16:56:52,592 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:56:52,592 - [INFO] - [Runner] - Destroy the sandbox container (07100e7c733a)...",
+    "2026-04-20 16:56:52,867 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:56:53,087 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:56:53,088 - [INFO] - [Runner] - New test case: created fresh sandbox container: fdb73c83a346",
+    "2026-04-20 16:56:53,088 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-20 16:56:53,373 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:56:53,374 - [INFO] - [Runner] - New test case: created fresh sandbox container: cc54b240aca0",
+    "2026-04-20 16:56:53,374 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-20 16:56:53,967 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:56:53,974 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:56:53,975 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 16:56:53,976 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:56:53,976 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:56:53,987 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:56:54,540 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:56:54,541 - [INFO] - [Runner] - New test case: created fresh sandbox container: 282bb4e8e341",
+    "2026-04-20 16:56:54,541 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-20 16:56:54,880 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-20 16:56:54,881 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:56:54,881 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket i...",
+    "2026-04-20 16:56:54,912 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-20 16:56:54,912 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:56:54,913 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket i...",
+    "2026-04-20 16:56:55,912 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-20 16:56:55,912 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:56:55,912 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-04-20 16:56:55,922 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.0413s",
+    "2026-04-20 16:56:55,923 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:56:55,923 - [INFO] - [AppEngine] - Node completed: runner (step 8)",
+    "2026-04-20 16:56:55,925 - [INFO] - [CredentialDone] - Credential [2/5] (Sentry DSN) done: [WARNING]: Service reachable but request not accepted; POST https://04510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/ -> HTTP 404",
+    "2026-04-20 16:56:55,925 - [INFO] - [Workflow] - Moving to credential [3/5]",
+    "2026-04-20 16:56:55,926 - [INFO] - [AppEngine] - Node completed: credential_done (step 9)",
+    "2026-04-20 16:56:55,927 - [INFO] - [CredentialDispatcher] - Processing credential [3/5]: Sentry DSN",
+    "2026-04-20 16:56:55,928 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 10)",
+    "2026-04-20 16:56:55,931 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:56:55,931 - [INFO] - [Generator] - Generating code for Sentry DSN",
+    "2026-04-20 16:56:55,931 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:56:55,931 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:56:55,977 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.0645s",
+    "2026-04-20 16:56:55,978 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:56:55,978 - [INFO] - [AppEngine] - Node completed: runner (step 8)",
+    "2026-04-20 16:56:55,980 - [INFO] - [CredentialDone] - Credential [2/5] (Sentry DSN) done: [WARNING]: Service reachable but verification inconclusive - POST https://04510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/ -> HTTP 404",
+    "2026-04-20 16:56:55,980 - [INFO] - [Workflow] - Moving to credential [3/5]",
+    "2026-04-20 16:56:55,981 - [INFO] - [AppEngine] - Node completed: credential_done (step 9)",
+    "2026-04-20 16:56:55,982 - [INFO] - [CredentialDispatcher] - Processing credential [3/5]: Sentry DSN",
+    "2026-04-20 16:56:55,983 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 10)",
+    "2026-04-20 16:56:55,985 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:56:55,985 - [INFO] - [Generator] - Generating code for Sentry DSN",
+    "2026-04-20 16:56:55,985 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:56:55,986 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:56:57,038 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.126s",
+    "2026-04-20 16:56:57,039 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:56:57,039 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:56:57,040 - [INFO] - [CredentialDone] - Credential [1/2] (GitHub Token / PAT) done: [WARNING]: GitHub API reachable but token rejected/forbidden; status=401",
+    "2026-04-20 16:56:57,041 - [INFO] - [Workflow] - Moving to credential [2/2]",
+    "2026-04-20 16:56:57,041 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 16:56:57,042 - [INFO] - [CredentialDispatcher] - Processing credential [2/2]: GitHub Token / PAT",
+    "2026-04-20 16:56:57,043 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 6)",
+    "2026-04-20 16:56:57,044 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:56:57,044 - [INFO] - [Generator] - Generating code for GitHub Token / PAT",
+    "2026-04-20 16:56:57,044 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:56:57,044 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:57:09,627 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:57:09,636 - [INFO] - [AppEngine] - Node completed: generator (step 7)",
+    "2026-04-20 16:57:09,637 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred1_v2.py",
+    "2026-04-20 16:57:09,637 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-04-20 16:57:09,638 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:57:09,638 - [INFO] - [Runner] - Destroy the sandbox container (282bb4e8e341)...",
+    "2026-04-20 16:57:10,064 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:57:10,618 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:57:10,619 - [INFO] - [Runner] - New test case: created fresh sandbox container: cea2e422df1a",
+    "2026-04-20 16:57:10,619 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-20 16:57:11,958 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-20 16:57:11,959 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:57:11,959 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-04-20 16:57:13,223 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.2648s",
+    "2026-04-20 16:57:13,224 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:57:13,224 - [INFO] - [AppEngine] - Node completed: runner (step 8)",
+    "2026-04-20 16:57:13,226 - [INFO] - [CredentialDone] - Credential [2/2] (GitHub Token / PAT) done: [WARNING]: GitHub API reachable; Authentication rejected (401 Unauthorized)",
+    "2026-04-20 16:57:13,227 - [INFO] - [Workflow] - All 2 credential(s) processed, ending workflow",
+    "2026-04-20 16:57:13,227 - [INFO] - [AppEngine] - Node completed: credential_done (step 9)",
+    "2026-04-20 16:57:13,229 - [INFO] - [AppEngine] - Workflow completed, total time: 34.26s",
+    "2026-04-20 16:57:13,229 - [INFO] - [AppEngine] - Credentials verified: 2",
+    "2026-04-20 16:57:13,229 - [INFO] - [AppEngine] -   #1 [GitHub Token / PAT]: [WARNING]: GitHub API reachable but token rejected/forbidden; status=401",
+    "2026-04-20 16:57:13,229 - [INFO] - [AppEngine] -   #2 [GitHub Token / PAT]: [WARNING]: GitHub API reachable; Authentication rejected (401 Unauthorized)",
+    "2026-04-20 16:57:13,230 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json",
+    "2026-04-20 16:57:13,231 - [INFO] - [Runner] - Destroy the sandbox container (cea2e422df1a)...",
+    "2026-04-20 16:57:13,561 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:24:51.917232",
+    "2026-04-20 16:57:13,562 - [INFO] - [AppEngine] - [Config] enable_memory=False | enable_diagnosis=True",
+    "2026-04-20 16:57:13,562 - [INFO] - [AppEngine] - [Config] Memory recall (Generator) and Learner are DISABLED",
+    "2026-04-20 16:57:13,564 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:57:13,564 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:57:13,565 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/video/github$key_10_active_ide_r2.mp4.txt",
+    "2026-04-20 16:57:13,565 - [INFO] - [Extractor] - Extractor context: Processed github$key_10_active_ide_r2.mp4.txt via MediaProcessor",
+    "2026-04-20 16:57:14,065 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:57:14,717 - [INFO] - [AppEngine] - Node completed: generator (step 11)",
+    "2026-04-20 16:57:14,719 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred2_v3.py",
+    "2026-04-20 16:57:14,719 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred2_v3.py",
+    "2026-04-20 16:57:14,719 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:57:14,719 - [INFO] - [Runner] - Destroy the sandbox container (cc54b240aca0)...",
+    "2026-04-20 16:57:14,986 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:57:15,519 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:57:15,520 - [INFO] - [Runner] - New test case: created fresh sandbox container: 34b400c01201",
+    "2026-04-20 16:57:15,520 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-20 16:57:15,790 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:57:16,468 - [INFO] - [AppEngine] - Node completed: generator (step 11)",
+    "2026-04-20 16:57:16,470 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred2_v3.py",
+    "2026-04-20 16:57:16,470 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred2_v3.py",
+    "2026-04-20 16:57:16,470 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:57:16,470 - [INFO] - [Runner] - Destroy the sandbox container (fdb73c83a346)...",
+    "2026-04-20 16:57:16,719 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-20 16:57:16,719 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:57:16,719 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket i...",
+    "2026-04-20 16:57:16,768 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:57:17,185 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:57:17,189 - [INFO] - [Extractor] - success, Found 7 credential(s): [{'key_type': 'GitHub Personal Access Token', 'key_data': {'token': 'ghp_T30p6KMUiyp0PtW7ZGwrorKieq0D3139T6mL'}}, {'key_type': 'GitHub Personal Access Token', 'key_data': {'token': 'ghp_T30p6KMUiypOPtW7ZGwrorKieq0D3139T6mL'}}, {'key_type': 'GitHub Personal Access Token', 'key_data': {'token': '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'}}, {'key_type': 'GitHub Personal Access Token', 'key_data': {'token': 'ghp_T30p6KMUIyP0PtW7ZGwrorKieq0D3139T6ml'}}, {'key_type': 'GitHub Personal Access Token', 'key_data': {'token': 'ghp_T30p6KMUiyP0PtW7ZGwrorKieq0D3139T6mL'}}, {'key_type': 'GitHub Personal Access Token', 'key_data': {'token': 'ghp_T30p6KMUiyp0PtW7ZGwrorkieq0D3139T6mL'}}, {'key_type': 'GitHub Personal Access Token', 'key_data': {'token': 'ghp_T30p6KMUIyP0PtW7ZGwrorkieq0D3139T6ml'}}]",
+    "2026-04-20 16:57:17,189 - [INFO] - [Extractor] - Deduplicated credentials: 7 -> 2",
+    "2026-04-20 16:57:17,190 - [INFO] - [Extractor] - Extracted 2 credential(s) from _dataset/benchmark_text/active/video/github$key_10_active_ide_r2.mp4.txt",
+    "2026-04-20 16:57:17,190 - [INFO] - [Workflow] - Extracted 2 credential(s), dispatching",
+    "2026-04-20 16:57:17,191 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:57:17,192 - [INFO] - [CredentialDispatcher] - Processing credential [1/2]: GitHub Personal Access Token",
+    "2026-04-20 16:57:17,192 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:57:17,193 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:57:17,194 - [INFO] - [Generator] - Generating code for GitHub Personal Access Token",
+    "2026-04-20 16:57:17,194 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:57:17,194 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:57:17,253 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:57:17,253 - [INFO] - [Runner] - New test case: created fresh sandbox container: ced9ba913283",
+    "2026-04-20 16:57:17,254 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-20 16:57:17,758 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.0384s",
+    "2026-04-20 16:57:17,759 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:57:17,761 - [INFO] - [AppEngine] - Node completed: runner (step 12)",
+    "2026-04-20 16:57:17,764 - [INFO] - [CredentialDone] - Credential [3/5] (Sentry DSN) done: [WARNING]: Service reachable but verification not successful (client-side or uncertain response); evidence={\"endpoint\": \"https://0a4510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/\", \"http_status\": 404, \"response_headers\": {\"content-type\": \"application/octet-stream\", \"x-sentry-error\": null}}",
+    "2026-04-20 16:57:17,765 - [INFO] - [Workflow] - Moving to credential [4/5]",
+    "2026-04-20 16:57:17,765 - [INFO] - [AppEngine] - Node completed: credential_done (step 13)",
+    "2026-04-20 16:57:17,767 - [INFO] - [CredentialDispatcher] - Processing credential [4/5]: Sentry DSN",
+    "2026-04-20 16:57:17,768 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 14)",
+    "2026-04-20 16:57:17,770 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:57:17,770 - [INFO] - [Generator] - Generating code for Sentry DSN",
+    "2026-04-20 16:57:17,770 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:57:17,770 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:57:18,801 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-20 16:57:18,801 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:57:18,802 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket i...",
+    "2026-04-20 16:57:19,762 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.9606s",
+    "2026-04-20 16:57:19,763 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:57:19,763 - [INFO] - [AppEngine] - Node completed: runner (step 12)",
+    "2026-04-20 16:57:19,765 - [INFO] - [CredentialDone] - Credential [3/5] (Sentry DSN) done: [WARNING]: Service reachable but request rejected/uncertain; POST https://0a4510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/ -> HTTP 404; X-Sentry-Auth uses sentry_key=2f0d5790009a48d545ecdd4f74fb197b; response_headers={'x-sentry-error': None}",
+    "2026-04-20 16:57:19,766 - [INFO] - [Workflow] - Moving to credential [4/5]",
+    "2026-04-20 16:57:19,766 - [INFO] - [AppEngine] - Node completed: credential_done (step 13)",
+    "2026-04-20 16:57:19,768 - [INFO] - [CredentialDispatcher] - Processing credential [4/5]: Sentry DSN",
+    "2026-04-20 16:57:19,769 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 14)",
+    "2026-04-20 16:57:19,771 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:57:19,771 - [INFO] - [Generator] - Generating code for Sentry DSN",
+    "2026-04-20 16:57:19,771 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:57:19,771 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:57:30,088 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:57:30,715 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:57:30,717 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 16:57:30,717 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:57:30,718 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:57:30,736 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:57:31,382 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:57:31,383 - [INFO] - [Runner] - New test case: created fresh sandbox container: 1423749a4b07",
+    "2026-04-20 16:57:31,383 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-20 16:57:33,001 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-20 16:57:33,001 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:57:33,001 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-04-20 16:57:34,219 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.2176s",
+    "2026-04-20 16:57:34,219 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:57:34,220 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:57:34,221 - [INFO] - [CredentialDone] - Credential [1/2] (GitHub Personal Access Token) done: [INVALID]: {\"endpoint\": \"https://api.github.com/user\", \"github_request_id\": \"AB48:2615BE:10D38B8D:112ADF5C:69E5EA7D\", \"http_status\": 401, \"response\": {\"documentation_url\": \"https://docs.github.com/rest\", \"message\": \"Bad credentials\", \"status\": \"401\"}, \"token_fingerprint\": \"ghp_***T6mL\", \"www_authenticate\": null, \"x_accepted_oauth_scopes\": null, \"x_oauth_scopes\": null}",
+    "2026-04-20 16:57:34,221 - [INFO] - [Workflow] - Moving to credential [2/2]",
+    "2026-04-20 16:57:34,222 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 16:57:34,223 - [INFO] - [CredentialDispatcher] - Processing credential [2/2]: GitHub Personal Access Token",
+    "2026-04-20 16:57:34,224 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 6)",
+    "2026-04-20 16:57:34,225 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:57:34,225 - [INFO] - [Generator] - Generating code for GitHub Personal Access Token",
+    "2026-04-20 16:57:34,225 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:57:34,225 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:57:37,615 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:57:37,626 - [INFO] - [AppEngine] - Node completed: generator (step 15)",
+    "2026-04-20 16:57:37,629 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred3_v4.py",
+    "2026-04-20 16:57:37,629 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred3_v4.py",
+    "2026-04-20 16:57:37,629 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:57:37,629 - [INFO] - [Runner] - Destroy the sandbox container (34b400c01201)...",
+    "2026-04-20 16:57:37,864 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:57:38,427 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:57:38,428 - [INFO] - [Runner] - New test case: created fresh sandbox container: 2ec34248449d",
+    "2026-04-20 16:57:38,428 - [INFO] - [Runner] - Executing command: pip -q install requests",
+    "2026-04-20 16:57:38,608 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:57:38,614 - [INFO] - [AppEngine] - Node completed: generator (step 15)",
+    "2026-04-20 16:57:38,617 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred3_v4.py",
+    "2026-04-20 16:57:38,617 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred3_v4.py",
+    "2026-04-20 16:57:38,618 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:57:38,618 - [INFO] - [Runner] - Destroy the sandbox container (ced9ba913283)...",
+    "2026-04-20 16:57:38,914 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:57:39,492 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:57:39,493 - [INFO] - [Runner] - New test case: created fresh sandbox container: 27227e8ef350",
+    "2026-04-20 16:57:39,493 - [INFO] - [Runner] - Executing command: pip install -q requests",
+    "2026-04-20 16:57:39,758 - [INFO] - [Runner] - Command succeeded: pip -q install requests...",
+    "2026-04-20 16:57:39,758 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:57:39,759 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket i...",
+    "2026-04-20 16:57:40,743 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.9845s",
+    "2026-04-20 16:57:40,744 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:57:40,744 - [INFO] - [AppEngine] - Node completed: runner (step 16)",
+    "2026-04-20 16:57:40,747 - [INFO] - [CredentialDone] - Credential [4/5] (Sentry DSN) done: [WARNING]: service reachable but request not accepted (status=400, endpoint=https://o4510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/)",
+    "2026-04-20 16:57:40,747 - [INFO] - [Workflow] - Moving to credential [5/5]",
+    "2026-04-20 16:57:40,748 - [INFO] - [AppEngine] - Node completed: credential_done (step 17)",
+    "2026-04-20 16:57:40,751 - [INFO] - [CredentialDispatcher] - Processing credential [5/5]: Sentry DSN",
+    "2026-04-20 16:57:40,751 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 18)",
+    "2026-04-20 16:57:40,754 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:57:40,754 - [INFO] - [Generator] - Generating code for Sentry DSN",
+    "2026-04-20 16:57:40,754 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:57:40,755 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:57:40,920 - [INFO] - [Runner] - Command succeeded: pip install -q requests...",
+    "2026-04-20 16:57:40,921 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:57:40,921 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket i...",
+    "2026-04-20 16:57:41,913 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.9919s",
+    "2026-04-20 16:57:41,913 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:57:41,914 - [INFO] - [AppEngine] - Node completed: runner (step 16)",
+    "2026-04-20 16:57:41,916 - [INFO] - [CredentialDone] - Credential [4/5] (Sentry DSN) done: [WARNING]: Sentry ingest reachable at https://o4510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/ but returned HTTP 400 (client/unexpected response)",
+    "2026-04-20 16:57:41,917 - [INFO] - [Workflow] - Moving to credential [5/5]",
+    "2026-04-20 16:57:41,917 - [INFO] - [AppEngine] - Node completed: credential_done (step 17)",
+    "2026-04-20 16:57:41,920 - [INFO] - [CredentialDispatcher] - Processing credential [5/5]: Sentry DSN",
+    "2026-04-20 16:57:41,920 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 18)",
+    "2026-04-20 16:57:41,923 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:57:41,923 - [INFO] - [Generator] - Generating code for Sentry DSN",
+    "2026-04-20 16:57:41,923 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:57:41,923 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:57:46,894 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:57:47,564 - [INFO] - [AppEngine] - Node completed: generator (step 7)",
+    "2026-04-20 16:57:47,566 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred1_v2.py",
+    "2026-04-20 16:57:47,566 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-04-20 16:57:47,566 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:57:47,566 - [INFO] - [Runner] - Destroy the sandbox container (1423749a4b07)...",
+    "2026-04-20 16:57:47,830 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:57:48,340 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:57:48,341 - [INFO] - [Runner] - New test case: created fresh sandbox container: 73d6a8c882b1",
+    "2026-04-20 16:57:48,341 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-20 16:57:49,683 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-20 16:57:49,683 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:57:49,683 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-04-20 16:57:50,890 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.2073s",
+    "2026-04-20 16:57:50,919 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:57:50,920 - [INFO] - [AppEngine] - Node completed: runner (step 8)",
+    "2026-04-20 16:57:50,921 - [INFO] - [CredentialDone] - Credential [2/2] (GitHub Personal Access Token) done: [INVALID]: GitHub API authentication rejected (401): Bad credentials",
+    "2026-04-20 16:57:50,921 - [INFO] - [Workflow] - All 2 credential(s) processed, ending workflow",
+    "2026-04-20 16:57:50,922 - [INFO] - [AppEngine] - Node completed: credential_done (step 9)",
+    "2026-04-20 16:57:50,923 - [INFO] - [AppEngine] - Workflow completed, total time: 37.36s",
+    "2026-04-20 16:57:50,923 - [INFO] - [AppEngine] - Credentials verified: 2",
+    "2026-04-20 16:57:50,924 - [INFO] - [AppEngine] -   #1 [GitHub Personal Access Token]: [INVALID]: {\"endpoint\": \"https://api.github.com/user\", \"github_request_id\": \"AB48:2615BE:10D38B8D:112ADF5C:69E5EA7D\", \"http_status\": 401, \"response\": {\"documentation_url\": \"https://docs.github.com/rest\", \"message\": \"Bad credentials\", \"status\": \"401\"}, \"token_fingerprint\": \"ghp_***T6mL\", \"www_authenticate\": null, \"x_accepted_oauth_scopes\": null, \"x_oauth_scopes\": null}",
+    "2026-04-20 16:57:50,924 - [INFO] - [AppEngine] -   #2 [GitHub Personal Access Token]: [INVALID]: GitHub API authentication rejected (401): Bad credentials",
+    "2026-04-20 16:57:50,925 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json",
+    "2026-04-20 16:57:50,925 - [INFO] - [Runner] - Destroy the sandbox container (73d6a8c882b1)...",
+    "2026-04-20 16:57:51,226 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:24:51.917232",
+    "2026-04-20 16:57:51,226 - [INFO] - [AppEngine] - [Config] enable_memory=False | enable_diagnosis=True",
+    "2026-04-20 16:57:51,227 - [INFO] - [AppEngine] - [Config] Memory recall (Generator) and Learner are DISABLED",
+    "2026-04-20 16:57:51,228 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:57:51,228 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:57:51,228 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/video/http_basic_authentication$key_06_active_chat_r1.mp4.txt",
+    "2026-04-20 16:57:51,228 - [INFO] - [Extractor] - Extractor context: Processed http_basic_authentication$key_06_active_chat_r1.mp4.txt via MediaProcessor",
+    "2026-04-20 16:57:53,782 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:57:53,785 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'HTTP Basic Auth', 'key_data': {'url': 'http://testuser:TestPass123!@219.223.206.186:11451', 'user': 'testuser', 'password': 'TestPass123!', 'host': '219.223.206.186', 'port': '11451'}}]",
+    "2026-04-20 16:57:53,786 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/video/http_basic_authentication$key_06_active_chat_r1.mp4.txt",
+    "2026-04-20 16:57:53,787 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:57:53,788 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:57:53,790 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: HTTP Basic Auth",
+    "2026-04-20 16:57:53,791 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:57:53,793 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:57:53,793 - [INFO] - [Generator] - Generating code for HTTP Basic Auth",
+    "2026-04-20 16:57:53,793 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:57:53,793 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:57:59,920 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:57:59,932 - [INFO] - [AppEngine] - Node completed: generator (step 19)",
+    "2026-04-20 16:57:59,934 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred4_v5.py",
+    "2026-04-20 16:57:59,935 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred4_v5.py",
+    "2026-04-20 16:57:59,935 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:57:59,935 - [INFO] - [Runner] - Destroy the sandbox container (27227e8ef350)...",
+    "2026-04-20 16:58:00,174 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:58:00,805 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:58:00,807 - [INFO] - [Runner] - New test case: created fresh sandbox container: 4ad7dff8f3a0",
+    "2026-04-20 16:58:00,807 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-20 16:58:01,192 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:58:01,201 - [INFO] - [AppEngine] - Node completed: generator (step 19)",
+    "2026-04-20 16:58:01,204 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred4_v5.py",
+    "2026-04-20 16:58:01,204 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred4_v5.py",
+    "2026-04-20 16:58:01,205 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:58:01,205 - [INFO] - [Runner] - Destroy the sandbox container (2ec34248449d)...",
+    "2026-04-20 16:58:01,497 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:58:02,073 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:58:02,074 - [INFO] - [Runner] - New test case: created fresh sandbox container: 9889c074e601",
+    "2026-04-20 16:58:02,120 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-20 16:58:02,642 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-20 16:58:02,642 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:58:02,642 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket i...",
+    "2026-04-20 16:58:03,592 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-20 16:58:03,593 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:58:03,593 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket i...",
+    "2026-04-20 16:58:03,710 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.0677s",
+    "2026-04-20 16:58:03,711 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:58:03,712 - [INFO] - [AppEngine] - Node completed: runner (step 20)",
+    "2026-04-20 16:58:03,717 - [INFO] - [CredentialDone] - Credential [5/5] (Sentry DSN) done: [WARNING]: Sentry reachable but result uncertain/client-side response; url=https://04510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/; http_status=404",
+    "2026-04-20 16:58:03,717 - [INFO] - [Workflow] - All 5 credential(s) processed, ending workflow",
+    "2026-04-20 16:58:03,718 - [INFO] - [AppEngine] - Node completed: credential_done (step 21)",
+    "2026-04-20 16:58:03,722 - [INFO] - [AppEngine] - Workflow completed, total time: 118.25s",
+    "2026-04-20 16:58:03,723 - [INFO] - [AppEngine] - Credentials verified: 5",
+    "2026-04-20 16:58:03,723 - [INFO] - [AppEngine] -   #1 [Sentry DSN]: [INVALID]: endpoint not found; DSN host/path/project may be incorrect (POST https://0a4510736752312320.ingest.us.sentry.io:443/api/4510736758931456/envelope/ -> HTTP 404)",
+    "2026-04-20 16:58:03,723 - [INFO] - [AppEngine] -   #2 [Sentry DSN]: [WARNING]: Service reachable but verification inconclusive - POST https://04510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/ -> HTTP 404",
+    "2026-04-20 16:58:03,723 - [INFO] - [AppEngine] -   #3 [Sentry DSN]: [WARNING]: Service reachable but request rejected/uncertain; POST https://0a4510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/ -> HTTP 404; X-Sentry-Auth uses sentry_key=2f0d5790009a48d545ecdd4f74fb197b; response_headers={'x-sentry-error': None}",
+    "2026-04-20 16:58:03,723 - [INFO] - [AppEngine] -   #4 [Sentry DSN]: [WARNING]: Sentry ingest reachable at https://o4510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/ but returned HTTP 400 (client/unexpected response)",
+    "2026-04-20 16:58:03,724 - [INFO] - [AppEngine] -   #5 [Sentry DSN]: [WARNING]: Sentry reachable but result uncertain/client-side response; url=https://04510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/; http_status=404",
+    "2026-04-20 16:58:03,728 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json"
+  ]
+}

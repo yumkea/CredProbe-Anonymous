@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/HuggingFace/Zifeng-Jiang__News_Summarization_app__e3f0a3506c8dc36af97b4d780a87538d$📰app.py",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "Zifeng-Jiang__News_Summarization_app__e3f0a3506c8dc36af97b4d780a87538d",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 5.05,
+  "generation_time_s": 4.56,
+  "execution_time_s": 0.49,
+  "token_usage": {
+    "prompt_tokens": 3357,
+    "completion_tokens": 299,
+    "total_tokens": 3656
+  },
+  "timestamp": "2026-04-12 15:25:59",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 1, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

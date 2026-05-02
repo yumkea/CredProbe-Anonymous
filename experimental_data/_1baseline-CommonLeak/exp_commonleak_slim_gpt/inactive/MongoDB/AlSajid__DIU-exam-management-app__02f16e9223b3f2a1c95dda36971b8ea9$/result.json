@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/MongoDB/AlSajid__DIU-exam-management-app__02f16e9223b3f2a1c95dda36971b8ea9$.env",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "AlSajid__DIU-exam-management-app__02f16e9223b3f2a1c95dda36971b8ea9",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 11.53,
+  "generation_time_s": 10.78,
+  "execution_time_s": 0.75,
+  "token_usage": {
+    "prompt_tokens": 2930,
+    "completion_tokens": 700,
+    "total_tokens": 3630
+  },
+  "timestamp": "2026-04-12 17:09:06",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 7, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

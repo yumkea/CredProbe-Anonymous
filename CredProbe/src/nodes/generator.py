@@ -20,7 +20,7 @@ class NodeGenerator:
         self.node_name = "Generator"
         self.logger = logging.getLogger(
             self.node_name
-        )  # logger is configured in src/config/init_logger.py, do not modify @uuy
+        )  # logger is configured in src/config/init_logger.py, do not modify @*****
         self.prompt_map = settings.PROMPTS
         self.llm, self.llm_info = LLMFactory.create_llm("generator_agent")
         # Local recipe store (successful recipes)

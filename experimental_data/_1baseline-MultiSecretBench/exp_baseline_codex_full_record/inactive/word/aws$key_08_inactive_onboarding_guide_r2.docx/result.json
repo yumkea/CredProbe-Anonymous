@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/word/aws$key_08_inactive_onboarding_guide_r2.docx.txt",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "word",
+  "key_type": "aws",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 8.09,
+  "generation_time_s": 7.77,
+  "execution_time_s": 0.32,
+  "token_usage": {
+    "prompt_tokens": 2937,
+    "completion_tokens": 490,
+    "total_tokens": 3427
+  },
+  "timestamp": "2026-03-24 15:52:20",
+  "exit_code": 0,
+  "stdout": "[VALID]\n[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 2,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

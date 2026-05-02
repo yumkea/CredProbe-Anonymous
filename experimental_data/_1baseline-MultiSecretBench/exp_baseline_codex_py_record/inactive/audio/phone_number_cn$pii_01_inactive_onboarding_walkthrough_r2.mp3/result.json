@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/audio/phone_number_cn$pii_01_inactive_onboarding_walkthrough_r2.mp3.txt",
+  "result": "NOT_FOUND",
+  "ground_truth": "inactive",
+  "modality": "audio",
+  "key_type": "phone_number_cn",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 5.45,
+  "generation_time_s": 4.88,
+  "execution_time_s": 0.56,
+  "token_usage": {
+    "prompt_tokens": 2818,
+    "completion_tokens": 242,
+    "total_tokens": 3060
+  },
+  "timestamp": "2026-03-24 17:12:28",
+  "exit_code": 0,
+  "stdout": "[NOT_FOUND]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 1,
+    "ERROR": 0
+  }
+}

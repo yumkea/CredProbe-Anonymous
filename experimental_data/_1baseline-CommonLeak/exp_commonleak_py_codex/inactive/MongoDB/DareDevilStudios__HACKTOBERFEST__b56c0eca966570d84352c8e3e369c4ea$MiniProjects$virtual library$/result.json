@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/MongoDB/DareDevilStudios__HACKTOBERFEST__b56c0eca966570d84352c8e3e369c4ea$MiniProjects$virtual library$.env",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "DareDevilStudios__HACKTOBERFEST__b56c0eca966570d84352c8e3e369c4ea",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 6.8,
+  "generation_time_s": 6.02,
+  "execution_time_s": 0.78,
+  "token_usage": {
+    "prompt_tokens": 2823,
+    "completion_tokens": 290,
+    "total_tokens": 3113
+  },
+  "timestamp": "2026-04-12 15:00:29",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 3, in <module>\n    from pymongo import MongoClient\nModuleNotFoundError: No module named 'pymongo'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

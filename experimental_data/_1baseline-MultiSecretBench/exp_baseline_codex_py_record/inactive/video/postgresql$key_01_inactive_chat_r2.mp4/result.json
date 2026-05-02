@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/video/postgresql$key_01_inactive_chat_r2.mp4.txt",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "video",
+  "key_type": "postgresql",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 13.32,
+  "generation_time_s": 12.55,
+  "execution_time_s": 0.77,
+  "token_usage": {
+    "prompt_tokens": 3250,
+    "completion_tokens": 774,
+    "total_tokens": 4024
+  },
+  "timestamp": "2026-03-24 17:26:16",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

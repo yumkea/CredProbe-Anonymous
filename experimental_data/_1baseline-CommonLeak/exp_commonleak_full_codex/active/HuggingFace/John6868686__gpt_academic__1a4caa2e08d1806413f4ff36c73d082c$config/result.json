@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/HuggingFace/John6868686__gpt_academic__1a4caa2e08d1806413f4ff36c73d082c$config.py",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "John6868686__gpt_academic__1a4caa2e08d1806413f4ff36c73d082c",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 17.02,
+  "generation_time_s": 15.53,
+  "execution_time_s": 1.49,
+  "token_usage": {
+    "prompt_tokens": 6466,
+    "completion_tokens": 548,
+    "total_tokens": 7014
+  },
+  "timestamp": "2026-04-12 15:49:09",
+  "exit_code": 0,
+  "stdout": "[INVALID]\n[INVALID]\n[VALID]\n[VALID]\n[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 3,
+    "INVALID": 2,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

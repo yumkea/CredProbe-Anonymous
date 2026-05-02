@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/word/huggingface$key_04_active_handover_note_r2.docx.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "word",
+  "key_type": "huggingface",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 9.0,
+  "generation_time_s": 7.49,
+  "execution_time_s": 1.51,
+  "token_usage": {
+    "prompt_tokens": 2926,
+    "completion_tokens": 478,
+    "total_tokens": 3404
+  },
+  "timestamp": "2026-03-24 15:34:34",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

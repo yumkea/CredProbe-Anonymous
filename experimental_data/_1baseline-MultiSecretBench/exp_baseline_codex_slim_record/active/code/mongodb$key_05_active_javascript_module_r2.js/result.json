@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/code/mongodb$key_05_active_javascript_module_r2.js.txt",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "code",
+  "key_type": "mongodb",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 7.03,
+  "generation_time_s": 6.45,
+  "execution_time_s": 0.58,
+  "token_usage": {
+    "prompt_tokens": 2887,
+    "completion_tokens": 380,
+    "total_tokens": 3267
+  },
+  "timestamp": "2026-03-24 15:59:07",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 3, in <module>\n    import pymongo\nModuleNotFoundError: No module named 'pymongo'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

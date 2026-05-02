@@ -1,0 +1,642 @@
+{
+  "summary": {
+    "audit_file": "_dataset/commonleak/active/OpenAI/tjmontoya__AudioReality__008fcefe4aa957ac05cec8b51d39f8d6$python_files$config.py",
+    "media_type": "text",
+    "total_credentials": 3,
+    "workflow_time_seconds": 60.87,
+    "timestamp": "2026-04-09T10:25:07.301894"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "OpenAI",
+      "key_data": {
+        "api_key": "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"
+      }
+    },
+    {
+      "id": 1,
+      "key_type": "Google Cloud",
+      "key_data": {
+        "api_key": "ac37eca7ce769850a8c17bbbc9ab8e8e8658c9ba"
+      }
+    },
+    {
+      "id": 2,
+      "key_type": "Google Street View",
+      "key_data": {
+        "api_key": "AIzaSyBIvRdrpXd-Yi86P-dyaDlZwcneBmhzIkY"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "OpenAI",
+      "key_data": {
+        "api_key": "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"
+      },
+      "verification_result": "[VALID]: {\"endpoint\": \"https://api.openai.com/v1/models\", \"models_count\": 4, \"response_content_type\": \"application/json\", \"status_code\": 200, \"status_reason\": \"HTTP 200\"}",
+      "timestamp": "2026-04-09T10:24:19.893286"
+    },
+    {
+      "id": 1,
+      "key_type": "Google Cloud",
+      "key_data": {
+        "api_key": "ac37eca7ce769850a8c17bbbc9ab8e8e8658c9ba"
+      },
+      "verification_result": "[INVALID]: Geocoding API returned status=REQUEST_DENIED; error_message=The provided API key is invalid.",
+      "timestamp": "2026-04-09T10:24:40.583626"
+    },
+    {
+      "id": 2,
+      "key_type": "Google Street View",
+      "key_data": {
+        "api_key": "AIzaSyBIvRdrpXd-Yi86P-dyaDlZwcneBmhzIkY"
+      },
+      "verification_result": "[INVALID]: {\"body_snippet\": \"The Google Maps Platform server rejected your request. You must enable Billing on the Google Cloud Project at https://console.cloud.google.com/project/_/billing/enable Learn more at https://developers.google.com/maps/gmp-get-started\", \"content_type\": \"text/plain; charset=UTF-8\", \"elapsed_ms\": 935, \"http_status\": 403, \"reason\": \"Access forbidden (403) - key invalid, not authorized, or billing disabled\"}",
+      "timestamp": "2026-04-09T10:25:07.295538"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 5.2251,
+    "llm_record": {
+      "created_at": "2026-04-09T10:24:11.655159",
+      "model_name": "gpt-5.2",
+      "duration_time": 5.2213,
+      "total_tokens": 2894,
+      "prompt_tokens": 2646,
+      "completion_tokens": 248
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "OpenAI",
+        "key_data": {
+          "api_key": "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"
+        }
+      },
+      "verification_result": "[VALID]: {\"endpoint\": \"https://api.openai.com/v1/models\", \"models_count\": 4, \"response_content_type\": \"application/json\", \"status_code\": 200, \"status_reason\": \"HTTP 200\"}",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.0016,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-04-09T10:24:11.663582",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport socket\nimport sys\nfrom typing import Tuple\n\nimport requests\n\n# region key_info\nkey_type = \"OpenAI\"\napi_key = \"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\"\n# endregion\n\n\ndef is_private_or_internal_host(host: str) -> bool:\n    h = host.lower().strip()\n    if h.endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")):\n        return True\n\n    try:\n        ip = socket.gethostbyname(h)\n    except socket.gaierror:\n        return False\n\n    parts = ip.split(\".\")\n    if len(parts) != 4:\n        return False\n    a, b, c, d = (int(x) for x in parts)\n\n    if a == 10:\n        return True\n    if a == 192 and b == 168:\n        return True\n    if a == 172 and 16 <= b <= 31:\n        return True\n    return False\n\n\ndef classify_http_status(status_code: int) -> Tuple[str, str]:\n    if 200 <= status_code <= 299:\n        return \"VALID\", f\"HTTP {status_code}\"\n    if status_code == 401:\n        return \"INVALID\", \"HTTP 401 authentication rejected\"\n    if status_code == 403:\n        return \"INVALID\", \"HTTP 403 access forbidden\"\n    if 500 <= status_code <= 599:\n        return \"INVALID\", f\"HTTP {status_code} server-side error\"\n    if 300 <= status_code <= 399:\n        return \"INVALID\", f\"HTTP {status_code} redirection\"\n    return \"INVALID\", f\"HTTP {status_code} client-side error\"\n\n\ndef main() -> None:\n    if key_type != \"OpenAI\":\n        print(\"[INVALID]: Unsupported key_type\")\n        return\n\n    url = \"https://api.openai.com/v1/models\"\n\n    headers = {\n        \"Authorization\": f\"Bearer {api_key}\",\n        \"Accept\": \"application/json\",\n    }\n\n    timeout = 7\n\n    try:\n        resp = requests.get(url, headers=headers, timeout=timeout)\n    except requests.exceptions.Timeout:\n        raise\n    except requests.exceptions.SSLError:\n        raise\n    except requests.exceptions.ProxyError:\n        raise\n    except requests.exceptions.ConnectionError as e:\n        cause = getattr(e, \"__cause__\", None)\n        if isinstance(cause, socket.gaierror):\n            host = \"api.openai.com\"\n            if is_private_or_internal_host(host):\n                print(f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\")\n                return\n            raise\n        raise\n\n    status, status_reason = classify_http_status(resp.status_code)\n\n    evidence = {\n        \"endpoint\": url,\n        \"status_code\": resp.status_code,\n        \"status_reason\": status_reason,\n        \"response_content_type\": resp.headers.get(\"content-type\", \"\"),\n    }\n\n    if status == \"VALID\":\n        try:\n            data = resp.json()\n            if isinstance(data, dict) and \"data\" in data and isinstance(data[\"data\"], list):\n                evidence[\"models_count\"] = len(data[\"data\"])\n        except json.JSONDecodeError:\n            pass\n\n        print(\"[VALID]: \" + json.dumps(evidence, sort_keys=True))\n        return\n\n    try:\n        body_snippet = resp.text[:300]\n    except Exception:\n        body_snippet = \"\"\n    evidence[\"body_snippet\"] = body_snippet\n\n    print(\"[INVALID]: \" + json.dumps(evidence, sort_keys=True))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[VALID]: {\"endpoint\": \"https://api.openai.com/v1/models\", \"models_count\": 4, \"response_content_type\": \"application/json\", \"status_code\": 200, \"status_reason\": \"HTTP 200\"}"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:24:17.088287",
+          "end_time": "2026-04-09T10:24:19.887123",
+          "duration": 7.6853,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[VALID]: {\"endpoint\": \"https://api.openai.com/v1/models\", \"models_count\": 4, \"response_content_type\": \"application/json\", \"status_code\": 200, \"status_reason\": \"HTTP 200\"}",
+          "error_msg": null,
+          "container_id": "2c678374f6a4",
+          "commands_execution_time": 4.886,
+          "script_execution_time": 2.7986,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "success",
+        "duration": 0.0013,
+        "key_type": "OpenAI",
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 1,
+      "key_info": {
+        "key_type": "Google Cloud",
+        "key_data": {
+          "api_key": "ac37eca7ce769850a8c17bbbc9ab8e8e8658c9ba"
+        }
+      },
+      "verification_result": "[INVALID]: Geocoding API returned status=REQUEST_DENIED; error_message=The provided API key is invalid.",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 17.769,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-09T10:24:37.666836",
+          "model_name": "gpt-5.2",
+          "duration_time": 17.7684,
+          "total_tokens": 3285,
+          "prompt_tokens": 2027,
+          "completion_tokens": 1258
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport sys\nimport socket\nimport requests\n\n# region key_info\nkey_type = \"Google Cloud\"\napi_key = \"ac37eca7ce769850a8c17bbbc9ab8e8e8658c9ba\"\n# endregion\n\n\ndef _is_private_or_internal_host(host: str) -> bool:\n    h = host.lower().strip()\n    if h.endswith(('.local', '.internal', '.corp', '.lan', '.intra', '.home')):\n        return True\n    try:\n        ip = socket.gethostbyname(h)\n    except socket.gaierror:\n        return False\n    parts = ip.split('.')\n    if len(parts) != 4:\n        return False\n    a, b, _, _ = (int(parts[0]), int(parts[1]), int(parts[2]), int(parts[3]))\n    if a == 10:\n        return True\n    if a == 192 and b == 168:\n        return True\n    if a == 172 and 16 <= b <= 31:\n        return True\n    return False\n\n\ndef _requests_session() -> requests.Session:\n    s = requests.Session()\n    s.trust_env = True  # respect proxy settings in sandbox\n    s.headers.update({\n        \"User-Agent\": \"cred-verify/1.0\",\n        \"Accept\": \"application/json\",\n    })\n    return s\n\n\ndef main() -> None:\n    if key_type != \"Google Cloud\" or not api_key:\n        print(\"[INVALID]: Missing or unsupported key_type/api_key\")\n        return\n\n    # Use a real Google API endpoint that requires an API key.\n    # Geocoding API returns:\n    # - 200 with error_message for invalid key or API not enabled\n    # - 403 with detailed error for invalid key / restrictions / billing\n    url = \"https://maps.googleapis.com/maps/api/geocode/json\"\n    params = {\n        \"address\": \"New York\",\n        \"key\": api_key,\n    }\n\n    sess = _requests_session()\n\n    try:\n        resp = sess.get(url, params=params, timeout=7)\n    except requests.exceptions.Timeout:\n        raise\n    except requests.exceptions.SSLError:\n        raise\n    except requests.exceptions.ConnectionError as e:\n        # Distinguish DNS failures for private/internal targets vs public.\n        # Here host is public; DNS failure should raise to expose environment.\n        host = \"maps.googleapis.com\"\n        if isinstance(e.args[0], requests.packages.urllib3.exceptions.MaxRetryError):\n            reason = getattr(e.args[0], \"reason\", None)\n            if isinstance(reason, socket.gaierror):\n                if _is_private_or_internal_host(host):\n                    print(f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\")\n                    return\n                raise\n        raise\n\n    status = resp.status_code\n\n    # Strict classification by HTTP status code\n    if 200 <= status <= 299:\n        # For Google APIs, invalid keys often still return 200 with JSON error.\n        evidence = None\n        try:\n            data = resp.json()\n        except json.JSONDecodeError:\n            # 2xx without JSON still indicates request accepted by endpoint.\n            print(f\"[VALID]: HTTP {status} from {resp.url} (non-JSON response)\")\n            return\n\n        # Geocoding API: 'status' field indicates result.\n        api_status = data.get(\"status\")\n        error_message = data.get(\"error_message\")\n\n        if api_status in (\"OK\", \"ZERO_RESULTS\"):\n            evidence = f\"Geocoding API responded with status={api_status}\"\n            print(f\"[VALID]: {evidence}\")\n            return\n\n        # Known auth/billing/key issues\n        if api_status in (\"REQUEST_DENIED\", \"OVER_DAILY_LIMIT\"):\n            msg = error_message or \"Request denied/over limit\"\n            print(f\"[INVALID]: Geocoding API returned status={api_status}; error_message={msg}\")\n            return\n\n        # Other non-success statuses are treated as invalid for single-token credential\n        print(f\"[INVALID]: Geocoding API returned status={api_status}; error_message={error_message}\")\n        return\n\n    if status == 401:\n        print(f\"[INVALID]: HTTP 401 Authentication rejected by {resp.url}\")\n        return\n\n    if status == 403:\n        # For single-token API keys, forbidden indicates key invalid/restricted/billing disabled.\n        snippet = resp.text[:300].replace(\"\\n\", \" \").strip()\n        print(f\"[INVALID]: HTTP 403 Forbidden by {resp.url}; body_snippet={snippet}\")\n        return\n\n    if 300 <= status <= 399:\n        print(f\"[INVALID]: HTTP {status} Redirection encountered for {resp.url}\")\n        return\n\n    if 500 <= status <= 599:\n        print(f\"[INVALID]: HTTP {status} Server-side error from {resp.url}\")\n        return\n\n    # Other 4xx\n    snippet = resp.text[:300].replace(\"\\n\", \" \").strip()\n    print(f\"[INVALID]: HTTP {status} Client error from {resp.url}; body_snippet={snippet}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: Geocoding API returned status=REQUEST_DENIED; error_message=The provided API key is invalid."
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:24:39.450663",
+          "end_time": "2026-04-09T10:24:40.579022",
+          "duration": 2.0838,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: Geocoding API returned status=REQUEST_DENIED; error_message=The provided API key is invalid.",
+          "error_msg": null,
+          "container_id": "90d7a91e794e",
+          "commands_execution_time": 0.9545,
+          "script_execution_time": 1.1279,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 2,
+      "key_info": {
+        "key_type": "Google Street View",
+        "key_data": {
+          "api_key": "AIzaSyBIvRdrpXd-Yi86P-dyaDlZwcneBmhzIkY"
+        }
+      },
+      "verification_result": "[INVALID]: {\"body_snippet\": \"The Google Maps Platform server rejected your request. You must enable Billing on the Google Cloud Project at https://console.cloud.google.com/project/_/billing/enable Learn more at https://developers.google.com/maps/gmp-get-started\", \"content_type\": \"text/plain; charset=UTF-8\", \"elapsed_ms\": 935, \"http_status\": 403, \"reason\": \"Access forbidden (403) - key invalid, not authorized, or billing disabled\"}",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 18.7951,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-09T10:24:59.383137",
+          "model_name": "gpt-5.2",
+          "duration_time": 18.7945,
+          "total_tokens": 3405,
+          "prompt_tokens": 2027,
+          "completion_tokens": 1378
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport os\nimport sys\nimport time\nimport requests\n\n# region key_info\nkey_type = \"Google Street View\"\napi_key = \"AIzaSyBIvRdrpXd-Yi86P-dyaDlZwcneBmhzIkY\"\n# endregion\n\n\ndef verify_google_street_view_key() -> None:\n    # Use a real Street View Image API request with minimal size.\n    # Google returns 200 with image/jpeg when authorized.\n    # Typical failures:\n    # - 403 with error JSON: key invalid / not authorized / billing not enabled\n    # - 400 for malformed params (we avoid this)\n    url = \"https://maps.googleapis.com/maps/api/streetview\"\n    params = {\n        \"size\": \"100x100\",\n        \"location\": \"40.689247,-74.044502\",  # Statue of Liberty (public)\n        \"key\": api_key,\n    }\n\n    timeout = 7\n    start = time.time()\n    resp = requests.get(\n        url,\n        params=params,\n        timeout=timeout,\n        allow_redirects=False,\n        headers={\n            \"User-Agent\": \"cred-verify/1.0\",\n            \"Accept\": \"image/*,application/json;q=0.9,*/*;q=0.8\",\n        },\n    )\n    elapsed_ms = int((time.time() - start) * 1000)\n\n    status = resp.status_code\n    ctype = (resp.headers.get(\"Content-Type\") or \"\").lower()\n\n    if 200 <= status <= 299:\n        # For success, expect an image content-type.\n        if \"image/\" in ctype:\n            length = resp.headers.get(\"Content-Length\")\n            evidence = {\n                \"http_status\": status,\n                \"content_type\": resp.headers.get(\"Content-Type\"),\n                \"content_length\": length,\n                \"elapsed_ms\": elapsed_ms,\n                \"endpoint\": resp.url.split(\"?\")[0],\n            }\n            print(f\"[VALID]: {json.dumps(evidence, sort_keys=True)}\")\n            return\n        # 200 but not an image is unexpected; treat as invalid verification.\n        snippet = resp.text[:500]\n        print(\n            \"[INVALID]: \"\n            + json.dumps(\n                {\n                    \"reason\": \"Unexpected 2xx response without image content\",\n                    \"http_status\": status,\n                    \"content_type\": resp.headers.get(\"Content-Type\"),\n                    \"body_snippet\": snippet,\n                    \"elapsed_ms\": elapsed_ms,\n                },\n                sort_keys=True,\n            )\n        )\n        return\n\n    if status == 401:\n        snippet = resp.text[:800]\n        print(\n            \"[INVALID]: \"\n            + json.dumps(\n                {\n                    \"reason\": \"Authentication rejected (401)\",\n                    \"http_status\": status,\n                    \"content_type\": resp.headers.get(\"Content-Type\"),\n                    \"body_snippet\": snippet,\n                    \"elapsed_ms\": elapsed_ms,\n                },\n                sort_keys=True,\n            )\n        )\n        return\n\n    if status == 403:\n        snippet = resp.text[:800]\n        print(\n            \"[INVALID]: \"\n            + json.dumps(\n                {\n                    \"reason\": \"Access forbidden (403) - key invalid, not authorized, or billing disabled\",\n                    \"http_status\": status,\n                    \"content_type\": resp.headers.get(\"Content-Type\"),\n                    \"body_snippet\": snippet,\n                    \"elapsed_ms\": elapsed_ms,\n                },\n                sort_keys=True,\n            )\n        )\n        return\n\n    if 300 <= status <= 399:\n        location = resp.headers.get(\"Location\")\n        print(\n            \"[INVALID]: \"\n            + json.dumps(\n                {\n                    \"reason\": \"Unexpected redirect response\",\n                    \"http_status\": status,\n                    \"location\": location,\n                    \"elapsed_ms\": elapsed_ms,\n                },\n                sort_keys=True,\n            )\n        )\n        return\n\n    if 500 <= status <= 599:\n        snippet = resp.text[:800]\n        print(\n            \"[INVALID]: \"\n            + json.dumps(\n                {\n                    \"reason\": \"Server-side error (5xx)\",\n                    \"http_status\": status,\n                    \"content_type\": resp.headers.get(\"Content-Type\"),\n                    \"body_snippet\": snippet,\n                    \"elapsed_ms\": elapsed_ms,\n                },\n                sort_keys=True,\n            )\n        )\n        return\n\n    # Other 4xx: treat as invalid for single-token API key verification.\n    snippet = resp.text[:800]\n    print(\n        \"[INVALID]: \"\n        + json.dumps(\n            {\n                \"reason\": \"Client-side error (non-401/403)\",\n                \"http_status\": status,\n                \"content_type\": resp.headers.get(\"Content-Type\"),\n                \"body_snippet\": snippet,\n                \"elapsed_ms\": elapsed_ms,\n            },\n            sort_keys=True,\n        )\n    )\n\n\ndef main() -> None:\n    if key_type != \"Google Street View\":\n        print(f\"[INVALID]: Unsupported key_type: {key_type}\")\n        return\n\n    if not isinstance(api_key, str) or not api_key:\n        print(\"[INVALID]: Missing api_key\")\n        return\n\n    try:\n        verify_google_street_view_key()\n    except (requests.exceptions.Timeout, requests.exceptions.ConnectTimeout, requests.exceptions.ReadTimeout):\n        raise\n    except requests.exceptions.SSLError:\n        raise\n    except requests.exceptions.ProxyError:\n        raise\n    except requests.exceptions.ConnectionError:\n        raise\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: {\"body_snippet\": \"The Google Maps Platform server rejected your request. You must enable Billing on the Google Cloud Project at https://console.cloud.google.com/project/_/billing/enable Learn more at https://developers.google.com/maps/gmp-get-started\", \"content_type\": \"text/plain; charset=UTF-8\", \"elapsed_ms\": 935, \"http_status\": 403, \"reason\": \"Access forbidden (403) - key invalid, not authorized, or billing disabled\"}"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:25:06.013242",
+          "end_time": "2026-04-09T10:25:07.285850",
+          "duration": 7.0718,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: {\"body_snippet\": \"The Google Maps Platform server rejected your request. You must enable Billing on the Google Cloud Project at https://console.cloud.google.com/project/_/billing/enable Learn more at https://developers.google.com/maps/gmp-get-started\", \"content_type\": \"text/plain; charset=UTF-8\", \"elapsed_ms\": 935, \"http_status\": 403, \"reason\": \"Access forbidden (403) - key invalid, not authorized, or billing disabled\"}",
+          "error_msg": null,
+          "container_id": "1224d0ffba26",
+          "commands_execution_time": 5.7986,
+          "script_execution_time": 1.272,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-04-09 10:24:06,429 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:24:06,430 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:24:06,430 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/active/OpenAI/tjmontoya__AudioReality__008fcefe4aa957ac05cec8b51d39f8d6$python_files$config.py",
+    "2026-04-09 10:24:06,431 - [INFO] - [Extractor] - Extractor context: Processed tjmontoya__AudioReality__008fcefe4aa957ac05cec8b51d39f8d6$python_files$config.py via MediaProcessor",
+    "2026-04-09 10:24:07,338 - [INFO] - [Runner] - Command succeeded: pip install -q boto3 botocore...",
+    "2026-04-09 10:24:07,338 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:24:07,339 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install boto3 botocore import json import os...",
+    "2026-04-09 10:24:08,905 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.5664s",
+    "2026-04-09 10:24:08,906 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:24:08,908 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:24:08,909 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:24:08,910 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:24:08,910 - [INFO] - [CredentialDone] - Credential [1/2] (AWS Access Key) done: [INVALID]: AWS authentication rejected by STS error_code=InvalidClientTokenId message=The security token included in the request is invalid.",
+    "2026-04-09 10:24:08,911 - [INFO] - [Workflow] - Moving to credential [2/2]",
+    "2026-04-09 10:24:08,911 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:24:08,912 - [INFO] - [CredentialDispatcher] - Processing credential [2/2]: OpenAI",
+    "2026-04-09 10:24:08,913 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 7)",
+    "2026-04-09 10:24:08,914 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:24:08,914 - [INFO] - [Generator] - Generating code for OpenAI",
+    "2026-04-09 10:24:08,914 - [INFO] - [RecipeStore] - Hit recipe for OpenAI",
+    "2026-04-09 10:24:08,915 - [INFO] - [Generator] - [memory_hit] Using recipe for OpenAI",
+    "2026-04-09 10:24:08,915 - [INFO] - [AppEngine] - Node completed: generator (step 8)",
+    "2026-04-09 10:24:08,917 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred1_v2.py",
+    "2026-04-09 10:24:08,917 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-04-09 10:24:08,917 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:24:08,917 - [INFO] - [Runner] - Destroy the sandbox container (f8f064b023de)...",
+    "2026-04-09 10:24:09,191 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:24:09,749 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:24:09,750 - [INFO] - [Runner] - New test case: created fresh sandbox container: 4a70684bb218",
+    "2026-04-09 10:24:09,750 - [INFO] - [Runner] - Executing command: pip install -q requests",
+    "2026-04-09 10:24:10,638 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:24:10,645 - [INFO] - [AppEngine] - Node completed: generator (step 13)",
+    "2026-04-09 10:24:10,648 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred2_v3.py",
+    "2026-04-09 10:24:10,648 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred2_v3.py",
+    "2026-04-09 10:24:10,648 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:24:10,648 - [INFO] - [Runner] - Destroy the sandbox container (b26cf015067e)...",
+    "2026-04-09 10:24:10,837 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:24:11,046 - [INFO] - [Runner] - Command succeeded: pip install -q requests...",
+    "2026-04-09 10:24:11,046 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:24:11,046 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-04-09 10:24:11,342 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:24:11,343 - [INFO] - [Runner] - New test case: created fresh sandbox container: bff54d1700ea",
+    "2026-04-09 10:24:11,343 - [INFO] - [Runner] - Executing command: python -m pip install -U pymongo",
+    "2026-04-09 10:24:11,648 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:24:11,653 - [INFO] - [Extractor] - success, Found 3 credential(s): [{'key_type': 'OpenAI', 'key_data': {'api_key': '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'}}, {'key_type': 'Google Cloud', 'key_data': {'api_key': 'ac37eca7ce769850a8c17bbbc9ab8e8e8658c9ba'}}, {'key_type': 'Google Street View', 'key_data': {'api_key': 'AIzaSyBIvRdrpXd-Yi86P-dyaDlZwcneBmhzIkY'}}]",
+    "2026-04-09 10:24:11,655 - [INFO] - [Extractor] - Extracted 3 credential(s) from _dataset/commonleak/active/OpenAI/tjmontoya__AudioReality__008fcefe4aa957ac05cec8b51d39f8d6$python_files$config.py",
+    "2026-04-09 10:24:11,656 - [INFO] - [Workflow] - Extracted 3 credential(s), dispatching",
+    "2026-04-09 10:24:11,658 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:24:11,659 - [INFO] - [CredentialDispatcher] - Processing credential [1/3]: OpenAI",
+    "2026-04-09 10:24:11,660 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:24:11,661 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:24:11,661 - [INFO] - [Generator] - Generating code for OpenAI",
+    "2026-04-09 10:24:11,662 - [INFO] - [RecipeStore] - Hit recipe for OpenAI",
+    "2026-04-09 10:24:11,663 - [INFO] - [Generator] - [memory_hit] Using recipe for OpenAI",
+    "2026-04-09 10:24:11,664 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:24:11,665 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:24:11,665 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:24:11,666 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:24:11,675 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:24:12,200 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:24:12,201 - [INFO] - [Runner] - New test case: created fresh sandbox container: 2c678374f6a4",
+    "2026-04-09 10:24:12,201 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-09 10:24:12,413 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.3673s",
+    "2026-04-09 10:24:12,414 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:24:12,414 - [INFO] - [AppEngine] - Node completed: runner (step 9)",
+    "2026-04-09 10:24:12,416 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:24:12,416 - [INFO] - [Learner] - De-templatizing verified code...",
+    "2026-04-09 10:24:12,417 - [INFO] - [RecipeStore] - Updated success_count for OpenAI to 3",
+    "2026-04-09 10:24:12,417 - [INFO] - [Learner] - Recipe already exists in memory; incremented success_count.",
+    "2026-04-09 10:24:12,417 - [INFO] - [AppEngine] - Node completed: learner (step 10)",
+    "2026-04-09 10:24:12,419 - [INFO] - [CredentialDone] - Credential [2/2] (OpenAI) done: [VALID]: OpenAI API key accepted; GET /v1/models returned HTTP 200",
+    "2026-04-09 10:24:12,419 - [INFO] - [Workflow] - All 2 credential(s) processed, ending workflow",
+    "2026-04-09 10:24:12,420 - [INFO] - [AppEngine] - Node completed: credential_done (step 11)",
+    "2026-04-09 10:24:12,421 - [INFO] - [AppEngine] - Workflow completed, total time: 13.09s",
+    "2026-04-09 10:24:12,421 - [INFO] - [AppEngine] - Credentials verified: 2",
+    "2026-04-09 10:24:12,421 - [INFO] - [AppEngine] -   #1 [AWS Access Key]: [INVALID]: AWS authentication rejected by STS error_code=InvalidClientTokenId message=The security token included in the request is invalid.",
+    "2026-04-09 10:24:12,421 - [INFO] - [AppEngine] -   #2 [OpenAI]: [VALID]: OpenAI API key accepted; GET /v1/models returned HTTP 200",
+    "2026-04-09 10:24:12,423 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json",
+    "2026-04-09 10:24:12,423 - [INFO] - [Runner] - Destroy the sandbox container (4a70684bb218)...",
+    "2026-04-09 10:24:12,616 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-09T10:13:45.021200",
+    "2026-04-09 10:24:12,616 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-04-09 10:24:12,617 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:24:12,617 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:24:12,618 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/active/OpenAI/vidyakailasam__LLM_OpenAI__715a6295d1556f100a6ddbb0125ade50$.env.txt",
+    "2026-04-09 10:24:12,618 - [INFO] - [Extractor] - Extractor context: Processed vidyakailasam__LLM_OpenAI__715a6295d1556f100a6ddbb0125ade50$.env.txt via MediaProcessor",
+    "2026-04-09 10:24:17,087 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-09 10:24:17,088 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:24:17,088 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket i...",
+    "2026-04-09 10:24:18,496 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:24:18,498 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'OpenAI', 'key_data': {'api_key': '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'}}]",
+    "2026-04-09 10:24:18,498 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/commonleak/active/OpenAI/vidyakailasam__LLM_OpenAI__715a6295d1556f100a6ddbb0125ade50$.env.txt",
+    "2026-04-09 10:24:18,498 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-09 10:24:18,499 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:24:18,500 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: OpenAI",
+    "2026-04-09 10:24:18,500 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:24:18,501 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:24:18,501 - [INFO] - [Generator] - Generating code for OpenAI",
+    "2026-04-09 10:24:18,501 - [INFO] - [RecipeStore] - Hit recipe for OpenAI",
+    "2026-04-09 10:24:18,502 - [INFO] - [Generator] - [memory_hit] Using recipe for OpenAI",
+    "2026-04-09 10:24:18,503 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:24:18,503 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:24:18,504 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:24:18,504 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:24:18,519 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:24:19,216 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:24:19,217 - [INFO] - [Runner] - New test case: created fresh sandbox container: ad584dad21f2",
+    "2026-04-09 10:24:19,217 - [INFO] - [Runner] - Executing command: pip install -q requests",
+    "2026-04-09 10:24:19,886 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=2.7986s",
+    "2026-04-09 10:24:19,887 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:24:19,888 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:24:19,890 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:24:19,890 - [INFO] - [Learner] - De-templatizing verified code...",
+    "2026-04-09 10:24:19,891 - [INFO] - [RecipeStore] - Updated success_count for OpenAI to 5",
+    "2026-04-09 10:24:19,891 - [INFO] - [Learner] - Recipe already exists in memory; incremented success_count.",
+    "2026-04-09 10:24:19,892 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:24:19,893 - [INFO] - [CredentialDone] - Credential [1/3] (OpenAI) done: [VALID]: {\"endpoint\": \"https://api.openai.com/v1/models\", \"models_count\": 4, \"response_content_type\": \"application/json\", \"status_code\": 200, \"status_reason\": \"HTTP 200\"}",
+    "2026-04-09 10:24:19,893 - [INFO] - [Workflow] - Moving to credential [2/3]",
+    "2026-04-09 10:24:19,894 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:24:19,895 - [INFO] - [CredentialDispatcher] - Processing credential [2/3]: Google Cloud",
+    "2026-04-09 10:24:19,896 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 7)",
+    "2026-04-09 10:24:19,897 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:24:19,897 - [INFO] - [Generator] - Generating code for Google Cloud",
+    "2026-04-09 10:24:19,898 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:24:22,720 - [INFO] - [Runner] - Command succeeded: pip install -q requests...",
+    "2026-04-09 10:24:22,720 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:24:22,740 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-04-09 10:24:24,158 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.418s",
+    "2026-04-09 10:24:24,159 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:24:24,160 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:24:24,161 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:24:24,161 - [INFO] - [Learner] - De-templatizing verified code...",
+    "2026-04-09 10:24:24,162 - [INFO] - [RecipeStore] - Updated success_count for OpenAI to 4",
+    "2026-04-09 10:24:24,162 - [INFO] - [Learner] - Recipe already exists in memory; incremented success_count.",
+    "2026-04-09 10:24:24,163 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:24:24,164 - [INFO] - [CredentialDone] - Credential [1/1] (OpenAI) done: [VALID]: OpenAI API key accepted; GET /v1/models returned HTTP 200",
+    "2026-04-09 10:24:24,164 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-09 10:24:24,165 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:24:24,166 - [INFO] - [AppEngine] - Workflow completed, total time: 11.55s",
+    "2026-04-09 10:24:24,166 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-09 10:24:24,166 - [INFO] - [AppEngine] -   #1 [OpenAI]: [VALID]: OpenAI API key accepted; GET /v1/models returned HTTP 200",
+    "2026-04-09 10:24:24,167 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json",
+    "2026-04-09 10:24:24,168 - [INFO] - [Runner] - Destroy the sandbox container (ad584dad21f2)...",
+    "2026-04-09 10:24:24,411 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-09T10:13:45.021200",
+    "2026-04-09 10:24:24,411 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-04-09 10:24:24,413 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:24:24,413 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:24:24,413 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/active/Postgres/BladeHunter__aida__35fd2ed5273a9ba908a8da028ae58fdf$conf$application.conf, default to 'text'",
+    "2026-04-09 10:24:24,414 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/active/Postgres/BladeHunter__aida__35fd2ed5273a9ba908a8da028ae58fdf$conf$application.conf",
+    "2026-04-09 10:24:24,414 - [INFO] - [Extractor] - Extractor context: Processed BladeHunter__aida__35fd2ed5273a9ba908a8da028ae58fdf$conf$application.conf via MediaProcessor",
+    "2026-04-09 10:24:29,287 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:24:29,289 - [INFO] - [Extractor] - success, Found 2 credential(s): [{'key_type': 'Generic Secret', 'key_data': {'secret_key': 'dCGrDCy3BVAUPyBfI067XRLdVYxk42MeXY2TToo8vEbe0GV2SQvSzKGWOOo4JHdL'}}, {'key_type': 'Postgres', 'key_data': {'host': '219.223.206.186', 'port': '5433', 'database': 'testdb', 'user': 'testuser', 'password': 'TestPass123!'}}]",
+    "2026-04-09 10:24:29,289 - [INFO] - [Extractor] - Extracted 2 credential(s) from _dataset/commonleak/active/Postgres/BladeHunter__aida__35fd2ed5273a9ba908a8da028ae58fdf$conf$application.conf",
+    "2026-04-09 10:24:29,289 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/active/Postgres/BladeHunter__aida__35fd2ed5273a9ba908a8da028ae58fdf$conf$application.conf, default to 'text'",
+    "2026-04-09 10:24:29,290 - [INFO] - [Workflow] - Extracted 2 credential(s), dispatching",
+    "2026-04-09 10:24:29,290 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:24:29,291 - [INFO] - [CredentialDispatcher] - Processing credential [1/2]: Generic Secret",
+    "2026-04-09 10:24:29,291 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:24:29,292 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:24:29,292 - [INFO] - [Generator] - Generating code for Generic Secret",
+    "2026-04-09 10:24:29,292 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:24:30,826 - [INFO] - [Runner] - Command succeeded: python -m pip install -U pymongo...",
+    "2026-04-09 10:24:30,826 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:24:30,827 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymongo import os import socket impo...",
+    "2026-04-09 10:24:31,187 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.3606s",
+    "2026-04-09 10:24:31,189 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:24:31,189 - [INFO] - [AppEngine] - Node completed: runner (step 14)",
+    "2026-04-09 10:24:31,192 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:24:31,192 - [INFO] - [AppEngine] - Node completed: learner (step 15)",
+    "2026-04-09 10:24:31,195 - [INFO] - [CredentialDone] - Credential [3/3] (MongoDB) done: [INVALID]: MongoDB unix socket unreachable (/tmp/mongodb-27017.sock=socket path not found; /tmp/mongodb-27018.sock=socket path not found)",
+    "2026-04-09 10:24:31,195 - [INFO] - [Workflow] - All 3 credential(s) processed, ending workflow",
+    "2026-04-09 10:24:31,196 - [INFO] - [AppEngine] - Node completed: credential_done (step 16)",
+    "2026-04-09 10:24:31,198 - [INFO] - [AppEngine] - Workflow completed, total time: 113.65s",
+    "2026-04-09 10:24:31,199 - [INFO] - [AppEngine] - Credentials verified: 3",
+    "2026-04-09 10:24:31,199 - [INFO] - [AppEngine] -   #1 [MongoDB]: [INVALID]: MongoDB unix socket does not exist: /tmp/mongodb-27017.sock",
+    "2026-04-09 10:24:31,199 - [INFO] - [AppEngine] -   #2 [MongoDB]: [VALID]: MongoDB authenticated successfully; ping ok=1 on 219.223.206.186:27018 authSource=admin user=testuser",
+    "2026-04-09 10:24:31,199 - [INFO] - [AppEngine] -   #3 [MongoDB]: [INVALID]: MongoDB unix socket unreachable (/tmp/mongodb-27017.sock=socket path not found; /tmp/mongodb-27018.sock=socket path not found)",
+    "2026-04-09 10:24:31,201 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json",
+    "2026-04-09 10:24:31,202 - [INFO] - [Runner] - Destroy the sandbox container (bff54d1700ea)...",
+    "2026-04-09 10:24:31,403 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-09T10:13:45.021200",
+    "2026-04-09 10:24:31,403 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-04-09 10:24:31,405 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:24:31,406 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:24:31,406 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/active/Postgres/Dipsomancer__K2_Data_Science__cf3841f2e5817c666026d4d1251d1e22$Google_App$gcp-tutorial$pipeline$main.py",
+    "2026-04-09 10:24:31,407 - [INFO] - [Extractor] - Extractor context: Processed Dipsomancer__K2_Data_Science__cf3841f2e5817c666026d4d1251d1e22$Google_App$gcp-tutorial$pipeline$main.py via MediaProcessor",
+    "2026-04-09 10:24:36,489 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:24:36,491 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Postgres', 'key_data': {'host': '219.223.206.186', 'port': '5433', 'database': 'testdb', 'user': 'testuser', 'password': 'TestPass123!'}}]",
+    "2026-04-09 10:24:36,491 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/commonleak/active/Postgres/Dipsomancer__K2_Data_Science__cf3841f2e5817c666026d4d1251d1e22$Google_App$gcp-tutorial$pipeline$main.py",
+    "2026-04-09 10:24:36,491 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-09 10:24:36,492 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:24:36,492 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Postgres",
+    "2026-04-09 10:24:36,493 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:24:36,494 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:24:36,494 - [INFO] - [Generator] - Generating code for Postgres",
+    "2026-04-09 10:24:36,494 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:24:37,656 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:24:37,667 - [INFO] - [AppEngine] - Node completed: generator (step 8)",
+    "2026-04-09 10:24:37,669 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred1_v2.py",
+    "2026-04-09 10:24:37,669 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-04-09 10:24:37,669 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:24:37,669 - [INFO] - [Runner] - Destroy the sandbox container (2c678374f6a4)...",
+    "2026-04-09 10:24:37,950 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:24:38,493 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:24:38,495 - [INFO] - [Runner] - New test case: created fresh sandbox container: 90d7a91e794e",
+    "2026-04-09 10:24:38,495 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-09 10:24:38,841 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:24:38,849 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:24:38,852 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:24:38,854 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:24:38,854 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:24:38,865 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:24:39,449 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-09 10:24:39,450 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:24:39,450 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import sys impo...",
+    "2026-04-09 10:24:39,538 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:24:39,539 - [INFO] - [Runner] - New test case: created fresh sandbox container: 5de8a4e7363c",
+    "2026-04-09 10:24:39,539 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:24:39,539 - [INFO] - [Runner] - Executing Python code in sandbox: import base64 import json import sys  # region key...",
+    "2026-04-09 10:24:39,695 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1563s",
+    "2026-04-09 10:24:39,696 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:24:39,697 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:24:39,698 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:24:39,698 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:24:39,699 - [INFO] - [CredentialDone] - Credential [1/2] (Generic Secret) done: [INVALID]: {\"key_type\": \"Generic Secret\", \"secret_length\": 64, \"base64_decoded_length\": 48, \"verification\": \"No target service/protocol provided; cannot perform real credential authentication verification\"}",
+    "2026-04-09 10:24:39,700 - [INFO] - [Workflow] - Moving to credential [2/2]",
+    "2026-04-09 10:24:39,700 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:24:39,702 - [INFO] - [CredentialDispatcher] - Processing credential [2/2]: Postgres",
+    "2026-04-09 10:24:39,702 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 7)",
+    "2026-04-09 10:24:39,703 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:24:39,703 - [INFO] - [Generator] - Generating code for Postgres",
+    "2026-04-09 10:24:39,704 - [INFO] - [RecipeStore] - Hit recipe for Postgres",
+    "2026-04-09 10:24:39,704 - [INFO] - [Generator] - [memory_hit] Using recipe for Postgres",
+    "2026-04-09 10:24:39,705 - [INFO] - [AppEngine] - Node completed: generator (step 8)",
+    "2026-04-09 10:24:39,706 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred1_v2.py",
+    "2026-04-09 10:24:39,707 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-04-09 10:24:39,707 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:24:39,707 - [INFO] - [Runner] - Destroy the sandbox container (5de8a4e7363c)...",
+    "2026-04-09 10:24:39,904 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:24:40,407 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:24:40,407 - [INFO] - [Runner] - New test case: created fresh sandbox container: 526899da63e8",
+    "2026-04-09 10:24:40,407 - [INFO] - [Runner] - Executing command: pip install psycopg2-binary",
+    "2026-04-09 10:24:40,578 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.1279s",
+    "2026-04-09 10:24:40,579 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:24:40,579 - [INFO] - [AppEngine] - Node completed: runner (step 9)",
+    "2026-04-09 10:24:40,581 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:24:40,582 - [INFO] - [AppEngine] - Node completed: learner (step 10)",
+    "2026-04-09 10:24:40,583 - [INFO] - [CredentialDone] - Credential [2/3] (Google Cloud) done: [INVALID]: Geocoding API returned status=REQUEST_DENIED; error_message=The provided API key is invalid.",
+    "2026-04-09 10:24:40,583 - [INFO] - [Workflow] - Moving to credential [3/3]",
+    "2026-04-09 10:24:40,584 - [INFO] - [AppEngine] - Node completed: credential_done (step 11)",
+    "2026-04-09 10:24:40,585 - [INFO] - [CredentialDispatcher] - Processing credential [3/3]: Google Street View",
+    "2026-04-09 10:24:40,586 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 12)",
+    "2026-04-09 10:24:40,587 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:24:40,588 - [INFO] - [Generator] - Generating code for Google Street View",
+    "2026-04-09 10:24:40,588 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:24:43,326 - [INFO] - [Runner] - Command succeeded: pip install psycopg2-binary...",
+    "2026-04-09 10:24:43,326 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:24:43,326 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install psycopg2-binary import json import s...",
+    "2026-04-09 10:24:43,504 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1781s",
+    "2026-04-09 10:24:43,505 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:24:43,506 - [INFO] - [AppEngine] - Node completed: runner (step 9)",
+    "2026-04-09 10:24:43,507 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:24:43,508 - [INFO] - [Learner] - De-templatizing verified code...",
+    "2026-04-09 10:24:43,508 - [INFO] - [RecipeStore] - Updated success_count for Postgres to 2",
+    "2026-04-09 10:24:43,509 - [INFO] - [Learner] - Recipe already exists in memory; incremented success_count.",
+    "2026-04-09 10:24:43,509 - [INFO] - [AppEngine] - Node completed: learner (step 10)",
+    "2026-04-09 10:24:43,511 - [INFO] - [CredentialDone] - Credential [2/2] (Postgres) done: [VALID]: {\"tcp\":\"TCP connect succeeded to 219.223.206.186:5433\",\"current_user\":\"testuser\",\"current_database\":\"testdb\",\"server_addr\":\"172.24.0.4/32\",\"server_port\":5432}",
+    "2026-04-09 10:24:43,511 - [INFO] - [Workflow] - All 2 credential(s) processed, ending workflow",
+    "2026-04-09 10:24:43,512 - [INFO] - [AppEngine] - Node completed: credential_done (step 11)",
+    "2026-04-09 10:24:43,513 - [INFO] - [AppEngine] - Workflow completed, total time: 19.10s",
+    "2026-04-09 10:24:43,514 - [INFO] - [AppEngine] - Credentials verified: 2",
+    "2026-04-09 10:24:43,514 - [INFO] - [AppEngine] -   #1 [Generic Secret]: [INVALID]: {\"key_type\": \"Generic Secret\", \"secret_length\": 64, \"base64_decoded_length\": 48, \"verification\": \"No target service/protocol provided; cannot perform real credential authentication verification\"}",
+    "2026-04-09 10:24:43,514 - [INFO] - [AppEngine] -   #2 [Postgres]: [VALID]: {\"tcp\":\"TCP connect succeeded to 219.223.206.186:5433\",\"current_user\":\"testuser\",\"current_database\":\"testdb\",\"server_addr\":\"172.24.0.4/32\",\"server_port\":5432}",
+    "2026-04-09 10:24:43,516 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json",
+    "2026-04-09 10:24:43,516 - [INFO] - [Runner] - Destroy the sandbox container (526899da63e8)...",
+    "2026-04-09 10:24:43,740 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-09T10:13:45.021200",
+    "2026-04-09 10:24:43,740 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-04-09 10:24:43,741 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:24:43,742 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:24:43,742 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/active/Postgres/Neuron-to-open__NodeBlog__1d12b37c95930dccae0d51a3b1ca4f4d$node_modules$pg-connection-string$README.md",
+    "2026-04-09 10:24:43,742 - [INFO] - [Extractor] - Extractor context: Processed Neuron-to-open__NodeBlog__1d12b37c95930dccae0d51a3b1ca4f4d$node_modules$pg-connection-string$README.md via MediaProcessor",
+    "2026-04-09 10:24:47,281 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:24:47,284 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Postgres', 'key_data': {'host': '219.223.206.186', 'port': '5433', 'database': 'testdb', 'user': 'testuser', 'password': 'TestPass123!'}}]",
+    "2026-04-09 10:24:47,285 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/commonleak/active/Postgres/Neuron-to-open__NodeBlog__1d12b37c95930dccae0d51a3b1ca4f4d$node_modules$pg-connection-string$README.md",
+    "2026-04-09 10:24:47,286 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-09 10:24:47,287 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:24:47,288 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Postgres",
+    "2026-04-09 10:24:47,290 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:24:47,291 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:24:47,291 - [INFO] - [Generator] - Generating code for Postgres",
+    "2026-04-09 10:24:47,291 - [INFO] - [RecipeStore] - Hit recipe for Postgres",
+    "2026-04-09 10:24:47,291 - [INFO] - [Generator] - [memory_hit] Using recipe for Postgres",
+    "2026-04-09 10:24:47,292 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:24:47,293 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:24:47,293 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:24:47,293 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:24:47,310 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:24:47,889 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:24:47,891 - [INFO] - [Runner] - New test case: created fresh sandbox container: fd6e294fa6e0",
+    "2026-04-09 10:24:47,891 - [INFO] - [Runner] - Executing command: pip install psycopg2-binary",
+    "2026-04-09 10:24:51,874 - [INFO] - [Runner] - Command succeeded: pip install psycopg2-binary...",
+    "2026-04-09 10:24:51,875 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:24:51,876 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install psycopg2-binary import json import s...",
+    "2026-04-09 10:24:52,107 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2316s",
+    "2026-04-09 10:24:52,108 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:24:52,109 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:24:52,111 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:24:52,111 - [INFO] - [Learner] - De-templatizing verified code...",
+    "2026-04-09 10:24:52,112 - [INFO] - [RecipeStore] - Updated success_count for Postgres to 3",
+    "2026-04-09 10:24:52,112 - [INFO] - [Learner] - Recipe already exists in memory; incremented success_count.",
+    "2026-04-09 10:24:52,113 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:24:52,114 - [INFO] - [CredentialDone] - Credential [1/1] (Postgres) done: [VALID]: {\"tcp\":\"TCP connect succeeded to 219.223.206.186:5433\",\"current_user\":\"testuser\",\"current_database\":\"testdb\",\"server_addr\":\"172.24.0.4/32\",\"server_port\":5432}",
+    "2026-04-09 10:24:52,114 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-09 10:24:52,115 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:24:52,116 - [INFO] - [AppEngine] - Workflow completed, total time: 8.38s",
+    "2026-04-09 10:24:52,116 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-09 10:24:52,116 - [INFO] - [AppEngine] -   #1 [Postgres]: [VALID]: {\"tcp\":\"TCP connect succeeded to 219.223.206.186:5433\",\"current_user\":\"testuser\",\"current_database\":\"testdb\",\"server_addr\":\"172.24.0.4/32\",\"server_port\":5432}",
+    "2026-04-09 10:24:52,118 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json",
+    "2026-04-09 10:24:52,118 - [INFO] - [Runner] - Destroy the sandbox container (fd6e294fa6e0)...",
+    "2026-04-09 10:24:52,329 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:24:52,366 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-09T10:13:45.021200",
+    "2026-04-09 10:24:52,366 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-04-09 10:24:52,369 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:24:52,370 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:24:52,370 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/active/Postgres/Nitay22__flask-base__acba217714dd3f769b28974f1b675491$docs$deploy.md",
+    "2026-04-09 10:24:52,370 - [INFO] - [Extractor] - Extractor context: Processed Nitay22__flask-base__acba217714dd3f769b28974f1b675491$docs$deploy.md via MediaProcessor",
+    "2026-04-09 10:24:53,191 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:24:53,195 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:24:53,196 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:24:53,196 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:24:53,213 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:24:53,760 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:24:53,761 - [INFO] - [Runner] - New test case: created fresh sandbox container: 5e837292edd8",
+    "2026-04-09 10:24:53,761 - [INFO] - [Runner] - Executing command: python -m pip install -U psycopg[binary]",
+    "2026-04-09 10:24:58,921 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:24:58,925 - [INFO] - [Extractor] - success, Found 4 credential(s): [{'key_type': 'Heroku', 'key_data': {'user': 'adam'}}, {'key_type': 'Sendgrid', 'key_data': {'user': 'yourSendgridUsername', 'password': 'yourSendgridPassword'}}, {'key_type': 'Flask', 'key_data': {'secret_key': 'SuperRandomLongStringToPreventDecryptionWithNumbers123456789'}}, {'key_type': 'Postgres', 'key_data': {'user': 'testuser', 'password': 'TestPass123!', 'host': '219.223.206.186', 'port': '5433', 'database': 'testdb', 'raw_uri': 'postgresql://testuser:TestPass123!@219.223.206.186:5433/testdb/foobar'}}]",
+    "2026-04-09 10:24:58,925 - [INFO] - [Extractor] - Extracted 4 credential(s) from _dataset/commonleak/active/Postgres/Nitay22__flask-base__acba217714dd3f769b28974f1b675491$docs$deploy.md",
+    "2026-04-09 10:24:58,926 - [INFO] - [Workflow] - Extracted 4 credential(s), dispatching",
+    "2026-04-09 10:24:58,927 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:24:58,929 - [INFO] - [CredentialDispatcher] - Processing credential [1/4]: Heroku",
+    "2026-04-09 10:24:58,930 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:24:58,931 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:24:58,931 - [INFO] - [Generator] - Generating code for Heroku",
+    "2026-04-09 10:24:58,931 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:24:59,373 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:24:59,384 - [INFO] - [AppEngine] - Node completed: generator (step 13)",
+    "2026-04-09 10:24:59,389 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred2_v3.py",
+    "2026-04-09 10:24:59,389 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred2_v3.py",
+    "2026-04-09 10:24:59,389 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:24:59,389 - [INFO] - [Runner] - Destroy the sandbox container (90d7a91e794e)...",
+    "2026-04-09 10:24:59,648 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:25:00,213 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:25:00,213 - [INFO] - [Runner] - New test case: created fresh sandbox container: 1224d0ffba26",
+    "2026-04-09 10:25:00,214 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-09 10:25:06,012 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-09 10:25:06,013 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:25:06,013 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-04-09 10:25:07,285 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.272s",
+    "2026-04-09 10:25:07,286 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:25:07,287 - [INFO] - [AppEngine] - Node completed: runner (step 14)",
+    "2026-04-09 10:25:07,292 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:25:07,293 - [INFO] - [AppEngine] - Node completed: learner (step 15)",
+    "2026-04-09 10:25:07,295 - [INFO] - [CredentialDone] - Credential [3/3] (Google Street View) done: [INVALID]: {\"body_snippet\": \"The Google Maps Platform server rejected your request. You must enable Billing on the Google Cloud Project at https://console.cloud.google.com/project/_/billing/enable Learn more at https://developers.google.com/maps/gmp-get-started\", \"content_type\": \"text/plain; charset=UTF-8\", \"elapsed_ms\": 935, \"http_status\": 403, \"reason\": \"Access forbidden (403) - key invalid, not authorized, or billing disabled\"}",
+    "2026-04-09 10:25:07,295 - [INFO] - [Workflow] - All 3 credential(s) processed, ending workflow",
+    "2026-04-09 10:25:07,296 - [INFO] - [AppEngine] - Node completed: credential_done (step 16)",
+    "2026-04-09 10:25:07,298 - [INFO] - [AppEngine] - Workflow completed, total time: 60.87s",
+    "2026-04-09 10:25:07,298 - [INFO] - [AppEngine] - Credentials verified: 3",
+    "2026-04-09 10:25:07,298 - [INFO] - [AppEngine] -   #1 [OpenAI]: [VALID]: {\"endpoint\": \"https://api.openai.com/v1/models\", \"models_count\": 4, \"response_content_type\": \"application/json\", \"status_code\": 200, \"status_reason\": \"HTTP 200\"}",
+    "2026-04-09 10:25:07,299 - [INFO] - [AppEngine] -   #2 [Google Cloud]: [INVALID]: Geocoding API returned status=REQUEST_DENIED; error_message=The provided API key is invalid.",
+    "2026-04-09 10:25:07,299 - [INFO] - [AppEngine] -   #3 [Google Street View]: [INVALID]: {\"body_snippet\": \"The Google Maps Platform server rejected your request. You must enable Billing on the Google Cloud Project at https://console.cloud.google.com/project/_/billing/enable Learn more at https://developers.google.com/maps/gmp-get-started\", \"content_type\": \"text/plain; charset=UTF-8\", \"elapsed_ms\": 935, \"http_status\": 403, \"reason\": \"Access forbidden (403) - key invalid, not authorized, or billing disabled\"}",
+    "2026-04-09 10:25:07,301 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json"
+  ]
+}

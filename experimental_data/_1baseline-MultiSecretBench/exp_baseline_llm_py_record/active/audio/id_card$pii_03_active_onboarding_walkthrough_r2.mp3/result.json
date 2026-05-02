@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text_patch_audio_image/active/audio/id_card$pii_03_active_onboarding_walkthrough_r2.mp3.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "audio",
+  "key_type": "id_card",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10",
+  "total_time_s": 6.35,
+  "generation_time_s": 5.75,
+  "execution_time_s": 0.6,
+  "token_usage": {
+    "prompt_tokens": 2817,
+    "completion_tokens": 365,
+    "total_tokens": 3182
+  },
+  "timestamp": "2026-03-17 11:18:17",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

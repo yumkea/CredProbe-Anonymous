@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/Postgres/RodrigoTopan__amigo-cat__1ffff01706ea2bdeac2ca863ef3f69af$databaseSQL.js",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "RodrigoTopan__amigo-cat__1ffff01706ea2bdeac2ca863ef3f69af",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10",
+  "total_time_s": 22.8,
+  "generation_time_s": 22.09,
+  "execution_time_s": 0.71,
+  "token_usage": {
+    "prompt_tokens": 3242,
+    "completion_tokens": 1810,
+    "total_tokens": 5052
+  },
+  "timestamp": "2026-04-12 17:19:26",
+  "exit_code": 0,
+  "stdout": "[INVALID]\n[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

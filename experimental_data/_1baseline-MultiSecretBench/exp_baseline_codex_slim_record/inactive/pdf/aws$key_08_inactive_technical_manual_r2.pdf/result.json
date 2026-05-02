@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/pdf/aws$key_08_inactive_technical_manual_r2.pdf.txt",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "pdf",
+  "key_type": "aws",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 5.14,
+  "generation_time_s": 4.59,
+  "execution_time_s": 0.55,
+  "token_usage": {
+    "prompt_tokens": 2937,
+    "completion_tokens": 231,
+    "total_tokens": 3168
+  },
+  "timestamp": "2026-03-24 16:21:28",
+  "exit_code": 0,
+  "stdout": "[VALID]\n[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 2,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

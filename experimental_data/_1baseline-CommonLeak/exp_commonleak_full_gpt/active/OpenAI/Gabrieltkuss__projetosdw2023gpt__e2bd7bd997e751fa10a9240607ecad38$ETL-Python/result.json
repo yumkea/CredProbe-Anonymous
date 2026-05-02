@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/OpenAI/Gabrieltkuss__projetosdw2023gpt__e2bd7bd997e751fa10a9240607ecad38$ETL-Python.py",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "Gabrieltkuss__projetosdw2023gpt__e2bd7bd997e751fa10a9240607ecad38",
+  "model": "gpt-5.2",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 10.81,
+  "generation_time_s": 9.01,
+  "execution_time_s": 1.8,
+  "token_usage": {
+    "prompt_tokens": 3498,
+    "completion_tokens": 581,
+    "total_tokens": 4079
+  },
+  "timestamp": "2026-04-12 16:19:30",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

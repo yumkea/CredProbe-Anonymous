@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/code/dsn$key_11_active_python_module_r2.py.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "code",
+  "key_type": "dsn",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 4.97,
+  "generation_time_s": 4.62,
+  "execution_time_s": 0.35,
+  "token_usage": {
+    "prompt_tokens": 2932,
+    "completion_tokens": 317,
+    "total_tokens": 3249
+  },
+  "timestamp": "2026-03-24 15:20:25",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

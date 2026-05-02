@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/JDBC/E-commerce-project-springBoot$JtProject$src$main$java$com$jtspringproject$JtSpringProject$controller$AdminController.java",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "E-commerce-project-springBoot",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 9.56,
+  "generation_time_s": 8.82,
+  "execution_time_s": 0.75,
+  "token_usage": {
+    "prompt_tokens": 4756,
+    "completion_tokens": 371,
+    "total_tokens": 5127
+  },
+  "timestamp": "2026-04-12 15:29:21",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 3, in <module>\n    import pymysql\nModuleNotFoundError: No module named 'pymysql'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

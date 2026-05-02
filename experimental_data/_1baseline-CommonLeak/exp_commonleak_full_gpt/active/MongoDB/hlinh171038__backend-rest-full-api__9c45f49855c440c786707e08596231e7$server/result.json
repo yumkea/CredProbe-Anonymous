@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/MongoDB/hlinh171038__backend-rest-full-api__9c45f49855c440c786707e08596231e7$server.js",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "hlinh171038__backend-rest-full-api__9c45f49855c440c786707e08596231e7",
+  "model": "gpt-5.2",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 14.53,
+  "generation_time_s": 14.19,
+  "execution_time_s": 0.34,
+  "token_usage": {
+    "prompt_tokens": 3408,
+    "completion_tokens": 1214,
+    "total_tokens": 4622
+  },
+  "timestamp": "2026-04-12 16:19:05",
+  "exit_code": 0,
+  "stdout": "[VALID]\n[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

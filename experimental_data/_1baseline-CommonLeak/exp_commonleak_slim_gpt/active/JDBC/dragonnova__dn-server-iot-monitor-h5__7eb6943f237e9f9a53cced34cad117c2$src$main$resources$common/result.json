@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/JDBC/dragonnova__dn-server-iot-monitor-h5__7eb6943f237e9f9a53cced34cad117c2$src$main$resources$common.properties",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "dragonnova__dn-server-iot-monitor-h5__7eb6943f237e9f9a53cced34cad117c2",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 27.25,
+  "generation_time_s": 26.6,
+  "execution_time_s": 0.65,
+  "token_usage": {
+    "prompt_tokens": 3336,
+    "completion_tokens": 2281,
+    "total_tokens": 5617
+  },
+  "timestamp": "2026-04-12 17:02:51",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 8, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

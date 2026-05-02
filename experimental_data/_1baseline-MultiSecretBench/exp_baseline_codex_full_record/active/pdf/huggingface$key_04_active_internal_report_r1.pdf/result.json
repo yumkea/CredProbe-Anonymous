@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/pdf/huggingface$key_04_active_internal_report_r1.pdf.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "pdf",
+  "key_type": "huggingface",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 8.99,
+  "generation_time_s": 7.4,
+  "execution_time_s": 1.56,
+  "token_usage": {
+    "prompt_tokens": 2925,
+    "completion_tokens": 319,
+    "total_tokens": 3244
+  },
+  "timestamp": "2026-03-24 15:27:28",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

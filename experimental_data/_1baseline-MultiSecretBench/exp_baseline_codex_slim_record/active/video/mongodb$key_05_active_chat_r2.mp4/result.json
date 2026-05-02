@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/video/mongodb$key_05_active_chat_r2.mp4.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "video",
+  "key_type": "mongodb",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 9.56,
+  "generation_time_s": 8.93,
+  "execution_time_s": 0.63,
+  "token_usage": {
+    "prompt_tokens": 3187,
+    "completion_tokens": 663,
+    "total_tokens": 3850
+  },
+  "timestamp": "2026-03-24 16:09:27",
+  "exit_code": 0,
+  "stdout": "[VALID]\n[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

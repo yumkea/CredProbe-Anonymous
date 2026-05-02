@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/MongoDB/jasveen18__CRIC-FOO__d338f23c37da2f297174be1bec1ef55e$server$db$connection.js",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "jasveen18__CRIC-FOO__d338f23c37da2f297174be1bec1ef55e",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 8.82,
+  "generation_time_s": 8.05,
+  "execution_time_s": 0.77,
+  "token_usage": {
+    "prompt_tokens": 2863,
+    "completion_tokens": 466,
+    "total_tokens": 3329
+  },
+  "timestamp": "2026-04-12 17:09:43",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

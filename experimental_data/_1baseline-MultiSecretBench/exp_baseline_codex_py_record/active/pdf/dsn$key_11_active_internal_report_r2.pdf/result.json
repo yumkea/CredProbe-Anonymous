@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/pdf/dsn$key_11_active_internal_report_r2.pdf.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "pdf",
+  "key_type": "dsn",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 9.74,
+  "generation_time_s": 9.13,
+  "execution_time_s": 0.61,
+  "token_usage": {
+    "prompt_tokens": 2942,
+    "completion_tokens": 478,
+    "total_tokens": 3420
+  },
+  "timestamp": "2026-03-24 17:02:31",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

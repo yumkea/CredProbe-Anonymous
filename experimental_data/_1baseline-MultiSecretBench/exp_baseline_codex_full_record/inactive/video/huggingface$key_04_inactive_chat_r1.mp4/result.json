@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/video/huggingface$key_04_inactive_chat_r1.mp4.txt",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "video",
+  "key_type": "huggingface",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 11.76,
+  "generation_time_s": 9.66,
+  "execution_time_s": 2.08,
+  "token_usage": {
+    "prompt_tokens": 3261,
+    "completion_tokens": 753,
+    "total_tokens": 4014
+  },
+  "timestamp": "2026-03-24 15:50:14",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

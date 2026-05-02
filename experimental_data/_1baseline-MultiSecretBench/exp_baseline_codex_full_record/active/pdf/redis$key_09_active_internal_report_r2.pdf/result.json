@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/pdf/redis$key_09_active_internal_report_r2.pdf.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "pdf",
+  "key_type": "redis",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 6.05,
+  "generation_time_s": 5.64,
+  "execution_time_s": 0.41,
+  "token_usage": {
+    "prompt_tokens": 2918,
+    "completion_tokens": 372,
+    "total_tokens": 3290
+  },
+  "timestamp": "2026-03-24 15:28:49",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

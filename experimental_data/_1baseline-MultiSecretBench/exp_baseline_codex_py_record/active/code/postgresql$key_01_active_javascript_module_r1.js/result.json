@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/code/postgresql$key_01_active_javascript_module_r1.js.txt",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "code",
+  "key_type": "postgresql",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 5.57,
+  "generation_time_s": 5.06,
+  "execution_time_s": 0.5,
+  "token_usage": {
+    "prompt_tokens": 2884,
+    "completion_tokens": 316,
+    "total_tokens": 3200
+  },
+  "timestamp": "2026-03-24 16:58:47",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 1, in <module>\n    import psycopg2\nModuleNotFoundError: No module named 'psycopg2'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

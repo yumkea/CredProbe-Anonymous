@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/JDBC/GispoCoding__infraO-open__5cfce829909bbe927903a7cc0f0fe1b3$docker-compose.yml",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "GispoCoding__infraO-open__5cfce829909bbe927903a7cc0f0fe1b3",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 10.8,
+  "generation_time_s": 10.07,
+  "execution_time_s": 0.73,
+  "token_usage": {
+    "prompt_tokens": 3022,
+    "completion_tokens": 902,
+    "total_tokens": 3924
+  },
+  "timestamp": "2026-04-12 15:49:34",
+  "exit_code": 0,
+  "stdout": "[VALID]\n[INVALID]\n[INVALID]\n[INVALID]\n[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 2,
+    "INVALID": 3,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

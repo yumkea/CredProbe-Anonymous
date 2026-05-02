@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/URI/codenamejason__ungit__798e20830e6421141d02630495a7134d$source$bugtracker.js",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "codenamejason__ungit__798e20830e6421141d02630495a7134d",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10",
+  "total_time_s": 8.65,
+  "generation_time_s": 7.97,
+  "execution_time_s": 0.68,
+  "token_usage": {
+    "prompt_tokens": 3058,
+    "completion_tokens": 660,
+    "total_tokens": 3718
+  },
+  "timestamp": "2026-04-12 17:20:15",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

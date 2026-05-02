@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/video/http_basic_authentication$key_06_inactive_chat_r1.mp4.txt",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "video",
+  "key_type": "http_basic_authentication",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 10.77,
+  "generation_time_s": 9.97,
+  "execution_time_s": 0.79,
+  "token_usage": {
+    "prompt_tokens": 3386,
+    "completion_tokens": 696,
+    "total_tokens": 4082
+  },
+  "timestamp": "2026-03-24 17:24:49",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

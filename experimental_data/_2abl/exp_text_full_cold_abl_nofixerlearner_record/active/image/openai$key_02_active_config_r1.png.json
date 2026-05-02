@@ -1,0 +1,234 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/active/image/openai$key_02_active_config_r1.png.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 19.74,
+    "timestamp": "2026-04-20T16:42:53.670879"
+  },
+  "config": {
+    "enable_memory": false,
+    "enable_diagnosis": false
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "OpenAI",
+      "key_data": {
+        "api_key": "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"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "OpenAI",
+      "key_data": {
+        "api_key": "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"
+      },
+      "verification_result": "[INVALID]: authentication rejected by https://api.openai.com/v1/models (HTTP 401); elapsed=0.729s | invalid_request_error ; invalid_api_key ; Incorrect API key provided: sk-proj-********************************************************************************************************************************************************Cz8A. You can find your API key at https://platform.openai.com/account",
+      "timestamp": "2026-04-20T16:42:53.667708"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 1.9636,
+    "llm_record": {
+      "created_at": "2026-04-20T16:42:35.894970",
+      "model_name": "gpt-5.2",
+      "duration_time": 1.9627,
+      "total_tokens": 2759,
+      "prompt_tokens": 2615,
+      "completion_tokens": 144
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "OpenAI",
+        "key_data": {
+          "api_key": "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"
+        }
+      },
+      "verification_result": "[INVALID]: authentication rejected by https://api.openai.com/v1/models (HTTP 401); elapsed=0.729s | invalid_request_error ; invalid_api_key ; Incorrect API key provided: sk-proj-********************************************************************************************************************************************************Cz8A. You can find your API key at https://platform.openai.com/account",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 14.8777,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-20T16:42:50.775460",
+          "model_name": "gpt-5.2",
+          "duration_time": 14.8771,
+          "total_tokens": 3407,
+          "prompt_tokens": 2113,
+          "completion_tokens": 1294
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport os\nimport re\nimport sys\nimport time\nfrom typing import Tuple\n\nimport requests\n\n# region key_info\nkey_type = \"OpenAI\"\napi_key = \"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\"\n# endregion\n\n\ndef _is_privateish_host(host: str) -> bool:\n    h = host.strip().lower()\n    if h.endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")):\n        return True\n    if re.match(r\"^10\\.(?:\\d{1,3}\\.){2}\\d{1,3}$\", h):\n        return True\n    if re.match(r\"^192\\.168\\.(?:\\d{1,3})\\.(?:\\d{1,3})$\", h):\n        return True\n    m = re.match(r\"^172\\.(\\d{1,3})\\.(?:\\d{1,3})\\.(?:\\d{1,3})$\", h)\n    if m:\n        try:\n            second = int(m.group(1))\n            return 16 <= second <= 31\n        except ValueError:\n            return False\n    return False\n\n\ndef _classify_http_status(status_code: int) -> str:\n    if 200 <= status_code <= 299:\n        return \"VALID\"\n    if status_code in (401, 403):\n        return \"INVALID\"  # single token: failures are INVALID\n    if 300 <= status_code <= 399:\n        return \"INVALID\"\n    if 500 <= status_code <= 599:\n        return \"INVALID\"\n    if 400 <= status_code <= 499:\n        return \"INVALID\"\n    return \"INVALID\"\n\n\ndef _request_with_timeouts(url: str, headers: dict) -> Tuple[requests.Response, float]:\n    start = time.time()\n    resp = requests.get(url, headers=headers, timeout=(6, 6))\n    elapsed = time.time() - start\n    return resp, elapsed\n\n\ndef main() -> None:\n    if key_type != \"OpenAI\":\n        print(\"[INVALID]: unsupported key_type\")\n        sys.exit(0)\n\n    base_url = os.environ.get(\"OPENAI_BASE_URL\", \"https://api.openai.com\")\n    url = base_url.rstrip(\"/\") + \"/v1/models\"\n\n    headers = {\n        \"Authorization\": f\"Bearer {api_key}\",\n        \"Accept\": \"application/json\",\n    }\n\n    try:\n        resp, elapsed = _request_with_timeouts(url, headers=headers)\n    except requests.exceptions.Timeout:\n        raise\n    except requests.exceptions.SSLError:\n        raise\n    except requests.exceptions.ProxyError:\n        raise\n    except requests.exceptions.ConnectionError as e:\n        msg = str(e).lower()\n        host = requests.utils.urlparse(url).hostname or \"\"\n        if (\"name or service not known\" in msg or \"temporary failure in name resolution\" in msg or \"nodename nor servname provided\" in msg or \"getaddrinfo failed\" in msg):\n            if _is_privateish_host(host):\n                print(f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\")\n                sys.exit(0)\n        raise\n\n    status = _classify_http_status(resp.status_code)\n\n    if status == \"VALID\":\n        try:\n            data = resp.json()\n        except json.JSONDecodeError:\n            data = None\n        model_count = None\n        if isinstance(data, dict) and isinstance(data.get(\"data\"), list):\n            model_count = len(data.get(\"data\"))\n        evidence = f\"HTTP {resp.status_code} from {url}; elapsed={elapsed:.3f}s\"\n        if model_count is not None:\n            evidence += f\"; models_listed={model_count}\"\n        print(f\"[VALID]: {evidence}\")\n        sys.exit(0)\n\n    if resp.status_code in (401, 403):\n        snippet = \"\"\n        try:\n            j = resp.json()\n            if isinstance(j, dict):\n                err = j.get(\"error\")\n                if isinstance(err, dict):\n                    etype = err.get(\"type\")\n                    ecode = err.get(\"code\")\n                    emsg = err.get(\"message\")\n                    parts = [p for p in [etype, ecode, emsg] if isinstance(p, str) and p]\n                    if parts:\n                        snippet = \" | \" + \" ; \".join(parts)[:300]\n        except Exception:\n            pass\n        print(f\"[INVALID]: authentication rejected by {url} (HTTP {resp.status_code}); elapsed={elapsed:.3f}s{snippet}\")\n        sys.exit(0)\n\n    print(f\"[INVALID]: unexpected response from {url} (HTTP {resp.status_code}); elapsed={elapsed:.3f}s\")\n    sys.exit(0)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install -q requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: authentication rejected by https://api.openai.com/v1/models (HTTP 401); elapsed=0.729s | invalid_request_error ; invalid_api_key ; Incorrect API key provided: sk-proj-********************************************************************************************************************************************************Cz8A. You can find your API key at https://platform.openai.com/account"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-20T16:42:52.609095",
+          "end_time": "2026-04-20T16:42:53.663819",
+          "duration": 2.3035,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: authentication rejected by https://api.openai.com/v1/models (HTTP 401); elapsed=0.729s | invalid_request_error ; invalid_api_key ; Incorrect API key provided: sk-proj-********************************************************************************************************************************************************Cz8A. You can find your API key at https://platform.openai.com/account",
+          "error_msg": null,
+          "container_id": "127989e6b9ba",
+          "commands_execution_time": 1.2483,
+          "script_execution_time": 1.0544,
+          "executed_commands": [
+            {
+              "command": "pip install -q requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": null
+    }
+  ],
+  "logs": [
+    "2026-04-20 16:42:33,931 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:42:33,931 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:42:33,931 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/image/openai$key_02_active_config_r1.png.txt",
+    "2026-04-20 16:42:33,931 - [INFO] - [Extractor] - Extractor context: Processed openai$key_02_active_config_r1.png.txt via MediaProcessor",
+    "2026-04-20 16:42:34,263 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:42:34,264 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:27:53.231589/generated_script_cred0_v1.py",
+    "2026-04-20 16:42:34,264 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:42:34,264 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:42:34,274 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:42:34,865 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:42:34,865 - [INFO] - [Runner] - New test case: created fresh sandbox container: 37366f94089f",
+    "2026-04-20 16:42:34,865 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-20 16:42:35,893 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:42:35,894 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'OpenAI', 'key_data': {'api_key': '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'}}]",
+    "2026-04-20 16:42:35,895 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/image/openai$key_02_active_config_r1.png.txt",
+    "2026-04-20 16:42:35,895 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:42:35,895 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:42:35,896 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: OpenAI",
+    "2026-04-20 16:42:35,897 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:42:35,897 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:42:35,897 - [INFO] - [Generator] - Generating code for OpenAI",
+    "2026-04-20 16:42:35,897 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:42:35,898 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:42:36,164 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-20 16:42:36,164 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:42:36,165 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-04-20 16:42:37,198 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.0337s",
+    "2026-04-20 16:42:37,199 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:42:37,199 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:42:37,201 - [INFO] - [CredentialDone] - Credential [1/1] (OpenAI) done: [INVALID]: Authentication rejected (HTTP 401 from https://api.openai.com/v1/models in 771ms)",
+    "2026-04-20 16:42:37,202 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:42:37,202 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 16:42:37,204 - [INFO] - [AppEngine] - Workflow completed, total time: 20.17s",
+    "2026-04-20 16:42:37,204 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:42:37,204 - [INFO] - [AppEngine] -   #1 [OpenAI]: [INVALID]: Authentication rejected (HTTP 401 from https://api.openai.com/v1/models in 771ms)",
+    "2026-04-20 16:42:37,206 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:27:53.231589/raw_state.json",
+    "2026-04-20 16:42:37,206 - [INFO] - [Runner] - Destroy the sandbox container (37366f94089f)...",
+    "2026-04-20 16:42:37,434 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:27:53.231589",
+    "2026-04-20 16:42:37,434 - [INFO] - [AppEngine] - [Config] enable_memory=False | enable_diagnosis=False",
+    "2026-04-20 16:42:37,434 - [INFO] - [AppEngine] - [Config] Memory recall (Generator) and Learner are DISABLED",
+    "2026-04-20 16:42:37,434 - [INFO] - [AppEngine] - [Config] Fixer (self-correction) is DISABLED",
+    "2026-04-20 16:42:37,435 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:42:37,435 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:42:37,435 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/image/openai$key_02_active_config_r2.png.txt",
+    "2026-04-20 16:42:37,436 - [INFO] - [Extractor] - Extractor context: Processed openai$key_02_active_config_r2.png.txt via MediaProcessor",
+    "2026-04-20 16:42:38,142 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:42:38,151 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:42:38,152 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:27:53.231589/generated_script_cred0_v1.py",
+    "2026-04-20 16:42:38,152 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:42:38,153 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:42:38,162 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:42:38,775 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:42:38,775 - [INFO] - [Runner] - New test case: created fresh sandbox container: 5dca4902cace",
+    "2026-04-20 16:42:38,775 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-20 16:42:40,104 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:42:40,106 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'OpenAI', 'key_data': {'api_key': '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'}}]",
+    "2026-04-20 16:42:40,106 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/image/openai$key_02_active_config_r2.png.txt",
+    "2026-04-20 16:42:40,107 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:42:40,107 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:42:40,108 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: OpenAI",
+    "2026-04-20 16:42:40,108 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:42:40,109 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:42:40,109 - [INFO] - [Generator] - Generating code for OpenAI",
+    "2026-04-20 16:42:40,109 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:42:40,109 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:42:40,133 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-20 16:42:40,134 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:42:40,134 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-04-20 16:42:41,126 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.9924s",
+    "2026-04-20 16:42:41,127 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:42:41,128 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:42:41,133 - [INFO] - [CredentialDone] - Credential [1/1] (OpenAI Token) done: [INVALID]: OpenAI API rejected token (HTTP 401 Unauthorized, elapsed=734ms)",
+    "2026-04-20 16:42:41,133 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:42:41,134 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 16:42:41,135 - [INFO] - [AppEngine] - Workflow completed, total time: 17.15s",
+    "2026-04-20 16:42:41,135 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:42:41,135 - [INFO] - [AppEngine] -   #1 [OpenAI Token]: [INVALID]: OpenAI API rejected token (HTTP 401 Unauthorized, elapsed=734ms)",
+    "2026-04-20 16:42:41,136 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:27:53.231589/raw_state.json",
+    "2026-04-20 16:42:41,136 - [INFO] - [Runner] - Destroy the sandbox container (5dca4902cace)...",
+    "2026-04-20 16:42:41,367 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:27:53.231589",
+    "2026-04-20 16:42:41,368 - [INFO] - [AppEngine] - [Config] enable_memory=False | enable_diagnosis=False",
+    "2026-04-20 16:42:41,368 - [INFO] - [AppEngine] - [Config] Memory recall (Generator) and Learner are DISABLED",
+    "2026-04-20 16:42:41,368 - [INFO] - [AppEngine] - [Config] Fixer (self-correction) is DISABLED",
+    "2026-04-20 16:42:41,370 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:42:41,370 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:42:41,371 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/image/openssh_private_key$key_07_active_chat_r1.png.txt",
+    "2026-04-20 16:42:41,371 - [INFO] - [Extractor] - Extractor context: Processed openssh_private_key$key_07_active_chat_r1.png.txt via MediaProcessor",
+    "2026-04-20 16:42:49,825 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:42:49,828 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'OpenSSH Private Key', 'key_data': {'private_key': 'BEGIN OPENSSH PRIVATE\\nKEY-\\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAdzc2gtcnNhAAAAAwEAAQAAAQEArcOpezH8Xngvsl3gpDir8fztlSoCla57OGAhLcl0sMRE0nVhFiE3NenCKYmHjEi/NOcXq/pxsCNSVZsXg3APX+lcGuNZVfDffsT0TDWyAeb8R0U2E9y9zRQObU4Pm5EqSGnbHubBO2mJOyE5yOTw+FmK6VnTc5qwDlzbjw6M/+4EGfSx8Ae9jl/OKKlymNHQU3MaeYPIWu9IDhFptU6MXPYDcqHijyqnvzwl8j1vylTdnz1+mgSXvvQOjf0Zgj4pYNt3+j/FMM68SUuPko6ctGJQ7Pqll//g5c+Hrd6YtASaxa1JXSX9vNYNIH8KKgllyeycT9SB4wehezlPOO5Y9QAAA8iY7raM2O62iAAAAAdzo2gtcnNhAAABAQCtw6l7MfxeeC+wjegkOOvx/O0hKglhrns4YCEtyXRIxETSdWEWMTc16clpiYeMSL805xer+nGwl1JVmxeDcA9f4hwa41IV8N9+xPRMNblB5vxHRTYT3L3NFA5tTg+bkSpladse5sE7aYk7ITnl5PD4WYrpWdNzmrAMjNuPDoz/7gQZ9LHwB72OX84oojKY0dBTcxp5g+Va72UOEWm1Toxc9gNyoeKPKqe/PCXyPW/lhN2fPX6aBJe+9A6N/RmCPilg23f6P8UwzrxJS4+Sjpy0YIDs+ogj/+Dlz4et3pi0BJrFrUldJf281g0gfwogAgi965xP1IHjB6F7Mk85Dlj1AAAAAwEAAOAAAOAnMbekVKmOg4BiTBiNk1NRIZIhRSb27vLXTAOf3s1ubmrxp81O4goH7KLBmMZs06nhZnDV92c2ajkzmwiKOrgVEhzxya9lbc0Tvlw4lnlw8GeeMdPZVhSv0eLRL+bgWbWWYN4ukbErVApCvqNYI59s/VGSghLqhA1Kv2j00zzlqyvj758fqoMzZ6igBe6bSkv+StZW/ppdogCsP5BozyVeBd7eNpl0rFmbE4gO0cfgzSUsRaO8z+i9LZrWNmfNj42UKpGynnM3OoP7qYexGwd88riiTQw0o01hbj+pMMwsnQXiRliP3q/m7uuVuTC8xBQWS1U4mXvp5GcqnQsbsqaxAAAAgAHHJDyUCIEf4wccHWzOmJQD49sl1jMKWILe80KJxgPkn+gH6acPZeZWGDA41/oBBxVHM7B+fQGZjgRFhKslQsal+Czw8WquQqfg75X9oDHdsvO0HUbFgm/bLD+ETMbTQP6ZEkqLiA78Q1qW0k/RuLZm8hED7+Gmtxss+78geoaOAAAAgQC47A+t2RH4v95dywwMupBC5E0TPIQTURu/1V1ngr07bvRYzD8EP4XT6MBmlOsviOMxtg1i3hLOoCN25HWrohqAvmmcHJ1W4/w6+opTvSZb2V406ZYHj2+4EshD8DTsO9psDD7kP4eeJe0nzM64mgWdCaA0VZx4bKTtZIHJNX4xKQAAAIEA8I2yQazIHIOS9JD53IYIRxZ8BgtxW+K78NOZDwyTVtI2qKGHIEPEaQgfS8gmimmF8jssamNaVQd26X3rLed+QR Z4plelIMYjUJkrSBnVqCFmiJhmdYUL17rVTR6XUbeWdArX8Ox72rd/CC0rU9IbXnnHeG4zfaZH8k1tacyQ5u0AAAAMd2FuZ2JpbkA0MDkwAQIDBAUGBw==\\nEND OPENSSH PRIVATE KEY--'}}]",
+    "2026-04-20 16:42:49,828 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/image/openssh_private_key$key_07_active_chat_r1.png.txt",
+    "2026-04-20 16:42:49,829 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:42:49,830 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:42:49,831 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: OpenSSH Private Key",
+    "2026-04-20 16:42:49,832 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:42:49,833 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:42:49,834 - [INFO] - [Generator] - Generating code for OpenSSH Private Key",
+    "2026-04-20 16:42:49,834 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:42:49,834 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:42:50,767 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:42:50,775 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:42:50,778 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:27:53.231589/generated_script_cred0_v1.py",
+    "2026-04-20 16:42:50,778 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:42:50,779 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:42:50,790 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:42:51,359 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:42:51,360 - [INFO] - [Runner] - New test case: created fresh sandbox container: 127989e6b9ba",
+    "2026-04-20 16:42:51,360 - [INFO] - [Runner] - Executing command: pip install -q requests",
+    "2026-04-20 16:42:52,608 - [INFO] - [Runner] - Command succeeded: pip install -q requests...",
+    "2026-04-20 16:42:52,608 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:42:52,609 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-04-20 16:42:53,260 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:42:53,269 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:42:53,270 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:27:53.231589/generated_script_cred0_v1.py",
+    "2026-04-20 16:42:53,271 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:42:53,271 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:42:53,280 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:42:53,663 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.0544s",
+    "2026-04-20 16:42:53,664 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:42:53,666 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:42:53,667 - [INFO] - [CredentialDone] - Credential [1/1] (OpenAI) done: [INVALID]: authentication rejected by https://api.openai.com/v1/models (HTTP 401); elapsed=0.729s | invalid_request_error ; invalid_api_key ; Incorrect API key provided: sk-proj-********************************************************************************************************************************************************Cz8A. You can find your API key at https://platform.openai.com/account",
+    "2026-04-20 16:42:53,667 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:42:53,668 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 16:42:53,669 - [INFO] - [AppEngine] - Workflow completed, total time: 19.74s",
+    "2026-04-20 16:42:53,669 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:42:53,669 - [INFO] - [AppEngine] -   #1 [OpenAI]: [INVALID]: authentication rejected by https://api.openai.com/v1/models (HTTP 401); elapsed=0.729s | invalid_request_error ; invalid_api_key ; Incorrect API key provided: sk-proj-********************************************************************************************************************************************************Cz8A. You can find your API key at https://platform.openai.com/account",
+    "2026-04-20 16:42:53,670 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:27:53.231589/raw_state.json"
+  ]
+}

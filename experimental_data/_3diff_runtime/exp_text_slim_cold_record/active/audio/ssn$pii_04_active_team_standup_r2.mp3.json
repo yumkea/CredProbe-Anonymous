@@ -1,0 +1,177 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text_patch_audio_image/active/audio/ssn$pii_04_active_team_standup_r2.mp3.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 3.23,
+    "timestamp": "2026-03-17T11:28:39.047974"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "SSN",
+      "key_data": {
+        "ssn": "457553462"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "SSN",
+      "key_data": {
+        "ssn": "457553462"
+      },
+      "verification_result": "[VALID]: SSN matches valid 9-digit format and passes basic structural constraints",
+      "timestamp": "2026-03-17T11:28:39.041989"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 2.1359,
+    "llm_record": {
+      "created_at": "2026-03-17T11:28:37.950544",
+      "model_name": "gpt-5.2",
+      "duration_time": 2.1341,
+      "total_tokens": 2527,
+      "prompt_tokens": 2490,
+      "completion_tokens": 37
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "SSN",
+        "key_data": {
+          "ssn": "457553462"
+        }
+      },
+      "verification_result": "[VALID]: SSN matches valid 9-digit format and passes basic structural constraints",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.0029,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-03-17T11:28:37.966715",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "import json\nimport re\nimport sys\n\n# region key_info\nkey_type = \"SSN\"\nssn = \"457553462\"\n# endregion\n\n\ndef main() -> None:\n    if key_type != \"SSN\":\n        print(\"[INVALID]: Unsupported key_type; expected SSN\")\n        return\n\n    # SSN format validation (PII): only format validation required.\n    # Rules enforced (common SSN constraints):\n    # - Must be exactly 9 digits\n    # - Area number (first 3) cannot be 000, 666, or 900-999\n    # - Group number (next 2) cannot be 00\n    # - Serial number (last 4) cannot be 0000\n    if not re.fullmatch(r\"\\d{9}\", ssn or \"\"):\n        print(\"[WARNING]: SSN is not exactly 9 digits\")\n        return\n\n    area = int(ssn[0:3])\n    group = int(ssn[3:5])\n    serial = int(ssn[5:9])\n\n    if area == 0 or area == 666 or 900 <= area <= 999:\n        print(\"[WARNING]: SSN area number is invalid (000, 666, or 900-999)\")\n        return\n\n    if group == 0:\n        print(\"[WARNING]: SSN group number is invalid (00)\")\n        return\n\n    if serial == 0:\n        print(\"[WARNING]: SSN serial number is invalid (0000)\")\n        return\n\n    print(\"[VALID]: SSN matches valid 9-digit format and passes basic structural constraints\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [],
+          "base_image": "python:3.10-slim"
+        }
+      ],
+      "runner_outputs": [
+        "[VALID]: SSN matches valid 9-digit format and passes basic structural constraints"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-03-17T11:28:38.558494",
+          "end_time": "2026-03-17T11:28:39.034589",
+          "duration": 0.4764,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[VALID]: SSN matches valid 9-digit format and passes basic structural constraints",
+          "error_msg": null,
+          "container_id": "fa253bc1d173",
+          "commands_execution_time": 0.0,
+          "script_execution_time": 0.4757,
+          "executed_commands": []
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "success",
+        "duration": 0.0014,
+        "key_type": "SSN",
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-03-17 11:28:35,814 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-17 11:28:35,814 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-17 11:28:35,814 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text_patch_audio_image/active/audio/ssn$pii_04_active_team_standup_r2.mp3.txt",
+    "2026-03-17 11:28:35,815 - [INFO] - [Extractor] - Extractor context: Processed ssn$pii_04_active_team_standup_r2.mp3.txt via MediaProcessor",
+    "2026-03-17 11:28:37,642 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-17 11:28:37,649 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-17 11:28:37,651 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-17T11:24:07.398045/generated_script_cred0_v1.py",
+    "2026-03-17 11:28:37,651 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-17 11:28:37,652 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-17 11:28:37,669 - [INFO] - [Runner] - Initializing sandbox: python:3.10-slim",
+    "2026-03-17 11:28:37,942 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-17 11:28:37,949 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'SSN', 'key_data': {'ssn': '457553462'}}]",
+    "2026-03-17 11:28:37,950 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text_patch_audio_image/active/audio/ssn$pii_04_active_team_standup_r2.mp3.txt",
+    "2026-03-17 11:28:37,952 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-17 11:28:37,954 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-17 11:28:37,957 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: SSN",
+    "2026-03-17 11:28:37,960 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-17 11:28:37,963 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-17 11:28:37,963 - [INFO] - [Generator] - Generating code for SSN",
+    "2026-03-17 11:28:37,964 - [INFO] - [RecipeStore] - Hit recipe for SSN",
+    "2026-03-17 11:28:37,965 - [INFO] - [Generator] - [memory_hit] Using recipe for SSN",
+    "2026-03-17 11:28:37,969 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-17 11:28:37,971 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-17T11:24:07.398045/generated_script_cred0_v1.py",
+    "2026-03-17 11:28:37,971 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-17 11:28:37,971 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-17 11:28:37,993 - [INFO] - [Runner] - Initializing sandbox: python:3.10-slim",
+    "2026-03-17 11:28:38,302 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-17 11:28:38,303 - [INFO] - [Runner] - New test case: created fresh sandbox container: cc7dcbf8fbdb",
+    "2026-03-17 11:28:38,303 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-17 11:28:38,304 - [INFO] - [Runner] - Executing Python code in sandbox: import re import sys  # region key_info key_type =...",
+    "2026-03-17 11:28:38,556 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-17 11:28:38,558 - [INFO] - [Runner] - New test case: created fresh sandbox container: fa253bc1d173",
+    "2026-03-17 11:28:38,558 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-17 11:28:38,558 - [INFO] - [Runner] - Executing Python code in sandbox: import json import re import sys  # region key_inf...",
+    "2026-03-17 11:28:38,778 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.4746s",
+    "2026-03-17 11:28:38,780 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-17 11:28:38,781 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-17 11:28:38,783 - [INFO] - [Learner] - Executing ...",
+    "2026-03-17 11:28:38,783 - [INFO] - [Learner] - De-templatizing verified code...",
+    "2026-03-17 11:28:38,784 - [INFO] - [RecipeStore] - Learning new recipe for ssn...",
+    "2026-03-17 11:28:38,785 - [INFO] - [Learner] - Successfully learned new recipe and saved to memory.",
+    "2026-03-17 11:28:38,786 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-17 11:28:38,788 - [INFO] - [CredentialDone] - Credential [1/1] (ssn) done: [VALID]: SSN ***-**-3462 Format valid (9 digits) and passes SSA invalid-pattern checks",
+    "2026-03-17 11:28:38,789 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-17 11:28:38,789 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-17 11:28:38,792 - [INFO] - [AppEngine] - Workflow completed, total time: 11.15s",
+    "2026-03-17 11:28:38,792 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-17 11:28:38,792 - [INFO] - [AppEngine] -   #1 [ssn]: [VALID]: SSN ***-**-3462 Format valid (9 digits) and passes SSA invalid-pattern checks",
+    "2026-03-17 11:28:38,794 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-17T11:24:07.398045/raw_state.json",
+    "2026-03-17 11:28:38,795 - [INFO] - [Runner] - Destroy the sandbox container (cc7dcbf8fbdb)...",
+    "2026-03-17 11:28:38,999 - [INFO] - [AppEngine] - Workflow started, log path: ***/*******/home/******/logs/2026-03-17T11:24:07.398045",
+    "2026-03-17 11:28:38,999 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-03-17 11:28:39,000 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-17 11:28:39,001 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-17 11:28:39,001 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text_patch_audio_image/active/image/mongodb$key_05_active_ui_r2.png.txt",
+    "2026-03-17 11:28:39,001 - [INFO] - [Extractor] - Extractor context: Processed mongodb$key_05_active_ui_r2.png.txt via MediaProcessor",
+    "2026-03-17 11:28:39,034 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.4757s",
+    "2026-03-17 11:28:39,035 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-17 11:28:39,036 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-17 11:28:39,037 - [INFO] - [Learner] - Executing ...",
+    "2026-03-17 11:28:39,038 - [INFO] - [Learner] - De-templatizing verified code...",
+    "2026-03-17 11:28:39,039 - [INFO] - [RecipeStore] - Updated success_count for SSN to 4",
+    "2026-03-17 11:28:39,039 - [INFO] - [Learner] - Recipe already exists in memory; incremented success_count.",
+    "2026-03-17 11:28:39,040 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-17 11:28:39,041 - [INFO] - [CredentialDone] - Credential [1/1] (SSN) done: [VALID]: SSN matches valid 9-digit format and passes basic structural constraints",
+    "2026-03-17 11:28:39,042 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-17 11:28:39,043 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-17 11:28:39,045 - [INFO] - [AppEngine] - Workflow completed, total time: 3.23s",
+    "2026-03-17 11:28:39,045 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-17 11:28:39,045 - [INFO] - [AppEngine] -   #1 [SSN]: [VALID]: SSN matches valid 9-digit format and passes basic structural constraints",
+    "2026-03-17 11:28:39,047 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-17T11:24:07.398045/raw_state.json"
+  ]
+}

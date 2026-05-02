@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/OpenAI/OnlyRein__Whatsapp-Bot__b4e9edb6ab73ed3265183ca41fd394e8$plugins$tools-openai.js",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "OnlyRein__Whatsapp-Bot__b4e9edb6ab73ed3265183ca41fd394e8",
+  "model": "gpt-5.2",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 9.8,
+  "generation_time_s": 7.96,
+  "execution_time_s": 1.84,
+  "token_usage": {
+    "prompt_tokens": 3099,
+    "completion_tokens": 688,
+    "total_tokens": 3787
+  },
+  "timestamp": "2026-04-12 16:19:47",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

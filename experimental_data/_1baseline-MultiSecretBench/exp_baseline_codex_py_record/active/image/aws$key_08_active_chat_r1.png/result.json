@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/image/aws$key_08_active_chat_r1.png.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "image",
+  "key_type": "aws",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 6.92,
+  "generation_time_s": 6.34,
+  "execution_time_s": 0.58,
+  "token_usage": {
+    "prompt_tokens": 2887,
+    "completion_tokens": 376,
+    "total_tokens": 3263
+  },
+  "timestamp": "2026-03-24 16:59:10",
+  "exit_code": 0,
+  "stdout": "[VALID]\n[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

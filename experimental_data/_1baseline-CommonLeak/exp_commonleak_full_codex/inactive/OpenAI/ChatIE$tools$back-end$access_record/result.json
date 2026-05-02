@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/OpenAI/ChatIE$tools$back-end$access_record.json",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "ChatIE",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 9.76,
+  "generation_time_s": 6.55,
+  "execution_time_s": 3.21,
+  "token_usage": {
+    "prompt_tokens": 8820,
+    "completion_tokens": 454,
+    "total_tokens": 9274
+  },
+  "timestamp": "2026-04-12 15:54:27",
+  "exit_code": 0,
+  "stdout": "[INVALID]\n[INVALID]\n[INVALID]\n[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 4,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

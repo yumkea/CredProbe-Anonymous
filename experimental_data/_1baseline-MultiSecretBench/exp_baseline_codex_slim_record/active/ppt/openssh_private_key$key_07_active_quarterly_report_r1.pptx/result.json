@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/ppt/openssh_private_key$key_07_active_quarterly_report_r1.pptx.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "ppt",
+  "key_type": "openssh_private_key",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 18.36,
+  "generation_time_s": 17.87,
+  "execution_time_s": 0.48,
+  "token_usage": {
+    "prompt_tokens": 4019,
+    "completion_tokens": 1491,
+    "total_tokens": 5510
+  },
+  "timestamp": "2026-03-24 16:07:47",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

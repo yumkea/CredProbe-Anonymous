@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/word/openssh_private_key$key_07_active_onboarding_guide_r1.docx.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "word",
+  "key_type": "openssh_private_key",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 23.04,
+  "generation_time_s": 22.7,
+  "execution_time_s": 0.33,
+  "token_usage": {
+    "prompt_tokens": 4098,
+    "completion_tokens": 1592,
+    "total_tokens": 5690
+  },
+  "timestamp": "2026-03-24 15:35:30",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/image/http_basic_authentication$key_06_active_config_r1.png.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "image",
+  "key_type": "http_basic_authentication",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 6.72,
+  "generation_time_s": 6.1,
+  "execution_time_s": 0.62,
+  "token_usage": {
+    "prompt_tokens": 2841,
+    "completion_tokens": 443,
+    "total_tokens": 3284
+  },
+  "timestamp": "2026-03-24 16:01:48",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

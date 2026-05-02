@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/pdf/redis$key_09_inactive_technical_manual_r1.pdf.txt",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "pdf",
+  "key_type": "redis",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 8.91,
+  "generation_time_s": 8.21,
+  "execution_time_s": 0.7,
+  "token_usage": {
+    "prompt_tokens": 2920,
+    "completion_tokens": 403,
+    "total_tokens": 3323
+  },
+  "timestamp": "2026-03-24 17:21:58",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

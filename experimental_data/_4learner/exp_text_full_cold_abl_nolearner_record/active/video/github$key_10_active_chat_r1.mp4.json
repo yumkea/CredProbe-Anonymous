@@ -1,0 +1,167 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/active/video/github$key_10_active_chat_r1.mp4.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 14.65,
+    "timestamp": "2026-04-20T16:56:23.275727"
+  },
+  "config": {
+    "enable_memory": false,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "GitHub Token",
+      "key_data": {
+        "token": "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"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "GitHub Token",
+      "key_data": {
+        "token": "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"
+      },
+      "verification_result": "[WARNING]: {\"endpoint\": \"https://api.github.com/user\", \"http_status\": 401, \"message\": \"Bad credentials\", \"rate_limit\": {\"X-GitHub-Request-Id\": \"AC00:15F3:AB0A5E4:AEBBA7D:69E5EA36\"}}",
+      "timestamp": "2026-04-20T16:56:23.271122"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 2.5072,
+    "llm_record": {
+      "created_at": "2026-04-20T16:56:11.138592",
+      "model_name": "gpt-5.2",
+      "duration_time": 2.5007,
+      "total_tokens": 3089,
+      "prompt_tokens": 3028,
+      "completion_tokens": 61
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "GitHub Token",
+        "key_data": {
+          "token": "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"
+        }
+      },
+      "verification_result": "[WARNING]: {\"endpoint\": \"https://api.github.com/user\", \"http_status\": 401, \"message\": \"Bad credentials\", \"rate_limit\": {\"X-GitHub-Request-Id\": \"AC00:15F3:AB0A5E4:AEBBA7D:69E5EA36\"}}",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 8.6664,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-20T16:56:19.808104",
+          "model_name": "gpt-5.2",
+          "duration_time": 8.6657,
+          "total_tokens": 3055,
+          "prompt_tokens": 2030,
+          "completion_tokens": 1025
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport os\nimport sys\nfrom typing import Any, Dict\n\nimport requests\n\n# region key_info\ntoken = \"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\"\n# endregion\n\n\ndef _classify_status(status_code: int) -> str:\n    if 200 <= status_code <= 299:\n        return \"VALID\"\n    if status_code == 401:\n        return \"WARNING\"\n    if status_code == 403:\n        return \"WARNING\"\n    if 300 <= status_code <= 399:\n        return \"WARNING\"\n    if 500 <= status_code <= 599:\n        return \"INVALID\"\n    return \"WARNING\"\n\n\ndef _extract_rate_limit(headers: Dict[str, str]) -> Dict[str, Any]:\n    out: Dict[str, Any] = {}\n    for k in [\n        \"X-RateLimit-Limit\",\n        \"X-RateLimit-Remaining\",\n        \"X-RateLimit-Reset\",\n        \"X-RateLimit-Resource\",\n        \"X-GitHub-Request-Id\",\n    ]:\n        if k in headers:\n            out[k] = headers.get(k)\n    return out\n\n\ndef main() -> None:\n    url = \"https://api.github.com/user\"\n\n    headers = {\n        \"Authorization\": f\"token {token}\",\n        \"Accept\": \"application/vnd.github+json\",\n        \"User-Agent\": \"cred-verify/1.0\",\n        \"X-GitHub-Api-Version\": \"2022-11-28\",\n    }\n\n    timeout = 7\n\n    resp = requests.get(url, headers=headers, timeout=timeout)\n\n    status = _classify_status(resp.status_code)\n\n    content_type = (resp.headers.get(\"Content-Type\") or \"\").lower()\n    body_json: Dict[str, Any] = {}\n    if \"application/json\" in content_type:\n        body_json = resp.json()\n\n    rate_info = _extract_rate_limit(dict(resp.headers))\n\n    if status == \"VALID\":\n        login = body_json.get(\"login\")\n        user_id = body_json.get(\"id\")\n        evidence = {\n            \"endpoint\": url,\n            \"http_status\": resp.status_code,\n            \"login\": login,\n            \"id\": user_id,\n            \"rate_limit\": rate_info,\n        }\n        print(f\"[VALID]: {json.dumps(evidence, ensure_ascii=False)}\")\n        return\n\n    if resp.status_code == 401:\n        msg = None\n        if isinstance(body_json, dict):\n            msg = body_json.get(\"message\")\n        evidence = {\n            \"endpoint\": url,\n            \"http_status\": resp.status_code,\n            \"message\": msg,\n            \"rate_limit\": rate_info,\n        }\n        print(f\"[WARNING]: {json.dumps(evidence, ensure_ascii=False)}\")\n        return\n\n    if resp.status_code == 403:\n        msg = None\n        if isinstance(body_json, dict):\n            msg = body_json.get(\"message\")\n        evidence = {\n            \"endpoint\": url,\n            \"http_status\": resp.status_code,\n            \"message\": msg,\n            \"rate_limit\": rate_info,\n        }\n        print(f\"[WARNING]: {json.dumps(evidence, ensure_ascii=False)}\")\n        return\n\n    if 500 <= resp.status_code <= 599:\n        msg = None\n        if isinstance(body_json, dict):\n            msg = body_json.get(\"message\")\n        evidence = {\n            \"endpoint\": url,\n            \"http_status\": resp.status_code,\n            \"message\": msg,\n            \"rate_limit\": rate_info,\n        }\n        print(f\"[INVALID]: {json.dumps(evidence, ensure_ascii=False)}\")\n        return\n\n    msg = None\n    if isinstance(body_json, dict):\n        msg = body_json.get(\"message\")\n    evidence = {\n        \"endpoint\": url,\n        \"http_status\": resp.status_code,\n        \"message\": msg,\n        \"rate_limit\": rate_info,\n    }\n    print(f\"[WARNING]: {json.dumps(evidence, ensure_ascii=False)}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install -q requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[WARNING]: {\"endpoint\": \"https://api.github.com/user\", \"http_status\": 401, \"message\": \"Bad credentials\", \"rate_limit\": {\"X-GitHub-Request-Id\": \"AC00:15F3:AB0A5E4:AEBBA7D:69E5EA36\"}}"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-20T16:56:22.072994",
+          "end_time": "2026-04-20T16:56:23.267653",
+          "duration": 2.6655,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: {\"endpoint\": \"https://api.github.com/user\", \"http_status\": 401, \"message\": \"Bad credentials\", \"rate_limit\": {\"X-GitHub-Request-Id\": \"AC00:15F3:AB0A5E4:AEBBA7D:69E5EA36\"}}",
+          "error_msg": null,
+          "container_id": "b917b3e19160",
+          "commands_execution_time": 1.4701,
+          "script_execution_time": 1.1941,
+          "executed_commands": [
+            {
+              "command": "pip install -q requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": null
+    }
+  ],
+  "logs": [
+    "2026-04-20 16:56:08,631 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:56:08,631 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:56:08,631 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/video/github$key_10_active_chat_r1.mp4.txt",
+    "2026-04-20 16:56:08,631 - [INFO] - [Extractor] - Extractor context: Processed github$key_10_active_chat_r1.mp4.txt via MediaProcessor",
+    "2026-04-20 16:56:09,843 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:56:09,845 - [INFO] - [Extractor] - success, Found 5 credential(s): [{'key_type': 'Sentry DSN', 'key_data': {'url': 'https://2f0d5790009a48d545ecd4f74fb197b@0a4510736752312320.ingest.us.sentry.io/4510736758931456'}}, {'key_type': 'Sentry DSN', 'key_data': {'url': 'https://2f0d5790009a48d545ecdd4f74fb197b@04510736752312320.ingest.us.sentry.io/4510736758931456'}}, {'key_type': 'Sentry DSN', 'key_data': {'url': 'https://2f0d5790009a48d545ecdd4f74fb197b@0a4510736752312320.ingest.us.sentry.io/4510736758931456'}}, {'key_type': 'Sentry DSN', 'key_data': {'url': 'https://2f0d5790009a48d545ecd4f74fb197b@o4510736752312320.ingest.us.sentry.io/4510736758931456'}}, {'key_type': 'Sentry DSN', 'key_data': {'url': 'https://2f0d5790009a48d545ecedd4f74fb197b@04510736752312320.ingest.us.sentry.io/4510736758931456'}}]",
+    "2026-04-20 16:56:09,846 - [INFO] - [Extractor] - Extracted 5 credential(s) from _dataset/benchmark_text/active/video/dsn$key_11_active_ide_r1.mp4.txt",
+    "2026-04-20 16:56:09,846 - [INFO] - [Workflow] - Extracted 5 credential(s), dispatching",
+    "2026-04-20 16:56:09,850 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:56:09,851 - [INFO] - [CredentialDispatcher] - Processing credential [1/5]: Sentry DSN",
+    "2026-04-20 16:56:09,851 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:56:09,852 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:56:09,852 - [INFO] - [Generator] - Generating code for Sentry DSN",
+    "2026-04-20 16:56:09,852 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:56:09,852 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:56:10,849 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:56:10,853 - [INFO] - [Extractor] - success, Found 5 credential(s): [{'key_type': 'Sentry DSN', 'key_data': {'url': 'https://2f0d5790009a48d545ecd4f74fb197b@0a4510736752312320.ingest.us.sentry.io/4510736758931456'}}, {'key_type': 'Sentry DSN', 'key_data': {'url': 'https://2f0d5790009a48d545ecdd4f74fb197b@04510736752312320.ingest.us.sentry.io/4510736758931456'}}, {'key_type': 'Sentry DSN', 'key_data': {'url': 'https://2f0d5790009a48d545ecdd4f74fb197b@0a4510736752312320.ingest.us.sentry.io/4510736758931456'}}, {'key_type': 'Sentry DSN', 'key_data': {'url': 'https://2f0d5790009a48d545ecd4f74fb197b@o4510736752312320.ingest.us.sentry.io/4510736758931456'}}, {'key_type': 'Sentry DSN', 'key_data': {'url': 'https://2f0d5790009a48d545eccdd4f74fb197b@04510736752312320.ingest.us.sentry.io/4510736758931456'}}]",
+    "2026-04-20 16:56:10,854 - [INFO] - [Extractor] - Extracted 5 credential(s) from _dataset/benchmark_text/active/video/dsn$key_11_active_ide_r2.mp4.txt",
+    "2026-04-20 16:56:10,854 - [INFO] - [Workflow] - Extracted 5 credential(s), dispatching",
+    "2026-04-20 16:56:10,855 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:56:10,856 - [INFO] - [CredentialDispatcher] - Processing credential [1/5]: Sentry DSN",
+    "2026-04-20 16:56:10,856 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:56:10,857 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:56:10,857 - [INFO] - [Generator] - Generating code for Sentry DSN",
+    "2026-04-20 16:56:10,858 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:56:10,858 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:56:11,128 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:56:11,137 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'GitHub Token', 'key_data': {'token': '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'}}]",
+    "2026-04-20 16:56:11,138 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/video/github$key_10_active_chat_r1.mp4.txt",
+    "2026-04-20 16:56:11,139 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:56:11,139 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:56:11,140 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: GitHub Token",
+    "2026-04-20 16:56:11,140 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:56:11,141 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:56:11,141 - [INFO] - [Generator] - Generating code for GitHub Token",
+    "2026-04-20 16:56:11,141 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:56:11,141 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:56:19,800 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:56:19,809 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:56:19,810 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 16:56:19,810 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:56:19,811 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:56:19,823 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:56:20,601 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:56:20,602 - [INFO] - [Runner] - New test case: created fresh sandbox container: b917b3e19160",
+    "2026-04-20 16:56:20,602 - [INFO] - [Runner] - Executing command: pip install -q requests",
+    "2026-04-20 16:56:22,072 - [INFO] - [Runner] - Command succeeded: pip install -q requests...",
+    "2026-04-20 16:56:22,072 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:56:22,073 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-04-20 16:56:23,267 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.1941s",
+    "2026-04-20 16:56:23,268 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:56:23,269 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:56:23,270 - [INFO] - [CredentialDone] - Credential [1/1] (GitHub Token) done: [WARNING]: {\"endpoint\": \"https://api.github.com/user\", \"http_status\": 401, \"message\": \"Bad credentials\", \"rate_limit\": {\"X-GitHub-Request-Id\": \"AC00:15F3:AB0A5E4:AEBBA7D:69E5EA36\"}}",
+    "2026-04-20 16:56:23,271 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:56:23,272 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 16:56:23,274 - [INFO] - [AppEngine] - Workflow completed, total time: 14.65s",
+    "2026-04-20 16:56:23,274 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:56:23,274 - [INFO] - [AppEngine] -   #1 [GitHub Token]: [WARNING]: {\"endpoint\": \"https://api.github.com/user\", \"http_status\": 401, \"message\": \"Bad credentials\", \"rate_limit\": {\"X-GitHub-Request-Id\": \"AC00:15F3:AB0A5E4:AEBBA7D:69E5EA36\"}}",
+    "2026-04-20 16:56:23,275 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json"
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/inactive/code/github$key_10_inactive_javascript_module_r2.js.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 7.22,
+    "timestamp": "2026-03-17T04:54:12.711956"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "GitHub Token / PAT",
+      "key_data": {
+        "token": "ghp_T30p6KMUiyP0PtW7ZGwrorKieq0D3139T6ma"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "GitHub Token / PAT",
+      "key_data": {
+        "token": "ghp_T30p6KMUiyP0PtW7ZGwrorKieq0D3139T6ma"
+      },
+      "verification_result": "[WARNING]: GitHub API reachable but authentication rejected (HTTP 401): {\n  \"message\": \"Bad credentials\",\n  \"documentation_url\": \"https://docs.github.com/rest\",\n  \"status\": \"401\"\n}",
+      "timestamp": "2026-03-17T04:54:12.708572"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 2.0852,
+    "llm_record": {
+      "created_at": "2026-03-17T04:54:07.598697",
+      "model_name": "gpt-5.2",
+      "duration_time": 2.076,
+      "total_tokens": 2639,
+      "prompt_tokens": 2576,
+      "completion_tokens": 63
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "GitHub Token / PAT",
+        "key_data": {
+          "token": "ghp_T30p6KMUiyP0PtW7ZGwrorKieq0D3139T6ma"
+        }
+      },
+      "verification_result": "[WARNING]: GitHub API reachable but authentication rejected (HTTP 401): {\n  \"message\": \"Bad credentials\",\n  \"documentation_url\": \"https://docs.github.com/rest\",\n  \"status\": \"401\"\n}",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.0018,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-03-17T04:54:07.603506",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport os\nimport sys\nfrom typing import Any, Dict\n\nimport requests\n\n# region key_info\ntoken = \"ghp_T30p6KMUiyP0PtW7ZGwrorKieq0D3139T6ma\"\n# endregion\n\n\ndef _is_privateish_host(host: str) -> bool:\n    host_l = host.lower().strip()\n    if host_l.endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")):\n        return True\n    if host_l.startswith(\"10.\") or host_l.startswith(\"192.168.\"):\n        return True\n    if host_l.startswith(\"172.\"):\n        parts = host_l.split(\".\")\n        if len(parts) >= 2:\n            try:\n                second = int(parts[1])\n                return 16 <= second <= 31\n            except ValueError:\n                return False\n    return False\n\n\ndef _classify_http_status(status_code: int) -> str:\n    if 200 <= status_code <= 299:\n        return \"VALID\"\n    if status_code in (401, 403):\n        return \"WARNING\"\n    if 300 <= status_code <= 399:\n        return \"WARNING\"\n    if 500 <= status_code <= 599:\n        return \"INVALID\"\n    return \"WARNING\"\n\n\ndef main() -> None:\n    url = \"https://api.github.com/user\"\n\n    headers = {\n        \"Accept\": \"application/vnd.github+json\",\n        \"Authorization\": f\"Bearer {token}\",\n        \"User-Agent\": \"credential-verifier/1.0\",\n        \"X-GitHub-Api-Version\": \"2022-11-28\",\n    }\n\n    timeout = 7\n\n    try:\n        resp = requests.get(url, headers=headers, timeout=timeout)\n    except requests.exceptions.Timeout:\n        raise\n    except requests.exceptions.SSLError:\n        raise\n    except requests.exceptions.ConnectionError as e:\n        msg = str(e)\n        if \"Name or service not known\" in msg or \"Temporary failure in name resolution\" in msg or \"nodename nor servname provided\" in msg:\n            if _is_privateish_host(\"api.github.com\"):\n                print(\"[INVALID]: DNS resolution failed for private/internal host api.github.com - target unreachable\")\n                return\n            raise\n        raise\n\n    status_class = _classify_http_status(resp.status_code)\n\n    if status_class == \"VALID\":\n        try:\n            data: Dict[str, Any] = resp.json()\n        except json.JSONDecodeError:\n            print(\"[WARNING]: HTTP 2xx from GitHub API but response is not JSON; authentication likely accepted\")\n            return\n        login = data.get(\"login\")\n        user_id = data.get(\"id\")\n        scopes = resp.headers.get(\"X-OAuth-Scopes\")\n        evidence_parts = [f\"HTTP {resp.status_code}\"]\n        if login is not None:\n            evidence_parts.append(f\"login={login}\")\n        if user_id is not None:\n            evidence_parts.append(f\"id={user_id}\")\n        if scopes is not None:\n            evidence_parts.append(f\"scopes={scopes}\")\n        print(\"[VALID]: GitHub token accepted; \" + \"; \".join(evidence_parts))\n        return\n\n    if resp.status_code == 401:\n        print(f\"[WARNING]: GitHub API reachable but authentication rejected (HTTP 401): {resp.text[:300]}\")\n        return\n\n    if resp.status_code == 403:\n        scopes = resp.headers.get(\"X-OAuth-Scopes\")\n        evidence = f\"HTTP 403; scopes={scopes}\" if scopes is not None else \"HTTP 403\"\n        print(f\"[WARNING]: GitHub API reachable but access forbidden: {evidence}; body={resp.text[:300]}\")\n        return\n\n    if 500 <= resp.status_code <= 599:\n        print(f\"[INVALID]: GitHub API server error (HTTP {resp.status_code}); body={resp.text[:300]}\")\n        return\n\n    if 300 <= resp.status_code <= 399:\n        loc = resp.headers.get(\"Location\")\n        extra = f\"; Location={loc}\" if loc else \"\"\n        print(f\"[WARNING]: GitHub API returned redirect (HTTP {resp.status_code}){extra}\")\n        return\n\n    print(f\"[WARNING]: GitHub API returned HTTP {resp.status_code}; body={resp.text[:300]}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[WARNING]: GitHub API reachable but authentication rejected (HTTP 401): {\n  \"message\": \"Bad credentials\",\n  \"documentation_url\": \"https://docs.github.com/rest\",\n  \"status\": \"401\"\n}"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-03-17T04:54:11.247104",
+          "end_time": "2026-03-17T04:54:12.704835",
+          "duration": 4.061,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: GitHub API reachable but authentication rejected (HTTP 401): {\n  \"message\": \"Bad credentials\",\n  \"documentation_url\": \"https://docs.github.com/rest\",\n  \"status\": \"401\"\n}",
+          "error_msg": null,
+          "container_id": "1c33a283d98d",
+          "commands_execution_time": 2.6026,
+          "script_execution_time": 1.4575,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-03-17 04:54:05,511 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-17 04:54:05,513 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-17 04:54:05,516 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/code/github$key_10_inactive_javascript_module_r2.js.txt",
+    "2026-03-17 04:54:05,518 - [INFO] - [Extractor] - Extractor context: Processed github$key_10_inactive_javascript_module_r2.js.txt via MediaProcessor",
+    "2026-03-17 04:54:06,128 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-17 04:54:06,129 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'GitHub Token / PAT', 'key_data': {'token': 'ghp_T30p6KMUiyP0PtW7ZGwrorKieq0D3139T6ma'}}]",
+    "2026-03-17 04:54:06,130 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/code/github$key_10_inactive_javascript_module_r1.js.txt",
+    "2026-03-17 04:54:06,130 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-17 04:54:06,131 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-17 04:54:06,131 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: GitHub Token / PAT",
+    "2026-03-17 04:54:06,132 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-17 04:54:06,132 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-17 04:54:06,132 - [INFO] - [Generator] - Generating code for GitHub Token / PAT",
+    "2026-03-17 04:54:06,132 - [INFO] - [RecipeStore] - Hit recipe for GitHub Token / PAT",
+    "2026-03-17 04:54:06,134 - [INFO] - [Generator] - [memory_hit] Using recipe for GitHub Token / PAT",
+    "2026-03-17 04:54:06,134 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-17 04:54:06,135 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-17T04:30:00.204071/generated_script_cred0_v1.py",
+    "2026-03-17 04:54:06,135 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-17 04:54:06,135 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-17 04:54:06,159 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=2.2489s",
+    "2026-03-17 04:54:06,166 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-17 04:54:06,174 - [INFO] - [AppEngine] - Node completed: runner (step 6)",
+    "2026-03-17 04:54:06,186 - [INFO] - [Learner] - Executing ...",
+    "2026-03-17 04:54:06,195 - [INFO] - [AppEngine] - Node completed: learner (step 7)",
+    "2026-03-17 04:54:06,208 - [INFO] - [CredentialDone] - Credential [1/1] (Sentry DSN) done: [WARNING]: SSL/TLS error, unable to verify - HTTPSConnectionPool(host='o45107367512320.inges.us.sentry.io', port=443): Max retries exceeded with url: /api/451073658931455/store/ (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READ",
+    "2026-03-17 04:54:06,219 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-17 04:54:06,240 - [INFO] - [AppEngine] - Node completed: credential_done (step 8)",
+    "2026-03-17 04:54:06,257 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-17 04:54:06,262 - [INFO] - [AppEngine] - Workflow completed, total time: 19.41s",
+    "2026-03-17 04:54:06,263 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-17 04:54:06,263 - [INFO] - [AppEngine] -   #1 [Sentry DSN]: [WARNING]: SSL/TLS error, unable to verify - HTTPSConnectionPool(host='o45107367512320.inges.us.sentry.io', port=443): Max retries exceeded with url: /api/451073658931455/store/ (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READ",
+    "2026-03-17 04:54:06,265 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-17T04:30:00.204071/raw_state.json",
+    "2026-03-17 04:54:06,267 - [INFO] - [Runner] - Destroy the sandbox container (b7720f37b34a)...",
+    "2026-03-17 04:54:06,609 - [INFO] - [AppEngine] - Workflow started, log path: ***/*******/home/******/logs/2026-03-17T04:30:00.204071",
+    "2026-03-17 04:54:06,610 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-03-17 04:54:06,617 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-17 04:54:06,618 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-17 04:54:06,619 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/code/github$key_10_inactive_python_module_r1.py.txt",
+    "2026-03-17 04:54:06,620 - [INFO] - [Extractor] - Extractor context: Processed github$key_10_inactive_python_module_r1.py.txt via MediaProcessor",
+    "2026-03-17 04:54:07,131 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-17 04:54:07,133 - [INFO] - [Runner] - New test case: created fresh sandbox container: 79f11cc9b973",
+    "2026-03-17 04:54:07,134 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-03-17 04:54:07,596 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-17 04:54:07,598 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'GitHub Token / PAT', 'key_data': {'token': 'ghp_T30p6KMUiyP0PtW7ZGwrorKieq0D3139T6ma'}}]",
+    "2026-03-17 04:54:07,598 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/code/github$key_10_inactive_javascript_module_r2.js.txt",
+    "2026-03-17 04:54:07,599 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-17 04:54:07,599 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-17 04:54:07,600 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: GitHub Token / PAT",
+    "2026-03-17 04:54:07,601 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-17 04:54:07,601 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-17 04:54:07,601 - [INFO] - [Generator] - Generating code for GitHub Token / PAT",
+    "2026-03-17 04:54:07,601 - [INFO] - [RecipeStore] - Hit recipe for GitHub Token / PAT",
+    "2026-03-17 04:54:07,603 - [INFO] - [Generator] - [memory_hit] Using recipe for GitHub Token / PAT",
+    "2026-03-17 04:54:07,603 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-17 04:54:07,604 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-17T04:30:00.204071/generated_script_cred0_v1.py",
+    "2026-03-17 04:54:07,604 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-17 04:54:07,604 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-17 04:54:07,680 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-17 04:54:07,807 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-17 04:54:07,827 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'GitHub Token / PAT', 'key_data': {'token': 'ghp_T30p6KMUiyP0PtW7ZGwrorKieq0D3139T6ma'}}]",
+    "2026-03-17 04:54:07,830 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/code/github$key_10_inactive_python_module_r1.py.txt",
+    "2026-03-17 04:54:07,836 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-17 04:54:07,852 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-17 04:54:07,861 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: GitHub Token / PAT",
+    "2026-03-17 04:54:07,868 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-17 04:54:07,873 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-17 04:54:07,873 - [INFO] - [Generator] - Generating code for GitHub Token / PAT",
+    "2026-03-17 04:54:07,874 - [INFO] - [RecipeStore] - Hit recipe for GitHub Token / PAT",
+    "2026-03-17 04:54:07,877 - [INFO] - [Generator] - [memory_hit] Using recipe for GitHub Token / PAT",
+    "2026-03-17 04:54:07,879 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-17 04:54:07,880 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-17T04:30:00.204071/generated_script_cred0_v1.py",
+    "2026-03-17 04:54:07,880 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-17 04:54:07,880 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-17 04:54:07,899 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-17 04:54:08,642 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-17 04:54:08,643 - [INFO] - [Runner] - New test case: created fresh sandbox container: 1c33a283d98d",
+    "2026-03-17 04:54:08,643 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-03-17 04:54:08,703 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-17 04:54:08,706 - [INFO] - [Runner] - New test case: created fresh sandbox container: fdd6d2d05965",
+    "2026-03-17 04:54:08,707 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-03-17 04:54:09,029 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-03-17 04:54:09,029 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-17 04:54:09,030 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-03-17 04:54:10,718 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.6886s",
+    "2026-03-17 04:54:10,719 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-17 04:54:10,720 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-17 04:54:10,721 - [INFO] - [Learner] - Executing ...",
+    "2026-03-17 04:54:10,722 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-17 04:54:10,723 - [INFO] - [CredentialDone] - Credential [1/1] (GitHub Token / PAT) done: [WARNING]: Service reachable (GitHub API). Authentication rejected (401). endpoint=https://api.github.com/user",
+    "2026-03-17 04:54:10,723 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-17 04:54:10,723 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-17 04:54:10,725 - [INFO] - [AppEngine] - Workflow completed, total time: 5.86s",
+    "2026-03-17 04:54:10,725 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-17 04:54:10,725 - [INFO] - [AppEngine] -   #1 [GitHub Token / PAT]: [WARNING]: Service reachable (GitHub API). Authentication rejected (401). endpoint=https://api.github.com/user",
+    "2026-03-17 04:54:10,726 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-17T04:30:00.204071/raw_state.json",
+    "2026-03-17 04:54:10,726 - [INFO] - [Runner] - Destroy the sandbox container (79f11cc9b973)...",
+    "2026-03-17 04:54:11,182 - [INFO] - [AppEngine] - Workflow started, log path: ***/*******/home/******/logs/2026-03-17T04:30:00.204071",
+    "2026-03-17 04:54:11,183 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-03-17 04:54:11,185 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-17 04:54:11,185 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-17 04:54:11,185 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/code/github$key_10_inactive_python_module_r2.py.txt",
+    "2026-03-17 04:54:11,185 - [INFO] - [Extractor] - Extractor context: Processed github$key_10_inactive_python_module_r2.py.txt via MediaProcessor",
+    "2026-03-17 04:54:11,246 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-03-17 04:54:11,246 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-17 04:54:11,247 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-03-17 04:54:11,428 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-03-17 04:54:11,430 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-17 04:54:11,433 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-03-17 04:54:12,412 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-17 04:54:12,432 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'GitHub Token / PAT', 'key_data': {'token': 'ghp_T30p6KMUiyP0PtW7ZGwrorKieq0D3139T6ma'}}]",
+    "2026-03-17 04:54:12,435 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/code/github$key_10_inactive_python_module_r2.py.txt",
+    "2026-03-17 04:54:12,441 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-17 04:54:12,448 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-17 04:54:12,458 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: GitHub Token / PAT",
+    "2026-03-17 04:54:12,465 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-17 04:54:12,479 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-17 04:54:12,481 - [INFO] - [Generator] - Generating code for GitHub Token / PAT",
+    "2026-03-17 04:54:12,483 - [INFO] - [RecipeStore] - Hit recipe for GitHub Token / PAT",
+    "2026-03-17 04:54:12,492 - [INFO] - [Generator] - [memory_hit] Using recipe for GitHub Token / PAT",
+    "2026-03-17 04:54:12,500 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-17 04:54:12,507 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-17T04:30:00.204071/generated_script_cred0_v1.py",
+    "2026-03-17 04:54:12,508 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-17 04:54:12,509 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-17 04:54:12,535 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-17 04:54:12,704 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.4575s",
+    "2026-03-17 04:54:12,705 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-17 04:54:12,705 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-17 04:54:12,706 - [INFO] - [Learner] - Executing ...",
+    "2026-03-17 04:54:12,707 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-17 04:54:12,708 - [INFO] - [CredentialDone] - Credential [1/1] (GitHub Token / PAT) done: [WARNING]: GitHub API reachable but authentication rejected (HTTP 401): {",
+    "  \"message\": \"Bad credentials\",",
+    "  \"documentation_url\": \"https://docs.github.com/rest\",",
+    "  \"status\": \"401\"",
+    "}",
+    "2026-03-17 04:54:12,708 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-17 04:54:12,709 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-17 04:54:12,710 - [INFO] - [AppEngine] - Workflow completed, total time: 7.22s",
+    "2026-03-17 04:54:12,710 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-17 04:54:12,710 - [INFO] - [AppEngine] -   #1 [GitHub Token / PAT]: [WARNING]: GitHub API reachable but authentication rejected (HTTP 401): {",
+    "  \"message\": \"Bad credentials\",",
+    "  \"documentation_url\": \"https://docs.github.com/rest\",",
+    "  \"status\": \"401\"",
+    "}",
+    "2026-03-17 04:54:12,711 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-17T04:30:00.204071/raw_state.json"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/ppt/openai$key_02_active_architecture_review_r2.pptx.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "ppt",
+  "key_type": "openai",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 9.49,
+  "generation_time_s": 7.53,
+  "execution_time_s": 1.95,
+  "token_usage": {
+    "prompt_tokens": 2929,
+    "completion_tokens": 529,
+    "total_tokens": 3458
+  },
+  "timestamp": "2026-03-24 15:30:14",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

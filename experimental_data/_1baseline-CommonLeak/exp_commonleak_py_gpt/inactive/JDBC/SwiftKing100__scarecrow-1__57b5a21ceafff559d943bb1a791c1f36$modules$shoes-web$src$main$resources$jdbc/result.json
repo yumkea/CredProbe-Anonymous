@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/JDBC/SwiftKing100__scarecrow-1__57b5a21ceafff559d943bb1a791c1f36$modules$shoes-web$src$main$resources$jdbc.properties",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "SwiftKing100__scarecrow-1__57b5a21ceafff559d943bb1a791c1f36",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10",
+  "total_time_s": 13.41,
+  "generation_time_s": 12.66,
+  "execution_time_s": 0.75,
+  "token_usage": {
+    "prompt_tokens": 2899,
+    "completion_tokens": 1155,
+    "total_tokens": 4054
+  },
+  "timestamp": "2026-04-12 17:21:40",
+  "exit_code": 0,
+  "stdout": "[INVALID]\n[VALID]\n[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 2,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

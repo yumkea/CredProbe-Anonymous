@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/Postgres/Nitay22__flask-base__acba217714dd3f769b28974f1b675491$docs$deploy.md",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "Nitay22__flask-base__acba217714dd3f769b28974f1b675491",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10",
+  "total_time_s": 28.38,
+  "generation_time_s": 27.76,
+  "execution_time_s": 0.62,
+  "token_usage": {
+    "prompt_tokens": 5527,
+    "completion_tokens": 3636,
+    "total_tokens": 9163
+  },
+  "timestamp": "2026-04-12 17:24:23",
+  "exit_code": 0,
+  "stdout": "[INVALID]\n[INVALID]\n[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 2,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

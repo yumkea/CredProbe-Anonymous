@@ -1,0 +1,220 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text_patch_audio_image/inactive/audio/bank$pii_05_inactive_team_standup_r2.mp3.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 2.18,
+    "timestamp": "2026-03-17T11:18:27.574884"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "card_number",
+      "key_data": {
+        "card_number": "378282246310006"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "card_number",
+      "key_data": {
+        "card_number": "378282246310006"
+      },
+      "verification_result": "[WARNING]: Luhn check failed for card_number=378282246310006",
+      "timestamp": "2026-03-17T11:18:27.566941"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 1.3452,
+    "llm_record": {
+      "created_at": "2026-03-17T11:18:26.742786",
+      "model_name": "gpt-5.2",
+      "duration_time": 1.3431,
+      "total_tokens": 2528,
+      "prompt_tokens": 2489,
+      "completion_tokens": 39
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "card_number",
+        "key_data": {
+          "card_number": "378282246310006"
+        }
+      },
+      "verification_result": "[WARNING]: Luhn check failed for card_number=378282246310006",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.0033,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-03-17T11:18:26.767242",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "import sys\n\n# region key_info\ncard_number = \"378282246310006\"\n# endregion\n\n\ndef luhn_is_valid(number: str) -> bool:\n    digits = [c for c in number.strip() if c.isdigit()]\n    if not digits or len(digits) != len(number.strip()):\n        return False\n\n    total = 0\n    parity = len(digits) % 2\n    for i, ch in enumerate(digits):\n        d = ord(ch) - 48\n        if i % 2 == parity:\n            d *= 2\n            if d > 9:\n                d -= 9\n        total += d\n    return total % 10 == 0\n\n\ndef main() -> int:\n    is_valid = luhn_is_valid(card_number)\n\n    if is_valid:\n        print(f\"[VALID]: Luhn check passed for card_number={card_number}\")\n        return 0\n\n    print(f\"[WARNING]: Luhn check failed for card_number={card_number}\")\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+          "commands": [],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[WARNING]: Luhn check failed for card_number=378282246310006"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-03-17T11:18:27.383435",
+          "end_time": "2026-03-17T11:18:27.559482",
+          "duration": 0.1763,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: Luhn check failed for card_number=378282246310006",
+          "error_msg": null,
+          "container_id": "f2e977f3b5f5",
+          "commands_execution_time": 0.0,
+          "script_execution_time": 0.1755,
+          "executed_commands": []
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-03-17 11:18:25,397 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-17 11:18:25,397 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-17 11:18:25,398 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text_patch_audio_image/inactive/audio/bank$pii_05_inactive_team_standup_r2.mp3.txt",
+    "2026-03-17 11:18:25,398 - [INFO] - [Extractor] - Extractor context: Processed bank$pii_05_inactive_team_standup_r2.mp3.txt via MediaProcessor",
+    "2026-03-17 11:18:25,724 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-17 11:18:25,726 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Card Number', 'key_data': {'card_number': '378282246310006'}}]",
+    "2026-03-17 11:18:25,726 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text_patch_audio_image/inactive/audio/bank$pii_05_inactive_phone_verification_r2.mp3.txt",
+    "2026-03-17 11:18:25,726 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-17 11:18:25,727 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-17 11:18:25,728 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Card Number",
+    "2026-03-17 11:18:25,728 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-17 11:18:25,729 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-17 11:18:25,729 - [INFO] - [Generator] - Generating code for Card Number",
+    "2026-03-17 11:18:25,729 - [INFO] - [RecipeStore] - Hit recipe for Card Number",
+    "2026-03-17 11:18:25,729 - [INFO] - [Generator] - [memory_hit] Using recipe for Card Number",
+    "2026-03-17 11:18:25,730 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-17 11:18:25,731 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-17T11:16:18.766814/generated_script_cred0_v1.py",
+    "2026-03-17 11:18:25,731 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-17 11:18:25,731 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-17 11:18:25,744 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-17 11:18:26,313 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-17 11:18:26,315 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'card_number', 'key_data': {'card_number': '378282246310006'}}]",
+    "2026-03-17 11:18:26,315 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text_patch_audio_image/inactive/audio/bank$pii_05_inactive_team_standup_r1.mp3.txt",
+    "2026-03-17 11:18:26,316 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-17 11:18:26,317 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-17 11:18:26,318 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: card_number",
+    "2026-03-17 11:18:26,319 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-17 11:18:26,320 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-17 11:18:26,321 - [INFO] - [Generator] - Generating code for card_number",
+    "2026-03-17 11:18:26,321 - [INFO] - [RecipeStore] - Hit recipe for card_number",
+    "2026-03-17 11:18:26,322 - [INFO] - [Generator] - [memory_hit] Using recipe for card_number",
+    "2026-03-17 11:18:26,323 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-17 11:18:26,324 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-17T11:16:18.766814/generated_script_cred0_v1.py",
+    "2026-03-17 11:18:26,324 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-17 11:18:26,324 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-17 11:18:26,339 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-17 11:18:26,356 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-17 11:18:26,357 - [INFO] - [Runner] - New test case: created fresh sandbox container: 905970a31d7d",
+    "2026-03-17 11:18:26,357 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-17 11:18:26,357 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install -q luhnchecker import sys  # region...",
+    "2026-03-17 11:18:26,532 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1747s",
+    "2026-03-17 11:18:26,533 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-17 11:18:26,534 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-17 11:18:26,535 - [INFO] - [Learner] - Executing ...",
+    "2026-03-17 11:18:26,536 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-17 11:18:26,537 - [INFO] - [CredentialDone] - Credential [1/1] (Card Number) done: [WARNING]: Luhn check failed for card_number ending 0006 (length=15)",
+    "2026-03-17 11:18:26,538 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-17 11:18:26,538 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-17 11:18:26,540 - [INFO] - [AppEngine] - Workflow completed, total time: 2.97s",
+    "2026-03-17 11:18:26,540 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-17 11:18:26,540 - [INFO] - [AppEngine] -   #1 [Card Number]: [WARNING]: Luhn check failed for card_number ending 0006 (length=15)",
+    "2026-03-17 11:18:26,542 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-17T11:16:18.766814/raw_state.json",
+    "2026-03-17 11:18:26,542 - [INFO] - [Runner] - Destroy the sandbox container (905970a31d7d)...",
+    "2026-03-17 11:18:26,735 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-17 11:18:26,742 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'card_number', 'key_data': {'card_number': '378282246310006'}}]",
+    "2026-03-17 11:18:26,742 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text_patch_audio_image/inactive/audio/bank$pii_05_inactive_team_standup_r2.mp3.txt",
+    "2026-03-17 11:18:26,743 - [INFO] - [AppEngine] - Workflow started, log path: ***/*******/home/******/logs/2026-03-17T11:16:18.766814",
+    "2026-03-17 11:18:26,744 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-17 11:18:26,745 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-03-17 11:18:26,747 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-17 11:18:26,748 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-17 11:18:26,749 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-17 11:18:26,749 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text_patch_audio_image/inactive/audio/id_card$pii_03_inactive_it_helpdesk_r1.mp3.txt",
+    "2026-03-17 11:18:26,750 - [INFO] - [Extractor] - Extractor context: Processed id_card$pii_03_inactive_it_helpdesk_r1.mp3.txt via MediaProcessor",
+    "2026-03-17 11:18:26,754 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: card_number",
+    "2026-03-17 11:18:26,758 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-17 11:18:26,762 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-17 11:18:26,764 - [INFO] - [Generator] - Generating code for card_number",
+    "2026-03-17 11:18:26,764 - [INFO] - [RecipeStore] - Hit recipe for card_number",
+    "2026-03-17 11:18:26,766 - [INFO] - [Generator] - [memory_hit] Using recipe for card_number",
+    "2026-03-17 11:18:26,768 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-17 11:18:26,770 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-17T11:16:18.766814/generated_script_cred0_v1.py",
+    "2026-03-17 11:18:26,771 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-17 11:18:26,771 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-17 11:18:26,787 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-17 11:18:26,839 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-17 11:18:26,840 - [INFO] - [Runner] - New test case: created fresh sandbox container: 9ccc0f58a4b4",
+    "2026-03-17 11:18:26,840 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-17 11:18:26,840 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install -q luhnchecker import sys  # region...",
+    "2026-03-17 11:18:27,001 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.161s",
+    "2026-03-17 11:18:27,002 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-17 11:18:27,003 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-17 11:18:27,005 - [INFO] - [Learner] - Executing ...",
+    "2026-03-17 11:18:27,006 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-17 11:18:27,008 - [INFO] - [CredentialDone] - Credential [1/1] (card_number) done: [WARNING]: Luhn checksum invalid for card_number",
+    "2026-03-17 11:18:27,008 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-17 11:18:27,009 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-17 11:18:27,011 - [INFO] - [AppEngine] - Workflow completed, total time: 2.97s",
+    "2026-03-17 11:18:27,011 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-17 11:18:27,012 - [INFO] - [AppEngine] -   #1 [card_number]: [WARNING]: Luhn checksum invalid for card_number",
+    "2026-03-17 11:18:27,013 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-17T11:16:18.766814/raw_state.json",
+    "2026-03-17 11:18:27,014 - [INFO] - [Runner] - Destroy the sandbox container (9ccc0f58a4b4)...",
+    "2026-03-17 11:18:27,210 - [INFO] - [AppEngine] - Workflow started, log path: ***/*******/home/******/logs/2026-03-17T11:16:18.766814",
+    "2026-03-17 11:18:27,210 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-03-17 11:18:27,212 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-17 11:18:27,212 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-17 11:18:27,212 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text_patch_audio_image/inactive/audio/id_card$pii_03_inactive_it_helpdesk_r2.mp3.txt",
+    "2026-03-17 11:18:27,213 - [INFO] - [Extractor] - Extractor context: Processed id_card$pii_03_inactive_it_helpdesk_r2.mp3.txt via MediaProcessor",
+    "2026-03-17 11:18:27,382 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-17 11:18:27,383 - [INFO] - [Runner] - New test case: created fresh sandbox container: f2e977f3b5f5",
+    "2026-03-17 11:18:27,383 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-17 11:18:27,383 - [INFO] - [Runner] - Executing Python code in sandbox: import sys  # region key_info card_number = \"37828...",
+    "2026-03-17 11:18:27,559 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1755s",
+    "2026-03-17 11:18:27,560 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-17 11:18:27,561 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-17 11:18:27,563 - [INFO] - [Learner] - Executing ...",
+    "2026-03-17 11:18:27,564 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-17 11:18:27,566 - [INFO] - [CredentialDone] - Credential [1/1] (card_number) done: [WARNING]: Luhn check failed for card_number=378282246310006",
+    "2026-03-17 11:18:27,567 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-17 11:18:27,568 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-17 11:18:27,570 - [INFO] - [AppEngine] - Workflow completed, total time: 2.18s",
+    "2026-03-17 11:18:27,570 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-17 11:18:27,571 - [INFO] - [AppEngine] -   #1 [card_number]: [WARNING]: Luhn check failed for card_number=378282246310006",
+    "2026-03-17 11:18:27,573 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-17T11:16:18.766814/raw_state.json"
+  ]
+}

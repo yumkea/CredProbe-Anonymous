@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/code/huggingface$key_04_active_python_module_r2.py.txt",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "code",
+  "key_type": "huggingface",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 8.06,
+  "generation_time_s": 7.47,
+  "execution_time_s": 0.59,
+  "token_usage": {
+    "prompt_tokens": 2917,
+    "completion_tokens": 341,
+    "total_tokens": 3258
+  },
+  "timestamp": "2026-03-24 16:57:15",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 2, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

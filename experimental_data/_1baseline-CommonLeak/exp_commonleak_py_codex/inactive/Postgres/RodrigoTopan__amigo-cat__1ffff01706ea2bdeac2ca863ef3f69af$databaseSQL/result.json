@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/Postgres/RodrigoTopan__amigo-cat__1ffff01706ea2bdeac2ca863ef3f69af$databaseSQL.js",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "RodrigoTopan__amigo-cat__1ffff01706ea2bdeac2ca863ef3f69af",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 12.48,
+  "generation_time_s": 11.64,
+  "execution_time_s": 0.84,
+  "token_usage": {
+    "prompt_tokens": 3243,
+    "completion_tokens": 1115,
+    "total_tokens": 4358
+  },
+  "timestamp": "2026-04-12 15:01:41",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 5, in <module>\n    import psycopg2\nModuleNotFoundError: No module named 'psycopg2'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

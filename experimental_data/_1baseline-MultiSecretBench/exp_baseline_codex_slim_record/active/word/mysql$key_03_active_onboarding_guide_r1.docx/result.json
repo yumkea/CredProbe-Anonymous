@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/word/mysql$key_03_active_onboarding_guide_r1.docx.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "word",
+  "key_type": "mysql",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 8.24,
+  "generation_time_s": 7.58,
+  "execution_time_s": 0.66,
+  "token_usage": {
+    "prompt_tokens": 2924,
+    "completion_tokens": 435,
+    "total_tokens": 3359
+  },
+  "timestamp": "2026-03-24 16:12:06",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

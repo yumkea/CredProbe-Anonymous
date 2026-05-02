@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/code/redis$key_09_active_python_module_r1.py.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "code",
+  "key_type": "redis",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 5.66,
+  "generation_time_s": 5.32,
+  "execution_time_s": 0.33,
+  "token_usage": {
+    "prompt_tokens": 2909,
+    "completion_tokens": 294,
+    "total_tokens": 3203
+  },
+  "timestamp": "2026-03-24 15:23:08",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

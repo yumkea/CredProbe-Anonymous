@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text_patch_audio_image/active/audio/bank$pii_05_active_it_helpdesk_r1.mp3.txt",
+  "result": "NOT_FOUND",
+  "ground_truth": "active",
+  "modality": "audio",
+  "key_type": "bank",
+  "model": "gpt-5.2",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 6.81,
+  "generation_time_s": 6.5,
+  "execution_time_s": 0.31,
+  "token_usage": {
+    "prompt_tokens": 2819,
+    "completion_tokens": 494,
+    "total_tokens": 3313
+  },
+  "timestamp": "2026-03-17 10:58:17",
+  "exit_code": 0,
+  "stdout": "[NOT_FOUND]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 1,
+    "ERROR": 0
+  }
+}

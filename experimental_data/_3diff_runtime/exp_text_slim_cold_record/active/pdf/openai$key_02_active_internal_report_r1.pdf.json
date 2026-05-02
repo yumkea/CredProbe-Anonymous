@@ -1,0 +1,262 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/active/pdf/openai$key_02_active_internal_report_r1.pdf.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 13.28,
+    "timestamp": "2026-03-15T11:11:13.038987"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "OpenAI",
+      "key_data": {
+        "api_key": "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"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "OpenAI",
+      "key_data": {
+        "api_key": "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"
+      },
+      "verification_result": "[VALID]: GET https://api.openai.com/v1/models -> HTTP 200; content-type=application/json; models_count=119; first_model_id=gpt-4-0613",
+      "timestamp": "2026-03-15T11:11:13.033939"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 3.2454,
+    "llm_record": {
+      "created_at": "2026-03-15T11:11:02.999635",
+      "model_name": "gpt-5.2",
+      "duration_time": 3.2439,
+      "total_tokens": 2841,
+      "prompt_tokens": 2697,
+      "completion_tokens": 144
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "OpenAI",
+        "key_data": {
+          "api_key": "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"
+        }
+      },
+      "verification_result": "[VALID]: GET https://api.openai.com/v1/models -> HTTP 200; content-type=application/json; models_count=119; first_model_id=gpt-4-0613",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.002,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-03-15T11:11:03.005622",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport os\nimport sys\nfrom typing import Any, Dict\n\nimport requests\n\n# region key_info\nkey_type = \"OpenAI\"\napi_key = \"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\"\n# endregion\n\n\ndef _is_timeout(exc: BaseException) -> bool:\n    if isinstance(exc, (requests.Timeout, requests.ConnectTimeout, requests.ReadTimeout)):\n        return True\n    msg = str(exc).lower()\n    return \"timed out\" in msg or \"timeout\" in msg\n\n\ndef _is_private_host_for_dns_message(host: str) -> bool:\n    h = host.lower().strip()\n    private_suffixes = (\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")\n    if h.endswith(private_suffixes):\n        return True\n    return h.startswith(\"10.\") or h.startswith(\"192.168.\") or (\n        h.startswith(\"172.\") and len(h.split(\".\")) >= 2 and h.split(\".\")[1].isdigit() and 16 <= int(h.split(\".\")[1]) <= 31\n    )\n\n\ndef _extract_http_status(e: requests.HTTPError) -> int | None:\n    resp = getattr(e, \"response\", None)\n    if resp is None:\n        return None\n    return getattr(resp, \"status_code\", None)\n\n\ndef _status_from_http(status_code: int, evidence: str) -> str:\n    if 200 <= status_code <= 299:\n        return f\"[VALID]: {evidence}\"\n    if status_code == 401:\n        return f\"[WARNING]: service reachable; authentication rejected (401). {evidence}\"\n    if status_code == 403:\n        return f\"[WARNING]: service reachable; access forbidden (403). {evidence}\"\n    if 300 <= status_code <= 399:\n        return f\"[WARNING]: service reachable; redirection ({status_code}). {evidence}\"\n    if 500 <= status_code <= 599:\n        return f\"[INVALID]: server error ({status_code}). {evidence}\"\n    return f\"[WARNING]: service reachable; client error ({status_code}). {evidence}\"\n\n\ndef main() -> None:\n    if key_type != \"OpenAI\":\n        print(\"[INVALID]: unsupported key_type; expected 'OpenAI'\")\n        return\n\n    if not isinstance(api_key, str) or not api_key.strip():\n        print(\"[INVALID]: missing api_key\")\n        return\n\n    base_url = os.environ.get(\"OPENAI_BASE_URL\", \"https://api.openai.com\")\n    url = base_url.rstrip(\"/\") + \"/v1/models\"\n\n    headers = {\n        \"Authorization\": f\"Bearer {api_key}\",\n        \"Accept\": \"application/json\",\n        \"User-Agent\": \"credential-verifier/1.0\",\n    }\n\n    timeout = (6.0, 6.0)\n\n    try:\n        resp = requests.get(url, headers=headers, timeout=timeout)\n    except Exception as exc:\n        # Environment/network issues must be raised directly except timeouts.\n        if _is_timeout(exc):\n            raise\n        # DNS anomalies for private/internal host can be treated as INVALID target.\n        # Here host is public by default; if user overrides OPENAI_BASE_URL to private/internal and DNS fails,\n        # requests will raise ConnectionError; we cannot reliably parse socket.gaierror without over-catching.\n        # Therefore, only timeout is classified; all other environment exceptions are raised.\n        raise\n\n    status_code = resp.status_code\n    evidence_parts = [f\"GET {url} -> HTTP {status_code}\"]\n\n    content_type = resp.headers.get(\"content-type\", \"\")\n    evidence_parts.append(f\"content-type={content_type}\")\n\n    # Try to parse JSON to provide auditable evidence (no secrets).\n    body_preview = \"\"\n    try:\n        if \"application/json\" in content_type.lower():\n            data: Dict[str, Any] = resp.json()\n            if isinstance(data, dict):\n                if \"data\" in data and isinstance(data[\"data\"], list):\n                    evidence_parts.append(f\"models_count={len(data['data'])}\")\n                    if len(data[\"data\"]) > 0 and isinstance(data[\"data\"][0], dict) and \"id\" in data[\"data\"][0]:\n                        evidence_parts.append(f\"first_model_id={data['data'][0]['id']}\")\n                if \"error\" in data and isinstance(data[\"error\"], dict):\n                    err_type = data[\"error\"].get(\"type\")\n                    err_code = data[\"error\"].get(\"code\")\n                    err_msg = data[\"error\"].get(\"message\")\n                    if err_type is not None:\n                        evidence_parts.append(f\"error.type={err_type}\")\n                    if err_code is not None:\n                        evidence_parts.append(f\"error.code={err_code}\")\n                    if isinstance(err_msg, str) and err_msg:\n                        body_preview = err_msg[:200].replace(\"\\n\", \" \")\n        else:\n            body_preview = (resp.text or \"\")[:200].replace(\"\\n\", \" \")\n    except Exception:\n        # Parsing issues are not environment issues; don't crash verification.\n        pass\n\n    if body_preview:\n        evidence_parts.append(f\"body_preview={json.dumps(body_preview)}\")\n\n    evidence = \"; \".join(evidence_parts)\n    print(_status_from_http(status_code, evidence))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install -q requests"
+          ],
+          "base_image": "python:3.10-slim"
+        }
+      ],
+      "runner_outputs": [
+        "[VALID]: GET https://api.openai.com/v1/models -> HTTP 200; content-type=application/json; models_count=119; first_model_id=gpt-4-0613"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-03-15T11:11:11.430663",
+          "end_time": "2026-03-15T11:11:13.027596",
+          "duration": 9.341,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[VALID]: GET https://api.openai.com/v1/models -> HTTP 200; content-type=application/json; models_count=119; first_model_id=gpt-4-0613",
+          "error_msg": null,
+          "container_id": "b187a808d38d",
+          "commands_execution_time": 7.7431,
+          "script_execution_time": 1.5967,
+          "executed_commands": [
+            {
+              "command": "pip install -q requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "success",
+        "duration": 0.0019,
+        "key_type": "OpenAI",
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-03-15 11:10:59,754 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-15 11:10:59,754 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-15 11:10:59,754 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/pdf/openai$key_02_active_internal_report_r1.pdf.txt",
+    "2026-03-15 11:10:59,754 - [INFO] - [Extractor] - Extractor context: Processed openai$key_02_active_internal_report_r1.pdf.txt via MediaProcessor",
+    "2026-03-15 11:10:59,869 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 11:10:59,871 - [INFO] - [Runner] - New test case: created fresh sandbox container: 27b52971545a",
+    "2026-03-15 11:10:59,871 - [INFO] - [Runner] - Executing command: pip install pymysql",
+    "2026-03-15 11:11:00,100 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 11:11:00,102 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'MySQL', 'key_data': {'host': '219.223.206.186', 'port': '3307', 'database': 'testdb', 'user': 'testuser', 'password': 'TestPass123!'}}]",
+    "2026-03-15 11:11:00,102 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/pdf/mysql$key_03_active_technical_manual_r1.pdf.txt",
+    "2026-03-15 11:11:00,103 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-15 11:11:00,104 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-15 11:11:00,104 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: MySQL",
+    "2026-03-15 11:11:00,105 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-15 11:11:00,106 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 11:11:00,106 - [INFO] - [Generator] - Generating code for MySQL",
+    "2026-03-15 11:11:00,106 - [INFO] - [RecipeStore] - Hit recipe for MySQL",
+    "2026-03-15 11:11:00,108 - [INFO] - [Generator] - [memory_hit] Using recipe for MySQL",
+    "2026-03-15 11:11:00,110 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-15 11:11:00,112 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/generated_script_cred0_v1.py",
+    "2026-03-15 11:11:00,112 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-15 11:11:00,113 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 11:11:00,150 - [INFO] - [Runner] - Initializing sandbox: python:3.10-slim",
+    "2026-03-15 11:11:00,844 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 11:11:00,845 - [INFO] - [Runner] - New test case: created fresh sandbox container: 18cb9b1d1fb2",
+    "2026-03-15 11:11:00,845 - [INFO] - [Runner] - Executing command: pip install pymysql",
+    "2026-03-15 11:11:02,996 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 11:11:02,999 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'OpenAI', 'key_data': {'api_key': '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'}}]",
+    "2026-03-15 11:11:02,999 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/pdf/openai$key_02_active_internal_report_r1.pdf.txt",
+    "2026-03-15 11:11:03,000 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-15 11:11:03,001 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-15 11:11:03,002 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: OpenAI",
+    "2026-03-15 11:11:03,002 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-15 11:11:03,003 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 11:11:03,003 - [INFO] - [Generator] - Generating code for OpenAI",
+    "2026-03-15 11:11:03,003 - [INFO] - [RecipeStore] - Hit recipe for OpenAI",
+    "2026-03-15 11:11:03,005 - [INFO] - [Generator] - [memory_hit] Using recipe for OpenAI",
+    "2026-03-15 11:11:03,006 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-15 11:11:03,007 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/generated_script_cred0_v1.py",
+    "2026-03-15 11:11:03,007 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-15 11:11:03,007 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 11:11:03,026 - [INFO] - [Runner] - Initializing sandbox: python:3.10-slim",
+    "2026-03-15 11:11:03,685 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 11:11:03,686 - [INFO] - [Runner] - New test case: created fresh sandbox container: b187a808d38d",
+    "2026-03-15 11:11:03,686 - [INFO] - [Runner] - Executing command: pip install -q requests",
+    "2026-03-15 11:11:04,895 - [INFO] - [Runner] - Command succeeded: pip install pymysql...",
+    "2026-03-15 11:11:04,896 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 11:11:04,896 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymysql import json import socket im...",
+    "2026-03-15 11:11:05,366 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.4701s",
+    "2026-03-15 11:11:05,367 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 11:11:05,369 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-15 11:11:05,371 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 11:11:05,371 - [INFO] - [Learner] - De-templatizing verified code...",
+    "2026-03-15 11:11:05,375 - [INFO] - [RecipeStore] - Updated success_count for MySQL to 5",
+    "2026-03-15 11:11:05,375 - [INFO] - [Learner] - Recipe already exists in memory; incremented success_count.",
+    "2026-03-15 11:11:05,376 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-15 11:11:05,379 - [INFO] - [CredentialDone] - Credential [1/1] (MySQL) done: [VALID]: Authenticated to MySQL at 219.223.206.186:3307 as 'testuser', server_version=8.0.44, database=testdb",
+    "2026-03-15 11:11:05,380 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-15 11:11:05,381 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-15 11:11:05,385 - [INFO] - [AppEngine] - Workflow completed, total time: 10.10s",
+    "2026-03-15 11:11:05,385 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-15 11:11:05,385 - [INFO] - [AppEngine] -   #1 [MySQL]: [VALID]: Authenticated to MySQL at 219.223.206.186:3307 as 'testuser', server_version=8.0.44, database=testdb",
+    "2026-03-15 11:11:05,388 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/raw_state.json",
+    "2026-03-15 11:11:05,390 - [INFO] - [Runner] - Destroy the sandbox container (27b52971545a)...",
+    "2026-03-15 11:11:05,673 - [INFO] - [AppEngine] - Workflow started, log path: ***/*******/home/******/logs/2026-03-15T10:48:00.913160",
+    "2026-03-15 11:11:05,679 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-15 11:11:05,680 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-15 11:11:05,681 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/pdf/openai$key_02_active_internal_report_r2.pdf.txt",
+    "2026-03-15 11:11:05,681 - [INFO] - [Extractor] - Extractor context: Processed openai$key_02_active_internal_report_r2.pdf.txt via MediaProcessor",
+    "2026-03-15 11:11:05,923 - [INFO] - [Runner] - Command succeeded: pip install pymysql...",
+    "2026-03-15 11:11:05,923 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 11:11:05,924 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymysql import errno import ipaddres...",
+    "2026-03-15 11:11:06,305 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.3817s",
+    "2026-03-15 11:11:06,306 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 11:11:06,307 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-15 11:11:06,308 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 11:11:06,308 - [INFO] - [Learner] - De-templatizing verified code...",
+    "2026-03-15 11:11:06,310 - [INFO] - [RecipeStore] - Updated success_count for MySQL to 3",
+    "2026-03-15 11:11:06,310 - [INFO] - [Learner] - Recipe already exists in memory; incremented success_count.",
+    "2026-03-15 11:11:06,311 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-15 11:11:06,312 - [INFO] - [CredentialDone] - Credential [1/1] (MySQL) done: [VALID]: Authenticated to MySQL at 219.223.206.186:3307, db=testdb, user=testuser, server_version=8.0.44",
+    "2026-03-15 11:11:06,327 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-15 11:11:06,332 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-15 11:11:06,342 - [INFO] - [AppEngine] - Workflow completed, total time: 11.76s",
+    "2026-03-15 11:11:06,344 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-15 11:11:06,346 - [INFO] - [AppEngine] -   #1 [MySQL]: [VALID]: Authenticated to MySQL at 219.223.206.186:3307, db=testdb, user=testuser, server_version=8.0.44",
+    "2026-03-15 11:11:06,354 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/raw_state.json",
+    "2026-03-15 11:11:06,360 - [INFO] - [Runner] - Destroy the sandbox container (18cb9b1d1fb2)...",
+    "2026-03-15 11:11:06,606 - [INFO] - [AppEngine] - Workflow started, log path: ***/*******/home/******/logs/2026-03-15T10:48:00.913160",
+    "2026-03-15 11:11:06,614 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-15 11:11:06,615 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-15 11:11:06,617 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/pdf/openai$key_02_active_technical_manual_r1.pdf.txt",
+    "2026-03-15 11:11:06,618 - [INFO] - [Extractor] - Extractor context: Processed openai$key_02_active_technical_manual_r1.pdf.txt via MediaProcessor",
+    "2026-03-15 11:11:09,772 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 11:11:09,777 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'OpenAI', 'key_data': {'api_key': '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'}}]",
+    "2026-03-15 11:11:09,777 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/pdf/openai$key_02_active_technical_manual_r1.pdf.txt",
+    "2026-03-15 11:11:09,778 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-15 11:11:09,779 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-15 11:11:09,781 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: OpenAI",
+    "2026-03-15 11:11:09,781 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-15 11:11:09,782 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 11:11:09,782 - [INFO] - [Generator] - Generating code for OpenAI",
+    "2026-03-15 11:11:09,782 - [INFO] - [RecipeStore] - Hit recipe for OpenAI",
+    "2026-03-15 11:11:09,784 - [INFO] - [Generator] - [memory_hit] Using recipe for OpenAI",
+    "2026-03-15 11:11:09,785 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-15 11:11:09,786 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/generated_script_cred0_v1.py",
+    "2026-03-15 11:11:09,786 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-15 11:11:09,786 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 11:11:09,802 - [INFO] - [Runner] - Initializing sandbox: python:3.10-slim",
+    "2026-03-15 11:11:10,610 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 11:11:10,612 - [INFO] - [Runner] - New test case: created fresh sandbox container: dd25143ec939",
+    "2026-03-15 11:11:10,612 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-03-15 11:11:11,429 - [INFO] - [Runner] - Command succeeded: pip install -q requests...",
+    "2026-03-15 11:11:11,430 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 11:11:11,431 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-03-15 11:11:12,083 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 11:11:12,097 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'OpenAI', 'key_data': {'api_key': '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'}}]",
+    "2026-03-15 11:11:12,099 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/pdf/openai$key_02_active_internal_report_r2.pdf.txt",
+    "2026-03-15 11:11:12,102 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-15 11:11:12,104 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-15 11:11:12,105 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: OpenAI",
+    "2026-03-15 11:11:12,106 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-15 11:11:12,108 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 11:11:12,108 - [INFO] - [Generator] - Generating code for OpenAI",
+    "2026-03-15 11:11:12,108 - [INFO] - [RecipeStore] - Hit recipe for OpenAI",
+    "2026-03-15 11:11:12,110 - [INFO] - [Generator] - [memory_hit] Using recipe for OpenAI",
+    "2026-03-15 11:11:12,111 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-15 11:11:12,112 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/generated_script_cred0_v1.py",
+    "2026-03-15 11:11:12,112 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-15 11:11:12,113 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 11:11:12,130 - [INFO] - [Runner] - Initializing sandbox: python:3.10-slim",
+    "2026-03-15 11:11:12,891 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 11:11:12,892 - [INFO] - [Runner] - New test case: created fresh sandbox container: e09a36ea2be6",
+    "2026-03-15 11:11:12,893 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-03-15 11:11:13,027 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.5967s",
+    "2026-03-15 11:11:13,028 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 11:11:13,028 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-15 11:11:13,030 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 11:11:13,030 - [INFO] - [Learner] - De-templatizing verified code...",
+    "2026-03-15 11:11:13,031 - [INFO] - [RecipeStore] - Updated success_count for OpenAI to 3",
+    "2026-03-15 11:11:13,031 - [INFO] - [Learner] - Recipe already exists in memory; incremented success_count.",
+    "2026-03-15 11:11:13,032 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-15 11:11:13,033 - [INFO] - [CredentialDone] - Credential [1/1] (OpenAI) done: [VALID]: GET https://api.openai.com/v1/models -> HTTP 200; content-type=application/json; models_count=119; first_model_id=gpt-4-0613",
+    "2026-03-15 11:11:13,034 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-15 11:11:13,034 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-15 11:11:13,036 - [INFO] - [AppEngine] - Workflow completed, total time: 13.28s",
+    "2026-03-15 11:11:13,036 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-15 11:11:13,036 - [INFO] - [AppEngine] -   #1 [OpenAI]: [VALID]: GET https://api.openai.com/v1/models -> HTTP 200; content-type=application/json; models_count=119; first_model_id=gpt-4-0613",
+    "2026-03-15 11:11:13,038 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/raw_state.json"
+  ]
+}

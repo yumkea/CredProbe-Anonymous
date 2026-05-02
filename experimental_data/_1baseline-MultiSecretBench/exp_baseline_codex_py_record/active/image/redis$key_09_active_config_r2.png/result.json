@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/image/redis$key_09_active_config_r2.png.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "image",
+  "key_type": "redis",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 8.35,
+  "generation_time_s": 7.76,
+  "execution_time_s": 0.59,
+  "token_usage": {
+    "prompt_tokens": 2838,
+    "completion_tokens": 490,
+    "total_tokens": 3328
+  },
+  "timestamp": "2026-03-24 17:02:16",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

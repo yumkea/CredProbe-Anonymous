@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/word/huggingface$key_04_active_onboarding_guide_r1.docx.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "word",
+  "key_type": "huggingface",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 10.08,
+  "generation_time_s": 8.56,
+  "execution_time_s": 1.52,
+  "token_usage": {
+    "prompt_tokens": 2926,
+    "completion_tokens": 478,
+    "total_tokens": 3404
+  },
+  "timestamp": "2026-03-24 15:34:37",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

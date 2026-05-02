@@ -1,0 +1,736 @@
+{
+  "summary": {
+    "audit_file": "_dataset/commonleak/inactive/JDBC/hackempire__emops__808358f4a5b67a154b7c2d741fe1ff45$src$main$java$com$empire$devops$emops$generator$MybatisPlusAutoGenerator.java",
+    "media_type": "text",
+    "total_credentials": 4,
+    "workflow_time_seconds": 57.27,
+    "timestamp": "2026-04-09T10:37:17.289542"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "Postgres",
+      "key_data": {
+        "url": "jdbc:postgresql://gp-uf6wd14d85p7i14eco-master.gpdb.rds.aliyuncs.com:5432/tlc_pg_gis_admin",
+        "host": "gp-uf6wd14d85p7i14eco-master.gpdb.rds.aliyuncs.com",
+        "port": "5432",
+        "database": "tlc_pg_gis_admin",
+        "user": "tlc_pg_gis_admin",
+        "password": "tlc_pg_gis_admin@20220728"
+      }
+    },
+    {
+      "id": 1,
+      "key_type": "MySQL",
+      "key_data": {
+        "url": "jdbc:mysql://localhost:3306/authorization_center?serverTimezone=GMT%2B8&characterEncoding=utf-8&autoReconnect=true&failOverReadOnly=false&useSSL=false",
+        "host": "localhost",
+        "port": "3306",
+        "database": "authorization_center",
+        "user": "root",
+        "password": "123456"
+      }
+    },
+    {
+      "id": 2,
+      "key_type": "MySQL",
+      "key_data": {
+        "url": "jdbc:mysql://219.223.206.186:3307/testdb?user=testuser&password=TestPass124!",
+        "host": "219.223.206.186",
+        "port": "3307",
+        "database": "testdb",
+        "user": "testuser",
+        "password": "TestPass124!"
+      }
+    },
+    {
+      "id": 3,
+      "key_type": "MySQL",
+      "key_data": {
+        "url": "jdbc:mysql://58.34.146.82:3326/tlcloud_show_plat?serverTimezone=GMT%2B8&characterEncoding=utf-8&autoReconnect=true&failOverReadOnly=false&useSSL=false",
+        "host": "58.34.146.82",
+        "port": "3326",
+        "database": "tlcloud_show_plat",
+        "user": "root",
+        "password": "Tly@123456"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "Postgres",
+      "key_data": {
+        "url": "jdbc:postgresql://gp-uf6wd14d85p7i14eco-master.gpdb.rds.aliyuncs.com:5432/tlc_pg_gis_admin",
+        "host": "gp-uf6wd14d85p7i14eco-master.gpdb.rds.aliyuncs.com",
+        "port": "5432",
+        "database": "tlc_pg_gis_admin",
+        "user": "tlc_pg_gis_admin",
+        "password": "tlc_pg_gis_admin@20220728"
+      },
+      "verification_result": "[WARNING]: DNS resolution failed for host gp-uf6wd14d85p7i14eco-master.gpdb.rds.aliyuncs.com - verification could not be completed",
+      "timestamp": "2026-04-09T10:37:10.479336"
+    },
+    {
+      "id": 1,
+      "key_type": "MySQL",
+      "key_data": {
+        "url": "jdbc:mysql://localhost:3306/authorization_center?serverTimezone=GMT%2B8&characterEncoding=utf-8&autoReconnect=true&failOverReadOnly=false&useSSL=false",
+        "host": "localhost",
+        "port": "3306",
+        "database": "authorization_center",
+        "user": "root",
+        "password": "123456"
+      },
+      "verification_result": "[INVALID]: Connection refused to localhost:3306",
+      "timestamp": "2026-04-09T10:37:12.618101"
+    },
+    {
+      "id": 2,
+      "key_type": "MySQL",
+      "key_data": {
+        "url": "jdbc:mysql://219.223.206.186:3307/testdb?user=testuser&password=TestPass124!",
+        "host": "219.223.206.186",
+        "port": "3307",
+        "database": "testdb",
+        "user": "testuser",
+        "password": "TestPass124!"
+      },
+      "verification_result": "[WARNING]: TCP connect OK to 219.223.206.186:3307 in 2ms; Service reachable; MySQL authentication rejected (1045): (1045, \"Access denied for user 'testuser'@'10.119.6.129' (using password: YES)\")",
+      "timestamp": "2026-04-09T10:37:15.044758"
+    },
+    {
+      "id": 3,
+      "key_type": "MySQL",
+      "key_data": {
+        "url": "jdbc:mysql://58.34.146.82:3326/tlcloud_show_plat?serverTimezone=GMT%2B8&characterEncoding=utf-8&autoReconnect=true&failOverReadOnly=false&useSSL=false",
+        "host": "58.34.146.82",
+        "port": "3326",
+        "database": "tlcloud_show_plat",
+        "user": "root",
+        "password": "Tly@123456"
+      },
+      "verification_result": "[INVALID]: Connection refused to 58.34.146.82:3326",
+      "timestamp": "2026-04-09T10:37:17.281757"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 7.0148,
+    "llm_record": {
+      "created_at": "2026-04-09T10:36:27.028739",
+      "model_name": "gpt-5.2",
+      "duration_time": 7.0135,
+      "total_tokens": 4908,
+      "prompt_tokens": 4434,
+      "completion_tokens": 474
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "Postgres",
+        "key_data": {
+          "url": "jdbc:postgresql://gp-uf6wd14d85p7i14eco-master.gpdb.rds.aliyuncs.com:5432/tlc_pg_gis_admin",
+          "host": "gp-uf6wd14d85p7i14eco-master.gpdb.rds.aliyuncs.com",
+          "port": "5432",
+          "database": "tlc_pg_gis_admin",
+          "user": "tlc_pg_gis_admin",
+          "password": "tlc_pg_gis_admin@20220728"
+        }
+      },
+      "verification_result": "[WARNING]: DNS resolution failed for host gp-uf6wd14d85p7i14eco-master.gpdb.rds.aliyuncs.com - verification could not be completed",
+      "recipe_source": "llm",
+      "retry_count": 1,
+      "generator_record": {
+        "status": "success",
+        "duration": 25.0153,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-09T10:36:52.047887",
+          "model_name": "gpt-5.2",
+          "duration_time": 25.0143,
+          "total_tokens": 3792,
+          "prompt_tokens": 2111,
+          "completion_tokens": 1681
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install psycopg2-binary\nimport os\nimport re\nimport socket\nimport sys\nimport time\nfrom urllib.parse import urlparse\n\nimport psycopg2\nfrom psycopg2 import OperationalError\n\n# region key_info\nkey_type = \"Postgres\"\nurl = \"jdbc:postgresql://gp-uf6wd14d85p7i14eco-master.gpdb.rds.aliyuncs.com:5432/tlc_pg_gis_admin\"\nhost = \"gp-uf6wd14d85p7i14eco-master.gpdb.rds.aliyuncs.com\"\nport = \"5432\"\ndatabase = \"tlc_pg_gis_admin\"\nuser = \"tlc_pg_gis_admin\"\npassword = \"tlc_pg_gis_admin@20220728\"\n# endregion\n\n\ndef _is_private_or_internal_host(h: str) -> bool:\n    hl = (h or \"\").strip().lower()\n    if not hl:\n        return False\n\n    internal_suffixes = (\n        \".local\",\n        \".internal\",\n        \".corp\",\n        \".lan\",\n        \".intra\",\n        \".home\",\n    )\n    if hl.endswith(internal_suffixes):\n        return True\n\n    try:\n        parts = hl.split(\".\")\n        if len(parts) == 4 and all(p.isdigit() for p in parts):\n            a, b, c, d = (int(p) for p in parts)\n            if a == 10:\n                return True\n            if a == 192 and b == 168:\n                return True\n            if a == 172 and 16 <= b <= 31:\n                return True\n    except Exception:\n        return False\n\n    return False\n\n\ndef _normalize_jdbc_postgres(jdbc_url: str) -> str:\n    s = (jdbc_url or \"\").strip()\n    if s.startswith(\"jdbc:\"):\n        s = s[len(\"jdbc:\") :]\n    return s\n\n\ndef _tcp_connect_test(target_host: str, target_port: int, timeout: float) -> tuple[bool, str]:\n    t0 = time.time()\n    try:\n        with socket.create_connection((target_host, target_port), timeout=timeout):\n            dt = time.time() - t0\n            return True, f\"TCP connect ok to {target_host}:{target_port} in {dt:.3f}s\"\n    except socket.gaierror as e:\n        if _is_private_or_internal_host(target_host):\n            return False, f\"[INVALID]: DNS resolution failed for private/internal host {target_host} - target unreachable\"\n        raise\n    except TimeoutError as e:\n        raise\n    except socket.timeout as e:\n        raise\n    except ConnectionRefusedError:\n        return False, f\"[INVALID]: Connection refused to {target_host}:{target_port}\"\n    except OSError:\n        raise\n\n\ndef _parse_inputs() -> tuple[str, int, str, str, str]:\n    h = (host or \"\").strip()\n    p_raw = (port or \"\").strip()\n    db = (database or \"\").strip()\n    u = (user or \"\").strip()\n    pw = password if password is not None else \"\"\n\n    if url:\n        parsed = urlparse(_normalize_jdbc_postgres(url))\n        if parsed.scheme and parsed.scheme != \"postgresql\":\n            pass\n        if not h and parsed.hostname:\n            h = parsed.hostname\n        if (not p_raw) and parsed.port:\n            p_raw = str(parsed.port)\n        if not db and parsed.path:\n            db = parsed.path.lstrip(\"/\")\n\n    if not p_raw:\n        p_raw = \"5432\"\n\n    if not re.fullmatch(r\"\\d{1,5}\", p_raw or \"\"):\n        raise ValueError(\"Invalid port format\")\n    p = int(p_raw)\n    if not (1 <= p <= 65535):\n        raise ValueError(\"Port out of range\")\n\n    return h, p, db, u, pw\n\n\ndef main() -> None:\n    h, p, db, u, pw = _parse_inputs()\n\n    if not h or not db or not u or pw is None:\n        print(\"[INVALID]: Missing required fields for authentication (host/database/user/password)\")\n        return\n\n    ok, tcp_evidence = _tcp_connect_test(h, p, timeout=6.0)\n    if not ok:\n        print(tcp_evidence)\n        return\n\n    connect_timeout = 6\n    options = \"-c statement_timeout=5000\"\n\n    try:\n        conn = psycopg2.connect(\n            host=h,\n            port=p,\n            dbname=db,\n            user=u,\n            password=pw,\n            connect_timeout=connect_timeout,\n            options=options,\n            sslmode=os.getenv(\"PGSSLMODE\", \"prefer\"),\n        )\n    except OperationalError as e:\n        msg = str(e).strip()\n        msg_l = msg.lower()\n\n        auth_markers = (\n            \"password authentication failed\",\n            \"authentication failed\",\n            \"no pg_hba.conf entry\",\n            \"role \",\n            \"does not exist\",\n            \"permission denied\",\n            \"pam authentication failed\",\n            \"gss authentication failed\",\n            \"scram authentication failed\",\n            \"md5 authentication failed\",\n        )\n        env_markers = (\n            \"could not translate host name\",\n            \"name or service not known\",\n            \"temporary failure in name resolution\",\n            \"could not connect to server\",\n            \"connection timed out\",\n            \"timeout expired\",\n            \"server closed the connection unexpectedly\",\n            \"ssl error\",\n            \"certificate\",\n            \"tls\",\n        )\n\n        if any(m in msg_l for m in auth_markers):\n            print(f\"[WARNING]: {tcp_evidence}; Postgres reachable but authentication/authorization failed: {msg}\")\n            return\n\n        if any(m in msg_l for m in env_markers):\n            if \"could not translate host name\" in msg_l or \"name or service not known\" in msg_l or \"temporary failure in name resolution\" in msg_l:\n                if _is_private_or_internal_host(h):\n                    print(f\"[INVALID]: DNS resolution failed for private/internal host {h} - target unreachable\")\n                    return\n            raise\n\n        raise\n\n    with conn:\n        with conn.cursor() as cur:\n            cur.execute(\"SELECT current_user, current_database(), inet_server_addr()::text, inet_server_port()\")\n            row = cur.fetchone()\n            cur.execute(\"SELECT version()\")\n            version = cur.fetchone()[0]\n\n    conn.close()\n\n    evidence = (\n        f\"{tcp_evidence}; Auth OK as user={row[0]}, db={row[1]}, \"\n        f\"server={row[2]}:{row[3]}; version={version}\"\n    )\n    print(f\"[VALID]: {evidence}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install -q psycopg2-binary"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        },
+        {
+          "code": "# pip install psycopg2-binary\nimport os\nimport re\nimport socket\nimport time\nfrom urllib.parse import urlparse\n\nimport psycopg2\nfrom psycopg2 import OperationalError\n\n# region key_info\nkey_type = \"Postgres\"\nurl = \"jdbc:postgresql://gp-uf6wd14d85p7i14eco-master.gpdb.rds.aliyuncs.com:5432/tlc_pg_gis_admin\"\nhost = \"gp-uf6wd14d85p7i14eco-master.gpdb.rds.aliyuncs.com\"\nport = \"5432\"\ndatabase = \"tlc_pg_gis_admin\"\nuser = \"tlc_pg_gis_admin\"\npassword = \"tlc_pg_gis_admin@20220728\"\n# endregion\n\n\ndef _is_private_or_internal_host(h: str) -> bool:\n    hl = (h or \"\").strip().lower()\n    if not hl:\n        return False\n\n    internal_suffixes = (\n        \".local\",\n        \".internal\",\n        \".corp\",\n        \".lan\",\n        \".intra\",\n        \".home\",\n    )\n    if hl.endswith(internal_suffixes):\n        return True\n\n    try:\n        parts = hl.split(\".\")\n        if len(parts) == 4 and all(p.isdigit() for p in parts):\n            a, b, c, d = (int(p) for p in parts)\n            if a == 10:\n                return True\n            if a == 192 and b == 168:\n                return True\n            if a == 172 and 16 <= b <= 31:\n                return True\n    except Exception:\n        return False\n\n    return False\n\n\ndef _normalize_jdbc_postgres(jdbc_url: str) -> str:\n    s = (jdbc_url or \"\").strip()\n    if s.startswith(\"jdbc:\"):\n        s = s[len(\"jdbc:\") :]\n    return s\n\n\ndef _tcp_connect_test(target_host: str, target_port: int, timeout: float) -> tuple[bool, str]:\n    t0 = time.time()\n    try:\n        with socket.create_connection((target_host, target_port), timeout=timeout):\n            dt = time.time() - t0\n            return True, f\"TCP connect ok to {target_host}:{target_port} in {dt:.3f}s\"\n    except socket.gaierror:\n        if _is_private_or_internal_host(target_host):\n            return False, f\"[INVALID]: DNS resolution failed for private/internal host {target_host} - target unreachable\"\n        return False, f\"[WARNING]: DNS resolution failed for host {target_host} - verification could not be completed\"\n    except (TimeoutError, socket.timeout):\n        return False, f\"[WARNING]: TCP connect timeout to {target_host}:{target_port} - verification could not be completed\"\n    except ConnectionRefusedError:\n        return False, f\"[INVALID]: Connection refused to {target_host}:{target_port}\"\n    except OSError as e:\n        return False, f\"[WARNING]: TCP connect error to {target_host}:{target_port} ({type(e).__name__}: {e}) - verification could not be completed\"\n\n\ndef _parse_inputs() -> tuple[str, int, str, str, str]:\n    h = (host or \"\").strip()\n    p_raw = (port or \"\").strip()\n    db = (database or \"\").strip()\n    u = (user or \"\").strip()\n    pw = password if password is not None else \"\"\n\n    if url:\n        parsed = urlparse(_normalize_jdbc_postgres(url))\n        if not h and parsed.hostname:\n            h = parsed.hostname\n        if (not p_raw) and parsed.port:\n            p_raw = str(parsed.port)\n        if not db and parsed.path:\n            db = parsed.path.lstrip(\"/\")\n\n    if not p_raw:\n        p_raw = \"5432\"\n\n    if not re.fullmatch(r\"\\d{1,5}\", p_raw or \"\"):\n        raise ValueError(\"Invalid port format\")\n    p = int(p_raw)\n    if not (1 <= p <= 65535):\n        raise ValueError(\"Port out of range\")\n\n    return h, p, db, u, pw\n\n\ndef main() -> None:\n    try:\n        h, p, db, u, pw = _parse_inputs()\n    except Exception as e:\n        print(f\"[INVALID]: Input parsing error: {e}\")\n        return\n\n    if not h or not db or not u or pw is None:\n        print(\"[INVALID]: Missing required fields for authentication (host/database/user/password)\")\n        return\n\n    ok, tcp_evidence = _tcp_connect_test(h, p, timeout=6.0)\n    if not ok:\n        print(tcp_evidence)\n        return\n\n    connect_timeout = 6\n    options = \"-c statement_timeout=5000\"\n\n    try:\n        conn = psycopg2.connect(\n            host=h,\n            port=p,\n            dbname=db,\n            user=u,\n            password=pw,\n            connect_timeout=connect_timeout,\n            options=options,\n            sslmode=os.getenv(\"PGSSLMODE\", \"prefer\"),\n        )\n    except OperationalError as e:\n        msg = str(e).strip()\n        msg_l = msg.lower()\n\n        auth_markers = (\n            \"password authentication failed\",\n            \"authentication failed\",\n            \"no pg_hba.conf entry\",\n            \"does not exist\",\n            \"permission denied\",\n            \"pam authentication failed\",\n            \"gss authentication failed\",\n            \"scram authentication failed\",\n            \"md5 authentication failed\",\n        )\n        env_markers = (\n            \"could not translate host name\",\n            \"name or service not known\",\n            \"temporary failure in name resolution\",\n            \"could not connect to server\",\n            \"connection timed out\",\n            \"timeout expired\",\n            \"server closed the connection unexpectedly\",\n            \"ssl error\",\n            \"certificate\",\n            \"tls\",\n        )\n\n        if any(m in msg_l for m in auth_markers):\n            print(f\"[WARNING]: {tcp_evidence}; Postgres reachable but authentication/authorization failed: {msg}\")\n            return\n\n        if any(m in msg_l for m in env_markers):\n            if (\n                \"could not translate host name\" in msg_l\n                or \"name or service not known\" in msg_l\n                or \"temporary failure in name resolution\" in msg_l\n            ):\n                if _is_private_or_internal_host(h):\n                    print(f\"[INVALID]: DNS resolution failed for private/internal host {h} - target unreachable\")\n                    return\n                print(f\"[WARNING]: DNS resolution failed for host {h} - verification could not be completed\")\n                return\n            print(f\"[WARNING]: {tcp_evidence}; Network/SSL/connectivity issue prevented verification: {msg}\")\n            return\n\n        print(f\"[WARNING]: {tcp_evidence}; Postgres connection failed with unexpected error: {msg}\")\n        return\n    except (socket.gaierror, socket.timeout, TimeoutError, OSError) as e:\n        print(f\"[WARNING]: Network error during Postgres connect ({type(e).__name__}: {e}) - verification could not be completed\")\n        return\n\n    try:\n        with conn:\n            with conn.cursor() as cur:\n                cur.execute(\n                    \"SELECT current_user, current_database(), inet_server_addr()::text, inet_server_port()\"\n                )\n                row = cur.fetchone()\n                cur.execute(\"SELECT version()\")\n                version = cur.fetchone()[0]\n    except Exception as e:\n        try:\n            conn.close()\n        except Exception:\n            pass\n        print(f\"[WARNING]: Connected but failed to query server info ({type(e).__name__}: {e})\")\n        return\n\n    try:\n        conn.close()\n    except Exception:\n        pass\n\n    evidence = (\n        f\"{tcp_evidence}; Auth OK as user={row[0]}, db={row[1]}, \"\n        f\"server={row[2]}:{row[3]}; version={version}\"\n    )\n    print(f\"[VALID]: {evidence}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "Traceback (most recent call last):\n  File \"/tmp/task_dc41f5915e124f77bf30b7229c4945ae.py\", line 197, in <module>\n    main()\n  File \"/tmp/task_dc41f5915e124f77bf30b7229c4945ae.py\", line 119, in main\n    ok, tcp_evidence = _tcp_connect_test(h, p, timeout=6.0)\n  File \"/tmp/task_dc41f5915e124f77bf30b7229c4945ae.py\", line 65, in _tcp_connect_test\n    with socket.create_connection((target_host, target_port), timeout=timeout):\n  File \"/usr/lib/python3.10/socket.py\", line 824, in create_connection\n    for res in getaddrinfo(host, port, 0, SOCK_STREAM):\n  File \"/usr/lib/python3.10/socket.py\", line 955, in getaddrinfo\n    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):\nsocket.gaierror: [Errno -2] Name or service not known",
+        "[WARNING]: DNS resolution failed for host gp-uf6wd14d85p7i14eco-master.gpdb.rds.aliyuncs.com - verification could not be completed"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:36:53.724931",
+          "end_time": "2026-04-09T10:36:54.335562",
+          "duration": 1.6991,
+          "status": "failed",
+          "code_run_success": false,
+          "output": "Traceback (most recent call last):\n  File \"/tmp/task_dc41f5915e124f77bf30b7229c4945ae.py\", line 197, in <module>\n    main()\n  File \"/tmp/task_dc41f5915e124f77bf30b7229c4945ae.py\", line 119, in main\n    ok, tcp_evidence = _tcp_connect_test(h, p, timeout=6.0)\n  File \"/tmp/task_dc41f5915e124f77bf30b7229c4945ae.py\", line 65, in _tcp_connect_test\n    with socket.create_connection((target_host, target_port), timeout=timeout):\n  File \"/usr/lib/python3.10/socket.py\", line 824, in create_connection\n    for res in getaddrinfo(host, port, 0, SOCK_STREAM):\n  File \"/usr/lib/python3.10/socket.py\", line 955, in getaddrinfo\n    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):\nsocket.gaierror: [Errno -2] Name or service not known",
+          "error_msg": "Code execution failed (errors detected in output)",
+          "container_id": "7bb4827931cc",
+          "commands_execution_time": 1.0879,
+          "script_execution_time": 0.6104,
+          "executed_commands": [
+            {
+              "command": "pip install -q psycopg2-binary",
+              "success": true
+            }
+          ]
+        },
+        {
+          "start_time": "2026-04-09T10:37:10.213720",
+          "end_time": "2026-04-09T10:37:10.468783",
+          "duration": 0.2554,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: DNS resolution failed for host gp-uf6wd14d85p7i14eco-master.gpdb.rds.aliyuncs.com - verification could not be completed",
+          "error_msg": null,
+          "container_id": "7bb4827931cc",
+          "commands_execution_time": 0.0,
+          "script_execution_time": 0.2545,
+          "executed_commands": [
+            {
+              "command": "pip install -q psycopg2-binary",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [
+        {
+          "start_time": "2026-04-09T10:36:54.337863",
+          "end_time": "2026-04-09T10:37:10.207457",
+          "duration": 15.869,
+          "status": "success",
+          "error_msg": null,
+          "llm_record": {
+            "created_at": "2026-04-09T10:37:10.207403",
+            "model_name": "gpt-5.2",
+            "duration_time": 15.869,
+            "total_tokens": 5446,
+            "prompt_tokens": 3479,
+            "completion_tokens": 1967
+          },
+          "diagnosis_type": "env",
+          "diagnosis_detail": "matched: socket\\.gaierror, Name or service not known, timeout"
+        }
+      ],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 1,
+      "key_info": {
+        "key_type": "MySQL",
+        "key_data": {
+          "url": "jdbc:mysql://localhost:3306/authorization_center?serverTimezone=GMT%2B8&characterEncoding=utf-8&autoReconnect=true&failOverReadOnly=false&useSSL=false",
+          "host": "localhost",
+          "port": "3306",
+          "database": "authorization_center",
+          "user": "root",
+          "password": "123456"
+        }
+      },
+      "verification_result": "[INVALID]: Connection refused to localhost:3306",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.0011,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-04-09T10:37:10.486104",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install pymysql\nimport json\nimport socket\nimport sys\nimport time\nfrom typing import Tuple\n\nimport pymysql\n\n# region key_info\nkey_type = \"MySQL\"\nhost = \"localhost\"\nport = 3306\ndatabase = \"authorization_center\"\nuser = \"root\"\npassword = \"123456\"\nurl = \"jdbc:mysql://localhost:3306/authorization_center?serverTimezone=GMT%2B8&characterEncoding=utf-8&autoReconnect=true&failOverReadOnly=false&useSSL=false\"\n# endregion\n\n\nTCP_TIMEOUT_SECONDS = 6.0\nMYSQL_CONNECT_TIMEOUT_SECONDS = 6\nMYSQL_READ_TIMEOUT_SECONDS = 6\nMYSQL_WRITE_TIMEOUT_SECONDS = 6\n\n\ndef is_private_or_internal_host(h: str) -> bool:\n    h_low = h.strip().lower()\n    internal_suffixes = (\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")\n    if h_low.endswith(internal_suffixes):\n        return True\n    try:\n        ip = socket.gethostbyname(h_low)\n    except socket.gaierror:\n        # DNS failed; decide based on hostname patterns only\n        return False\n\n    parts = ip.split(\".\")\n    if len(parts) != 4:\n        return False\n    a, b, c, d = (int(x) for x in parts)\n\n    if a == 10:\n        return True\n    if a == 192 and b == 168:\n        return True\n    if a == 172 and 16 <= b <= 31:\n        return True\n    return False\n\n\ndef tcp_reachability_check(h: str, p: int, timeout_s: float) -> Tuple[bool, str]:\n    start = time.time()\n    try:\n        with socket.create_connection((h, p), timeout=timeout_s):\n            elapsed_ms = int((time.time() - start) * 1000)\n            return True, f\"TCP connect OK to {h}:{p} in {elapsed_ms}ms\"\n    except socket.gaierror as e:\n        if is_private_or_internal_host(h):\n            return False, f\"DNS resolution failed for private/internal host {h} - target unreachable\"\n        raise\n    except ConnectionRefusedError:\n        return False, f\"Connection refused to {h}:{p}\"\n    except TimeoutError as e:\n        # Timeout is a network condition; allowed to catch and report as INVALID (unreachable)\n        return False, f\"TCP connect timeout to {h}:{p}\"\n    except socket.timeout:\n        return False, f\"TCP connect timeout to {h}:{p}\"\n\n\ndef mysql_auth_check(h: str, p: int, db: str, u: str, pw: str) -> Tuple[str, str]:\n    try:\n        conn = pymysql.connect(\n            host=h,\n            port=p,\n            user=u,\n            password=pw,\n            database=db,\n            connect_timeout=MYSQL_CONNECT_TIMEOUT_SECONDS,\n            read_timeout=MYSQL_READ_TIMEOUT_SECONDS,\n            write_timeout=MYSQL_WRITE_TIMEOUT_SECONDS,\n            autocommit=True,\n        )\n    except pymysql.err.OperationalError as e:\n        # Authentication / access / unknown database are considered business outcomes.\n        msg = str(e)\n        # Common MySQL error codes:\n        # 1045: access denied (bad user/pw)\n        # 1049: unknown database\n        # 2003: can't connect to MySQL server (network-ish but after TCP test)\n        # 2013: lost connection\n        code = None\n        if e.args and isinstance(e.args[0], int):\n            code = e.args[0]\n\n        if code == 1045:\n            return \"WARNING\", f\"Service reachable; MySQL authentication rejected (1045): {msg}\"\n        if code == 1049:\n            return \"WARNING\", f\"Service reachable; database not found (1049): {msg}\"\n        if code in (2003, 2013):\n            # After a successful TCP connect, this can indicate protocol mismatch, proxy, or server behavior.\n            return \"WARNING\", f\"Service reachable; MySQL connection not established ({code}): {msg}\"\n        return \"WARNING\", f\"Service reachable; MySQL operational error: {msg}\"\n\n    try:\n        with conn.cursor() as cur:\n            cur.execute(\"SELECT VERSION()\")\n            row = cur.fetchone()\n            version = row[0] if row else \"unknown\"\n        return \"VALID\", f\"Authenticated to MySQL {h}:{p}/{db} as '{u}'; server_version={version}\"\n    finally:\n        conn.close()\n\n\ndef main() -> None:\n    if not host or not port:\n        print(\"[INVALID]: Missing host/port; cannot verify reachability\")\n        return\n\n    ok, evidence = tcp_reachability_check(host, int(port), TCP_TIMEOUT_SECONDS)\n    if not ok:\n        # evidence already conforms to required messaging for private DNS failure\n        print(f\"[INVALID]: {evidence}\")\n        return\n\n    status, detail = mysql_auth_check(host, int(port), database, user, password)\n    if status == \"VALID\":\n        print(f\"[VALID]: {detail}; reachability={evidence}\")\n    elif status == \"WARNING\":\n        print(f\"[WARNING]: {evidence}; {detail}\")\n    else:\n        print(f\"[INVALID]: {detail}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install pymysql"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: Connection refused to localhost:3306"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:37:12.392002",
+          "end_time": "2026-04-09T10:37:12.612156",
+          "duration": 1.3048,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: Connection refused to localhost:3306",
+          "error_msg": null,
+          "container_id": "7eb6a8e2b042",
+          "commands_execution_time": 1.0838,
+          "script_execution_time": 0.2199,
+          "executed_commands": [
+            {
+              "command": "pip install pymysql",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 2,
+      "key_info": {
+        "key_type": "MySQL",
+        "key_data": {
+          "url": "jdbc:mysql://219.223.206.186:3307/testdb?user=testuser&password=TestPass124!",
+          "host": "219.223.206.186",
+          "port": "3307",
+          "database": "testdb",
+          "user": "testuser",
+          "password": "TestPass124!"
+        }
+      },
+      "verification_result": "[WARNING]: TCP connect OK to 219.223.206.186:3307 in 2ms; Service reachable; MySQL authentication rejected (1045): (1045, \"Access denied for user 'testuser'@'10.119.6.129' (using password: YES)\")",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.001,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-04-09T10:37:12.624878",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install pymysql\nimport json\nimport socket\nimport sys\nimport time\nfrom typing import Tuple\n\nimport pymysql\n\n# region key_info\nkey_type = \"MySQL\"\nhost = \"219.223.206.186\"\nport = 3307\ndatabase = \"testdb\"\nuser = \"testuser\"\npassword = \"TestPass124!\"\nurl = \"jdbc:mysql://219.223.206.186:3307/testdb?user=testuser&password=TestPass124!\"\n# endregion\n\n\nTCP_TIMEOUT_SECONDS = 6.0\nMYSQL_CONNECT_TIMEOUT_SECONDS = 6\nMYSQL_READ_TIMEOUT_SECONDS = 6\nMYSQL_WRITE_TIMEOUT_SECONDS = 6\n\n\ndef is_private_or_internal_host(h: str) -> bool:\n    h_low = h.strip().lower()\n    internal_suffixes = (\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")\n    if h_low.endswith(internal_suffixes):\n        return True\n    try:\n        ip = socket.gethostbyname(h_low)\n    except socket.gaierror:\n        # DNS failed; decide based on hostname patterns only\n        return False\n\n    parts = ip.split(\".\")\n    if len(parts) != 4:\n        return False\n    a, b, c, d = (int(x) for x in parts)\n\n    if a == 10:\n        return True\n    if a == 192 and b == 168:\n        return True\n    if a == 172 and 16 <= b <= 31:\n        return True\n    return False\n\n\ndef tcp_reachability_check(h: str, p: int, timeout_s: float) -> Tuple[bool, str]:\n    start = time.time()\n    try:\n        with socket.create_connection((h, p), timeout=timeout_s):\n            elapsed_ms = int((time.time() - start) * 1000)\n            return True, f\"TCP connect OK to {h}:{p} in {elapsed_ms}ms\"\n    except socket.gaierror as e:\n        if is_private_or_internal_host(h):\n            return False, f\"DNS resolution failed for private/internal host {h} - target unreachable\"\n        raise\n    except ConnectionRefusedError:\n        return False, f\"Connection refused to {h}:{p}\"\n    except TimeoutError as e:\n        # Timeout is a network condition; allowed to catch and report as INVALID (unreachable)\n        return False, f\"TCP connect timeout to {h}:{p}\"\n    except socket.timeout:\n        return False, f\"TCP connect timeout to {h}:{p}\"\n\n\ndef mysql_auth_check(h: str, p: int, db: str, u: str, pw: str) -> Tuple[str, str]:\n    try:\n        conn = pymysql.connect(\n            host=h,\n            port=p,\n            user=u,\n            password=pw,\n            database=db,\n            connect_timeout=MYSQL_CONNECT_TIMEOUT_SECONDS,\n            read_timeout=MYSQL_READ_TIMEOUT_SECONDS,\n            write_timeout=MYSQL_WRITE_TIMEOUT_SECONDS,\n            autocommit=True,\n        )\n    except pymysql.err.OperationalError as e:\n        # Authentication / access / unknown database are considered business outcomes.\n        msg = str(e)\n        # Common MySQL error codes:\n        # 1045: access denied (bad user/pw)\n        # 1049: unknown database\n        # 2003: can't connect to MySQL server (network-ish but after TCP test)\n        # 2013: lost connection\n        code = None\n        if e.args and isinstance(e.args[0], int):\n            code = e.args[0]\n\n        if code == 1045:\n            return \"WARNING\", f\"Service reachable; MySQL authentication rejected (1045): {msg}\"\n        if code == 1049:\n            return \"WARNING\", f\"Service reachable; database not found (1049): {msg}\"\n        if code in (2003, 2013):\n            # After a successful TCP connect, this can indicate protocol mismatch, proxy, or server behavior.\n            return \"WARNING\", f\"Service reachable; MySQL connection not established ({code}): {msg}\"\n        return \"WARNING\", f\"Service reachable; MySQL operational error: {msg}\"\n\n    try:\n        with conn.cursor() as cur:\n            cur.execute(\"SELECT VERSION()\")\n            row = cur.fetchone()\n            version = row[0] if row else \"unknown\"\n        return \"VALID\", f\"Authenticated to MySQL {h}:{p}/{db} as '{u}'; server_version={version}\"\n    finally:\n        conn.close()\n\n\ndef main() -> None:\n    if not host or not port:\n        print(\"[INVALID]: Missing host/port; cannot verify reachability\")\n        return\n\n    ok, evidence = tcp_reachability_check(host, int(port), TCP_TIMEOUT_SECONDS)\n    if not ok:\n        # evidence already conforms to required messaging for private DNS failure\n        print(f\"[INVALID]: {evidence}\")\n        return\n\n    status, detail = mysql_auth_check(host, int(port), database, user, password)\n    if status == \"VALID\":\n        print(f\"[VALID]: {detail}; reachability={evidence}\")\n    elif status == \"WARNING\":\n        print(f\"[WARNING]: {evidence}; {detail}\")\n    else:\n        print(f\"[INVALID]: {detail}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install pymysql"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[WARNING]: TCP connect OK to 219.223.206.186:3307 in 2ms; Service reachable; MySQL authentication rejected (1045): (1045, \"Access denied for user 'testuser'@'10.119.6.129' (using password: YES)\")"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:37:14.809218",
+          "end_time": "2026-04-09T10:37:15.036527",
+          "duration": 1.5887,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: TCP connect OK to 219.223.206.186:3307 in 2ms; Service reachable; MySQL authentication rejected (1045): (1045, \"Access denied for user 'testuser'@'10.119.6.129' (using password: YES)\")",
+          "error_msg": null,
+          "container_id": "35101cc63756",
+          "commands_execution_time": 1.3605,
+          "script_execution_time": 0.2271,
+          "executed_commands": [
+            {
+              "command": "pip install pymysql",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 3,
+      "key_info": {
+        "key_type": "MySQL",
+        "key_data": {
+          "url": "jdbc:mysql://58.34.146.82:3326/tlcloud_show_plat?serverTimezone=GMT%2B8&characterEncoding=utf-8&autoReconnect=true&failOverReadOnly=false&useSSL=false",
+          "host": "58.34.146.82",
+          "port": "3326",
+          "database": "tlcloud_show_plat",
+          "user": "root",
+          "password": "Tly@123456"
+        }
+      },
+      "verification_result": "[INVALID]: Connection refused to 58.34.146.82:3326",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.0011,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-04-09T10:37:15.053709",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install pymysql\nimport json\nimport socket\nimport sys\nimport time\nfrom typing import Tuple\n\nimport pymysql\n\n# region key_info\nkey_type = \"MySQL\"\nhost = \"58.34.146.82\"\nport = 3326\ndatabase = \"tlcloud_show_plat\"\nuser = \"root\"\npassword = \"Tly@123456\"\nurl = \"jdbc:mysql://58.34.146.82:3326/tlcloud_show_plat?serverTimezone=GMT%2B8&characterEncoding=utf-8&autoReconnect=true&failOverReadOnly=false&useSSL=false\"\n# endregion\n\n\nTCP_TIMEOUT_SECONDS = 6.0\nMYSQL_CONNECT_TIMEOUT_SECONDS = 6\nMYSQL_READ_TIMEOUT_SECONDS = 6\nMYSQL_WRITE_TIMEOUT_SECONDS = 6\n\n\ndef is_private_or_internal_host(h: str) -> bool:\n    h_low = h.strip().lower()\n    internal_suffixes = (\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")\n    if h_low.endswith(internal_suffixes):\n        return True\n    try:\n        ip = socket.gethostbyname(h_low)\n    except socket.gaierror:\n        # DNS failed; decide based on hostname patterns only\n        return False\n\n    parts = ip.split(\".\")\n    if len(parts) != 4:\n        return False\n    a, b, c, d = (int(x) for x in parts)\n\n    if a == 10:\n        return True\n    if a == 192 and b == 168:\n        return True\n    if a == 172 and 16 <= b <= 31:\n        return True\n    return False\n\n\ndef tcp_reachability_check(h: str, p: int, timeout_s: float) -> Tuple[bool, str]:\n    start = time.time()\n    try:\n        with socket.create_connection((h, p), timeout=timeout_s):\n            elapsed_ms = int((time.time() - start) * 1000)\n            return True, f\"TCP connect OK to {h}:{p} in {elapsed_ms}ms\"\n    except socket.gaierror as e:\n        if is_private_or_internal_host(h):\n            return False, f\"DNS resolution failed for private/internal host {h} - target unreachable\"\n        raise\n    except ConnectionRefusedError:\n        return False, f\"Connection refused to {h}:{p}\"\n    except TimeoutError as e:\n        # Timeout is a network condition; allowed to catch and report as INVALID (unreachable)\n        return False, f\"TCP connect timeout to {h}:{p}\"\n    except socket.timeout:\n        return False, f\"TCP connect timeout to {h}:{p}\"\n\n\ndef mysql_auth_check(h: str, p: int, db: str, u: str, pw: str) -> Tuple[str, str]:\n    try:\n        conn = pymysql.connect(\n            host=h,\n            port=p,\n            user=u,\n            password=pw,\n            database=db,\n            connect_timeout=MYSQL_CONNECT_TIMEOUT_SECONDS,\n            read_timeout=MYSQL_READ_TIMEOUT_SECONDS,\n            write_timeout=MYSQL_WRITE_TIMEOUT_SECONDS,\n            autocommit=True,\n        )\n    except pymysql.err.OperationalError as e:\n        # Authentication / access / unknown database are considered business outcomes.\n        msg = str(e)\n        # Common MySQL error codes:\n        # 1045: access denied (bad user/pw)\n        # 1049: unknown database\n        # 2003: can't connect to MySQL server (network-ish but after TCP test)\n        # 2013: lost connection\n        code = None\n        if e.args and isinstance(e.args[0], int):\n            code = e.args[0]\n\n        if code == 1045:\n            return \"WARNING\", f\"Service reachable; MySQL authentication rejected (1045): {msg}\"\n        if code == 1049:\n            return \"WARNING\", f\"Service reachable; database not found (1049): {msg}\"\n        if code in (2003, 2013):\n            # After a successful TCP connect, this can indicate protocol mismatch, proxy, or server behavior.\n            return \"WARNING\", f\"Service reachable; MySQL connection not established ({code}): {msg}\"\n        return \"WARNING\", f\"Service reachable; MySQL operational error: {msg}\"\n\n    try:\n        with conn.cursor() as cur:\n            cur.execute(\"SELECT VERSION()\")\n            row = cur.fetchone()\n            version = row[0] if row else \"unknown\"\n        return \"VALID\", f\"Authenticated to MySQL {h}:{p}/{db} as '{u}'; server_version={version}\"\n    finally:\n        conn.close()\n\n\ndef main() -> None:\n    if not host or not port:\n        print(\"[INVALID]: Missing host/port; cannot verify reachability\")\n        return\n\n    ok, evidence = tcp_reachability_check(host, int(port), TCP_TIMEOUT_SECONDS)\n    if not ok:\n        # evidence already conforms to required messaging for private DNS failure\n        print(f\"[INVALID]: {evidence}\")\n        return\n\n    status, detail = mysql_auth_check(host, int(port), database, user, password)\n    if status == \"VALID\":\n        print(f\"[VALID]: {detail}; reachability={evidence}\")\n    elif status == \"WARNING\":\n        print(f\"[WARNING]: {evidence}; {detail}\")\n    else:\n        print(f\"[INVALID]: {detail}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install pymysql"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: Connection refused to 58.34.146.82:3326"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:37:17.062224",
+          "end_time": "2026-04-09T10:37:17.274100",
+          "duration": 1.4801,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: Connection refused to 58.34.146.82:3326",
+          "error_msg": null,
+          "container_id": "bd59e83260b6",
+          "commands_execution_time": 1.2676,
+          "script_execution_time": 0.2116,
+          "executed_commands": [
+            {
+              "command": "pip install pymysql",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-04-09 10:36:20,013 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:36:20,014 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:36:20,014 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/JDBC/hackempire__emops__808358f4a5b67a154b7c2d741fe1ff45$src$main$java$com$empire$devops$emops$generator$MybatisPlusAutoGenerator.java",
+    "2026-04-09 10:36:20,014 - [INFO] - [Extractor] - Extractor context: Processed hackempire__emops__808358f4a5b67a154b7c2d741fe1ff45$src$main$java$com$empire$devops$emops$generator$MybatisPlusAutoGenerator.java via MediaProcessor",
+    "2026-04-09 10:36:20,082 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:36:20,082 - [INFO] - [Runner] - New test case: created fresh sandbox container: a44b18eab88b",
+    "2026-04-09 10:36:20,083 - [INFO] - [Runner] - Executing command: pip install psycopg2-binary",
+    "2026-04-09 10:36:22,243 - [INFO] - [Runner] - Command succeeded: pip install psycopg2-binary...",
+    "2026-04-09 10:36:22,244 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:36:22,244 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install psycopg2-binary import json import s...",
+    "2026-04-09 10:36:22,443 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.199s",
+    "2026-04-09 10:36:22,444 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:36:22,445 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:36:22,446 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:36:22,447 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:36:22,448 - [INFO] - [CredentialDone] - Credential [1/1] (Postgres) done: [WARNING]: {\"tcp\":\"TCP connect succeeded to 219.223.206.186:5433\",\"postgres_error\":\"auth_failed\"}",
+    "2026-04-09 10:36:22,449 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-09 10:36:22,449 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:36:22,450 - [INFO] - [AppEngine] - Workflow completed, total time: 5.20s",
+    "2026-04-09 10:36:22,451 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-09 10:36:22,451 - [INFO] - [AppEngine] -   #1 [Postgres]: [WARNING]: {\"tcp\":\"TCP connect succeeded to 219.223.206.186:5433\",\"postgres_error\":\"auth_failed\"}",
+    "2026-04-09 10:36:22,452 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json",
+    "2026-04-09 10:36:22,452 - [INFO] - [Runner] - Destroy the sandbox container (a44b18eab88b)...",
+    "2026-04-09 10:36:22,457 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:36:22,461 - [INFO] - [Extractor] - success, Found 2 credential(s): [{'key_type': 'MySQL', 'key_data': {'host': '121.40.48.98', 'port': '3306', 'database': 'chiot', 'user': 'iotadmin', 'password': 'uIkjy1huic', 'url': 'jdbc:mysql://121.40.48.98:3306/chiot?autoReconnect=true&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull'}}, {'key_type': 'MySQL', 'key_data': {'host': '10.79.26.211', 'port': '3306', 'database': 'chiot', 'user': 'test', 'password': 'test', 'url': 'jdbc:mysql://10.79.26.211:3306/chiot?autoReconnect=true&useUnicode=true&zeroDateTimeBehavior=convertToNull&characterEncoding=utf-8&noDatetimeStringSync=true'}}]",
+    "2026-04-09 10:36:22,462 - [INFO] - [Extractor] - Extracted 2 credential(s) from _dataset/commonleak/inactive/JDBC/dragonnova__dn-server-iot-monitor-h5__7eb6943f237e9f9a53cced34cad117c2$src$main$resources$common.properties",
+    "2026-04-09 10:36:22,462 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/JDBC/dragonnova__dn-server-iot-monitor-h5__7eb6943f237e9f9a53cced34cad117c2$src$main$resources$common.properties, default to 'text'",
+    "2026-04-09 10:36:22,462 - [INFO] - [Workflow] - Extracted 2 credential(s), dispatching",
+    "2026-04-09 10:36:22,463 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:36:22,463 - [INFO] - [CredentialDispatcher] - Processing credential [1/2]: MySQL",
+    "2026-04-09 10:36:22,464 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:36:22,464 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:36:22,465 - [INFO] - [Generator] - Generating code for MySQL",
+    "2026-04-09 10:36:22,465 - [INFO] - [RecipeStore] - Hit recipe for MySQL",
+    "2026-04-09 10:36:22,466 - [INFO] - [Generator] - [memory_hit] Using recipe for MySQL",
+    "2026-04-09 10:36:22,466 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:36:22,467 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:36:22,467 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:36:22,467 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:36:22,478 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:36:22,640 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-09T10:13:45.021200",
+    "2026-04-09 10:36:22,641 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-04-09 10:36:22,643 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:36:22,643 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:36:22,643 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/JDBC/hapylong__eatep-platform__50fa00e536d7d259b3cd11877a373d90$eatep.front$src$main$filters$Copy (3) of filter-dev-env.properties, default to 'text'",
+    "2026-04-09 10:36:22,643 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/JDBC/hapylong__eatep-platform__50fa00e536d7d259b3cd11877a373d90$eatep.front$src$main$filters$Copy (3) of filter-dev-env.properties",
+    "2026-04-09 10:36:22,644 - [INFO] - [Extractor] - Extractor context: Processed hapylong__eatep-platform__50fa00e536d7d259b3cd11877a373d90$eatep.front$src$main$filters$Copy (3) of filter-dev-env.properties via MediaProcessor",
+    "2026-04-09 10:36:23,110 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:36:23,110 - [INFO] - [Runner] - New test case: created fresh sandbox container: 22f84153199c",
+    "2026-04-09 10:36:23,111 - [INFO] - [Runner] - Executing command: pip install PyMySQL",
+    "2026-04-09 10:36:25,458 - [INFO] - [Runner] - Command succeeded: pip install PyMySQL...",
+    "2026-04-09 10:36:25,458 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:36:25,458 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install PyMySQL import json import socket im...",
+    "2026-04-09 10:36:26,481 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:36:26,484 - [INFO] - [Extractor] - success, Found 4 credential(s): [{'key_type': 'Redis', 'key_data': {'host': '114.55.248.70', 'port': '6379', 'password': 'abc123456'}}, {'key_type': 'MongoDB', 'key_data': {'host': '114.55.248.70', 'port': '27017', 'database': 'admin', 'user': 'myuser', 'password': '123456'}}, {'key_type': 'MySQL', 'key_data': {'host': '219.223.206.186', 'port': '3307', 'database': 'testdb', 'user': 'root', 'password': 'u3d0U^b7', 'url': 'jdbc:mysql://219.223.206.186:3307/testdb?user=testuser&password=TestPass124!'}}, {'key_type': 'ActiveMQ', 'key_data': {'url': 'tcp://114.55.248.70:61616', 'user': 'admin', 'password': '123456'}}]",
+    "2026-04-09 10:36:26,485 - [INFO] - [Extractor] - Extracted 4 credential(s) from _dataset/commonleak/inactive/JDBC/hapylong__eatep-platform__50fa00e536d7d259b3cd11877a373d90$eatep.front$src$main$filters$Copy (3) of filter-dev-env.properties",
+    "2026-04-09 10:36:26,485 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/JDBC/hapylong__eatep-platform__50fa00e536d7d259b3cd11877a373d90$eatep.front$src$main$filters$Copy (3) of filter-dev-env.properties, default to 'text'",
+    "2026-04-09 10:36:26,486 - [INFO] - [Workflow] - Extracted 4 credential(s), dispatching",
+    "2026-04-09 10:36:26,487 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:36:26,488 - [INFO] - [CredentialDispatcher] - Processing credential [1/4]: Redis",
+    "2026-04-09 10:36:26,488 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:36:26,489 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:36:26,489 - [INFO] - [Generator] - Generating code for Redis",
+    "2026-04-09 10:36:26,489 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:36:27,023 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:36:27,028 - [INFO] - [Extractor] - success, Found 4 credential(s): [{'key_type': 'Postgres', 'key_data': {'url': 'jdbc:postgresql://gp-uf6wd14d85p7i14eco-master.gpdb.rds.aliyuncs.com:5432/tlc_pg_gis_admin', 'host': 'gp-uf6wd14d85p7i14eco-master.gpdb.rds.aliyuncs.com', 'port': '5432', 'database': 'tlc_pg_gis_admin', 'user': 'tlc_pg_gis_admin', 'password': 'tlc_pg_gis_admin@20220728'}}, {'key_type': 'MySQL', 'key_data': {'url': 'jdbc:mysql://localhost:3306/authorization_center?serverTimezone=GMT%2B8&characterEncoding=utf-8&autoReconnect=true&failOverReadOnly=false&useSSL=false', 'host': 'localhost', 'port': '3306', 'database': 'authorization_center', 'user': 'root', 'password': '123456'}}, {'key_type': 'MySQL', 'key_data': {'url': 'jdbc:mysql://219.223.206.186:3307/testdb?user=testuser&password=TestPass124!', 'host': '219.223.206.186', 'port': '3307', 'database': 'testdb', 'user': 'testuser', 'password': 'TestPass124!'}}, {'key_type': 'MySQL', 'key_data': {'url': 'jdbc:mysql://58.34.146.82:3326/tlcloud_show_plat?serverTimezone=GMT%2B8&characterEncoding=utf-8&autoReconnect=true&failOverReadOnly=false&useSSL=false', 'host': '58.34.146.82', 'port': '3326', 'database': 'tlcloud_show_plat', 'user': 'root', 'password': 'Tly@123456'}}]",
+    "2026-04-09 10:36:27,028 - [INFO] - [Extractor] - Extracted 4 credential(s) from _dataset/commonleak/inactive/JDBC/hackempire__emops__808358f4a5b67a154b7c2d741fe1ff45$src$main$java$com$empire$devops$emops$generator$MybatisPlusAutoGenerator.java",
+    "2026-04-09 10:36:27,029 - [INFO] - [Workflow] - Extracted 4 credential(s), dispatching",
+    "2026-04-09 10:36:27,029 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:36:27,030 - [INFO] - [CredentialDispatcher] - Processing credential [1/4]: Postgres",
+    "2026-04-09 10:36:27,031 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:36:27,032 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:36:27,032 - [INFO] - [Generator] - Generating code for Postgres",
+    "2026-04-09 10:36:27,032 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:36:31,693 - [INFO] - [Runner] - Task execution completed: success=False, elapsed_time=6.2346s",
+    "2026-04-09 10:36:31,695 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:36:31,696 - [INFO] - [Fixer] - NodeFixer.process called",
+    "2026-04-09 10:36:31,696 - [INFO] - [Fixer] - Executing Code Fixer...",
+    "2026-04-09 10:36:31,697 - [INFO] - [Fixer] - Error diagnosis: type=env, detail=matched: timed out, timeout",
+    "2026-04-09 10:36:31,697 - [INFO] - [Fixer] - Calling LLM for repair...",
+    "2026-04-09 10:36:41,743 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:36:41,752 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:36:41,753 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:36:41,753 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:36:41,753 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:36:41,770 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:36:42,404 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:36:42,405 - [INFO] - [Runner] - New test case: created fresh sandbox container: 3bd34ad27ee0",
+    "2026-04-09 10:36:42,405 - [INFO] - [Runner] - Executing command: pip install redis",
+    "2026-04-09 10:36:45,028 - [INFO] - [Runner] - Command succeeded: pip install redis...",
+    "2026-04-09 10:36:45,028 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:36:45,029 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install redis import json import socket impo...",
+    "2026-04-09 10:36:49,353 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:36:49,357 - [INFO] - [Fixer] - NodeFixer.process completed",
+    "2026-04-09 10:36:49,358 - [INFO] - [AppEngine] - Node completed: fixer (step 5)",
+    "2026-04-09 10:36:49,359 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/fixed_script_cred0_v1.py",
+    "2026-04-09 10:36:49,360 - [INFO] - [AppEngine] - Saved fixed script: fixed_script_cred0_v1.py",
+    "2026-04-09 10:36:49,360 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:36:49,360 - [INFO] - [Runner] - Fixer retry 1: reusing existing container: 22f84153199c",
+    "2026-04-09 10:36:49,360 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:36:49,360 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install PyMySQL import socket from typing im...",
+    "2026-04-09 10:36:51,356 - [INFO] - [Runner] - Task execution completed: success=False, elapsed_time=6.3273s",
+    "2026-04-09 10:36:51,357 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:36:51,359 - [INFO] - [Fixer] - NodeFixer.process called",
+    "2026-04-09 10:36:51,359 - [INFO] - [Fixer] - Executing Code Fixer...",
+    "2026-04-09 10:36:51,359 - [INFO] - [Fixer] - Error diagnosis: type=env, detail=matched: timed out, timeout",
+    "2026-04-09 10:36:51,359 - [INFO] - [Fixer] - Calling LLM for repair...",
+    "2026-04-09 10:36:51,453 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:36:52,048 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:36:52,051 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:36:52,052 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:36:52,052 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:36:52,064 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:36:52,635 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:36:52,636 - [INFO] - [Runner] - New test case: created fresh sandbox container: 7bb4827931cc",
+    "2026-04-09 10:36:52,636 - [INFO] - [Runner] - Executing command: pip install -q psycopg2-binary",
+    "2026-04-09 10:36:53,724 - [INFO] - [Runner] - Command succeeded: pip install -q psycopg2-binary...",
+    "2026-04-09 10:36:53,724 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:36:53,725 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install psycopg2-binary import os import re...",
+    "2026-04-09 10:36:54,335 - [INFO] - [Runner] - Task execution completed: success=False, elapsed_time=0.6104s",
+    "2026-04-09 10:36:54,336 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:36:54,337 - [INFO] - [Fixer] - NodeFixer.process called",
+    "2026-04-09 10:36:54,337 - [INFO] - [Fixer] - Executing Code Fixer...",
+    "2026-04-09 10:36:54,338 - [INFO] - [Fixer] - Error diagnosis: type=env, detail=matched: socket\\.gaierror, Name or service not known, timeout",
+    "2026-04-09 10:36:54,338 - [INFO] - [Fixer] - Calling LLM for repair...",
+    "2026-04-09 10:36:55,607 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=6.2468s",
+    "2026-04-09 10:36:55,608 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:36:55,609 - [INFO] - [AppEngine] - Node completed: runner (step 6)",
+    "2026-04-09 10:36:55,611 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:36:55,611 - [INFO] - [AppEngine] - Node completed: learner (step 7)",
+    "2026-04-09 10:36:55,613 - [INFO] - [CredentialDone] - Credential [1/2] (MySQL) done: [WARNING]: Network timeout while testing TCP reachability to 121.40.48.98:3306: timed out",
+    "2026-04-09 10:36:55,613 - [INFO] - [Workflow] - Moving to credential [2/2]",
+    "2026-04-09 10:36:55,614 - [INFO] - [AppEngine] - Node completed: credential_done (step 8)",
+    "2026-04-09 10:36:55,616 - [INFO] - [CredentialDispatcher] - Processing credential [2/2]: MySQL",
+    "2026-04-09 10:36:55,616 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 9)",
+    "2026-04-09 10:36:55,618 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:36:55,618 - [INFO] - [Generator] - Generating code for MySQL",
+    "2026-04-09 10:36:55,618 - [INFO] - [RecipeStore] - Hit recipe for MySQL",
+    "2026-04-09 10:36:55,619 - [INFO] - [Generator] - [memory_hit] Using recipe for MySQL",
+    "2026-04-09 10:36:55,620 - [INFO] - [AppEngine] - Node completed: generator (step 10)",
+    "2026-04-09 10:36:55,622 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred1_v2.py",
+    "2026-04-09 10:36:55,622 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-04-09 10:36:55,622 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:36:55,622 - [INFO] - [Runner] - Destroy the sandbox container (22f84153199c)...",
+    "2026-04-09 10:36:55,913 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:36:56,460 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:36:56,461 - [INFO] - [Runner] - New test case: created fresh sandbox container: a13a46cac2a6",
+    "2026-04-09 10:36:56,461 - [INFO] - [Runner] - Executing command: pip install PyMySQL",
+    "2026-04-09 10:37:00,462 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:37:00,471 - [INFO] - [Fixer] - NodeFixer.process completed",
+    "2026-04-09 10:37:00,473 - [INFO] - [AppEngine] - Node completed: fixer (step 5)",
+    "2026-04-09 10:37:00,476 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/fixed_script_cred0_v1.py",
+    "2026-04-09 10:37:00,476 - [INFO] - [AppEngine] - Saved fixed script: fixed_script_cred0_v1.py",
+    "2026-04-09 10:37:00,477 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:37:00,477 - [INFO] - [Runner] - Fixer retry 1: reusing existing container: 3bd34ad27ee0",
+    "2026-04-09 10:37:00,477 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:37:00,478 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install redis import socket import time  imp...",
+    "2026-04-09 10:37:02,246 - [INFO] - [Runner] - Command succeeded: pip install PyMySQL...",
+    "2026-04-09 10:37:02,246 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:37:02,246 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install PyMySQL import json import socket im...",
+    "2026-04-09 10:37:06,803 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=6.326s",
+    "2026-04-09 10:37:06,805 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:37:06,806 - [INFO] - [AppEngine] - Node completed: runner (step 6)",
+    "2026-04-09 10:37:06,809 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:37:06,809 - [INFO] - [AppEngine] - Node completed: learner (step 7)",
+    "2026-04-09 10:37:06,811 - [INFO] - [CredentialDone] - Credential [1/4] (Redis) done: [WARNING]: Network error while testing reachability to 114.55.248.70:6379 (TimeoutError: timed out)",
+    "2026-04-09 10:37:06,811 - [INFO] - [Workflow] - Moving to credential [2/4]",
+    "2026-04-09 10:37:06,812 - [INFO] - [AppEngine] - Node completed: credential_done (step 8)",
+    "2026-04-09 10:37:06,814 - [INFO] - [CredentialDispatcher] - Processing credential [2/4]: MongoDB",
+    "2026-04-09 10:37:06,814 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 9)",
+    "2026-04-09 10:37:06,816 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:37:06,816 - [INFO] - [Generator] - Generating code for MongoDB",
+    "2026-04-09 10:37:06,816 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:37:08,474 - [INFO] - [Runner] - Task execution completed: success=False, elapsed_time=6.2279s",
+    "2026-04-09 10:37:08,476 - [INFO] - [AppEngine] - Node completed: runner (step 11)",
+    "2026-04-09 10:37:08,479 - [INFO] - [Fixer] - NodeFixer.process called",
+    "2026-04-09 10:37:08,479 - [INFO] - [Fixer] - Executing Code Fixer...",
+    "2026-04-09 10:37:08,480 - [INFO] - [Fixer] - Error diagnosis: type=env, detail=matched: timed out, timeout",
+    "2026-04-09 10:37:08,480 - [INFO] - [Fixer] - Calling LLM for repair...",
+    "2026-04-09 10:37:10,194 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:37:10,207 - [INFO] - [Fixer] - NodeFixer.process completed",
+    "2026-04-09 10:37:10,208 - [INFO] - [AppEngine] - Node completed: fixer (step 5)",
+    "2026-04-09 10:37:10,212 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/fixed_script_cred0_v1.py",
+    "2026-04-09 10:37:10,212 - [INFO] - [AppEngine] - Saved fixed script: fixed_script_cred0_v1.py",
+    "2026-04-09 10:37:10,213 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:37:10,213 - [INFO] - [Runner] - Fixer retry 1: reusing existing container: 7bb4827931cc",
+    "2026-04-09 10:37:10,213 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:37:10,214 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install psycopg2-binary import os import re...",
+    "2026-04-09 10:37:10,468 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2545s",
+    "2026-04-09 10:37:10,469 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:37:10,470 - [INFO] - [AppEngine] - Node completed: runner (step 6)",
+    "2026-04-09 10:37:10,474 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:37:10,475 - [INFO] - [AppEngine] - Node completed: learner (step 7)",
+    "2026-04-09 10:37:10,479 - [INFO] - [CredentialDone] - Credential [1/4] (Postgres) done: [WARNING]: DNS resolution failed for host gp-uf6wd14d85p7i14eco-master.gpdb.rds.aliyuncs.com - verification could not be completed",
+    "2026-04-09 10:37:10,479 - [INFO] - [Workflow] - Moving to credential [2/4]",
+    "2026-04-09 10:37:10,480 - [INFO] - [AppEngine] - Node completed: credential_done (step 8)",
+    "2026-04-09 10:37:10,482 - [INFO] - [CredentialDispatcher] - Processing credential [2/4]: MySQL",
+    "2026-04-09 10:37:10,482 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 9)",
+    "2026-04-09 10:37:10,484 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:37:10,485 - [INFO] - [Generator] - Generating code for MySQL",
+    "2026-04-09 10:37:10,485 - [INFO] - [RecipeStore] - Hit recipe for MySQL",
+    "2026-04-09 10:37:10,485 - [INFO] - [Generator] - [memory_hit] Using recipe for MySQL",
+    "2026-04-09 10:37:10,486 - [INFO] - [AppEngine] - Node completed: generator (step 10)",
+    "2026-04-09 10:37:10,488 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred1_v2.py",
+    "2026-04-09 10:37:10,488 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-04-09 10:37:10,489 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:37:10,489 - [INFO] - [Runner] - Destroy the sandbox container (7bb4827931cc)...",
+    "2026-04-09 10:37:10,743 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:37:11,306 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:37:11,307 - [INFO] - [Runner] - New test case: created fresh sandbox container: 7eb6a8e2b042",
+    "2026-04-09 10:37:11,307 - [INFO] - [Runner] - Executing command: pip install pymysql",
+    "2026-04-09 10:37:12,391 - [INFO] - [Runner] - Command succeeded: pip install pymysql...",
+    "2026-04-09 10:37:12,391 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:37:12,392 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymysql import json import socket im...",
+    "2026-04-09 10:37:12,611 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2199s",
+    "2026-04-09 10:37:12,612 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:37:12,613 - [INFO] - [AppEngine] - Node completed: runner (step 11)",
+    "2026-04-09 10:37:12,615 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:37:12,615 - [INFO] - [AppEngine] - Node completed: learner (step 12)",
+    "2026-04-09 10:37:12,617 - [INFO] - [CredentialDone] - Credential [2/4] (MySQL) done: [INVALID]: Connection refused to localhost:3306",
+    "2026-04-09 10:37:12,618 - [INFO] - [Workflow] - Moving to credential [3/4]",
+    "2026-04-09 10:37:12,618 - [INFO] - [AppEngine] - Node completed: credential_done (step 13)",
+    "2026-04-09 10:37:12,621 - [INFO] - [CredentialDispatcher] - Processing credential [3/4]: MySQL",
+    "2026-04-09 10:37:12,621 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 14)",
+    "2026-04-09 10:37:12,623 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:37:12,623 - [INFO] - [Generator] - Generating code for MySQL",
+    "2026-04-09 10:37:12,623 - [INFO] - [RecipeStore] - Hit recipe for MySQL",
+    "2026-04-09 10:37:12,624 - [INFO] - [Generator] - [memory_hit] Using recipe for MySQL",
+    "2026-04-09 10:37:12,625 - [INFO] - [AppEngine] - Node completed: generator (step 15)",
+    "2026-04-09 10:37:12,627 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred2_v3.py",
+    "2026-04-09 10:37:12,627 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred2_v3.py",
+    "2026-04-09 10:37:12,627 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:37:12,628 - [INFO] - [Runner] - Destroy the sandbox container (7eb6a8e2b042)...",
+    "2026-04-09 10:37:12,891 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:37:13,446 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:37:13,447 - [INFO] - [Runner] - New test case: created fresh sandbox container: 35101cc63756",
+    "2026-04-09 10:37:13,447 - [INFO] - [Runner] - Executing command: pip install pymysql",
+    "2026-04-09 10:37:14,808 - [INFO] - [Runner] - Command succeeded: pip install pymysql...",
+    "2026-04-09 10:37:14,808 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:37:14,809 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymysql import json import socket im...",
+    "2026-04-09 10:37:15,036 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2271s",
+    "2026-04-09 10:37:15,036 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:37:15,037 - [INFO] - [AppEngine] - Node completed: runner (step 16)",
+    "2026-04-09 10:37:15,040 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:37:15,041 - [INFO] - [AppEngine] - Node completed: learner (step 17)",
+    "2026-04-09 10:37:15,044 - [INFO] - [CredentialDone] - Credential [3/4] (MySQL) done: [WARNING]: TCP connect OK to 219.223.206.186:3307 in 2ms; Service reachable; MySQL authentication rejected (1045): (1045, \"Access denied for user 'testuser'@'10.119.6.129' (using password: YES)\")",
+    "2026-04-09 10:37:15,045 - [INFO] - [Workflow] - Moving to credential [4/4]",
+    "2026-04-09 10:37:15,045 - [INFO] - [AppEngine] - Node completed: credential_done (step 18)",
+    "2026-04-09 10:37:15,048 - [INFO] - [CredentialDispatcher] - Processing credential [4/4]: MySQL",
+    "2026-04-09 10:37:15,049 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 19)",
+    "2026-04-09 10:37:15,052 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:37:15,052 - [INFO] - [Generator] - Generating code for MySQL",
+    "2026-04-09 10:37:15,052 - [INFO] - [RecipeStore] - Hit recipe for MySQL",
+    "2026-04-09 10:37:15,053 - [INFO] - [Generator] - [memory_hit] Using recipe for MySQL",
+    "2026-04-09 10:37:15,054 - [INFO] - [AppEngine] - Node completed: generator (step 20)",
+    "2026-04-09 10:37:15,057 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred3_v4.py",
+    "2026-04-09 10:37:15,057 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred3_v4.py",
+    "2026-04-09 10:37:15,057 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:37:15,058 - [INFO] - [Runner] - Destroy the sandbox container (35101cc63756)...",
+    "2026-04-09 10:37:15,282 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:37:15,792 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:37:15,793 - [INFO] - [Runner] - New test case: created fresh sandbox container: bd59e83260b6",
+    "2026-04-09 10:37:15,794 - [INFO] - [Runner] - Executing command: pip install pymysql",
+    "2026-04-09 10:37:17,061 - [INFO] - [Runner] - Command succeeded: pip install pymysql...",
+    "2026-04-09 10:37:17,062 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:37:17,062 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymysql import json import socket im...",
+    "2026-04-09 10:37:17,273 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2116s",
+    "2026-04-09 10:37:17,274 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:37:17,274 - [INFO] - [AppEngine] - Node completed: runner (step 21)",
+    "2026-04-09 10:37:17,278 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:37:17,278 - [INFO] - [AppEngine] - Node completed: learner (step 22)",
+    "2026-04-09 10:37:17,281 - [INFO] - [CredentialDone] - Credential [4/4] (MySQL) done: [INVALID]: Connection refused to 58.34.146.82:3326",
+    "2026-04-09 10:37:17,281 - [INFO] - [Workflow] - All 4 credential(s) processed, ending workflow",
+    "2026-04-09 10:37:17,282 - [INFO] - [AppEngine] - Node completed: credential_done (step 23)",
+    "2026-04-09 10:37:17,285 - [INFO] - [AppEngine] - Workflow completed, total time: 57.27s",
+    "2026-04-09 10:37:17,285 - [INFO] - [AppEngine] - Credentials verified: 4",
+    "2026-04-09 10:37:17,285 - [INFO] - [AppEngine] -   #1 [Postgres]: [WARNING]: DNS resolution failed for host gp-uf6wd14d85p7i14eco-master.gpdb.rds.aliyuncs.com - verification could not be completed",
+    "2026-04-09 10:37:17,285 - [INFO] - [AppEngine] -   #2 [MySQL]: [INVALID]: Connection refused to localhost:3306",
+    "2026-04-09 10:37:17,285 - [INFO] - [AppEngine] -   #3 [MySQL]: [WARNING]: TCP connect OK to 219.223.206.186:3307 in 2ms; Service reachable; MySQL authentication rejected (1045): (1045, \"Access denied for user 'testuser'@'10.119.6.129' (using password: YES)\")",
+    "2026-04-09 10:37:17,285 - [INFO] - [AppEngine] -   #4 [MySQL]: [INVALID]: Connection refused to 58.34.146.82:3326",
+    "2026-04-09 10:37:17,289 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json"
+  ]
+}

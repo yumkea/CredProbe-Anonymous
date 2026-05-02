@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/video/dsn$key_11_inactive_chat_r2.mp4.txt",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "video",
+  "key_type": "dsn",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 5.77,
+  "generation_time_s": 5.43,
+  "execution_time_s": 0.34,
+  "token_usage": {
+    "prompt_tokens": 3435,
+    "completion_tokens": 333,
+    "total_tokens": 3768
+  },
+  "timestamp": "2026-03-24 15:49:37",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

@@ -1,0 +1,733 @@
+{
+  "summary": {
+    "audit_file": "_dataset/commonleak/inactive/PrivateKey/sarowlwp__vanilla_aiqingda__ff93d9b79c843b85b91081a8393fe335$library$vendors$oauth$OAuth_TestServer.php",
+    "media_type": "text",
+    "total_credentials": 5,
+    "workflow_time_seconds": 76.85,
+    "timestamp": "2026-04-09T10:46:44.125604"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "OpenSSH Private Key",
+      "key_data": {
+        "private_key": "-----BEGIN OPENSSH PRIVATE KEY-----EAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAdzc2gtcn\nNhAAAAAwEAAQAAAQEArcOpezH8Xnjr8fztISoCIa57OGAhLcl0SMRE0nVhFjE3\nNenCKYmHjEi/NOcXq/pxsCNSVZsXg3APX+IcGuNZVfDffsT0TDWyAeb8R0U2E9y9zRQObU\n4Pm5EqSGnbHubBO2mJOyE5yOTw+FmK6VnTc5qwDIzbjw6M/+4EGfSx8Ae9jl/OKKIymNHQ\nU3MaeYPlWu9lDhFptU6MXPYDcqHijyqnvzwl8j1vyITdnz1+mgSXvvQOjf0Zgj4pYNt3+j\n/FMM68SUuPko6ctGJQ7PqII//g5c+Hrd6YtASaxa1JXSX9vNYNIH8KKgIIveucT9SB4weh\nezJPOQ5Y9QAAA8jY7raM2O62jAAAAAdzc2gtcnNhAAABAQCtw6l7MfxeeC+wjeqkOOvx/O\n0hKgIhrns4YCEtyXRIxETSdWEWMTc16cIpiYeMSL805xer+nGwI1JVmxeDcA9f4hwa41lV\n8N9+xPRMNbIB5vxHRTYT3L3NFA5tTg+bkSpIadse5sE7aYk7ITnI5PD4WYrpWdNzmrAMjN\nuPDoz/7gQZ9LHwB72OX84oojKY0dBTcxp5g+Va72UOEWm1Toxc9gNyoeKPKqe/PCXyPW/I\nhN2fPX6aBJe+9A6N/RmCPilg23f6P8UwzrxJS4+Sjpy0YlDs+ogj/+Dlz4et3pi0BJrFrU\nldJf281g0gfwoqAgi965xP1IHjB6F7Mk85Dlj1AAAAAwEAAQAAAQAnMbekVKmOq4BiTBiN\nk1NRIZJhRSb27vLXTAOf3s1ubmrxp81O4qoH7KLBmMZs06nhZnDV92c2ajkzmwiKOrgVEh\nzxya9Ibc0TvJw4JnJw8GeeMdPZVhSv0eLRL+bgWbWWYN4ukbErVApCvqNYl59s/VGSghLq\nhA1Kv2j00zzlqyvj758fqoMzZ6igBe6bSkv+StZW/ppdogCsP5BozyVeBd7eNpJ0rFmbE4\nqO0cfgzSUsRaO8z+i9LZrWNmfNj42UKpGynnM3OoP7qYexGwd88riiTQw0o01hbj+pMMws\nnQXiRIiP3q/m7uuVuTC8xBQWS1U4mXvp5GcqnQsbsqaxAAAAgAHHJDyUCIEf4wccHWzOmJ\nQD49sl1jMKWILe80KJxgPkn+gH6acPZeZwGDA41/oBBxVHM7B+fQGZjgRFhKsIQsal+Czw\n8WquQqfg75X9oDHdsvO0HUbFgm/bLD+ETMbTQP6ZEkqLiA78Q1qW0k/RuLZm8hED7+Gmtx\nss+78geoaOAAAAgQC47A+t2RH4v95dywwMupBC5E0TPIQTURu/1V1nqr07bvRYzD8EP4XT\n6MBmIQsvjOMxtg1j3hLOoCN25HWrohqAvmmcHJ1W4/w6+opTvSZb2V406ZYHj2+4EshD8D\nTsO9psDD7kP4eeJe0nzM64mqWdCaA0VZx4bKTtZIHJNX4xKQAAAIEA8I2yQazlHIOS9JD5\n3IYIRxZ8Bqtxw+K78NOZDwyTVtl2qKGHlEPEaQgfS8gmimmF8jssamNaVQd26X3rLed+QR\nZ4pleIIMYjUJkrSBnVqCFmiJhmdYUL17rVTR6XUbeWdArX8Ox72rd/CC0rU9IbXnnHeG4z\nfaZH8k1tacyQ5u0AAAAMd2FuZ2JpbkA\n-----END OPENSSH PRIVATE KEY-----\n"
+      }
+    },
+    {
+      "id": 1,
+      "key_type": "X.509 Certificate",
+      "key_data": {
+        "certificate": "-----BEGIN CERTIFICATE-----MIIBpjCCAQ+gAwIBAgIBATANBgkqhkiG9w0BAQUFADAZMRcwFQYDVQQDDA5UZXN0\nIFByaW5jaXBhbDAeFw03MDAxMDEwODAwMDBaFw0zODEyMzEwODAwMDBaMBkxFzAV\nBgNVBAMMDlRlc3QgUHJpbmNpcGFsMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKB\ngQC0YjCwIfYoprq/FQO6lb3asXrxLlJFuCvtinTF5p0GxvQGu5O3gYytUvtC2JlY\nzypSRjVxwxrsuRcP3e641SdASwfrmzyvIgP08N4S0IFzEURkV1wp/IpH7kH41Etb\nmUmrXSwfNZsnQRE5SYSOhh+LcK2wyQkdgcMv11l4KoBkcwIDAQABMA0GCSqGSIb3\nDQEBBQUAA4GBAGZLPEuJ5SiJ2ryq+CmEGOXfvlTtEL2nuGtr9PewxkgnOjZpUy+d\n4TvuXJbNQc8f4AMWL/tO9w0Fk80rWKp9ea8/df4qMq5qlFWlx6yOLQxumNOmECKb\nWpkUQDIDJEoFUzKMVuJf4KO/FJ345+BNLGgbJ6WujreoM1X/gYfdnJ/J\n-----END CERTIFICATE-----\n"
+      }
+    },
+    {
+      "id": 2,
+      "key_type": "OAuth Consumer",
+      "key_data": {
+        "client_id": "key",
+        "client_secret": "secret"
+      }
+    },
+    {
+      "id": 3,
+      "key_type": "OAuth Request Token",
+      "key_data": {
+        "token": "requestkey",
+        "secret_key": "requestsecret"
+      }
+    },
+    {
+      "id": 4,
+      "key_type": "OAuth Access Token",
+      "key_data": {
+        "token": "accesskey",
+        "secret_key": "accesssecret"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "OpenSSH Private Key",
+      "key_data": {
+        "private_key": "-----BEGIN OPENSSH PRIVATE KEY-----EAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAdzc2gtcn\nNhAAAAAwEAAQAAAQEArcOpezH8Xnjr8fztISoCIa57OGAhLcl0SMRE0nVhFjE3\nNenCKYmHjEi/NOcXq/pxsCNSVZsXg3APX+IcGuNZVfDffsT0TDWyAeb8R0U2E9y9zRQObU\n4Pm5EqSGnbHubBO2mJOyE5yOTw+FmK6VnTc5qwDIzbjw6M/+4EGfSx8Ae9jl/OKKIymNHQ\nU3MaeYPlWu9lDhFptU6MXPYDcqHijyqnvzwl8j1vyITdnz1+mgSXvvQOjf0Zgj4pYNt3+j\n/FMM68SUuPko6ctGJQ7PqII//g5c+Hrd6YtASaxa1JXSX9vNYNIH8KKgIIveucT9SB4weh\nezJPOQ5Y9QAAA8jY7raM2O62jAAAAAdzc2gtcnNhAAABAQCtw6l7MfxeeC+wjeqkOOvx/O\n0hKgIhrns4YCEtyXRIxETSdWEWMTc16cIpiYeMSL805xer+nGwI1JVmxeDcA9f4hwa41lV\n8N9+xPRMNbIB5vxHRTYT3L3NFA5tTg+bkSpIadse5sE7aYk7ITnI5PD4WYrpWdNzmrAMjN\nuPDoz/7gQZ9LHwB72OX84oojKY0dBTcxp5g+Va72UOEWm1Toxc9gNyoeKPKqe/PCXyPW/I\nhN2fPX6aBJe+9A6N/RmCPilg23f6P8UwzrxJS4+Sjpy0YlDs+ogj/+Dlz4et3pi0BJrFrU\nldJf281g0gfwoqAgi965xP1IHjB6F7Mk85Dlj1AAAAAwEAAQAAAQAnMbekVKmOq4BiTBiN\nk1NRIZJhRSb27vLXTAOf3s1ubmrxp81O4qoH7KLBmMZs06nhZnDV92c2ajkzmwiKOrgVEh\nzxya9Ibc0TvJw4JnJw8GeeMdPZVhSv0eLRL+bgWbWWYN4ukbErVApCvqNYl59s/VGSghLq\nhA1Kv2j00zzlqyvj758fqoMzZ6igBe6bSkv+StZW/ppdogCsP5BozyVeBd7eNpJ0rFmbE4\nqO0cfgzSUsRaO8z+i9LZrWNmfNj42UKpGynnM3OoP7qYexGwd88riiTQw0o01hbj+pMMws\nnQXiRIiP3q/m7uuVuTC8xBQWS1U4mXvp5GcqnQsbsqaxAAAAgAHHJDyUCIEf4wccHWzOmJ\nQD49sl1jMKWILe80KJxgPkn+gH6acPZeZwGDA41/oBBxVHM7B+fQGZjgRFhKsIQsal+Czw\n8WquQqfg75X9oDHdsvO0HUbFgm/bLD+ETMbTQP6ZEkqLiA78Q1qW0k/RuLZm8hED7+Gmtx\nss+78geoaOAAAAgQC47A+t2RH4v95dywwMupBC5E0TPIQTURu/1V1nqr07bvRYzD8EP4XT\n6MBmIQsvjOMxtg1j3hLOoCN25HWrohqAvmmcHJ1W4/w6+opTvSZb2V406ZYHj2+4EshD8D\nTsO9psDD7kP4eeJe0nzM64mqWdCaA0VZx4bKTtZIHJNX4xKQAAAIEA8I2yQazlHIOS9JD5\n3IYIRxZ8Bqtxw+K78NOZDwyTVtl2qKGHlEPEaQgfS8gmimmF8jssamNaVQd26X3rLed+QR\nZ4pleIIMYjUJkrSBnVqCFmiJhmdYUL17rVTR6XUbeWdArX8Ox72rd/CC0rU9IbXnnHeG4z\nfaZH8k1tacyQ5u0AAAAMd2FuZ2JpbkA\n-----END OPENSSH PRIVATE KEY-----\n"
+      },
+      "verification_result": "[INVALID]: OpenSSH private key parse failed: Load key \"/tmp/key_k8x6xxhf.pem\": error in libcrypto",
+      "timestamp": "2026-04-09T10:45:44.337516"
+    },
+    {
+      "id": 1,
+      "key_type": "X.509 Certificate",
+      "key_data": {
+        "certificate": "-----BEGIN CERTIFICATE-----MIIBpjCCAQ+gAwIBAgIBATANBgkqhkiG9w0BAQUFADAZMRcwFQYDVQQDDA5UZXN0\nIFByaW5jaXBhbDAeFw03MDAxMDEwODAwMDBaFw0zODEyMzEwODAwMDBaMBkxFzAV\nBgNVBAMMDlRlc3QgUHJpbmNpcGFsMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKB\ngQC0YjCwIfYoprq/FQO6lb3asXrxLlJFuCvtinTF5p0GxvQGu5O3gYytUvtC2JlY\nzypSRjVxwxrsuRcP3e641SdASwfrmzyvIgP08N4S0IFzEURkV1wp/IpH7kH41Etb\nmUmrXSwfNZsnQRE5SYSOhh+LcK2wyQkdgcMv11l4KoBkcwIDAQABMA0GCSqGSIb3\nDQEBBQUAA4GBAGZLPEuJ5SiJ2ryq+CmEGOXfvlTtEL2nuGtr9PewxkgnOjZpUy+d\n4TvuXJbNQc8f4AMWL/tO9w0Fk80rWKp9ea8/df4qMq5qlFWlx6yOLQxumNOmECKb\nWpkUQDIDJEoFUzKMVuJf4KO/FJ345+BNLGgbJ6WujreoM1X/gYfdnJ/J\n-----END CERTIFICATE-----\n"
+      },
+      "verification_result": "[WARNING]: X.509 certificate is currently within validity period; subject=CN=Test Principal issuer=CN=Test Principal serial=0x1 not_before=1970-01-01T08:00:00+00:00 not_after=2038-12-31T08:00:00+00:00; no endpoint/chain provided to verify trust or usage",
+      "timestamp": "2026-04-09T10:46:06.541132"
+    },
+    {
+      "id": 2,
+      "key_type": "OAuth Consumer",
+      "key_data": {
+        "client_id": "key",
+        "client_secret": "secret"
+      },
+      "verification_result": "[INVALID]: {\"client_id_present\": true, \"client_secret_present\": true, \"key_type\": \"OAuth Consumer\", \"reason\": \"No authorization server / token endpoint / issuer information provided; cannot perform real authentication verification in a non-interactive sandbox without guessing endpoints.\", \"verifiable\": false}",
+      "timestamp": "2026-04-09T10:46:24.463713"
+    },
+    {
+      "id": 3,
+      "key_type": "OAuth Request Token",
+      "key_data": {
+        "token": "requestkey",
+        "secret_key": "requestsecret"
+      },
+      "verification_result": "[INVALID]: Cannot perform real verification for an OAuth Request Token without the OAuth 1.0a provider endpoints and consumer credentials. Missing: oauth_provider_request_token_url, oauth_provider_access_token_url, oauth_provider_authorize_url, consumer_key, consumer_secret",
+      "timestamp": "2026-04-09T10:46:32.051689"
+    },
+    {
+      "id": 4,
+      "key_type": "OAuth Access Token",
+      "key_data": {
+        "token": "accesskey",
+        "secret_key": "accesssecret"
+      },
+      "verification_result": "[WARNING]: Token and secret_key provided, but verification cannot be performed without issuer/service base URL, token introspection endpoint, resource endpoint, client_id",
+      "timestamp": "2026-04-09T10:46:44.117523"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 15.4855,
+    "llm_record": {
+      "created_at": "2026-04-09T10:45:42.763268",
+      "model_name": "gpt-5.2",
+      "duration_time": 15.4839,
+      "total_tokens": 6375,
+      "prompt_tokens": 4627,
+      "completion_tokens": 1748
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "OpenSSH Private Key",
+        "key_data": {
+          "private_key": "-----BEGIN OPENSSH PRIVATE KEY-----EAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAdzc2gtcn\nNhAAAAAwEAAQAAAQEArcOpezH8Xnjr8fztISoCIa57OGAhLcl0SMRE0nVhFjE3\nNenCKYmHjEi/NOcXq/pxsCNSVZsXg3APX+IcGuNZVfDffsT0TDWyAeb8R0U2E9y9zRQObU\n4Pm5EqSGnbHubBO2mJOyE5yOTw+FmK6VnTc5qwDIzbjw6M/+4EGfSx8Ae9jl/OKKIymNHQ\nU3MaeYPlWu9lDhFptU6MXPYDcqHijyqnvzwl8j1vyITdnz1+mgSXvvQOjf0Zgj4pYNt3+j\n/FMM68SUuPko6ctGJQ7PqII//g5c+Hrd6YtASaxa1JXSX9vNYNIH8KKgIIveucT9SB4weh\nezJPOQ5Y9QAAA8jY7raM2O62jAAAAAdzc2gtcnNhAAABAQCtw6l7MfxeeC+wjeqkOOvx/O\n0hKgIhrns4YCEtyXRIxETSdWEWMTc16cIpiYeMSL805xer+nGwI1JVmxeDcA9f4hwa41lV\n8N9+xPRMNbIB5vxHRTYT3L3NFA5tTg+bkSpIadse5sE7aYk7ITnI5PD4WYrpWdNzmrAMjN\nuPDoz/7gQZ9LHwB72OX84oojKY0dBTcxp5g+Va72UOEWm1Toxc9gNyoeKPKqe/PCXyPW/I\nhN2fPX6aBJe+9A6N/RmCPilg23f6P8UwzrxJS4+Sjpy0YlDs+ogj/+Dlz4et3pi0BJrFrU\nldJf281g0gfwoqAgi965xP1IHjB6F7Mk85Dlj1AAAAAwEAAQAAAQAnMbekVKmOq4BiTBiN\nk1NRIZJhRSb27vLXTAOf3s1ubmrxp81O4qoH7KLBmMZs06nhZnDV92c2ajkzmwiKOrgVEh\nzxya9Ibc0TvJw4JnJw8GeeMdPZVhSv0eLRL+bgWbWWYN4ukbErVApCvqNYl59s/VGSghLq\nhA1Kv2j00zzlqyvj758fqoMzZ6igBe6bSkv+StZW/ppdogCsP5BozyVeBd7eNpJ0rFmbE4\nqO0cfgzSUsRaO8z+i9LZrWNmfNj42UKpGynnM3OoP7qYexGwd88riiTQw0o01hbj+pMMws\nnQXiRIiP3q/m7uuVuTC8xBQWS1U4mXvp5GcqnQsbsqaxAAAAgAHHJDyUCIEf4wccHWzOmJ\nQD49sl1jMKWILe80KJxgPkn+gH6acPZeZwGDA41/oBBxVHM7B+fQGZjgRFhKsIQsal+Czw\n8WquQqfg75X9oDHdsvO0HUbFgm/bLD+ETMbTQP6ZEkqLiA78Q1qW0k/RuLZm8hED7+Gmtx\nss+78geoaOAAAAgQC47A+t2RH4v95dywwMupBC5E0TPIQTURu/1V1nqr07bvRYzD8EP4XT\n6MBmIQsvjOMxtg1j3hLOoCN25HWrohqAvmmcHJ1W4/w6+opTvSZb2V406ZYHj2+4EshD8D\nTsO9psDD7kP4eeJe0nzM64mqWdCaA0VZx4bKTtZIHJNX4xKQAAAIEA8I2yQazlHIOS9JD5\n3IYIRxZ8Bqtxw+K78NOZDwyTVtl2qKGHlEPEaQgfS8gmimmF8jssamNaVQd26X3rLed+QR\nZ4pleIIMYjUJkrSBnVqCFmiJhmdYUL17rVTR6XUbeWdArX8Ox72rd/CC0rU9IbXnnHeG4z\nfaZH8k1tacyQ5u0AAAAMd2FuZ2JpbkA\n-----END OPENSSH PRIVATE KEY-----\n"
+        }
+      },
+      "verification_result": "[INVALID]: OpenSSH private key parse failed: Load key \"/tmp/key_k8x6xxhf.pem\": error in libcrypto",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.0016,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-04-09T10:45:42.770525",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "import json\nimport os\nimport re\nimport subprocess\nimport tempfile\n\n# region key_info\nkey_type = \"OpenSSH Private Key\"\nprivate_key = \"-----BEGIN OPENSSH PRIVATE KEY-----EAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAdzc2gtcn\\nNhAAAAAwEAAQAAAQEArcOpezH8Xnjr8fztISoCIa57OGAhLcl0SMRE0nVhFjE3\\nNenCKYmHjEi/NOcXq/pxsCNSVZsXg3APX+IcGuNZVfDffsT0TDWyAeb8R0U2E9y9zRQObU\\n4Pm5EqSGnbHubBO2mJOyE5yOTw+FmK6VnTc5qwDIzbjw6M/+4EGfSx8Ae9jl/OKKIymNHQ\\nU3MaeYPlWu9lDhFptU6MXPYDcqHijyqnvzwl8j1vyITdnz1+mgSXvvQOjf0Zgj4pYNt3+j\\n/FMM68SUuPko6ctGJQ7PqII//g5c+Hrd6YtASaxa1JXSX9vNYNIH8KKgIIveucT9SB4weh\\nezJPOQ5Y9QAAA8jY7raM2O62jAAAAAdzc2gtcnNhAAABAQCtw6l7MfxeeC+wjeqkOOvx/O\\n0hKgIhrns4YCEtyXRIxETSdWEWMTc16cIpiYeMSL805xer+nGwI1JVmxeDcA9f4hwa41lV\\n8N9+xPRMNbIB5vxHRTYT3L3NFA5tTg+bkSpIadse5sE7aYk7ITnI5PD4WYrpWdNzmrAMjN\\nuPDoz/7gQZ9LHwB72OX84oojKY0dBTcxp5g+Va72UOEWm1Toxc9gNyoeKPKqe/PCXyPW/I\\nhN2fPX6aBJe+9A6N/RmCPilg23f6P8UwzrxJS4+Sjpy0YlDs+ogj/+Dlz4et3pi0BJrFrU\\nldJf281g0gfwoqAgi965xP1IHjB6F7Mk85Dlj1AAAAAwEAAQAAAQAnMbekVKmOq4BiTBiN\\nk1NRIZJhRSb27vLXTAOf3s1ubmrxp81O4qoH7KLBmMZs06nhZnDV92c2ajkzmwiKOrgVEh\\nzxya9Ibc0TvJw4JnJw8GeeMdPZVhSv0eLRL+bgWbWWYN4ukbErVApCvqNYl59s/VGSghLq\\nhA1Kv2j00zzlqyvj758fqoMzZ6igBe6bSkv+StZW/ppdogCsP5BozyVeBd7eNpJ0rFmbE4\\nqO0cfgzSUsRaO8z+i9LZrWNmfNj42UKpGynnM3OoP7qYexGwd88riiTQw0o01hbj+pMMws\\nnQXiRIiP3q/m7uuVuTC8xBQWS1U4mXvp5GcqnQsbsqaxAAAAgAHHJDyUCIEf4wccHWzOmJ\\nQD49sl1jMKWILe80KJxgPkn+gH6acPZeZwGDA41/oBBxVHM7B+fQGZjgRFhKsIQsal+Czw\\n8WquQqfg75X9oDHdsvO0HUbFgm/bLD+ETMbTQP6ZEkqLiA78Q1qW0k/RuLZm8hED7+Gmtx\\nss+78geoaOAAAAgQC47A+t2RH4v95dywwMupBC5E0TPIQTURu/1V1nqr07bvRYzD8EP4XT\\n6MBmIQsvjOMxtg1j3hLOoCN25HWrohqAvmmcHJ1W4/w6+opTvSZb2V406ZYHj2+4EshD8D\\nTsO9psDD7kP4eeJe0nzM64mqWdCaA0VZx4bKTtZIHJNX4xKQAAAIEA8I2yQazlHIOS9JD5\\n3IYIRxZ8Bqtxw+K78NOZDwyTVtl2qKGHlEPEaQgfS8gmimmF8jssamNaVQd26X3rLed+QR\\nZ4pleIIMYjUJkrSBnVqCFmiJhmdYUL17rVTR6XUbeWdArX8Ox72rd/CC0rU9IbXnnHeG4z\\nfaZH8k1tacyQ5u0AAAAMd2FuZ2JpbkA\\n-----END OPENSSH PRIVATE KEY-----\\n\"\n# endregion\n\n\ndef _ensure_ssh_keygen_available() -> None:\n    res = subprocess.run(\n        [\"ssh-keygen\", \"-h\"],\n        stdout=subprocess.DEVNULL,\n        stderr=subprocess.DEVNULL,\n        check=False,\n    )\n    if res.returncode not in (0, 1, 2):\n        raise RuntimeError(\"ssh-keygen not available or not executable\")\n\n\ndef _write_private_key_to_tempfile(key_text: str) -> str:\n    tmp = tempfile.NamedTemporaryFile(\"w\", delete=False, prefix=\"key_\", suffix=\".pem\")\n    try:\n        tmp.write(key_text)\n        tmp.flush()\n        os.fchmod(tmp.fileno(), 0o600)\n        return tmp.name\n    finally:\n        tmp.close()\n\n\ndef _parse_fingerprint(ssh_keygen_output: str) -> str | None:\n    # Typical output: \"2048 SHA256:.... comment (RSA)\"\n    m = re.search(r\"\\bSHA256:[A-Za-z0-9+/=]+\\b\", ssh_keygen_output)\n    if m:\n        return m.group(0)\n    # Fallback for MD5 format: \"MD5:aa:bb:...\"\n    m = re.search(r\"\\bMD5:([0-9a-f]{2}:){15}[0-9a-f]{2}\\b\", ssh_keygen_output, re.I)\n    if m:\n        return m.group(0)\n    return None\n\n\ndef main() -> None:\n    if key_type != \"OpenSSH Private Key\":\n        print(\"[INVALID]: Unsupported key_type; expected 'OpenSSH Private Key'\")\n        return\n\n    if not isinstance(private_key, str) or not private_key.strip():\n        print(\"[INVALID]: Missing private_key\")\n        return\n\n    _ensure_ssh_keygen_available()\n\n    key_path = _write_private_key_to_tempfile(private_key)\n    try:\n        # Validate and extract public key / fingerprint\n        proc = subprocess.run(\n            [\"ssh-keygen\", \"-y\", \"-f\", key_path],\n            capture_output=True,\n            text=True,\n            timeout=7,\n            check=False,\n        )\n        if proc.returncode != 0:\n            err = (proc.stderr or proc.stdout or \"\").strip()\n            if not err:\n                err = \"ssh-keygen failed to parse key\"\n            print(f\"[INVALID]: OpenSSH private key parse failed: {err}\")\n            return\n\n        pubkey = proc.stdout.strip()\n        if not pubkey.startswith(\"ssh-\"):\n            print(\"[INVALID]: OpenSSH private key produced unexpected public key output\")\n            return\n\n        fp_proc = subprocess.run(\n            [\"ssh-keygen\", \"-lf\", key_path],\n            capture_output=True,\n            text=True,\n            timeout=7,\n            check=False,\n        )\n        if fp_proc.returncode != 0:\n            err = (fp_proc.stderr or fp_proc.stdout or \"\").strip()\n            if not err:\n                err = \"ssh-keygen failed to compute fingerprint\"\n            print(f\"[WARNING]: Key parsed successfully, but fingerprint extraction failed: {err}\")\n            return\n\n        fp_out = (fp_proc.stdout or \"\").strip()\n        fingerprint = _parse_fingerprint(fp_out)\n        if not fingerprint:\n            print(f\"[WARNING]: Key parsed successfully, but fingerprint not found in output: {fp_out}\")\n            return\n\n        # Evidence: key type inferred from public key prefix\n        pub_type = pubkey.split()[0]\n        print(f\"[VALID]: OpenSSH private key is valid; public_key_type={pub_type}; fingerprint={fingerprint}\")\n    finally:\n        try:\n            os.unlink(key_path)\n        except FileNotFoundError:\n            pass\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: OpenSSH private key parse failed: Load key \"/tmp/key_k8x6xxhf.pem\": error in libcrypto"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:45:43.385797",
+          "end_time": "2026-04-09T10:45:44.329798",
+          "duration": 0.9442,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: OpenSSH private key parse failed: Load key \"/tmp/key_k8x6xxhf.pem\": error in libcrypto",
+          "error_msg": null,
+          "container_id": "d681035e0933",
+          "commands_execution_time": 0.0,
+          "script_execution_time": 0.9434,
+          "executed_commands": []
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0002,
+        "key_type": null,
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 1,
+      "key_info": {
+        "key_type": "X.509 Certificate",
+        "key_data": {
+          "certificate": "-----BEGIN CERTIFICATE-----MIIBpjCCAQ+gAwIBAgIBATANBgkqhkiG9w0BAQUFADAZMRcwFQYDVQQDDA5UZXN0\nIFByaW5jaXBhbDAeFw03MDAxMDEwODAwMDBaFw0zODEyMzEwODAwMDBaMBkxFzAV\nBgNVBAMMDlRlc3QgUHJpbmNpcGFsMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKB\ngQC0YjCwIfYoprq/FQO6lb3asXrxLlJFuCvtinTF5p0GxvQGu5O3gYytUvtC2JlY\nzypSRjVxwxrsuRcP3e641SdASwfrmzyvIgP08N4S0IFzEURkV1wp/IpH7kH41Etb\nmUmrXSwfNZsnQRE5SYSOhh+LcK2wyQkdgcMv11l4KoBkcwIDAQABMA0GCSqGSIb3\nDQEBBQUAA4GBAGZLPEuJ5SiJ2ryq+CmEGOXfvlTtEL2nuGtr9PewxkgnOjZpUy+d\n4TvuXJbNQc8f4AMWL/tO9w0Fk80rWKp9ea8/df4qMq5qlFWlx6yOLQxumNOmECKb\nWpkUQDIDJEoFUzKMVuJf4KO/FJ345+BNLGgbJ6WujreoM1X/gYfdnJ/J\n-----END CERTIFICATE-----\n"
+        }
+      },
+      "verification_result": "[WARNING]: X.509 certificate is currently within validity period; subject=CN=Test Principal issuer=CN=Test Principal serial=0x1 not_before=1970-01-01T08:00:00+00:00 not_after=2038-12-31T08:00:00+00:00; no endpoint/chain provided to verify trust or usage",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 15.2467,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-09T10:45:59.588610",
+          "model_name": "gpt-5.2",
+          "duration_time": 15.246,
+          "total_tokens": 3461,
+          "prompt_tokens": 2403,
+          "completion_tokens": 1058
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "import datetime\nimport sys\n\n# region key_info\nkey_type = \"X.509 Certificate\"\ncertificate = \"-----BEGIN CERTIFICATE-----MIIBpjCCAQ+gAwIBAgIBATANBgkqhkiG9w0BAQUFADAZMRcwFQYDVQQDDA5UZXN0\\nIFByaW5jaXBhbDAeFw03MDAxMDEwODAwMDBaFw0zODEyMzEwODAwMDBaMBkxFzAV\\nBgNVBAMMDlRlc3QgUHJpbmNpcGFsMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKB\\ngQC0YjCwIfYoprq/FQO6lb3asXrxLlJFuCvtinTF5p0GxvQGu5O3gYytUvtC2JlY\\nzypSRjVxwxrsuRcP3e641SdASwfrmzyvIgP08N4S0IFzEURkV1wp/IpH7kH41Etb\\nmUmrXSwfNZsnQRE5SYSOhh+LcK2wyQkdgcMv11l4KoBkcwIDAQABMA0GCSqGSIb3\\nDQEBBQUAA4GBAGZLPEuJ5SiJ2ryq+CmEGOXfvlTtEL2nuGtr9PewxkgnOjZpUy+d\\n4TvuXJbNQc8f4AMWL/tO9w0Fk80rWKp9ea8/df4qMq5qlFWlx6yOLQxumNOmECKb\\nWpkUQDIDJEoFUzKMVuJf4KO/FJ345+BNLGgbJ6WujreoM1X/gYfdnJ/J\\n-----END CERTIFICATE-----\\n\"\n# endregion\n\n\ndef _print_and_exit(line: str) -> None:\n    sys.stdout.write(line)\n    sys.stdout.flush()\n    raise SystemExit(0)\n\n\ndef _normalize_pem(pem: str) -> str:\n    return pem.strip() + \"\\n\"\n\n\ndef main() -> None:\n    if key_type != \"X.509 Certificate\":\n        _print_and_exit(f\"[INVALID]: Unsupported key_type={key_type!r}\")\n\n    if not certificate or not isinstance(certificate, str):\n        _print_and_exit(\"[INVALID]: Missing certificate\")\n\n    pem = _normalize_pem(certificate)\n\n    try:\n        from cryptography import x509\n        from cryptography.hazmat.backends import default_backend\n    except Exception:\n        # Dependency missing is an environment issue; let it raise normally.\n        raise\n\n    try:\n        cert = x509.load_pem_x509_certificate(pem.encode(\"utf-8\"), default_backend())\n    except ValueError as exc:\n        _print_and_exit(f\"[INVALID]: Certificate parse failed: {exc}\")\n\n    now = datetime.datetime.now(datetime.timezone.utc)\n    not_before = cert.not_valid_before_utc\n    not_after = cert.not_valid_after_utc\n\n    subject = cert.subject.rfc4514_string() or \"<empty-subject>\"\n    issuer = cert.issuer.rfc4514_string() or \"<empty-issuer>\"\n    serial_hex = hex(cert.serial_number)\n\n    if now < not_before:\n        _print_and_exit(\n            \"[INVALID]: Certificate not yet valid: \"\n            f\"now={now.isoformat()} not_before={not_before.isoformat()} \"\n            f\"subject={subject} serial={serial_hex}\"\n        )\n\n    if now > not_after:\n        _print_and_exit(\n            \"[INVALID]: Certificate expired: \"\n            f\"now={now.isoformat()} not_after={not_after.isoformat()} \"\n            f\"subject={subject} serial={serial_hex}\"\n        )\n\n    # No remote endpoint / trust chain / revocation info provided => partial verification only.\n    _print_and_exit(\n        \"[WARNING]: X.509 certificate is currently within validity period; \"\n        f\"subject={subject} issuer={issuer} serial={serial_hex} \"\n        f\"not_before={not_before.isoformat()} not_after={not_after.isoformat()}; \"\n        \"no endpoint/chain provided to verify trust or usage\"\n    )\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install cryptography"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[WARNING]: X.509 certificate is currently within validity period; subject=CN=Test Principal issuer=CN=Test Principal serial=0x1 not_before=1970-01-01T08:00:00+00:00 not_after=2038-12-31T08:00:00+00:00; no endpoint/chain provided to verify trust or usage"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:46:06.259946",
+          "end_time": "2026-04-09T10:46:06.535356",
+          "duration": 6.1003,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: X.509 certificate is currently within validity period; subject=CN=Test Principal issuer=CN=Test Principal serial=0x1 not_before=1970-01-01T08:00:00+00:00 not_after=2038-12-31T08:00:00+00:00; no endpoint/chain provided to verify trust or usage",
+          "error_msg": null,
+          "container_id": "d629d3030aca",
+          "commands_execution_time": 5.8238,
+          "script_execution_time": 0.2751,
+          "executed_commands": [
+            {
+              "command": "pip install cryptography",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 2,
+      "key_info": {
+        "key_type": "OAuth Consumer",
+        "key_data": {
+          "client_id": "key",
+          "client_secret": "secret"
+        }
+      },
+      "verification_result": "[INVALID]: {\"client_id_present\": true, \"client_secret_present\": true, \"key_type\": \"OAuth Consumer\", \"reason\": \"No authorization server / token endpoint / issuer information provided; cannot perform real authentication verification in a non-interactive sandbox without guessing endpoints.\", \"verifiable\": false}",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 10.6097,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-09T10:46:17.156103",
+          "model_name": "gpt-5.2",
+          "duration_time": 10.6091,
+          "total_tokens": 2638,
+          "prompt_tokens": 2011,
+          "completion_tokens": 627
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport sys\nimport socket\nfrom urllib.parse import urlparse\n\nimport requests\n\n# region key_info\nkey_type = \"OAuth Consumer\"\nclient_id = \"key\"\nclient_secret = \"secret\"\n# endregion\n\n\ndef _is_private_or_internal_host(host: str) -> bool:\n    if not host:\n        return False\n\n    h = host.strip().lower().rstrip(\".\")\n    internal_suffixes = (\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")\n    if h.endswith(internal_suffixes):\n        return True\n\n    try:\n        ip = socket.gethostbyname(h)\n        parts = ip.split(\".\")\n        if len(parts) == 4:\n            a, b, _, _ = (int(x) for x in parts)\n            if a == 10:\n                return True\n            if a == 192 and b == 168:\n                return True\n            if a == 172 and 16 <= b <= 31:\n                return True\n    except socket.gaierror:\n        # If it can't resolve, we can't decide private/public here.\n        pass\n    except Exception:\n        # Any unexpected socket anomaly should surface.\n        raise\n\n    return False\n\n\ndef _safe_json(obj) -> str:\n    return json.dumps(obj, ensure_ascii=False, sort_keys=True)\n\n\ndef main() -> None:\n    # OAuth Consumer (client_id/client_secret) is not verifiable without an authorization server / token endpoint.\n    # No guessing or supplementation of endpoints is allowed.\n    if key_type != \"OAuth Consumer\":\n        print(\"[INVALID]: Unsupported key_type for this verifier\")\n        return\n\n    missing = []\n    if not client_id:\n        missing.append(\"client_id\")\n    if not client_secret:\n        missing.append(\"client_secret\")\n\n    if missing:\n        print(f\"[INVALID]: Missing required fields for OAuth Consumer: {', '.join(missing)}\")\n        return\n\n    # Without issuer/token_url/audience/scope/etc., no real network verification can be performed.\n    evidence = {\n        \"key_type\": key_type,\n        \"client_id_present\": True,\n        \"client_secret_present\": True,\n        \"verifiable\": False,\n        \"reason\": \"No authorization server / token endpoint / issuer information provided; cannot perform real authentication verification in a non-interactive sandbox without guessing endpoints.\"\n    }\n    print(f\"[INVALID]: {_safe_json(evidence)}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: {\"client_id_present\": true, \"client_secret_present\": true, \"key_type\": \"OAuth Consumer\", \"reason\": \"No authorization server / token endpoint / issuer information provided; cannot perform real authentication verification in a non-interactive sandbox without guessing endpoints.\", \"verifiable\": false}"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:46:24.138394",
+          "end_time": "2026-04-09T10:46:24.457406",
+          "duration": 6.4468,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: {\"client_id_present\": true, \"client_secret_present\": true, \"key_type\": \"OAuth Consumer\", \"reason\": \"No authorization server / token endpoint / issuer information provided; cannot perform real authentication verification in a non-interactive sandbox without guessing endpoints.\", \"verifiable\": false}",
+          "error_msg": null,
+          "container_id": "2582cc10efdd",
+          "commands_execution_time": 6.1269,
+          "script_execution_time": 0.3186,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 3,
+      "key_info": {
+        "key_type": "OAuth Request Token",
+        "key_data": {
+          "token": "requestkey",
+          "secret_key": "requestsecret"
+        }
+      },
+      "verification_result": "[INVALID]: Cannot perform real verification for an OAuth Request Token without the OAuth 1.0a provider endpoints and consumer credentials. Missing: oauth_provider_request_token_url, oauth_provider_access_token_url, oauth_provider_authorize_url, consumer_key, consumer_secret",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 6.6687,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-09T10:46:31.138701",
+          "model_name": "gpt-5.2",
+          "duration_time": 6.6681,
+          "total_tokens": 2220,
+          "prompt_tokens": 2013,
+          "completion_tokens": 207
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "import json\nimport sys\n\n\n# region key_info\ntoken = \"requestkey\"\nsecret_key = \"requestsecret\"\n# endregion\n\n\ndef main() -> None:\n    \"\"\"OAuth 1.0a Request Token cannot be validated without a provider endpoint.\"\"\"\n    missing = [\n        \"oauth_provider_request_token_url\",\n        \"oauth_provider_access_token_url\",\n        \"oauth_provider_authorize_url\",\n        \"consumer_key\",\n        \"consumer_secret\",\n    ]\n\n    print(\n        \"[INVALID]: Cannot perform real verification for an OAuth Request Token without \"\n        \"the OAuth 1.0a provider endpoints and consumer credentials. Missing: \"\n        + \", \".join(missing)\n    )\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: Cannot perform real verification for an OAuth Request Token without the OAuth 1.0a provider endpoints and consumer credentials. Missing: oauth_provider_request_token_url, oauth_provider_access_token_url, oauth_provider_authorize_url, consumer_key, consumer_secret"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:46:31.924283",
+          "end_time": "2026-04-09T10:46:32.044123",
+          "duration": 0.12,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: Cannot perform real verification for an OAuth Request Token without the OAuth 1.0a provider endpoints and consumer credentials. Missing: oauth_provider_request_token_url, oauth_provider_access_token_url, oauth_provider_authorize_url, consumer_key, consumer_secret",
+          "error_msg": null,
+          "container_id": "933d6c6aa153",
+          "commands_execution_time": 0.0,
+          "script_execution_time": 0.1192,
+          "executed_commands": []
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 4,
+      "key_info": {
+        "key_type": "OAuth Access Token",
+        "key_data": {
+          "token": "accesskey",
+          "secret_key": "accesssecret"
+        }
+      },
+      "verification_result": "[WARNING]: Token and secret_key provided, but verification cannot be performed without issuer/service base URL, token introspection endpoint, resource endpoint, client_id",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 8.0407,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-09T10:46:40.099651",
+          "model_name": "gpt-5.2",
+          "duration_time": 8.0399,
+          "total_tokens": 2427,
+          "prompt_tokens": 2013,
+          "completion_tokens": 414
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport os\nimport sys\nimport time\nimport requests\n\n# region key_info\noauth_access_token = \"accesskey\"\noauth_secret_key = \"accesssecret\"\n# endregion\n\n\ndef main() -> None:\n    token_present = bool(oauth_access_token and oauth_access_token.strip())\n    secret_present = bool(oauth_secret_key and oauth_secret_key.strip())\n\n    if not token_present and not secret_present:\n        print(\"[INVALID]: Missing OAuth access token and secret_key; no verification possible\")\n        return\n\n    # With only token/secret and no issuer/service endpoints, no real authentication verification can be performed.\n    # We also avoid guessing any provider (e.g., GitHub/Google/AWS) or endpoints.\n    missing_fields = [\"issuer/service base URL\", \"token introspection endpoint\", \"resource endpoint\", \"client_id\"]\n\n    # Minimal sanity check: attempt no network calls because target is unknown.\n    # Provide auditable evidence: required fields missing.\n    if token_present and secret_present:\n        print(\n            \"[WARNING]: Token and secret_key provided, but verification cannot be performed without \"\n            + \", \".join(missing_fields)\n        )\n    else:\n        present = []\n        if token_present:\n            present.append(\"token\")\n        if secret_present:\n            present.append(\"secret_key\")\n        print(\n            \"[WARNING]: Partial OAuth fields provided (\"\n            + \", \".join(present)\n            + \"); verification cannot be performed without \"\n            + \", \".join(missing_fields)\n        )\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[WARNING]: Token and secret_key provided, but verification cannot be performed without issuer/service base URL, token introspection endpoint, resource endpoint, client_id"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:46:43.828774",
+          "end_time": "2026-04-09T10:46:44.109132",
+          "duration": 3.1986,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: Token and secret_key provided, but verification cannot be performed without issuer/service base URL, token introspection endpoint, resource endpoint, client_id",
+          "error_msg": null,
+          "container_id": "8ea581fff2a5",
+          "commands_execution_time": 2.9171,
+          "script_execution_time": 0.2801,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-04-09 10:45:27,277 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:45:27,277 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:45:27,278 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/PrivateKey/sarowlwp__vanilla_aiqingda__ff93d9b79c843b85b91081a8393fe335$library$vendors$oauth$OAuth_TestServer.php, default to 'text'",
+    "2026-04-09 10:45:27,278 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/PrivateKey/sarowlwp__vanilla_aiqingda__ff93d9b79c843b85b91081a8393fe335$library$vendors$oauth$OAuth_TestServer.php",
+    "2026-04-09 10:45:27,278 - [INFO] - [Extractor] - Extractor context: Processed sarowlwp__vanilla_aiqingda__ff93d9b79c843b85b91081a8393fe335$library$vendors$oauth$OAuth_TestServer.php via MediaProcessor",
+    "2026-04-09 10:45:32,884 - [INFO] - [Runner] - Task execution completed: success=False, elapsed_time=6.2492s",
+    "2026-04-09 10:45:32,885 - [INFO] - [AppEngine] - Node completed: runner (step 36)",
+    "2026-04-09 10:45:32,890 - [INFO] - [Fixer] - NodeFixer.process called",
+    "2026-04-09 10:45:32,891 - [INFO] - [Fixer] - Executing Code Fixer...",
+    "2026-04-09 10:45:32,892 - [INFO] - [Fixer] - Error diagnosis: type=env, detail=matched: timed out, timeout",
+    "2026-04-09 10:45:32,892 - [INFO] - [Fixer] - Calling LLM for repair...",
+    "2026-04-09 10:45:42,191 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:45:42,762 - [INFO] - [Extractor] - success, Found 5 credential(s): [{'key_type': 'OpenSSH Private Key', 'key_data': {'private_key': '-----BEGIN OPENSSH PRIVATE KEY-----EAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAdzc2gtcn\\nNhAAAAAwEAAQAAAQEArcOpezH8Xnjr8fztISoCIa57OGAhLcl0SMRE0nVhFjE3\\nNenCKYmHjEi/NOcXq/pxsCNSVZsXg3APX+IcGuNZVfDffsT0TDWyAeb8R0U2E9y9zRQObU\\n4Pm5EqSGnbHubBO2mJOyE5yOTw+FmK6VnTc5qwDIzbjw6M/+4EGfSx8Ae9jl/OKKIymNHQ\\nU3MaeYPlWu9lDhFptU6MXPYDcqHijyqnvzwl8j1vyITdnz1+mgSXvvQOjf0Zgj4pYNt3+j\\n/FMM68SUuPko6ctGJQ7PqII//g5c+Hrd6YtASaxa1JXSX9vNYNIH8KKgIIveucT9SB4weh\\nezJPOQ5Y9QAAA8jY7raM2O62jAAAAAdzc2gtcnNhAAABAQCtw6l7MfxeeC+wjeqkOOvx/O\\n0hKgIhrns4YCEtyXRIxETSdWEWMTc16cIpiYeMSL805xer+nGwI1JVmxeDcA9f4hwa41lV\\n8N9+xPRMNbIB5vxHRTYT3L3NFA5tTg+bkSpIadse5sE7aYk7ITnI5PD4WYrpWdNzmrAMjN\\nuPDoz/7gQZ9LHwB72OX84oojKY0dBTcxp5g+Va72UOEWm1Toxc9gNyoeKPKqe/PCXyPW/I\\nhN2fPX6aBJe+9A6N/RmCPilg23f6P8UwzrxJS4+Sjpy0YlDs+ogj/+Dlz4et3pi0BJrFrU\\nldJf281g0gfwoqAgi965xP1IHjB6F7Mk85Dlj1AAAAAwEAAQAAAQAnMbekVKmOq4BiTBiN\\nk1NRIZJhRSb27vLXTAOf3s1ubmrxp81O4qoH7KLBmMZs06nhZnDV92c2ajkzmwiKOrgVEh\\nzxya9Ibc0TvJw4JnJw8GeeMdPZVhSv0eLRL+bgWbWWYN4ukbErVApCvqNYl59s/VGSghLq\\nhA1Kv2j00zzlqyvj758fqoMzZ6igBe6bSkv+StZW/ppdogCsP5BozyVeBd7eNpJ0rFmbE4\\nqO0cfgzSUsRaO8z+i9LZrWNmfNj42UKpGynnM3OoP7qYexGwd88riiTQw0o01hbj+pMMws\\nnQXiRIiP3q/m7uuVuTC8xBQWS1U4mXvp5GcqnQsbsqaxAAAAgAHHJDyUCIEf4wccHWzOmJ\\nQD49sl1jMKWILe80KJxgPkn+gH6acPZeZwGDA41/oBBxVHM7B+fQGZjgRFhKsIQsal+Czw\\n8WquQqfg75X9oDHdsvO0HUbFgm/bLD+ETMbTQP6ZEkqLiA78Q1qW0k/RuLZm8hED7+Gmtx\\nss+78geoaOAAAAgQC47A+t2RH4v95dywwMupBC5E0TPIQTURu/1V1nqr07bvRYzD8EP4XT\\n6MBmIQsvjOMxtg1j3hLOoCN25HWrohqAvmmcHJ1W4/w6+opTvSZb2V406ZYHj2+4EshD8D\\nTsO9psDD7kP4eeJe0nzM64mqWdCaA0VZx4bKTtZIHJNX4xKQAAAIEA8I2yQazlHIOS9JD5\\n3IYIRxZ8Bqtxw+K78NOZDwyTVtl2qKGHlEPEaQgfS8gmimmF8jssamNaVQd26X3rLed+QR\\nZ4pleIIMYjUJkrSBnVqCFmiJhmdYUL17rVTR6XUbeWdArX8Ox72rd/CC0rU9IbXnnHeG4z\\nfaZH8k1tacyQ5u0AAAAMd2FuZ2JpbkA\\n-----END OPENSSH PRIVATE KEY-----'}}, {'key_type': 'X.509 Certificate', 'key_data': {'certificate': '-----BEGIN CERTIFICATE-----MIIBpjCCAQ+gAwIBAgIBATANBgkqhkiG9w0BAQUFADAZMRcwFQYDVQQDDA5UZXN0\\nIFByaW5jaXBhbDAeFw03MDAxMDEwODAwMDBaFw0zODEyMzEwODAwMDBaMBkxFzAV\\nBgNVBAMMDlRlc3QgUHJpbmNpcGFsMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKB\\ngQC0YjCwIfYoprq/FQO6lb3asXrxLlJFuCvtinTF5p0GxvQGu5O3gYytUvtC2JlY\\nzypSRjVxwxrsuRcP3e641SdASwfrmzyvIgP08N4S0IFzEURkV1wp/IpH7kH41Etb\\nmUmrXSwfNZsnQRE5SYSOhh+LcK2wyQkdgcMv11l4KoBkcwIDAQABMA0GCSqGSIb3\\nDQEBBQUAA4GBAGZLPEuJ5SiJ2ryq+CmEGOXfvlTtEL2nuGtr9PewxkgnOjZpUy+d\\n4TvuXJbNQc8f4AMWL/tO9w0Fk80rWKp9ea8/df4qMq5qlFWlx6yOLQxumNOmECKb\\nWpkUQDIDJEoFUzKMVuJf4KO/FJ345+BNLGgbJ6WujreoM1X/gYfdnJ/J\\n-----END CERTIFICATE-----'}}, {'key_type': 'OAuth Consumer', 'key_data': {'client_id': 'key', 'client_secret': 'secret'}}, {'key_type': 'OAuth Request Token', 'key_data': {'token': 'requestkey', 'secret_key': 'requestsecret'}}, {'key_type': 'OAuth Access Token', 'key_data': {'token': 'accesskey', 'secret_key': 'accesssecret'}}]",
+    "2026-04-09 10:45:42,763 - [INFO] - [Extractor] - Extracted 5 credential(s) from _dataset/commonleak/inactive/PrivateKey/sarowlwp__vanilla_aiqingda__ff93d9b79c843b85b91081a8393fe335$library$vendors$oauth$OAuth_TestServer.php",
+    "2026-04-09 10:45:42,763 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/PrivateKey/sarowlwp__vanilla_aiqingda__ff93d9b79c843b85b91081a8393fe335$library$vendors$oauth$OAuth_TestServer.php, default to 'text'",
+    "2026-04-09 10:45:42,764 - [INFO] - [Workflow] - Extracted 5 credential(s), dispatching",
+    "2026-04-09 10:45:42,765 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:45:42,767 - [INFO] - [CredentialDispatcher] - Processing credential [1/5]: OpenSSH Private Key",
+    "2026-04-09 10:45:42,767 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:45:42,768 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:45:42,768 - [INFO] - [Generator] - Generating code for OpenSSH Private Key",
+    "2026-04-09 10:45:42,769 - [INFO] - [RecipeStore] - Hit recipe for OpenSSH Private Key",
+    "2026-04-09 10:45:42,770 - [INFO] - [Generator] - [memory_hit] Using recipe for OpenSSH Private Key",
+    "2026-04-09 10:45:42,770 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:45:42,772 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:45:42,772 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:45:42,772 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:45:42,788 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:45:43,384 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:45:43,385 - [INFO] - [Runner] - New test case: created fresh sandbox container: d681035e0933",
+    "2026-04-09 10:45:43,385 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:45:43,385 - [INFO] - [Runner] - Executing Python code in sandbox: import json import os import re import subprocess...",
+    "2026-04-09 10:45:44,329 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.9434s",
+    "2026-04-09 10:45:44,330 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:45:44,332 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:45:44,334 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:45:44,336 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:45:44,337 - [INFO] - [CredentialDone] - Credential [1/5] (OpenSSH Private Key) done: [INVALID]: OpenSSH private key parse failed: Load key \"/tmp/key_k8x6xxhf.pem\": error in libcrypto",
+    "2026-04-09 10:45:44,337 - [INFO] - [Workflow] - Moving to credential [2/5]",
+    "2026-04-09 10:45:44,338 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:45:44,339 - [INFO] - [CredentialDispatcher] - Processing credential [2/5]: X.509 Certificate",
+    "2026-04-09 10:45:44,340 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 7)",
+    "2026-04-09 10:45:44,341 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:45:44,342 - [INFO] - [Generator] - Generating code for X.509 Certificate",
+    "2026-04-09 10:45:44,342 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:45:48,184 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:45:48,188 - [INFO] - [Fixer] - NodeFixer.process completed",
+    "2026-04-09 10:45:48,189 - [INFO] - [AppEngine] - Node completed: fixer (step 37)",
+    "2026-04-09 10:45:48,194 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/fixed_script_cred6_v2.py",
+    "2026-04-09 10:45:48,194 - [INFO] - [AppEngine] - Saved fixed script: fixed_script_cred6_v2.py",
+    "2026-04-09 10:45:48,194 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:45:48,194 - [INFO] - [Runner] - Fixer retry 1: reusing existing container: 66e46d73682b",
+    "2026-04-09 10:45:48,195 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:45:48,195 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymysql import socket import sys imp...",
+    "2026-04-09 10:45:54,453 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=6.2582s",
+    "2026-04-09 10:45:54,454 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:45:54,455 - [INFO] - [AppEngine] - Node completed: runner (step 38)",
+    "2026-04-09 10:45:54,460 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:45:54,461 - [INFO] - [AppEngine] - Node completed: learner (step 39)",
+    "2026-04-09 10:45:54,466 - [INFO] - [CredentialDone] - Credential [7/9] (MySQL) done: [WARNING]: Timed out connecting to 192.168.100.26:3306 - cannot verify MySQL credentials (timed out)",
+    "2026-04-09 10:45:54,466 - [INFO] - [Workflow] - Moving to credential [8/9]",
+    "2026-04-09 10:45:54,466 - [INFO] - [AppEngine] - Node completed: credential_done (step 40)",
+    "2026-04-09 10:45:54,472 - [INFO] - [CredentialDispatcher] - Processing credential [8/9]: Postgres",
+    "2026-04-09 10:45:54,472 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 41)",
+    "2026-04-09 10:45:54,478 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:45:54,478 - [INFO] - [Generator] - Generating code for Postgres",
+    "2026-04-09 10:45:54,478 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:45:58,980 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:45:59,589 - [INFO] - [AppEngine] - Node completed: generator (step 8)",
+    "2026-04-09 10:45:59,596 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred1_v2.py",
+    "2026-04-09 10:45:59,596 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-04-09 10:45:59,596 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:45:59,596 - [INFO] - [Runner] - Destroy the sandbox container (d681035e0933)...",
+    "2026-04-09 10:45:59,842 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:46:00,433 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:46:00,434 - [INFO] - [Runner] - New test case: created fresh sandbox container: d629d3030aca",
+    "2026-04-09 10:46:00,435 - [INFO] - [Runner] - Executing command: pip install cryptography",
+    "2026-04-09 10:46:05,709 - [ERROR] - [Runner] - Command failed: pip install -U \"psycopg[binary]\"..., error: Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple Collecting psycopg[binary]   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/c8/5b/181e2e3becb7672b502f0ed7f16ed7352aca7c109cfb94cf3",
+    "2026-04-09 10:46:05,709 - [ERROR] - [Runner] - Command failed, stopping execution: pip install -U \"psycopg[binary]\"",
+    "2026-04-09 10:46:05,710 - [ERROR] - [Runner] - Command failed: pip install -U \"psycopg[binary]\", error: Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple Collecting psycopg[binary]   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/c8/5b/181e2e3becb7672b502f0ed7f16ed7352aca7c109cfb94cf3",
+    "2026-04-09 10:46:05,711 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:46:05,712 - [INFO] - [Fixer] - NodeFixer.process called",
+    "2026-04-09 10:46:05,713 - [INFO] - [Fixer] - Executing Code Fixer...",
+    "2026-04-09 10:46:05,721 - [INFO] - [Fixer] - Error diagnosis: type=env, detail=matched: timed out, COMMAND FAILED",
+    "2026-04-09 10:46:05,721 - [INFO] - [Fixer] - Calling LLM for repair...",
+    "2026-04-09 10:46:06,259 - [INFO] - [Runner] - Command succeeded: pip install cryptography...",
+    "2026-04-09 10:46:06,259 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:46:06,260 - [INFO] - [Runner] - Executing Python code in sandbox: import datetime import sys  # region key_info key_...",
+    "2026-04-09 10:46:06,534 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2751s",
+    "2026-04-09 10:46:06,536 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:46:06,536 - [INFO] - [AppEngine] - Node completed: runner (step 9)",
+    "2026-04-09 10:46:06,538 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:46:06,539 - [INFO] - [AppEngine] - Node completed: learner (step 10)",
+    "2026-04-09 10:46:06,540 - [INFO] - [CredentialDone] - Credential [2/5] (X.509 Certificate) done: [WARNING]: X.509 certificate is currently within validity period; subject=CN=Test Principal issuer=CN=Test Principal serial=0x1 not_before=1970-01-01T08:00:00+00:00 not_after=2038-12-31T08:00:00+00:00; no endpoint/chain provided to verify trust or usage",
+    "2026-04-09 10:46:06,541 - [INFO] - [Workflow] - Moving to credential [3/5]",
+    "2026-04-09 10:46:06,541 - [INFO] - [AppEngine] - Node completed: credential_done (step 11)",
+    "2026-04-09 10:46:06,543 - [INFO] - [CredentialDispatcher] - Processing credential [3/5]: OAuth Consumer",
+    "2026-04-09 10:46:06,544 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 12)",
+    "2026-04-09 10:46:06,546 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:46:06,546 - [INFO] - [Generator] - Generating code for OAuth Consumer",
+    "2026-04-09 10:46:06,546 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:46:16,235 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:46:16,241 - [INFO] - [AppEngine] - Node completed: generator (step 42)",
+    "2026-04-09 10:46:16,247 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred7_v8.py",
+    "2026-04-09 10:46:16,247 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred7_v8.py",
+    "2026-04-09 10:46:16,247 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:46:16,247 - [INFO] - [Runner] - Destroy the sandbox container (66e46d73682b)...",
+    "2026-04-09 10:46:16,470 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:46:17,057 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:46:17,058 - [INFO] - [Runner] - New test case: created fresh sandbox container: 0603fb856c8c",
+    "2026-04-09 10:46:17,058 - [INFO] - [Runner] - Executing command: pip install -q psycopg2-binary",
+    "2026-04-09 10:46:17,153 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:46:17,156 - [INFO] - [AppEngine] - Node completed: generator (step 13)",
+    "2026-04-09 10:46:17,160 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred2_v3.py",
+    "2026-04-09 10:46:17,160 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred2_v3.py",
+    "2026-04-09 10:46:17,161 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:46:17,161 - [INFO] - [Runner] - Destroy the sandbox container (d629d3030aca)...",
+    "2026-04-09 10:46:17,410 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:46:18,009 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:46:18,010 - [INFO] - [Runner] - New test case: created fresh sandbox container: 2582cc10efdd",
+    "2026-04-09 10:46:18,010 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-09 10:46:21,026 - [INFO] - [Runner] - Command succeeded: pip install -q psycopg2-binary...",
+    "2026-04-09 10:46:21,027 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:46:21,027 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install psycopg2-binary import json import s...",
+    "2026-04-09 10:46:21,234 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2066s",
+    "2026-04-09 10:46:21,234 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:46:21,235 - [INFO] - [AppEngine] - Node completed: runner (step 43)",
+    "2026-04-09 10:46:21,241 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:46:21,242 - [INFO] - [AppEngine] - Node completed: learner (step 44)",
+    "2026-04-09 10:46:21,248 - [INFO] - [CredentialDone] - Credential [8/9] (Postgres) done: [WARNING]: {\"tcp\": {\"remote\": \"219.223.206.186:5433\", \"local\": \"172.17.0.5:34332\", \"tcp_connect_ms\": 0}, \"auth_error\": \"connection to server at \\\"219.223.206.186\\\", port 5433 failed: FATAL:  password authentication failed for user \\\"testuser11\\\"\", \"target\": {\"host\": \"219.223.206.186\", \"port\": 5433, \"user\": \"testuser11\", \"dbname\": \"testdb/homeassistant\"}}",
+    "2026-04-09 10:46:21,249 - [INFO] - [Workflow] - Moving to credential [9/9]",
+    "2026-04-09 10:46:21,249 - [INFO] - [AppEngine] - Node completed: credential_done (step 45)",
+    "2026-04-09 10:46:21,256 - [INFO] - [CredentialDispatcher] - Processing credential [9/9]: Zigbee2MQTT",
+    "2026-04-09 10:46:21,256 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 46)",
+    "2026-04-09 10:46:21,262 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:46:21,263 - [INFO] - [Generator] - Generating code for Zigbee2MQTT",
+    "2026-04-09 10:46:21,263 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:46:22,139 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:46:22,143 - [INFO] - [Fixer] - NodeFixer.process completed",
+    "2026-04-09 10:46:22,145 - [INFO] - [AppEngine] - Node completed: fixer (step 5)",
+    "2026-04-09 10:46:22,148 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/fixed_script_cred0_v1.py",
+    "2026-04-09 10:46:22,148 - [INFO] - [AppEngine] - Saved fixed script: fixed_script_cred0_v1.py",
+    "2026-04-09 10:46:22,148 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:46:22,148 - [INFO] - [Runner] - Fixer retry 1: reusing existing container: b54d6a696bfb",
+    "2026-04-09 10:46:22,149 - [INFO] - [Runner] - Executing command: pip install -U psycopg2-binary",
+    "2026-04-09 10:46:24,137 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-09 10:46:24,138 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:46:24,138 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import sys impo...",
+    "2026-04-09 10:46:24,457 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.3186s",
+    "2026-04-09 10:46:24,457 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:46:24,458 - [INFO] - [AppEngine] - Node completed: runner (step 14)",
+    "2026-04-09 10:46:24,460 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:46:24,461 - [INFO] - [AppEngine] - Node completed: learner (step 15)",
+    "2026-04-09 10:46:24,463 - [INFO] - [CredentialDone] - Credential [3/5] (OAuth Consumer) done: [INVALID]: {\"client_id_present\": true, \"client_secret_present\": true, \"key_type\": \"OAuth Consumer\", \"reason\": \"No authorization server / token endpoint / issuer information provided; cannot perform real authentication verification in a non-interactive sandbox without guessing endpoints.\", \"verifiable\": false}",
+    "2026-04-09 10:46:24,463 - [INFO] - [Workflow] - Moving to credential [4/5]",
+    "2026-04-09 10:46:24,464 - [INFO] - [AppEngine] - Node completed: credential_done (step 16)",
+    "2026-04-09 10:46:24,466 - [INFO] - [CredentialDispatcher] - Processing credential [4/5]: OAuth Request Token",
+    "2026-04-09 10:46:24,467 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 17)",
+    "2026-04-09 10:46:24,469 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:46:24,469 - [INFO] - [Generator] - Generating code for OAuth Request Token",
+    "2026-04-09 10:46:24,470 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:46:25,294 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:46:25,301 - [INFO] - [AppEngine] - Node completed: generator (step 47)",
+    "2026-04-09 10:46:25,312 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred8_v9.py",
+    "2026-04-09 10:46:25,312 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred8_v9.py",
+    "2026-04-09 10:46:25,312 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:46:25,312 - [INFO] - [Runner] - Destroy the sandbox container (0603fb856c8c)...",
+    "2026-04-09 10:46:25,633 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:46:26,139 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:46:26,140 - [INFO] - [Runner] - New test case: created fresh sandbox container: 3bfb42ac9e32",
+    "2026-04-09 10:46:26,140 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:46:26,141 - [INFO] - [Runner] - Executing Python code in sandbox: import json import sys  # region key_info key_type...",
+    "2026-04-09 10:46:26,308 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1675s",
+    "2026-04-09 10:46:26,309 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:46:26,311 - [INFO] - [AppEngine] - Node completed: runner (step 48)",
+    "2026-04-09 10:46:26,322 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:46:26,323 - [INFO] - [AppEngine] - Node completed: learner (step 49)",
+    "2026-04-09 10:46:26,329 - [INFO] - [CredentialDone] - Credential [9/9] (Zigbee2MQTT) done: [INVALID]: Insufficient fields to verify Zigbee2MQTT credentials; missing: host.",
+    "2026-04-09 10:46:26,329 - [INFO] - [Workflow] - All 9 credential(s) processed, ending workflow",
+    "2026-04-09 10:46:26,329 - [INFO] - [AppEngine] - Node completed: credential_done (step 50)",
+    "2026-04-09 10:46:26,336 - [INFO] - [AppEngine] - Workflow completed, total time: 178.10s",
+    "2026-04-09 10:46:26,336 - [INFO] - [AppEngine] - Credentials verified: 9",
+    "2026-04-09 10:46:26,336 - [INFO] - [AppEngine] -   #1 [Yacht]: [INVALID]: Missing required endpoint fields (e.g., Yacht base URL/host). Cannot perform real authentication verification in sandbox.",
+    "2026-04-09 10:46:26,336 - [INFO] - [AppEngine] -   #2 [Homebridge]: [INVALID]: Cannot verify Homebridge credentials: missing required connection field(s) host. Provide host (and optionally port/protocol) to perform real authentication.",
+    "2026-04-09 10:46:26,336 - [INFO] - [AppEngine] -   #3 [Nginx Proxy Manager]: [INVALID]: Insufficient fields to verify Nginx Proxy Manager credentials; missing host/url",
+    "2026-04-09 10:46:26,336 - [INFO] - [AppEngine] -   #4 [EMQX]: [INVALID]: Cannot verify EMQX credentials without target connection parameters (e.g., host + port for MQTT, or base_url for EMQX Dashboard/Management API).",
+    "2026-04-09 10:46:26,336 - [INFO] - [AppEngine] -   #5 [Grafana]: [INVALID]: missing Grafana target (set env GF_URL/GRAFANA_URL or GRAFANA_HOST)",
+    "2026-04-09 10:46:26,336 - [INFO] - [AppEngine] -   #6 [MariaDB]: [INVALID]: Missing required fields for MariaDB verification: host",
+    "2026-04-09 10:46:26,336 - [INFO] - [AppEngine] -   #7 [MySQL]: [WARNING]: Timed out connecting to 192.168.100.26:3306 - cannot verify MySQL credentials (timed out)",
+    "2026-04-09 10:46:26,337 - [INFO] - [AppEngine] -   #8 [Postgres]: [WARNING]: {\"tcp\": {\"remote\": \"219.223.206.186:5433\", \"local\": \"172.17.0.5:34332\", \"tcp_connect_ms\": 0}, \"auth_error\": \"connection to server at \\\"219.223.206.186\\\", port 5433 failed: FATAL:  password authentication failed for user \\\"testuser11\\\"\", \"target\": {\"host\": \"219.223.206.186\", \"port\": 5433, \"user\": \"testuser11\", \"dbname\": \"testdb/homeassistant\"}}",
+    "2026-04-09 10:46:26,337 - [INFO] - [AppEngine] -   #9 [Zigbee2MQTT]: [INVALID]: Insufficient fields to verify Zigbee2MQTT credentials; missing: host.",
+    "2026-04-09 10:46:26,343 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json",
+    "2026-04-09 10:46:26,344 - [INFO] - [Runner] - Destroy the sandbox container (3bfb42ac9e32)...",
+    "2026-04-09 10:46:26,590 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-09T10:13:45.021200",
+    "2026-04-09 10:46:26,590 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-04-09 10:46:26,592 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:46:26,592 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:46:26,592 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/Redis/Hk669__HacksArena__804b2f1236b32012b894a5a5c1be2bdd$core$settings.py",
+    "2026-04-09 10:46:26,592 - [INFO] - [Extractor] - Extractor context: Processed Hk669__HacksArena__804b2f1236b32012b894a5a5c1be2bdd$core$settings.py via MediaProcessor",
+    "2026-04-09 10:46:27,290 - [INFO] - [Runner] - Command succeeded: pip install -U psycopg2-binary...",
+    "2026-04-09 10:46:27,290 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:46:27,290 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install psycopg2-binary import errno import...",
+    "2026-04-09 10:46:27,484 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1941s",
+    "2026-04-09 10:46:27,485 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:46:27,486 - [INFO] - [AppEngine] - Node completed: runner (step 6)",
+    "2026-04-09 10:46:27,487 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:46:27,488 - [INFO] - [AppEngine] - Node completed: learner (step 7)",
+    "2026-04-09 10:46:27,490 - [INFO] - [CredentialDone] - Credential [1/1] (Postgres) done: [WARNING]: tcp_connect_ok elapsed_ms=2; postgres reachable but authentication failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+    "2026-04-09 10:46:27,490 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-09 10:46:27,490 - [INFO] - [AppEngine] - Node completed: credential_done (step 8)",
+    "2026-04-09 10:46:27,493 - [INFO] - [AppEngine] - Workflow completed, total time: 239.47s",
+    "2026-04-09 10:46:27,493 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-09 10:46:27,493 - [INFO] - [AppEngine] -   #1 [Postgres]: [WARNING]: tcp_connect_ok elapsed_ms=2; postgres reachable but authentication failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+    "2026-04-09 10:46:27,496 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json",
+    "2026-04-09 10:46:27,497 - [INFO] - [Runner] - Destroy the sandbox container (b54d6a696bfb)...",
+    "2026-04-09 10:46:27,714 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-09T10:13:45.021200",
+    "2026-04-09 10:46:27,714 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-04-09 10:46:27,716 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:46:27,716 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:46:27,716 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/Redis/freshkitedev__LMS-Project__a467608fa9205011f1810202ca5562f4$Server$.env, default to 'text'",
+    "2026-04-09 10:46:27,716 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/Redis/freshkitedev__LMS-Project__a467608fa9205011f1810202ca5562f4$Server$.env",
+    "2026-04-09 10:46:27,716 - [INFO] - [Extractor] - Extractor context: Processed freshkitedev__LMS-Project__a467608fa9205011f1810202ca5562f4$Server$.env via MediaProcessor",
+    "2026-04-09 10:46:28,990 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:46:28,994 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Redis', 'key_data': {'host': '219.223.206.186', 'port': '6380', 'password': 'TestPass124!', 'database': '0'}}]",
+    "2026-04-09 10:46:28,994 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/commonleak/inactive/Redis/Hk669__HacksArena__804b2f1236b32012b894a5a5c1be2bdd$core$settings.py",
+    "2026-04-09 10:46:28,995 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-09 10:46:28,996 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:46:28,998 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Redis",
+    "2026-04-09 10:46:28,998 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:46:28,999 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:46:28,999 - [INFO] - [Generator] - Generating code for Redis",
+    "2026-04-09 10:46:28,999 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:46:31,136 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:46:31,139 - [INFO] - [AppEngine] - Node completed: generator (step 18)",
+    "2026-04-09 10:46:31,143 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred3_v4.py",
+    "2026-04-09 10:46:31,143 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred3_v4.py",
+    "2026-04-09 10:46:31,144 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:46:31,144 - [INFO] - [Runner] - Destroy the sandbox container (2582cc10efdd)...",
+    "2026-04-09 10:46:31,384 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:46:31,923 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:46:31,924 - [INFO] - [Runner] - New test case: created fresh sandbox container: 933d6c6aa153",
+    "2026-04-09 10:46:31,924 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:46:31,924 - [INFO] - [Runner] - Executing Python code in sandbox: import json import sys   # region key_info token =...",
+    "2026-04-09 10:46:32,043 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1192s",
+    "2026-04-09 10:46:32,044 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:46:32,045 - [INFO] - [AppEngine] - Node completed: runner (step 19)",
+    "2026-04-09 10:46:32,047 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:46:32,048 - [INFO] - [AppEngine] - Node completed: learner (step 20)",
+    "2026-04-09 10:46:32,051 - [INFO] - [CredentialDone] - Credential [4/5] (OAuth Request Token) done: [INVALID]: Cannot perform real verification for an OAuth Request Token without the OAuth 1.0a provider endpoints and consumer credentials. Missing: oauth_provider_request_token_url, oauth_provider_access_token_url, oauth_provider_authorize_url, consumer_key, consumer_secret",
+    "2026-04-09 10:46:32,052 - [INFO] - [Workflow] - Moving to credential [5/5]",
+    "2026-04-09 10:46:32,053 - [INFO] - [AppEngine] - Node completed: credential_done (step 21)",
+    "2026-04-09 10:46:32,055 - [INFO] - [CredentialDispatcher] - Processing credential [5/5]: OAuth Access Token",
+    "2026-04-09 10:46:32,056 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 22)",
+    "2026-04-09 10:46:32,058 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:46:32,058 - [INFO] - [Generator] - Generating code for OAuth Access Token",
+    "2026-04-09 10:46:32,059 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:46:33,671 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:46:33,675 - [INFO] - [Extractor] - success, Found 5 credential(s): [{'key_type': 'MongoDB', 'key_data': {'raw_uri': 'mongodb+srv://freshkite:freshkite@cluster0.cjtnere.mongodb.net/LMS'}}, {'key_type': 'Redis', 'key_data': {'host': '219.223.206.186', 'port': '6380', 'password': 'TestPass124!', 'database': '0', 'url': 'redis://:TestPass124!@219.223.206.186:6380/0'}}, {'key_type': 'Cloudinary', 'key_data': {'cloud_name': 'dxvvbzdze', 'api_key': '4549941691121291', 'secret_key': 'GrEPAf_FFl2Sd3pYx91wepODJ20'}}, {'key_type': 'Generic Secret', 'key_data': {'secret_key': '123456789'}}, {'key_type': 'SMTP', 'key_data': {'host': 'smtp.gmail.com', 'port': '465', 'email': 'compsciuniv@gmail.com', 'password': 'tgaehbthdhhpwnpn'}}]",
+    "2026-04-09 10:46:33,676 - [INFO] - [Extractor] - Extracted 5 credential(s) from _dataset/commonleak/inactive/Redis/freshkitedev__LMS-Project__a467608fa9205011f1810202ca5562f4$Server$.env",
+    "2026-04-09 10:46:33,676 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/Redis/freshkitedev__LMS-Project__a467608fa9205011f1810202ca5562f4$Server$.env, default to 'text'",
+    "2026-04-09 10:46:33,677 - [INFO] - [Workflow] - Extracted 5 credential(s), dispatching",
+    "2026-04-09 10:46:33,678 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:46:33,679 - [INFO] - [CredentialDispatcher] - Processing credential [1/5]: MongoDB",
+    "2026-04-09 10:46:33,680 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:46:33,681 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:46:33,682 - [INFO] - [Generator] - Generating code for MongoDB",
+    "2026-04-09 10:46:33,682 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:46:38,295 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:46:38,303 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:46:38,305 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:46:38,305 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:46:38,306 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:46:38,325 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:46:38,964 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:46:38,965 - [INFO] - [Runner] - New test case: created fresh sandbox container: 26a889c2fc28",
+    "2026-04-09 10:46:38,965 - [INFO] - [Runner] - Executing command: pip install redis",
+    "2026-04-09 10:46:40,093 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:46:40,100 - [INFO] - [AppEngine] - Node completed: generator (step 23)",
+    "2026-04-09 10:46:40,107 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred4_v5.py",
+    "2026-04-09 10:46:40,107 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred4_v5.py",
+    "2026-04-09 10:46:40,108 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:46:40,108 - [INFO] - [Runner] - Destroy the sandbox container (933d6c6aa153)...",
+    "2026-04-09 10:46:40,357 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:46:40,909 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:46:40,910 - [INFO] - [Runner] - New test case: created fresh sandbox container: 8ea581fff2a5",
+    "2026-04-09 10:46:40,910 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-09 10:46:43,827 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-09 10:46:43,828 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:46:43,829 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-04-09 10:46:44,108 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2801s",
+    "2026-04-09 10:46:44,109 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:46:44,110 - [INFO] - [AppEngine] - Node completed: runner (step 24)",
+    "2026-04-09 10:46:44,113 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:46:44,114 - [INFO] - [AppEngine] - Node completed: learner (step 25)",
+    "2026-04-09 10:46:44,117 - [INFO] - [CredentialDone] - Credential [5/5] (OAuth Access Token) done: [WARNING]: Token and secret_key provided, but verification cannot be performed without issuer/service base URL, token introspection endpoint, resource endpoint, client_id",
+    "2026-04-09 10:46:44,117 - [INFO] - [Workflow] - All 5 credential(s) processed, ending workflow",
+    "2026-04-09 10:46:44,118 - [INFO] - [AppEngine] - Node completed: credential_done (step 26)",
+    "2026-04-09 10:46:44,121 - [INFO] - [AppEngine] - Workflow completed, total time: 76.85s",
+    "2026-04-09 10:46:44,121 - [INFO] - [AppEngine] - Credentials verified: 5",
+    "2026-04-09 10:46:44,121 - [INFO] - [AppEngine] -   #1 [OpenSSH Private Key]: [INVALID]: OpenSSH private key parse failed: Load key \"/tmp/key_k8x6xxhf.pem\": error in libcrypto",
+    "2026-04-09 10:46:44,122 - [INFO] - [AppEngine] -   #2 [X.509 Certificate]: [WARNING]: X.509 certificate is currently within validity period; subject=CN=Test Principal issuer=CN=Test Principal serial=0x1 not_before=1970-01-01T08:00:00+00:00 not_after=2038-12-31T08:00:00+00:00; no endpoint/chain provided to verify trust or usage",
+    "2026-04-09 10:46:44,122 - [INFO] - [AppEngine] -   #3 [OAuth Consumer]: [INVALID]: {\"client_id_present\": true, \"client_secret_present\": true, \"key_type\": \"OAuth Consumer\", \"reason\": \"No authorization server / token endpoint / issuer information provided; cannot perform real authentication verification in a non-interactive sandbox without guessing endpoints.\", \"verifiable\": false}",
+    "2026-04-09 10:46:44,122 - [INFO] - [AppEngine] -   #4 [OAuth Request Token]: [INVALID]: Cannot perform real verification for an OAuth Request Token without the OAuth 1.0a provider endpoints and consumer credentials. Missing: oauth_provider_request_token_url, oauth_provider_access_token_url, oauth_provider_authorize_url, consumer_key, consumer_secret",
+    "2026-04-09 10:46:44,122 - [INFO] - [AppEngine] -   #5 [OAuth Access Token]: [WARNING]: Token and secret_key provided, but verification cannot be performed without issuer/service base URL, token introspection endpoint, resource endpoint, client_id",
+    "2026-04-09 10:46:44,125 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json"
+  ]
+}

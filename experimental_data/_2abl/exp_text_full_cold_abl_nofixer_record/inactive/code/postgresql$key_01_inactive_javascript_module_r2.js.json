@@ -1,0 +1,231 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/inactive/code/postgresql$key_01_inactive_javascript_module_r2.js.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 4.39,
+    "timestamp": "2026-04-20T16:43:33.902249"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": false
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "Postgres",
+      "key_data": {
+        "host": "219.223.206.186",
+        "port": "5433",
+        "database": "testdb",
+        "user": "testuser11",
+        "password": "TestPass123!"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "Postgres",
+      "key_data": {
+        "host": "219.223.206.186",
+        "port": "5433",
+        "database": "testdb",
+        "user": "testuser11",
+        "password": "TestPass123!"
+      },
+      "verification_result": "[WARNING]: TCP reachable 219.223.206.186:5433; Postgres authentication/authorization failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+      "timestamp": "2026-04-20T16:43:33.898836"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 2.3188,
+    "llm_record": {
+      "created_at": "2026-04-20T16:43:31.828335",
+      "model_name": "gpt-5.2",
+      "duration_time": 2.3177,
+      "total_tokens": 2646,
+      "prompt_tokens": 2572,
+      "completion_tokens": 74
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "Postgres",
+        "key_data": {
+          "host": "219.223.206.186",
+          "port": "5433",
+          "database": "testdb",
+          "user": "testuser11",
+          "password": "TestPass123!"
+        }
+      },
+      "verification_result": "[WARNING]: TCP reachable 219.223.206.186:5433; Postgres authentication/authorization failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.0014,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-04-20T16:43:31.835690",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install psycopg2-binary\nimport json\nimport socket\nimport sys\nimport time\nfrom typing import Optional\n\nimport psycopg2\nfrom psycopg2 import OperationalError\nfrom psycopg2.extensions import connection as PgConnection\n\n# region key_info\nkey_type = \"Postgres\"\nhost = \"219.223.206.186\"\nport = 5433\ndatabase = \"testdb\"\nuser = \"testuser11\"\npassword = \"TestPass123!\"\n# endregion\n\n\nTCP_TIMEOUT_SECONDS = 6\nPG_CONNECT_TIMEOUT_SECONDS = 6\n\n\ndef is_private_or_internal_host(h: str) -> bool:\n    lh = h.strip().lower()\n    if lh.endswith((\n        \".local\",\n        \".internal\",\n        \".corp\",\n        \".lan\",\n        \".intra\",\n        \".home\",\n    )):\n        return True\n\n    try:\n        ip = socket.gethostbyname(lh)\n    except socket.gaierror:\n        # If it can't be resolved, we can't determine if it's private via DNS here.\n        # Caller handles gaierror per rules.\n        return False\n\n    try:\n        packed = socket.inet_aton(ip)\n    except OSError:\n        return False\n\n    first = packed[0]\n    second = packed[1]\n\n    # 10.0.0.0/8\n    if first == 10:\n        return True\n    # 172.16.0.0/12\n    if first == 172 and 16 <= second <= 31:\n        return True\n    # 192.168.0.0/16\n    if first == 192 and second == 168:\n        return True\n    # 127.0.0.0/8 (loopback)\n    if first == 127:\n        return True\n\n    return False\n\n\ndef tcp_connectivity_check(h: str, p: int, timeout_s: int) -> None:\n    start = time.time()\n    try:\n        with socket.create_connection((h, p), timeout=timeout_s):\n            return\n    except socket.gaierror as e:\n        if is_private_or_internal_host(h):\n            print(f\"[INVALID]: DNS resolution failed for private/internal host {h} - target unreachable\")\n            sys.exit(0)\n        raise e\n    except TimeoutError as e:\n        # Treat as environment/network issue per requirements (raise directly)\n        raise e\n    except OSError as e:\n        msg = str(e).lower()\n        # Only when explicit connection refused is received may it be INVALID.\n        if \"connection refused\" in msg or getattr(e, \"errno\", None) in (111, 61, 10061):\n            elapsed = time.time() - start\n            print(f\"[INVALID]: TCP connection refused to {h}:{p} (elapsed={elapsed:.2f}s)\")\n            sys.exit(0)\n        # Other OS/network errors are considered environment issues and must be raised.\n        raise e\n\n\ndef pg_connect_and_probe(\n    h: str,\n    p: int,\n    db: str,\n    u: str,\n    pw: str,\n    timeout_s: int,\n) -> PgConnection:\n    conn = psycopg2.connect(\n        host=h,\n        port=p,\n        dbname=db,\n        user=u,\n        password=pw,\n        connect_timeout=timeout_s,\n        sslmode=\"prefer\",\n    )\n    return conn\n\n\ndef classify_pg_operational_error(err: OperationalError) -> Optional[str]:\n    # Returns one of: \"WARNING\", \"INVALID\", or None to re-raise (environment)\n    msg = str(err).lower()\n\n    # Authentication failures -> WARNING (service reachable, auth rejected)\n    auth_markers = [\n        \"password authentication failed\",\n        \"authentication failed\",\n        \"no pg_hba.conf entry\",\n        \"role \\\"\",\n        \"does not exist\",\n        \"pam authentication failed\",\n        \"gssapi authentication failed\",\n        \"sspi authentication failed\",\n        \"scram authentication failed\",\n    ]\n    if any(m in msg for m in auth_markers):\n        return \"WARNING\"\n\n    # Database does not exist -> WARNING (server reachable, auth may have succeeded but DB invalid)\n    if \"database\" in msg and \"does not exist\" in msg:\n        return \"WARNING\"\n\n    # Explicit refusal -> INVALID (target service/port refusing)\n    if \"connection refused\" in msg:\n        return \"INVALID\"\n\n    # Timeout / network unreachable / tls issues should be raised (environment)\n    env_markers = [\n        \"timeout expired\",\n        \"could not translate host name\",\n        \"could not connect to server\",\n        \"network is unreachable\",\n        \"no route to host\",\n        \"ssl\",\n        \"tls\",\n        \"certificate\",\n        \"eof detected\",\n        \"server closed the connection unexpectedly\",\n        \"connection timed out\",\n    ]\n    if any(m in msg for m in env_markers):\n        return None\n\n    # Default: treat as WARNING if server is likely there but error is auth-ish/permission-ish,\n    # otherwise raise to avoid masking environment issues.\n    if \"permission denied\" in msg:\n        return \"WARNING\"\n\n    return None\n\n\ndef main() -> None:\n    if key_type != \"Postgres\":\n        print(\"[INVALID]: Unsupported key_type (expected Postgres)\")\n        return\n\n    if not host or not port or not database or not user or password is None:\n        print(\"[INVALID]: Missing required credential fields for Postgres authentication\")\n        return\n\n    # Step 1: TCP reachability check\n    tcp_connectivity_check(host, int(port), TCP_TIMEOUT_SECONDS)\n\n    # Step 2/3: Attempt Postgres authentication and evidence collection\n    try:\n        conn = pg_connect_and_probe(host, int(port), database, user, password, PG_CONNECT_TIMEOUT_SECONDS)\n    except OperationalError as e:\n        cls = classify_pg_operational_error(e)\n        if cls == \"INVALID\":\n            print(f\"[INVALID]: Postgres connection refused at {host}:{port}\")\n            return\n        if cls == \"WARNING\":\n            print(f\"[WARNING]: TCP reachable {host}:{port}; Postgres authentication/authorization failed: {str(e).strip()}\")\n            return\n        # Environment/execution issue must be raised directly\n        raise\n\n    try:\n        with conn.cursor() as cur:\n            cur.execute(\"SELECT current_user, current_database(), version();\")\n            row = cur.fetchone()\n            current_user, current_db, version = row[0], row[1], row[2]\n        print(\n            \"[VALID]: \"\n            f\"Authenticated to Postgres at {host}:{port}; \"\n            f\"current_user={current_user}; current_database={current_db}; \"\n            f\"server_version={version}\"\n        )\n    finally:\n        try:\n            conn.close()\n        except Exception:\n            # Do not mask successful validation; close failures are non-critical.\n            pass\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install psycopg2-binary"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[WARNING]: TCP reachable 219.223.206.186:5433; Postgres authentication/authorization failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\""
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-20T16:43:33.717852",
+          "end_time": "2026-04-20T16:43:33.895153",
+          "duration": 1.5511,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: TCP reachable 219.223.206.186:5433; Postgres authentication/authorization failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+          "error_msg": null,
+          "container_id": "ff1a2f1cd088",
+          "commands_execution_time": 1.3732,
+          "script_execution_time": 0.1771,
+          "executed_commands": [
+            {
+              "command": "pip install psycopg2-binary",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-04-20 16:43:29,508 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:43:29,509 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:43:29,509 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/code/postgresql$key_01_inactive_javascript_module_r2.js.txt",
+    "2026-04-20 16:43:29,510 - [INFO] - [Extractor] - Extractor context: Processed postgresql$key_01_inactive_javascript_module_r2.js.txt via MediaProcessor",
+    "2026-04-20 16:43:29,795 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:43:29,796 - [INFO] - [Runner] - New test case: created fresh sandbox container: fdb08ed91cbd",
+    "2026-04-20 16:43:29,796 - [INFO] - [Runner] - Executing command: pip install -U psycopg2-binary",
+    "2026-04-20 16:43:30,227 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:43:30,229 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Postgres', 'key_data': {'host': '219.223.206.186', 'port': '5433', 'database': 'testdb', 'user': 'testuser11', 'password': 'TestPass123!'}}]",
+    "2026-04-20 16:43:30,232 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/code/postgresql$key_01_inactive_javascript_module_r1.js.txt",
+    "2026-04-20 16:43:30,232 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:43:30,233 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:43:30,233 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Postgres",
+    "2026-04-20 16:43:30,237 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:43:30,237 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:43:30,238 - [INFO] - [Generator] - Generating code for Postgres",
+    "2026-04-20 16:43:30,238 - [INFO] - [RecipeStore] - Hit recipe for Postgres",
+    "2026-04-20 16:43:30,239 - [INFO] - [Generator] - [memory_hit] Using recipe for Postgres",
+    "2026-04-20 16:43:30,242 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:43:30,243 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:19:23.570344/generated_script_cred0_v1.py",
+    "2026-04-20 16:43:30,243 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:43:30,243 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:43:30,267 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:43:30,884 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:43:30,885 - [INFO] - [Runner] - New test case: created fresh sandbox container: 3471f513454c",
+    "2026-04-20 16:43:30,885 - [INFO] - [Runner] - Executing command: pip install psycopg2-binary",
+    "2026-04-20 16:43:31,826 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:43:31,828 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Postgres', 'key_data': {'host': '219.223.206.186', 'port': '5433', 'database': 'testdb', 'user': 'testuser11', 'password': 'TestPass123!'}}]",
+    "2026-04-20 16:43:31,828 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/code/postgresql$key_01_inactive_javascript_module_r2.js.txt",
+    "2026-04-20 16:43:31,829 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:43:31,832 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:43:31,833 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Postgres",
+    "2026-04-20 16:43:31,833 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:43:31,834 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:43:31,834 - [INFO] - [Generator] - Generating code for Postgres",
+    "2026-04-20 16:43:31,834 - [INFO] - [RecipeStore] - Hit recipe for Postgres",
+    "2026-04-20 16:43:31,835 - [INFO] - [Generator] - [memory_hit] Using recipe for Postgres",
+    "2026-04-20 16:43:31,836 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:43:31,836 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:19:23.570344/generated_script_cred0_v1.py",
+    "2026-04-20 16:43:31,837 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:43:31,837 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:43:31,846 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:43:32,217 - [INFO] - [Runner] - Command succeeded: pip install psycopg2-binary...",
+    "2026-04-20 16:43:32,217 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:43:32,217 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install psycopg2-binary import json import s...",
+    "2026-04-20 16:43:32,343 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:43:32,343 - [INFO] - [Runner] - New test case: created fresh sandbox container: ff1a2f1cd088",
+    "2026-04-20 16:43:32,344 - [INFO] - [Runner] - Executing command: pip install psycopg2-binary",
+    "2026-04-20 16:43:32,416 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1993s",
+    "2026-04-20 16:43:32,417 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-20 16:43:32,418 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:43:32,419 - [INFO] - [Learner] - Executing ...",
+    "2026-04-20 16:43:32,420 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-20 16:43:32,421 - [INFO] - [CredentialDone] - Credential [1/1] (Postgres) done: [WARNING]: Postgres service reachable at 219.223.206.186:5433, but authentication/authorization failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+    "2026-04-20 16:43:32,421 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:43:32,422 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-20 16:43:32,423 - [INFO] - [AppEngine] - Workflow completed, total time: 3.77s",
+    "2026-04-20 16:43:32,423 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:43:32,423 - [INFO] - [AppEngine] -   #1 [Postgres]: [WARNING]: Postgres service reachable at 219.223.206.186:5433, but authentication/authorization failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+    "2026-04-20 16:43:32,425 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:19:23.570344/raw_state.json",
+    "2026-04-20 16:43:32,426 - [INFO] - [Runner] - Destroy the sandbox container (3471f513454c)...",
+    "2026-04-20 16:43:32,519 - [INFO] - [Runner] - Command succeeded: pip install -U psycopg2-binary...",
+    "2026-04-20 16:43:32,519 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:43:32,520 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install psycopg2-binary import json import s...",
+    "2026-04-20 16:43:32,643 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:19:23.570344",
+    "2026-04-20 16:43:32,643 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=False",
+    "2026-04-20 16:43:32,643 - [INFO] - [AppEngine] - [Config] Fixer (self-correction) is DISABLED",
+    "2026-04-20 16:43:32,645 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:43:32,645 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:43:32,645 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/code/postgresql$key_01_inactive_python_module_r1.py.txt",
+    "2026-04-20 16:43:32,646 - [INFO] - [Extractor] - Extractor context: Processed postgresql$key_01_inactive_python_module_r1.py.txt via MediaProcessor",
+    "2026-04-20 16:43:32,730 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2093s",
+    "2026-04-20 16:43:32,730 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-20 16:43:32,731 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:43:32,732 - [INFO] - [Learner] - Executing ...",
+    "2026-04-20 16:43:32,733 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-20 16:43:32,735 - [INFO] - [CredentialDone] - Credential [1/1] (Postgres) done: [WARNING]: {\"tcp\": \"TCP connect OK to 219.223.206.186:5433 in 0ms\", \"postgres\": \"reachable\", \"auth\": \"failed\", \"reason\": \"password authentication failed\", \"error\": \"connection to server at \\\"219.223.206.186\\\", port 5433 failed: FATAL:  password authentication failed for user \\\"testuser11\\\"\\n\"}",
+    "2026-04-20 16:43:32,736 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:43:32,736 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-20 16:43:32,738 - [INFO] - [AppEngine] - Workflow completed, total time: 6.65s",
+    "2026-04-20 16:43:32,738 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:43:32,738 - [INFO] - [AppEngine] -   #1 [Postgres]: [WARNING]: {\"tcp\": \"TCP connect OK to 219.223.206.186:5433 in 0ms\", \"postgres\": \"reachable\", \"auth\": \"failed\", \"reason\": \"password authentication failed\", \"error\": \"connection to server at \\\"219.223.206.186\\\", port 5433 failed: FATAL:  password authentication failed for user \\\"testuser11\\\"\\n\"}",
+    "2026-04-20 16:43:32,739 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:19:23.570344/raw_state.json",
+    "2026-04-20 16:43:32,739 - [INFO] - [Runner] - Destroy the sandbox container (fdb08ed91cbd)...",
+    "2026-04-20 16:43:32,967 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:19:23.570344",
+    "2026-04-20 16:43:32,968 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=False",
+    "2026-04-20 16:43:32,968 - [INFO] - [AppEngine] - [Config] Fixer (self-correction) is DISABLED",
+    "2026-04-20 16:43:32,969 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:43:32,969 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:43:32,969 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/code/postgresql$key_01_inactive_python_module_r2.py.txt",
+    "2026-04-20 16:43:32,970 - [INFO] - [Extractor] - Extractor context: Processed postgresql$key_01_inactive_python_module_r2.py.txt via MediaProcessor",
+    "2026-04-20 16:43:33,717 - [INFO] - [Runner] - Command succeeded: pip install psycopg2-binary...",
+    "2026-04-20 16:43:33,717 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:43:33,717 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install psycopg2-binary import json import s...",
+    "2026-04-20 16:43:33,894 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1771s",
+    "2026-04-20 16:43:33,895 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-20 16:43:33,896 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:43:33,897 - [INFO] - [Learner] - Executing ...",
+    "2026-04-20 16:43:33,897 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-20 16:43:33,898 - [INFO] - [CredentialDone] - Credential [1/1] (Postgres) done: [WARNING]: TCP reachable 219.223.206.186:5433; Postgres authentication/authorization failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+    "2026-04-20 16:43:33,899 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:43:33,899 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-20 16:43:33,900 - [INFO] - [AppEngine] - Workflow completed, total time: 4.39s",
+    "2026-04-20 16:43:33,900 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:43:33,900 - [INFO] - [AppEngine] -   #1 [Postgres]: [WARNING]: TCP reachable 219.223.206.186:5433; Postgres authentication/authorization failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+    "2026-04-20 16:43:33,901 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:19:23.570344/raw_state.json"
+  ]
+}

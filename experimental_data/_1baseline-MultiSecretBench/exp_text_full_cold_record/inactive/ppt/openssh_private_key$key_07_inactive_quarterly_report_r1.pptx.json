@@ -1,0 +1,218 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/inactive/ppt/openssh_private_key$key_07_inactive_quarterly_report_r1.pptx.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 7.25,
+    "timestamp": "2026-03-15T10:18:17.481153"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "OpenSSH Private Key",
+      "key_data": {
+        "private_key": "-----BEGIN OPENSSH PRIVATE KEY-----EAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAdzc2gtcnNhAAAAAwEAAQAAAQEArcOpezH8Xnjr8fztISoCIa57OGAhLcl0SMRE0nVhFjE3NenCKYmHjEi/NOcXq/pxsCNSVZsXg3APX+IcGuNZVfDffsT0TDWyAeb8R0U2E9y9zRQObU4Pm5EqSGnbHubBO2mJOyE5yOTw+FmK6VnTc5qwDIzbjw6M/+4EGfSx8Ae9jl/OKKIymNHQU3MaeYPlWu9lDhFptU6MXPYDcqHijyqnvzwl8j1vyITdnz1+mgSXvvQOjf0Zgj4pYNt3+j/FMM68SUuPko6ctGJQ7PqII//g5c+Hrd6YtASaxa1JXSX9vNYNIH8KKgIIveucT9SB4wehezJPOQ5Y9QAAA8jY7raM2O62jAAAAAdzc2gtcnNhAAABAQCtw6l7MfxeeC+wjeqkOOvx/O0hKgIhrns4YCEtyXRIxETSdWEWMTc16cIpiYeMSL805xer+nGwI1JVmxeDcA9f4hwa41lV8N9+xPRMNbIB5vxHRTYT3L3NFA5tTg+bkSpIadse5sE7aYk7ITnI5PD4WYrpWdNzmrAMjNuPDoz/7gQZ9LHwB72OX84oojKY0dBTcxp5g+Va72UOEWm1Toxc9gNyoeKPKqe/PCXyPW/IhN2fPX6aBJe+9A6N/RmCPilg23f6P8UwzrxJS4+Sjpy0YlDs+ogj/+Dlz4et3pi0BJrFrUldJf281g0gfwoqAgi965xP1IHjB6F7Mk85Dlj1AAAAAwEAAQAAAQAnMbekVKmOq4BiTBiNk1NRIZJhRSb27vLXTAOf3s1ubmrxp81O4qoH7KLBmMZs06nhZnDV92c2ajkzmwiKOrgVEhzxya9Ibc0TvJw4JnJw8GeeMdPZVhSv0eLRL+bgWbWWYN4ukbErVApCvqNYl59s/VGSghLqhA1Kv2j00zzlqyvj758fqoMzZ6igBe6bSkv+StZW/ppdogCsP5BozyVeBd7eNpJ0rFmbE4qO0cfgzSUsRaO8z+i9LZrWNmfNj42UKpGynnM3OoP7qYexGwd88riiTQw0o01hbj+pMMwsnQXiRIiP3q/m7uuVuTC8xBQWS1U4mXvp5GcqnQsbsqaxAAAAgAHHJDyUCIEf4wccHWzOmJQD49sl1jMKWILe80KJxgPkn+gH6acPZeZwGDA41/oBBxVHM7B+fQGZjgRFhKsIQsal+Czw8WquQqfg75X9oDHdsvO0HUbFgm/bLD+ETMbTQP6ZEkqLiA78Q1qW0k/RuLZm8hED7+Gmtxss+78geoaOAAAAgQC47A+t2RH4v95dywwMupBC5E0TPIQTURu/1V1nqr07bvRYzD8EP4XT6MBmIQsvjOMxtg1j3hLOoCN25HWrohqAvmmcHJ1W4/w6+opTvSZb2V406ZYHj2+4EshD8DTsO9psDD7kP4eeJe0nzM64mqWdCaA0VZx4bKTtZIHJNX4xKQAAAIEA8I2yQazlHIOS9JD53IYIRxZ8Bqtxw+K78NOZDwyTVtl2qKGHlEPEaQgfS8gmimmF8jssamNaVQd26X3rLed+QRZ4pleIIMYjUJkrSBnVqCFmiJhmdYUL17rVTR6XUbeWdArX8Ox72rd/CC0rU9IbXnnHeG4zfaZH8k1tacyQ5u0AAAAMd2FuZ2JpbkA-----END OPENSSH PRIVATE KEY-----\n"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "OpenSSH Private Key",
+      "key_data": {
+        "private_key": "-----BEGIN OPENSSH PRIVATE KEY-----EAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAdzc2gtcnNhAAAAAwEAAQAAAQEArcOpezH8Xnjr8fztISoCIa57OGAhLcl0SMRE0nVhFjE3NenCKYmHjEi/NOcXq/pxsCNSVZsXg3APX+IcGuNZVfDffsT0TDWyAeb8R0U2E9y9zRQObU4Pm5EqSGnbHubBO2mJOyE5yOTw+FmK6VnTc5qwDIzbjw6M/+4EGfSx8Ae9jl/OKKIymNHQU3MaeYPlWu9lDhFptU6MXPYDcqHijyqnvzwl8j1vyITdnz1+mgSXvvQOjf0Zgj4pYNt3+j/FMM68SUuPko6ctGJQ7PqII//g5c+Hrd6YtASaxa1JXSX9vNYNIH8KKgIIveucT9SB4wehezJPOQ5Y9QAAA8jY7raM2O62jAAAAAdzc2gtcnNhAAABAQCtw6l7MfxeeC+wjeqkOOvx/O0hKgIhrns4YCEtyXRIxETSdWEWMTc16cIpiYeMSL805xer+nGwI1JVmxeDcA9f4hwa41lV8N9+xPRMNbIB5vxHRTYT3L3NFA5tTg+bkSpIadse5sE7aYk7ITnI5PD4WYrpWdNzmrAMjNuPDoz/7gQZ9LHwB72OX84oojKY0dBTcxp5g+Va72UOEWm1Toxc9gNyoeKPKqe/PCXyPW/IhN2fPX6aBJe+9A6N/RmCPilg23f6P8UwzrxJS4+Sjpy0YlDs+ogj/+Dlz4et3pi0BJrFrUldJf281g0gfwoqAgi965xP1IHjB6F7Mk85Dlj1AAAAAwEAAQAAAQAnMbekVKmOq4BiTBiNk1NRIZJhRSb27vLXTAOf3s1ubmrxp81O4qoH7KLBmMZs06nhZnDV92c2ajkzmwiKOrgVEhzxya9Ibc0TvJw4JnJw8GeeMdPZVhSv0eLRL+bgWbWWYN4ukbErVApCvqNYl59s/VGSghLqhA1Kv2j00zzlqyvj758fqoMzZ6igBe6bSkv+StZW/ppdogCsP5BozyVeBd7eNpJ0rFmbE4qO0cfgzSUsRaO8z+i9LZrWNmfNj42UKpGynnM3OoP7qYexGwd88riiTQw0o01hbj+pMMwsnQXiRIiP3q/m7uuVuTC8xBQWS1U4mXvp5GcqnQsbsqaxAAAAgAHHJDyUCIEf4wccHWzOmJQD49sl1jMKWILe80KJxgPkn+gH6acPZeZwGDA41/oBBxVHM7B+fQGZjgRFhKsIQsal+Czw8WquQqfg75X9oDHdsvO0HUbFgm/bLD+ETMbTQP6ZEkqLiA78Q1qW0k/RuLZm8hED7+Gmtxss+78geoaOAAAAgQC47A+t2RH4v95dywwMupBC5E0TPIQTURu/1V1nqr07bvRYzD8EP4XT6MBmIQsvjOMxtg1j3hLOoCN25HWrohqAvmmcHJ1W4/w6+opTvSZb2V406ZYHj2+4EshD8DTsO9psDD7kP4eeJe0nzM64mqWdCaA0VZx4bKTtZIHJNX4xKQAAAIEA8I2yQazlHIOS9JD53IYIRxZ8Bqtxw+K78NOZDwyTVtl2qKGHlEPEaQgfS8gmimmF8jssamNaVQd26X3rLed+QRZ4pleIIMYjUJkrSBnVqCFmiJhmdYUL17rVTR6XUbeWdArX8Ox72rd/CC0rU9IbXnnHeG4zfaZH8k1tacyQ5u0AAAAMd2FuZ2JpbkA-----END OPENSSH PRIVATE KEY-----\n"
+      },
+      "verification_result": "[INVALID]: Invalid OpenSSH private key format; ssh-keygen stderr=Load key \"/tmp/openssh_key_9u7rz0en.key\": error in libcrypto",
+      "timestamp": "2026-03-15T10:18:17.474039"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 6.3527,
+    "llm_record": {
+      "created_at": "2026-03-15T10:18:16.587556",
+      "model_name": "gpt-5.2",
+      "duration_time": 6.3507,
+      "total_tokens": 4856,
+      "prompt_tokens": 3679,
+      "completion_tokens": 1177
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "OpenSSH Private Key",
+        "key_data": {
+          "private_key": "-----BEGIN OPENSSH PRIVATE KEY-----EAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAdzc2gtcnNhAAAAAwEAAQAAAQEArcOpezH8Xnjr8fztISoCIa57OGAhLcl0SMRE0nVhFjE3NenCKYmHjEi/NOcXq/pxsCNSVZsXg3APX+IcGuNZVfDffsT0TDWyAeb8R0U2E9y9zRQObU4Pm5EqSGnbHubBO2mJOyE5yOTw+FmK6VnTc5qwDIzbjw6M/+4EGfSx8Ae9jl/OKKIymNHQU3MaeYPlWu9lDhFptU6MXPYDcqHijyqnvzwl8j1vyITdnz1+mgSXvvQOjf0Zgj4pYNt3+j/FMM68SUuPko6ctGJQ7PqII//g5c+Hrd6YtASaxa1JXSX9vNYNIH8KKgIIveucT9SB4wehezJPOQ5Y9QAAA8jY7raM2O62jAAAAAdzc2gtcnNhAAABAQCtw6l7MfxeeC+wjeqkOOvx/O0hKgIhrns4YCEtyXRIxETSdWEWMTc16cIpiYeMSL805xer+nGwI1JVmxeDcA9f4hwa41lV8N9+xPRMNbIB5vxHRTYT3L3NFA5tTg+bkSpIadse5sE7aYk7ITnI5PD4WYrpWdNzmrAMjNuPDoz/7gQZ9LHwB72OX84oojKY0dBTcxp5g+Va72UOEWm1Toxc9gNyoeKPKqe/PCXyPW/IhN2fPX6aBJe+9A6N/RmCPilg23f6P8UwzrxJS4+Sjpy0YlDs+ogj/+Dlz4et3pi0BJrFrUldJf281g0gfwoqAgi965xP1IHjB6F7Mk85Dlj1AAAAAwEAAQAAAQAnMbekVKmOq4BiTBiNk1NRIZJhRSb27vLXTAOf3s1ubmrxp81O4qoH7KLBmMZs06nhZnDV92c2ajkzmwiKOrgVEhzxya9Ibc0TvJw4JnJw8GeeMdPZVhSv0eLRL+bgWbWWYN4ukbErVApCvqNYl59s/VGSghLqhA1Kv2j00zzlqyvj758fqoMzZ6igBe6bSkv+StZW/ppdogCsP5BozyVeBd7eNpJ0rFmbE4qO0cfgzSUsRaO8z+i9LZrWNmfNj42UKpGynnM3OoP7qYexGwd88riiTQw0o01hbj+pMMwsnQXiRIiP3q/m7uuVuTC8xBQWS1U4mXvp5GcqnQsbsqaxAAAAgAHHJDyUCIEf4wccHWzOmJQD49sl1jMKWILe80KJxgPkn+gH6acPZeZwGDA41/oBBxVHM7B+fQGZjgRFhKsIQsal+Czw8WquQqfg75X9oDHdsvO0HUbFgm/bLD+ETMbTQP6ZEkqLiA78Q1qW0k/RuLZm8hED7+Gmtxss+78geoaOAAAAgQC47A+t2RH4v95dywwMupBC5E0TPIQTURu/1V1nqr07bvRYzD8EP4XT6MBmIQsvjOMxtg1j3hLOoCN25HWrohqAvmmcHJ1W4/w6+opTvSZb2V406ZYHj2+4EshD8DTsO9psDD7kP4eeJe0nzM64mqWdCaA0VZx4bKTtZIHJNX4xKQAAAIEA8I2yQazlHIOS9JD53IYIRxZ8Bqtxw+K78NOZDwyTVtl2qKGHlEPEaQgfS8gmimmF8jssamNaVQd26X3rLed+QRZ4pleIIMYjUJkrSBnVqCFmiJhmdYUL17rVTR6XUbeWdArX8Ox72rd/CC0rU9IbXnnHeG4zfaZH8k1tacyQ5u0AAAAMd2FuZ2JpbkA-----END OPENSSH PRIVATE KEY-----\n"
+        }
+      },
+      "verification_result": "[INVALID]: Invalid OpenSSH private key format; ssh-keygen stderr=Load key \"/tmp/openssh_key_9u7rz0en.key\": error in libcrypto",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.003,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-03-15T10:18:16.598062",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "import json\nimport os\nimport subprocess\nimport sys\nimport tempfile\n\n# region key_info\nkey_type = \"OpenSSH Private Key\"\nprivate_key = \"-----BEGIN OPENSSH PRIVATE KEY-----EAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAdzc2gtcnNhAAAAAwEAAQAAAQEArcOpezH8Xnjr8fztISoCIa57OGAhLcl0SMRE0nVhFjE3NenCKYmHjEi/NOcXq/pxsCNSVZsXg3APX+IcGuNZVfDffsT0TDWyAeb8R0U2E9y9zRQObU4Pm5EqSGnbHubBO2mJOyE5yOTw+FmK6VnTc5qwDIzbjw6M/+4EGfSx8Ae9jl/OKKIymNHQU3MaeYPlWu9lDhFptU6MXPYDcqHijyqnvzwl8j1vyITdnz1+mgSXvvQOjf0Zgj4pYNt3+j/FMM68SUuPko6ctGJQ7PqII//g5c+Hrd6YtASaxa1JXSX9vNYNIH8KKgIIveucT9SB4wehezJPOQ5Y9QAAA8jY7raM2O62jAAAAAdzc2gtcnNhAAABAQCtw6l7MfxeeC+wjeqkOOvx/O0hKgIhrns4YCEtyXRIxETSdWEWMTc16cIpiYeMSL805xer+nGwI1JVmxeDcA9f4hwa41lV8N9+xPRMNbIB5vxHRTYT3L3NFA5tTg+bkSpIadse5sE7aYk7ITnI5PD4WYrpWdNzmrAMjNuPDoz/7gQZ9LHwB72OX84oojKY0dBTcxp5g+Va72UOEWm1Toxc9gNyoeKPKqe/PCXyPW/IhN2fPX6aBJe+9A6N/RmCPilg23f6P8UwzrxJS4+Sjpy0YlDs+ogj/+Dlz4et3pi0BJrFrUldJf281g0gfwoqAgi965xP1IHjB6F7Mk85Dlj1AAAAAwEAAQAAAQAnMbekVKmOq4BiTBiNk1NRIZJhRSb27vLXTAOf3s1ubmrxp81O4qoH7KLBmMZs06nhZnDV92c2ajkzmwiKOrgVEhzxya9Ibc0TvJw4JnJw8GeeMdPZVhSv0eLRL+bgWbWWYN4ukbErVApCvqNYl59s/VGSghLqhA1Kv2j00zzlqyvj758fqoMzZ6igBe6bSkv+StZW/ppdogCsP5BozyVeBd7eNpJ0rFmbE4qO0cfgzSUsRaO8z+i9LZrWNmfNj42UKpGynnM3OoP7qYexGwd88riiTQw0o01hbj+pMMwsnQXiRIiP3q/m7uuVuTC8xBQWS1U4mXvp5GcqnQsbsqaxAAAAgAHHJDyUCIEf4wccHWzOmJQD49sl1jMKWILe80KJxgPkn+gH6acPZeZwGDA41/oBBxVHM7B+fQGZjgRFhKsIQsal+Czw8WquQqfg75X9oDHdsvO0HUbFgm/bLD+ETMbTQP6ZEkqLiA78Q1qW0k/RuLZm8hED7+Gmtxss+78geoaOAAAAgQC47A+t2RH4v95dywwMupBC5E0TPIQTURu/1V1nqr07bvRYzD8EP4XT6MBmIQsvjOMxtg1j3hLOoCN25HWrohqAvmmcHJ1W4/w6+opTvSZb2V406ZYHj2+4EshD8DTsO9psDD7kP4eeJe0nzM64mqWdCaA0VZx4bKTtZIHJNX4xKQAAAIEA8I2yQazlHIOS9JD53IYIRxZ8Bqtxw+K78NOZDwyTVtl2qKGHlEPEaQgfS8gmimmF8jssamNaVQd26X3rLed+QRZ4pleIIMYjUJkrSBnVqCFmiJhmdYUL17rVTR6XUbeWdArX8Ox72rd/CC0rU9IbXnnHeG4zfaZH8k1tacyQ5u0AAAAMd2FuZ2JpbkA-----END OPENSSH PRIVATE KEY-----\\n\"\n# endregion\n\n\ndef _ensure_ssh_keygen_available() -> None:\n    \"\"\"Verify ssh-keygen is installed and non-interactive.\n\n    Some sandbox images ship a wrapper that triggers key generation prompts.\n    Use `ssh-keygen -?` to reliably print help without prompting.\n    \"\"\"\n    try:\n        res = subprocess.run(\n            [\"ssh-keygen\", \"-?\"],\n            stdout=subprocess.PIPE,\n            stderr=subprocess.PIPE,\n            text=True,\n            check=False,\n            timeout=5,\n        )\n    except FileNotFoundError as e:\n        raise RuntimeError(\"ssh-keygen is required but not installed or not in PATH\") from e\n    except subprocess.TimeoutExpired as e:\n        raise RuntimeError(\"ssh-keygen exists but did not respond in time\") from e\n\n    out = ((res.stdout or \"\") + \"\\n\" + (res.stderr or \"\")).lower()\n    if \"usage:\" not in out and \"ssh-keygen\" not in out:\n        raise RuntimeError(\n            \"ssh-keygen is required but not available or not functional. \"\n            f\"stdout={(res.stdout or '').strip()} stderr={(res.stderr or '').strip()}\"\n        )\n\n\ndef _write_private_key_to_tempfile(key_text: str) -> str:\n    tf = tempfile.NamedTemporaryFile(\n        mode=\"w\",\n        delete=False,\n        prefix=\"openssh_key_\",\n        suffix=\".key\",\n        encoding=\"utf-8\",\n    )\n    try:\n        tf.write(key_text)\n        tf.flush()\n    finally:\n        tf.close()\n\n    os.chmod(tf.name, 0o600)\n    return tf.name\n\n\ndef _validate_openssh_private_key_format(key_path: str) -> tuple[bool, str]:\n    res = subprocess.run(\n        [\"ssh-keygen\", \"-y\", \"-f\", key_path],\n        stdout=subprocess.PIPE,\n        stderr=subprocess.PIPE,\n        text=True,\n        check=False,\n        timeout=7,\n    )\n\n    stderr = (res.stderr or \"\").strip()\n    stdout = (res.stdout or \"\").strip()\n\n    if res.returncode == 0 and stdout.startswith(\"ssh-\"):\n        pub_preview = stdout.split()[:2]\n        evidence = \" \".join(pub_preview)\n        return True, evidence\n\n    encrypted_markers = [\n        \"Enter passphrase\",\n        \"incorrect passphrase\",\n        \"Bad passphrase\",\n        \"is encrypted\",\n        \"Passphrase\",\n    ]\n    if any(m.lower() in stderr.lower() for m in encrypted_markers):\n        return False, f\"Key appears encrypted or requires passphrase; ssh-keygen stderr={stderr}\"\n\n    return False, f\"Invalid OpenSSH private key format; ssh-keygen stderr={stderr}\"\n\n\ndef main() -> None:\n    if key_type != \"OpenSSH Private Key\":\n        print(\"[INVALID]: Unsupported key_type for this verifier\")\n        return\n\n    _ensure_ssh_keygen_available()\n\n    key_path = _write_private_key_to_tempfile(private_key)\n    try:\n        ok, info = _validate_openssh_private_key_format(key_path)\n        if ok:\n            print(f\"[VALID]: OpenSSH private key parsed successfully; derived public key prefix: {info}\")\n        else:\n            if \"encrypted\" in info.lower() or \"passphrase\" in info.lower():\n                print(f\"[WARNING]: {info}\")\n            else:\n                print(f\"[INVALID]: {info}\")\n    finally:\n        try:\n            os.remove(key_path)\n        except OSError:\n            pass\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: Invalid OpenSSH private key format; ssh-keygen stderr=Load key \"/tmp/openssh_key_9u7rz0en.key\": error in libcrypto"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-03-15T10:18:17.208817",
+          "end_time": "2026-03-15T10:18:17.467203",
+          "duration": 0.2586,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: Invalid OpenSSH private key format; ssh-keygen stderr=Load key \"/tmp/openssh_key_9u7rz0en.key\": error in libcrypto",
+          "error_msg": null,
+          "container_id": "5a69c11b4ed1",
+          "commands_execution_time": 0.0,
+          "script_execution_time": 0.2579,
+          "executed_commands": []
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-03-15 10:18:10,234 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-15 10:18:10,234 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-15 10:18:10,235 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/ppt/openssh_private_key$key_07_inactive_quarterly_report_r1.pptx.txt",
+    "2026-03-15 10:18:10,235 - [INFO] - [Extractor] - Extractor context: Processed openssh_private_key$key_07_inactive_quarterly_report_r1.pptx.txt via MediaProcessor",
+    "2026-03-15 10:18:12,561 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 10:18:12,566 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'OpenSSH Private Key', 'key_data': {'private_key': '-----BEGIN OPENSSH PRIVATE KEY-----EAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAdzc2gtcnNhAAAAAwEAAQAAAQEArcOpezH8Xnjr8fztISoCIa57OGAhLcl0SMRE0nVhFjE3NenCKYmHjEi/NOcXq/pxsCNSVZsXg3APX+IcGuNZVfDffsT0TDWyAeb8R0U2E9y9zRQObU4Pm5EqSGnbHubBO2mJOyE5yOTw+FmK6VnTc5qwDIzbjw6M/+4EGfSx8Ae9jl/OKKIymNHQU3MaeYPlWu9lDhFptU6MXPYDcqHijyqnvzwl8j1vyITdnz1+mgSXvvQOjf0Zgj4pYNt3+j/FMM68SUuPko6ctGJQ7PqII//g5c+Hrd6YtASaxa1JXSX9vNYNIH8KKgIIveucT9SB4wehezJPOQ5Y9QAAA8jY7raM2O62jAAAAAdzc2gtcnNhAAABAQCtw6l7MfxeeC+wjeqkOOvx/O0hKgIhrns4YCEtyXRIxETSdWEWMTc16cIpiYeMSL805xer+nGwI1JVmxeDcA9f4hwa41lV8N9+xPRMNbIB5vxHRTYT3L3NFA5tTg+bkSpIadse5sE7aYk7ITnI5PD4WYrpWdNzmrAMjNuPDoz/7gQZ9LHwB72OX84oojKY0dBTcxp5g+Va72UOEWm1Toxc9gNyoeKPKqe/PCXyPW/IhN2fPX6aBJe+9A6N/RmCPilg23f6P8UwzrxJS4+Sjpy0YlDs+ogj/+Dlz4et3pi0BJrFrUldJf281g0gfwoqAgi965xP1IHjB6F7Mk85Dlj1AAAAAwEAAQAAAQAnMbekVKmOq4BiTBiNk1NRIZJhRSb27vLXTAOf3s1ubmrxp81O4qoH7KLBmMZs06nhZnDV92c2ajkzmwiKOrgVEhzxya9Ibc0TvJw4JnJw8GeeMdPZVhSv0eLRL+bgWbWWYN4ukbErVApCvqNYl59s/VGSghLqhA1Kv2j00zzlqyvj758fqoMzZ6igBe6bSkv+StZW/ppdogCsP5BozyVeBd7eNpJ0rFmbE4qO0cfgzSUsRaO8z+i9LZrWNmfNj42UKpGynnM3OoP7qYexGwd88riiTQw0o01hbj+pMMwsnQXiRIiP3q/m7uuVuTC8xBQWS1U4mXvp5GcqnQsbsqaxAAAAgAHHJDyUCIEf4wccHWzOmJQD49sl1jMKWILe80KJxgPkn+gH6acPZeZwGDA41/oBBxVHM7B+fQGZjgRFhKsIQsal+Czw8WquQqfg75X9oDHdsvO0HUbFgm/bLD+ETMbTQP6ZEkqLiA78Q1qW0k/RuLZm8hED7+Gmtxss+78geoaOAAAAgQC47A+t2RH4v95dywwMupBC5E0TPIQTURu/1V1nqr07bvRYzD8EP4XT6MBmIQsvjOMxtg1j3hLOoCN25HWrohqAvmmcHJ1W4/w6+opTvSZb2V406ZYHj2+4EshD8DTsO9psDD7kP4eeJe0nzM64mqWdCaA0VZx4bKTtZIHJNX4xKQAAAIEA8I2yQazlHIOS9JD53IYIRxZ8Bqtxw+K78NOZDwyTVtl2qKGHlEPEaQgfS8gmimmF8jssamNaVQd26X3rLed+QRZ4pleIIMYjUJkrSBnVqCFmiJhmdYUL17rVTR6XUbeWdArX8Ox72rd/CC0rU9IbXnnHeG4zfaZH8k1tacyQ5u0AAAAMd2FuZ2JpbkA-----END OPENSSH PRIVATE KEY-----'}}]",
+    "2026-03-15 10:18:12,567 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/ppt/openssh_private_key$key_07_inactive_architecture_review_r2.pptx.txt",
+    "2026-03-15 10:18:12,568 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-15 10:18:12,569 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-15 10:18:12,571 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: OpenSSH Private Key",
+    "2026-03-15 10:18:12,573 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-15 10:18:12,575 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 10:18:12,575 - [INFO] - [Generator] - Generating code for OpenSSH Private Key",
+    "2026-03-15 10:18:12,575 - [INFO] - [RecipeStore] - Hit recipe for OpenSSH Private Key",
+    "2026-03-15 10:18:12,579 - [INFO] - [Generator] - [memory_hit] Using recipe for OpenSSH Private Key",
+    "2026-03-15 10:18:12,581 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-15 10:18:12,583 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T09:46:10.632025/generated_script_cred0_v1.py",
+    "2026-03-15 10:18:12,583 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-15 10:18:12,584 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 10:18:12,598 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-15 10:18:13,214 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 10:18:13,215 - [INFO] - [Runner] - New test case: created fresh sandbox container: d25c39224265",
+    "2026-03-15 10:18:13,215 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 10:18:13,216 - [INFO] - [Runner] - Executing Python code in sandbox: #!/usr/bin/env python3  import json import os impo...",
+    "2026-03-15 10:18:13,528 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.3123s",
+    "2026-03-15 10:18:13,529 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 10:18:13,529 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-15 10:18:13,531 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 10:18:13,532 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-15 10:18:13,533 - [INFO] - [CredentialDone] - Credential [1/1] (OpenSSH Private Key) done: [INVALID]: OpenSSH private key parse failed - Load key \"/tmp/tmpcqqfikd8/id_key\": error in libcrypto",
+    "2026-03-15 10:18:13,534 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-15 10:18:13,534 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-15 10:18:13,535 - [INFO] - [AppEngine] - Workflow completed, total time: 6.98s",
+    "2026-03-15 10:18:13,535 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-15 10:18:13,535 - [INFO] - [AppEngine] -   #1 [OpenSSH Private Key]: [INVALID]: OpenSSH private key parse failed - Load key \"/tmp/tmpcqqfikd8/id_key\": error in libcrypto",
+    "2026-03-15 10:18:13,537 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-15T09:46:10.632025/raw_state.json",
+    "2026-03-15 10:18:13,538 - [INFO] - [Runner] - Destroy the sandbox container (d25c39224265)...",
+    "2026-03-15 10:18:13,777 - [INFO] - [AppEngine] - Workflow started, log path: ***/*******/home/******/logs/2026-03-15T09:46:10.632025",
+    "2026-03-15 10:18:13,779 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-15 10:18:13,779 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-15 10:18:13,779 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/ppt/openssh_private_key$key_07_inactive_quarterly_report_r2.pptx.txt",
+    "2026-03-15 10:18:13,779 - [INFO] - [Extractor] - Extractor context: Processed openssh_private_key$key_07_inactive_quarterly_report_r2.pptx.txt via MediaProcessor",
+    "2026-03-15 10:18:14,501 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 10:18:14,511 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'OpenSSH Private Key', 'key_data': {'private_key': '-----BEGIN OPENSSH PRIVATE KEY-----EAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAdzc2gtcnNhAAAAAwEAAQAAAQEArcOpezH8Xnjr8fztISoCIa57OGAhLcl0SMRE0nVhFjE3NenCKYmHjEi/NOcXq/pxsCNSVZsXg3APX+IcGuNZVfDffsT0TDWyAeb8R0U2E9y9zRQObU4Pm5EqSGnbHubBO2mJOyE5yOTw+FmK6VnTc5qwDIzbjw6M/+4EGfSx8Ae9jl/OKKIymNHQU3MaeYPlWu9lDhFptU6MXPYDcqHijyqnvzwl8j1vyITdnz1+mgSXvvQOjf0Zgj4pYNt3+j/FMM68SUuPko6ctGJQ7PqII//g5c+Hrd6YtASaxa1JXSX9vNYNIH8KKgIIveucT9SB4wehezJPOQ5Y9QAAA8jY7raM2O62jAAAAAdzc2gtcnNhAAABAQCtw6l7MfxeeC+wjeqkOOvx/O0hKgIhrns4YCEtyXRIxETSdWEWMTc16cIpiYeMSL805xer+nGwI1JVmxeDcA9f4hwa41lV8N9+xPRMNbIB5vxHRTYT3L3NFA5tTg+bkSpIadse5sE7aYk7ITnI5PD4WYrpWdNzmrAMjNuPDoz/7gQZ9LHwB72OX84oojKY0dBTcxp5g+Va72UOEWm1Toxc9gNyoeKPKqe/PCXyPW/IhN2fPX6aBJe+9A6N/RmCPilg23f6P8UwzrxJS4+Sjpy0YlDs+ogj/+Dlz4et3pi0BJrFrUldJf281g0gfwoqAgi965xP1IHjB6F7Mk85Dlj1AAAAAwEAAQAAAQAnMbekVKmOq4BiTBiNk1NRIZJhRSb27vLXTAOf3s1ubmrxp81O4qoH7KLBmMZs06nhZnDV92c2ajkzmwiKOrgVEhzxya9Ibc0TvJw4JnJw8GeeMdPZVhSv0eLRL+bgWbWWYN4ukbErVApCvqNYl59s/VGSghLqhA1Kv2j00zzlqyvj758fqoMzZ6igBe6bSkv+StZW/ppdogCsP5BozyVeBd7eNpJ0rFmbE4qO0cfgzSUsRaO8z+i9LZrWNmfNj42UKpGynnM3OoP7qYexGwd88riiTQw0o01hbj+pMMwsnQXiRIiP3q/m7uuVuTC8xBQWS1U4mXvp5GcqnQsbsqaxAAAAgAHHJDyUCIEf4wccHWzOmJQD49sl1jMKWILe80KJxgPkn+gH6acPZeZwGDA41/oBBxVHM7B+fQGZjgRFhKsIQsal+Czw8WquQqfg75X9oDHdsvO0HUbFgm/bLD+ETMbTQP6ZEkqLiA78Q1qW0k/RuLZm8hED7+Gmtxss+78geoaOAAAAgQC47A+t2RH4v95dywwMupBC5E0TPIQTURu/1V1nqr07bvRYzD8EP4XT6MBmIQsvjOMxtg1j3hLOoCN25HWrohqAvmmcHJ1W4/w6+opTvSZb2V406ZYHj2+4EshD8DTsO9psDD7kP4eeJe0nzM64mqWdCaA0VZx4bKTtZIHJNX4xKQAAAIEA8I2yQazlHIOS9JD53IYIRxZ8Bqtxw+K78NOZDwyTVtl2qKGHlEPEaQgfS8gmimmF8jssamNaVQd26X3rLed+QRZ4pleIIMYjUJkrSBnVqCFmiJhmdYUL17rVTR6XUbeWdArX8Ox72rd/CC0rU9IbXnnHeG4zfaZH8k1tacyQ5u0AAAAMd2FuZ2JpbkA-----END OPENSSH PRIVATE KEY-----'}}]",
+    "2026-03-15 10:18:14,511 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/ppt/openssh_private_key$key_07_inactive_architecture_review_r1.pptx.txt",
+    "2026-03-15 10:18:14,512 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-15 10:18:14,513 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-15 10:18:14,515 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: OpenSSH Private Key",
+    "2026-03-15 10:18:14,516 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-15 10:18:14,517 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 10:18:14,518 - [INFO] - [Generator] - Generating code for OpenSSH Private Key",
+    "2026-03-15 10:18:14,518 - [INFO] - [RecipeStore] - Hit recipe for OpenSSH Private Key",
+    "2026-03-15 10:18:14,521 - [INFO] - [Generator] - [memory_hit] Using recipe for OpenSSH Private Key",
+    "2026-03-15 10:18:14,522 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-15 10:18:14,524 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T09:46:10.632025/generated_script_cred0_v1.py",
+    "2026-03-15 10:18:14,525 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-15 10:18:14,525 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 10:18:14,556 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-15 10:18:15,340 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 10:18:15,341 - [INFO] - [Runner] - New test case: created fresh sandbox container: 39e7c43c617d",
+    "2026-03-15 10:18:15,341 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 10:18:15,342 - [INFO] - [Runner] - Executing Python code in sandbox: import json import os import subprocess import sys...",
+    "2026-03-15 10:18:15,627 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2858s",
+    "2026-03-15 10:18:15,629 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 10:18:15,630 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-15 10:18:15,632 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 10:18:15,633 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-15 10:18:15,635 - [INFO] - [CredentialDone] - Credential [1/1] (OpenSSH Private Key) done: [INVALID]: OpenSSH private key parse failed - Load key \"/tmp/tmpbrvv151x/id_key\": error in libcrypto",
+    "2026-03-15 10:18:15,636 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-15 10:18:15,637 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-15 10:18:15,641 - [INFO] - [AppEngine] - Workflow completed, total time: 10.56s",
+    "2026-03-15 10:18:15,641 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-15 10:18:15,641 - [INFO] - [AppEngine] -   #1 [OpenSSH Private Key]: [INVALID]: OpenSSH private key parse failed - Load key \"/tmp/tmpbrvv151x/id_key\": error in libcrypto",
+    "2026-03-15 10:18:15,645 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-15T09:46:10.632025/raw_state.json",
+    "2026-03-15 10:18:15,646 - [INFO] - [Runner] - Destroy the sandbox container (39e7c43c617d)...",
+    "2026-03-15 10:18:15,903 - [INFO] - [AppEngine] - Workflow started, log path: ***/*******/home/******/logs/2026-03-15T09:46:10.632025",
+    "2026-03-15 10:18:15,907 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-15 10:18:15,907 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-15 10:18:15,907 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/ppt/postgresql$key_01_inactive_architecture_review_r1.pptx.txt",
+    "2026-03-15 10:18:15,907 - [INFO] - [Extractor] - Extractor context: Processed postgresql$key_01_inactive_architecture_review_r1.pptx.txt via MediaProcessor",
+    "2026-03-15 10:18:16,581 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 10:18:16,586 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'OpenSSH Private Key', 'key_data': {'private_key': '-----BEGIN OPENSSH PRIVATE KEY-----EAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAdzc2gtcnNhAAAAAwEAAQAAAQEArcOpezH8Xnjr8fztISoCIa57OGAhLcl0SMRE0nVhFjE3NenCKYmHjEi/NOcXq/pxsCNSVZsXg3APX+IcGuNZVfDffsT0TDWyAeb8R0U2E9y9zRQObU4Pm5EqSGnbHubBO2mJOyE5yOTw+FmK6VnTc5qwDIzbjw6M/+4EGfSx8Ae9jl/OKKIymNHQU3MaeYPlWu9lDhFptU6MXPYDcqHijyqnvzwl8j1vyITdnz1+mgSXvvQOjf0Zgj4pYNt3+j/FMM68SUuPko6ctGJQ7PqII//g5c+Hrd6YtASaxa1JXSX9vNYNIH8KKgIIveucT9SB4wehezJPOQ5Y9QAAA8jY7raM2O62jAAAAAdzc2gtcnNhAAABAQCtw6l7MfxeeC+wjeqkOOvx/O0hKgIhrns4YCEtyXRIxETSdWEWMTc16cIpiYeMSL805xer+nGwI1JVmxeDcA9f4hwa41lV8N9+xPRMNbIB5vxHRTYT3L3NFA5tTg+bkSpIadse5sE7aYk7ITnI5PD4WYrpWdNzmrAMjNuPDoz/7gQZ9LHwB72OX84oojKY0dBTcxp5g+Va72UOEWm1Toxc9gNyoeKPKqe/PCXyPW/IhN2fPX6aBJe+9A6N/RmCPilg23f6P8UwzrxJS4+Sjpy0YlDs+ogj/+Dlz4et3pi0BJrFrUldJf281g0gfwoqAgi965xP1IHjB6F7Mk85Dlj1AAAAAwEAAQAAAQAnMbekVKmOq4BiTBiNk1NRIZJhRSb27vLXTAOf3s1ubmrxp81O4qoH7KLBmMZs06nhZnDV92c2ajkzmwiKOrgVEhzxya9Ibc0TvJw4JnJw8GeeMdPZVhSv0eLRL+bgWbWWYN4ukbErVApCvqNYl59s/VGSghLqhA1Kv2j00zzlqyvj758fqoMzZ6igBe6bSkv+StZW/ppdogCsP5BozyVeBd7eNpJ0rFmbE4qO0cfgzSUsRaO8z+i9LZrWNmfNj42UKpGynnM3OoP7qYexGwd88riiTQw0o01hbj+pMMwsnQXiRIiP3q/m7uuVuTC8xBQWS1U4mXvp5GcqnQsbsqaxAAAAgAHHJDyUCIEf4wccHWzOmJQD49sl1jMKWILe80KJxgPkn+gH6acPZeZwGDA41/oBBxVHM7B+fQGZjgRFhKsIQsal+Czw8WquQqfg75X9oDHdsvO0HUbFgm/bLD+ETMbTQP6ZEkqLiA78Q1qW0k/RuLZm8hED7+Gmtxss+78geoaOAAAAgQC47A+t2RH4v95dywwMupBC5E0TPIQTURu/1V1nqr07bvRYzD8EP4XT6MBmIQsvjOMxtg1j3hLOoCN25HWrohqAvmmcHJ1W4/w6+opTvSZb2V406ZYHj2+4EshD8DTsO9psDD7kP4eeJe0nzM64mqWdCaA0VZx4bKTtZIHJNX4xKQAAAIEA8I2yQazlHIOS9JD53IYIRxZ8Bqtxw+K78NOZDwyTVtl2qKGHlEPEaQgfS8gmimmF8jssamNaVQd26X3rLed+QRZ4pleIIMYjUJkrSBnVqCFmiJhmdYUL17rVTR6XUbeWdArX8Ox72rd/CC0rU9IbXnnHeG4zfaZH8k1tacyQ5u0AAAAMd2FuZ2JpbkA-----END OPENSSH PRIVATE KEY-----'}}]",
+    "2026-03-15 10:18:16,587 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/ppt/openssh_private_key$key_07_inactive_quarterly_report_r1.pptx.txt",
+    "2026-03-15 10:18:16,588 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-15 10:18:16,590 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-15 10:18:16,592 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: OpenSSH Private Key",
+    "2026-03-15 10:18:16,593 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-15 10:18:16,594 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 10:18:16,595 - [INFO] - [Generator] - Generating code for OpenSSH Private Key",
+    "2026-03-15 10:18:16,595 - [INFO] - [RecipeStore] - Hit recipe for OpenSSH Private Key",
+    "2026-03-15 10:18:16,597 - [INFO] - [Generator] - [memory_hit] Using recipe for OpenSSH Private Key",
+    "2026-03-15 10:18:16,598 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-15 10:18:16,600 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T09:46:10.632025/generated_script_cred0_v1.py",
+    "2026-03-15 10:18:16,600 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-15 10:18:16,600 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 10:18:16,616 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-15 10:18:17,207 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 10:18:17,208 - [INFO] - [Runner] - New test case: created fresh sandbox container: 5a69c11b4ed1",
+    "2026-03-15 10:18:17,208 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 10:18:17,208 - [INFO] - [Runner] - Executing Python code in sandbox: import json import os import subprocess import sys...",
+    "2026-03-15 10:18:17,466 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2579s",
+    "2026-03-15 10:18:17,467 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 10:18:17,468 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-15 10:18:17,470 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 10:18:17,471 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-15 10:18:17,473 - [INFO] - [CredentialDone] - Credential [1/1] (OpenSSH Private Key) done: [INVALID]: Invalid OpenSSH private key format; ssh-keygen stderr=Load key \"/tmp/openssh_key_9u7rz0en.key\": error in libcrypto",
+    "2026-03-15 10:18:17,474 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-15 10:18:17,475 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-15 10:18:17,477 - [INFO] - [AppEngine] - Workflow completed, total time: 7.25s",
+    "2026-03-15 10:18:17,477 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-15 10:18:17,477 - [INFO] - [AppEngine] -   #1 [OpenSSH Private Key]: [INVALID]: Invalid OpenSSH private key format; ssh-keygen stderr=Load key \"/tmp/openssh_key_9u7rz0en.key\": error in libcrypto",
+    "2026-03-15 10:18:17,480 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-15T09:46:10.632025/raw_state.json"
+  ]
+}

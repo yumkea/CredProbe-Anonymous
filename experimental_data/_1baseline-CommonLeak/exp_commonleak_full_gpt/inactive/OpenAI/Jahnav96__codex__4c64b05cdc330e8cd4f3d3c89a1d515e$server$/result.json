@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/OpenAI/Jahnav96__codex__4c64b05cdc330e8cd4f3d3c89a1d515e$server$.env",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "Jahnav96__codex__4c64b05cdc330e8cd4f3d3c89a1d515e",
+  "model": "gpt-5.2",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 10.75,
+  "generation_time_s": 9.33,
+  "execution_time_s": 1.42,
+  "token_usage": {
+    "prompt_tokens": 2892,
+    "completion_tokens": 686,
+    "total_tokens": 3578
+  },
+  "timestamp": "2026-04-12 16:25:37",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

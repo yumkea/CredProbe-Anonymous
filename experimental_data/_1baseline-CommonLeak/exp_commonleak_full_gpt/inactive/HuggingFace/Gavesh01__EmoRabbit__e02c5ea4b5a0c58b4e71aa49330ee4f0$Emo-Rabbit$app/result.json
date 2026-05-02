@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/HuggingFace/Gavesh01__EmoRabbit__e02c5ea4b5a0c58b4e71aa49330ee4f0$Emo-Rabbit$app.py",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "Gavesh01__EmoRabbit__e02c5ea4b5a0c58b4e71aa49330ee4f0",
+  "model": "gpt-5.2",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 6.76,
+  "generation_time_s": 5.12,
+  "execution_time_s": 1.64,
+  "token_usage": {
+    "prompt_tokens": 3487,
+    "completion_tokens": 301,
+    "total_tokens": 3788
+  },
+  "timestamp": "2026-04-12 16:22:28",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

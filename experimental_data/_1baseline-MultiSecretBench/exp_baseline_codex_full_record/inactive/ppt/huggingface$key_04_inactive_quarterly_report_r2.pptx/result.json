@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/ppt/huggingface$key_04_inactive_quarterly_report_r2.pptx.txt",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "ppt",
+  "key_type": "huggingface",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 9.02,
+  "generation_time_s": 7.56,
+  "execution_time_s": 1.45,
+  "token_usage": {
+    "prompt_tokens": 2847,
+    "completion_tokens": 439,
+    "total_tokens": 3286
+  },
+  "timestamp": "2026-03-24 15:47:56",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

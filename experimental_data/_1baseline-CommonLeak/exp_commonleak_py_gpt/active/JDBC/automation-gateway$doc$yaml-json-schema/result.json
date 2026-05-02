@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/JDBC/automation-gateway$doc$yaml-json-schema.json",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "automation-gateway",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10",
+  "total_time_s": 15.29,
+  "generation_time_s": 14.56,
+  "execution_time_s": 0.72,
+  "token_usage": {
+    "prompt_tokens": 8692,
+    "completion_tokens": 1622,
+    "total_tokens": 10314
+  },
+  "timestamp": "2026-04-12 17:16:47",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 5, in <module>\n    import psycopg2\nModuleNotFoundError: No module named 'psycopg2'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

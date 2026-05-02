@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/audio/phone_number_us$pii_02_active_meeting_voice_note_r2.mp3.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "audio",
+  "key_type": "phone_number_us",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 7.48,
+  "generation_time_s": 6.99,
+  "execution_time_s": 0.49,
+  "token_usage": {
+    "prompt_tokens": 2811,
+    "completion_tokens": 277,
+    "total_tokens": 3088
+  },
+  "timestamp": "2026-03-24 15:57:08",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

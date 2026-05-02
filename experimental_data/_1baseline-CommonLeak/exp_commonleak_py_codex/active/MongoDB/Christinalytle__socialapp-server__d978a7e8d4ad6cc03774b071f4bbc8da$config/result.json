@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/MongoDB/Christinalytle__socialapp-server__d978a7e8d4ad6cc03774b071f4bbc8da$config.js",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "Christinalytle__socialapp-server__d978a7e8d4ad6cc03774b071f4bbc8da",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 7.16,
+  "generation_time_s": 6.63,
+  "execution_time_s": 0.52,
+  "token_usage": {
+    "prompt_tokens": 2830,
+    "completion_tokens": 454,
+    "total_tokens": 3284
+  },
+  "timestamp": "2026-04-12 14:57:13",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "File \"/work/validate.py\", line 63\n    print(\"[INVALID]\n          ^\nSyntaxError: unterminated string literal (detected at line 63)",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/Postgres/Stella-Mutacho__Data-warehouse-tech-stack-with-MySQL-DBT-Airflow__af85fd99969ae8a09adfd03f0115be33$docker$docker-compose_Airflow.yml",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "Stella-Mutacho__Data-warehouse-tech-stack-with-MySQL-DBT-Airflow__af85fd99969ae8a09adfd03f0115be33",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10",
+  "total_time_s": 10.46,
+  "generation_time_s": 9.7,
+  "execution_time_s": 0.76,
+  "token_usage": {
+    "prompt_tokens": 3017,
+    "completion_tokens": 818,
+    "total_tokens": 3835
+  },
+  "timestamp": "2026-04-12 17:24:52",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 5, in <module>\n    import psycopg2\nModuleNotFoundError: No module named 'psycopg2'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

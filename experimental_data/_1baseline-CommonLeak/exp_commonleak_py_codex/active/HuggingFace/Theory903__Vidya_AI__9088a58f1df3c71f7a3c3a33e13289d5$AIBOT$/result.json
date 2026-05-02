@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/HuggingFace/Theory903__Vidya_AI__9088a58f1df3c71f7a3c3a33e13289d5$AIBOT$.env",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "Theory903__Vidya_AI__9088a58f1df3c71f7a3c3a33e13289d5",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 12.21,
+  "generation_time_s": 11.37,
+  "execution_time_s": 0.84,
+  "token_usage": {
+    "prompt_tokens": 2988,
+    "completion_tokens": 879,
+    "total_tokens": 3867
+  },
+  "timestamp": "2026-04-12 14:56:01",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 4, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

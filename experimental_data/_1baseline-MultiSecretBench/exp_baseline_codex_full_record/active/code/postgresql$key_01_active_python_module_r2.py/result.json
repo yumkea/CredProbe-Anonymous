@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/code/postgresql$key_01_active_python_module_r2.py.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "code",
+  "key_type": "postgresql",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 7.55,
+  "generation_time_s": 7.11,
+  "execution_time_s": 0.44,
+  "token_usage": {
+    "prompt_tokens": 2912,
+    "completion_tokens": 478,
+    "total_tokens": 3390
+  },
+  "timestamp": "2026-03-24 15:22:55",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

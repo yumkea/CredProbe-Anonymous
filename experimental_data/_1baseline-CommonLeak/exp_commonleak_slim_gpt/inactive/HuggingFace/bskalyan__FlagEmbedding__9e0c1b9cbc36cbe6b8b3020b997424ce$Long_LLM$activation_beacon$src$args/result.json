@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/HuggingFace/bskalyan__FlagEmbedding__9e0c1b9cbc36cbe6b8b3020b997424ce$Long_LLM$activation_beacon$src$args.py",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "bskalyan__FlagEmbedding__9e0c1b9cbc36cbe6b8b3020b997424ce",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 7.53,
+  "generation_time_s": 6.86,
+  "execution_time_s": 0.67,
+  "token_usage": {
+    "prompt_tokens": 4883,
+    "completion_tokens": 416,
+    "total_tokens": 5299
+  },
+  "timestamp": "2026-04-12 17:07:43",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 5, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

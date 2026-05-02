@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/HuggingFace/Zifeng-Jiang__News_Summarization_app__e3f0a3506c8dc36af97b4d780a87538d$📰app.py",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "Zifeng-Jiang__News_Summarization_app__e3f0a3506c8dc36af97b4d780a87538d",
+  "model": "gpt-5.2",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 7.85,
+  "generation_time_s": 6.34,
+  "execution_time_s": 1.5,
+  "token_usage": {
+    "prompt_tokens": 3356,
+    "completion_tokens": 326,
+    "total_tokens": 3682
+  },
+  "timestamp": "2026-04-12 16:22:47",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

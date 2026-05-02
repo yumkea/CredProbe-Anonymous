@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/code/mysql$key_03_active_python_module_r2.py.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "code",
+  "key_type": "mysql",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 7.44,
+  "generation_time_s": 6.86,
+  "execution_time_s": 0.59,
+  "token_usage": {
+    "prompt_tokens": 2915,
+    "completion_tokens": 461,
+    "total_tokens": 3376
+  },
+  "timestamp": "2026-03-24 15:59:27",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

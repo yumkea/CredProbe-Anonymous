@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/pdf/aws$key_08_inactive_technical_manual_r1.pdf.txt",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "pdf",
+  "key_type": "aws",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 14.6,
+  "generation_time_s": 13.62,
+  "execution_time_s": 0.98,
+  "token_usage": {
+    "prompt_tokens": 2937,
+    "completion_tokens": 651,
+    "total_tokens": 3588
+  },
+  "timestamp": "2026-03-24 16:21:26",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 2, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

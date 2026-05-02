@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/pdf/mongodb$key_05_inactive_internal_report_r2.pdf.txt",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "pdf",
+  "key_type": "mongodb",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 5.75,
+  "generation_time_s": 5.02,
+  "execution_time_s": 0.74,
+  "token_usage": {
+    "prompt_tokens": 2925,
+    "completion_tokens": 252,
+    "total_tokens": 3177
+  },
+  "timestamp": "2026-03-24 16:22:20",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/pdf/mysql$key_03_inactive_internal_report_r2.pdf.txt",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "pdf",
+  "key_type": "mysql",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 7.25,
+  "generation_time_s": 6.64,
+  "execution_time_s": 0.61,
+  "token_usage": {
+    "prompt_tokens": 2924,
+    "completion_tokens": 532,
+    "total_tokens": 3456
+  },
+  "timestamp": "2026-03-24 16:22:29",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

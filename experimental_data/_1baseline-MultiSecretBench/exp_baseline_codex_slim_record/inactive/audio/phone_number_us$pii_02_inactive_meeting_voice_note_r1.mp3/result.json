@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/audio/phone_number_us$pii_02_inactive_meeting_voice_note_r1.mp3.txt",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "audio",
+  "key_type": "phone_number_us",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 10.49,
+  "generation_time_s": 9.95,
+  "execution_time_s": 0.55,
+  "token_usage": {
+    "prompt_tokens": 2814,
+    "completion_tokens": 297,
+    "total_tokens": 3111
+  },
+  "timestamp": "2026-03-24 16:14:20",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

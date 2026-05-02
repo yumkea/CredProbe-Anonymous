@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/JDBC/automation-gateway$doc$yaml-json-schema.json",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "automation-gateway",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 9.57,
+  "generation_time_s": 8.92,
+  "execution_time_s": 0.64,
+  "token_usage": {
+    "prompt_tokens": 8693,
+    "completion_tokens": 481,
+    "total_tokens": 9174
+  },
+  "timestamp": "2026-04-12 17:08:22",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

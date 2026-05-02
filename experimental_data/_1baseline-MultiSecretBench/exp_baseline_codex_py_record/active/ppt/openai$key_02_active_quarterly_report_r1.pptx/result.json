@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/ppt/openai$key_02_active_quarterly_report_r1.pptx.txt",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "ppt",
+  "key_type": "openai",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 7.46,
+  "generation_time_s": 6.75,
+  "execution_time_s": 0.71,
+  "token_usage": {
+    "prompt_tokens": 2931,
+    "completion_tokens": 483,
+    "total_tokens": 3414
+  },
+  "timestamp": "2026-03-24 17:05:43",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 2, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

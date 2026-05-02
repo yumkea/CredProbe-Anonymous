@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/URI/simdjson$.drone.yml",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "simdjson",
+  "model": "gpt-5.2",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 30.87,
+  "generation_time_s": 30.38,
+  "execution_time_s": 0.48,
+  "token_usage": {
+    "prompt_tokens": 7124,
+    "completion_tokens": 4758,
+    "total_tokens": 11882
+  },
+  "timestamp": "2026-04-12 16:21:57",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

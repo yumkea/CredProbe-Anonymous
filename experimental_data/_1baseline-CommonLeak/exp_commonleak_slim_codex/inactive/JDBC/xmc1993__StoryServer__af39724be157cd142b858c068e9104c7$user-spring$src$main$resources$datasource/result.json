@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/JDBC/xmc1993__StoryServer__af39724be157cd142b858c068e9104c7$user-spring$src$main$resources$datasource.properties",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "xmc1993__StoryServer__af39724be157cd142b858c068e9104c7",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 9.1,
+  "generation_time_s": 8.56,
+  "execution_time_s": 0.54,
+  "token_usage": {
+    "prompt_tokens": 3125,
+    "completion_tokens": 597,
+    "total_tokens": 3722
+  },
+  "timestamp": "2026-04-12 15:30:04",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 2, in <module>\n    import pymysql\nModuleNotFoundError: No module named 'pymysql'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/image/github$key_10_inactive_config_r2.png.txt",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "image",
+  "key_type": "github",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 5.9,
+  "generation_time_s": 5.21,
+  "execution_time_s": 0.69,
+  "token_usage": {
+    "prompt_tokens": 2847,
+    "completion_tokens": 358,
+    "total_tokens": 3205
+  },
+  "timestamp": "2026-03-24 17:17:14",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 2, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

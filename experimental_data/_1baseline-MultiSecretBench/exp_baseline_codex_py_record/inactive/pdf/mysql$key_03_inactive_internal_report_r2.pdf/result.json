@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/pdf/mysql$key_03_inactive_internal_report_r2.pdf.txt",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "pdf",
+  "key_type": "mysql",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 9.16,
+  "generation_time_s": 8.46,
+  "execution_time_s": 0.7,
+  "token_usage": {
+    "prompt_tokens": 2924,
+    "completion_tokens": 390,
+    "total_tokens": 3314
+  },
+  "timestamp": "2026-03-24 17:20:54",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 3, in <module>\n    import pymysql\nModuleNotFoundError: No module named 'pymysql'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

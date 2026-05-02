@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/video/github$key_10_inactive_ide_r2.mp4.txt",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "video",
+  "key_type": "github",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 11.75,
+  "generation_time_s": 7.19,
+  "execution_time_s": 4.56,
+  "token_usage": {
+    "prompt_tokens": 3800,
+    "completion_tokens": 359,
+    "total_tokens": 4159
+  },
+  "timestamp": "2026-03-24 15:50:02",
+  "exit_code": 0,
+  "stdout": "[INVALID]\n[INVALID]\n[INVALID]\n[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 4,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

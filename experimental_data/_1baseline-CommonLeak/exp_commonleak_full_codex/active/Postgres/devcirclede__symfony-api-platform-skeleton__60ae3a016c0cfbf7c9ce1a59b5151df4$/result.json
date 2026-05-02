@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/Postgres/devcirclede__symfony-api-platform-skeleton__60ae3a016c0cfbf7c9ce1a59b5151df4$.env",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "devcirclede__symfony-api-platform-skeleton__60ae3a016c0cfbf7c9ce1a59b5151df4",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 6.83,
+  "generation_time_s": 6.37,
+  "execution_time_s": 0.47,
+  "token_usage": {
+    "prompt_tokens": 3186,
+    "completion_tokens": 442,
+    "total_tokens": 3628
+  },
+  "timestamp": "2026-04-12 15:51:57",
+  "exit_code": 0,
+  "stdout": "[VALID]\n[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 2,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

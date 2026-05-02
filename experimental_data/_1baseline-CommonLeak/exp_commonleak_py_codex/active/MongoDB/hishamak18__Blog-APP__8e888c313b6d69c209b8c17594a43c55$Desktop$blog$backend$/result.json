@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/MongoDB/hishamak18__Blog-APP__8e888c313b6d69c209b8c17594a43c55$Desktop$blog$backend$.env",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "hishamak18__Blog-APP__8e888c313b6d69c209b8c17594a43c55",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 7.31,
+  "generation_time_s": 6.6,
+  "execution_time_s": 0.71,
+  "token_usage": {
+    "prompt_tokens": 2816,
+    "completion_tokens": 267,
+    "total_tokens": 3083
+  },
+  "timestamp": "2026-04-12 14:57:22",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 3, in <module>\n    from pymongo import MongoClient\nModuleNotFoundError: No module named 'pymongo'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

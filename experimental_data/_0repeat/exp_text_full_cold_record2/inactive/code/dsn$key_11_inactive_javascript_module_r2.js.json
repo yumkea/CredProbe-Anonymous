@@ -1,0 +1,311 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/inactive/code/dsn$key_11_inactive_javascript_module_r2.js.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 16.15,
+    "timestamp": "2026-03-17T04:53:56.007198"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "Sentry DSN",
+      "key_data": {
+        "url": "https://2f0d5790009a48d545ecdd74fb1b@o45107367512320.inges.us.sentry.io/451073658931455"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "Sentry DSN",
+      "key_data": {
+        "url": "https://2f0d5790009a48d545ecdd74fb1b@o45107367512320.inges.us.sentry.io/451073658931455"
+      },
+      "verification_result": "[WARNING]: DNS resolution failed, unable to verify - [Errno -2] Name or service not known",
+      "timestamp": "2026-03-17T04:53:55.994326"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 2.1567,
+    "llm_record": {
+      "created_at": "2026-03-17T04:53:42.004919",
+      "model_name": "gpt-5.2",
+      "duration_time": 2.1558,
+      "total_tokens": 2660,
+      "prompt_tokens": 2587,
+      "completion_tokens": 73
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "Sentry DSN",
+        "key_data": {
+          "url": "https://2f0d5790009a48d545ecdd74fb1b@o45107367512320.inges.us.sentry.io/451073658931455"
+        }
+      },
+      "verification_result": "[WARNING]: DNS resolution failed, unable to verify - [Errno -2] Name or service not known",
+      "recipe_source": "memory",
+      "retry_count": 1,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.0018,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-03-17T04:53:42.009174",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport socket\nimport sys\nfrom urllib.parse import urlparse\n\nimport requests\n\n# region key_info\nsentry_dsn_url = \"https://2f0d5790009a48d545ecdd74fb1b@o45107367512320.inges.us.sentry.io/451073658931455\"\n# endregion\n\n\ndef _is_private_or_internal_host(host: str) -> bool:\n    if not host:\n        return False\n\n    h = host.strip().lower().rstrip(\".\")\n    internal_suffixes = (\n        \".local\",\n        \".internal\",\n        \".corp\",\n        \".lan\",\n        \".intra\",\n        \".home\",\n    )\n    if h.endswith(internal_suffixes):\n        return True\n\n    try:\n        ip = socket.gethostbyname(h)\n    except socket.gaierror:\n        # Unknown; caller will decide based on hostname characteristics\n        return False\n\n    parts = ip.split(\".\")\n    if len(parts) != 4:\n        return False\n\n    a, b, _, _ = (int(x) for x in parts)\n    if a == 10:\n        return True\n    if a == 192 and b == 168:\n        return True\n    if a == 172 and 16 <= b <= 31:\n        return True\n    return False\n\n\ndef _dns_resolve_or_classify(host: str) -> None:\n    try:\n        socket.getaddrinfo(host, None)\n    except socket.gaierror as exc:\n        # If it's clearly private/internal naming, treat as target unreachable (INVALID)\n        h = host.strip().lower().rstrip(\".\")\n        internal_suffixes = (\n            \".local\",\n            \".internal\",\n            \".corp\",\n            \".lan\",\n            \".intra\",\n            \".home\",\n        )\n        is_rfc1918_literal = (\n            h.startswith(\"10.\")\n            or h.startswith(\"192.168.\")\n            or h.startswith(\"172.16.\")\n            or h.startswith(\"172.17.\")\n            or h.startswith(\"172.18.\")\n            or h.startswith(\"172.19.\")\n            or h.startswith(\"172.2\")\n            or h.startswith(\"172.3\")\n        )\n        if is_rfc1918_literal or h.endswith(internal_suffixes):\n            print(f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\")\n            sys.exit(0)\n        raise exc\n\n\ndef _parse_and_validate_dsn(dsn: str) -> dict:\n    parsed = urlparse(dsn)\n    if parsed.scheme not in (\"http\", \"https\"):\n        print(\"[INVALID]: DSN scheme must be http or https\")\n        sys.exit(0)\n\n    if not parsed.hostname:\n        print(\"[INVALID]: DSN hostname missing\")\n        sys.exit(0)\n\n    if not parsed.username:\n        print(\"[INVALID]: DSN public key (username) missing\")\n        sys.exit(0)\n\n    project_id = parsed.path.strip(\"/\")\n    if not project_id.isdigit():\n        print(\"[INVALID]: DSN project id missing or invalid\")\n        sys.exit(0)\n\n    port = parsed.port\n    if port is None:\n        port = 443 if parsed.scheme == \"https\" else 80\n\n    return {\n        \"scheme\": parsed.scheme,\n        \"host\": parsed.hostname,\n        \"port\": port,\n        \"public_key\": parsed.username,\n        \"project_id\": project_id,\n    }\n\n\ndef main() -> None:\n    info = _parse_and_validate_dsn(sentry_dsn_url)\n\n    host = info[\"host\"]\n    _dns_resolve_or_classify(host)\n\n    # Sentry ingestion: attempt to send an envelope.\n    # If DSN is valid, Sentry typically responds 2xx.\n    # 401/403 indicates auth rejected/forbidden (WARNING per rules).\n    # 404 likely wrong project/endpoint (WARNING).\n    # 5xx => INVALID.\n\n    endpoint = f\"{info['scheme']}://{info['host']}:{info['port']}/api/{info['project_id']}/envelope/\"\n\n    envelope_headers = {\n        \"Content-Type\": \"application/x-sentry-envelope\",\n        \"User-Agent\": \"cred-verify/1.0\",\n    }\n\n    # Minimal valid envelope (event item). Uses sentry_key query param.\n    # Note: secret (password) is not required for modern DSNs.\n    sentry_key = info[\"public_key\"]\n    envelope = (\n        '{\"event_id\":\"0123456789abcdef0123456789abcdef\",\"dsn\":\"'\n        + sentry_dsn_url\n        + '\",\"sent_at\":\"2020-01-01T00:00:00Z\"}\\n'\n        + '{\"type\":\"event\"}\\n'\n        + '{\"message\":\"credential verification event\",\"level\":\"info\"}\\n'\n    ).encode(\"utf-8\")\n\n    params = {\"sentry_key\": sentry_key}\n\n    try:\n        resp = requests.post(\n            endpoint,\n            params=params,\n            data=envelope,\n            headers=envelope_headers,\n            timeout=7,\n            allow_redirects=False,\n        )\n    except requests.exceptions.Timeout:\n        raise\n\n    status = resp.status_code\n    evidence = {\n        \"endpoint\": endpoint,\n        \"http_status\": status,\n        \"response_headers\": {\"x-sentry-error\": resp.headers.get(\"x-sentry-error\")},\n    }\n\n    if 200 <= status <= 299:\n        print(\"[VALID]: \" + json.dumps(evidence, sort_keys=True))\n        return\n\n    if status in (401, 403):\n        print(\"[WARNING]: \" + json.dumps({**evidence, \"reason\": \"authentication rejected/forbidden\"}, sort_keys=True))\n        return\n\n    if 300 <= status <= 399:\n        print(\"[WARNING]: \" + json.dumps({**evidence, \"reason\": \"redirected\"}, sort_keys=True))\n        return\n\n    if 500 <= status <= 599:\n        print(\"[INVALID]: \" + json.dumps({**evidence, \"reason\": \"server-side error\"}, sort_keys=True))\n        return\n\n    # Other 4xx: likely wrong project/endpoint or malformed envelope; service reachable but result uncertain.\n    print(\"[WARNING]: \" + json.dumps({**evidence, \"reason\": \"client-side error\"}, sort_keys=True))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        },
+        {
+          "code": "# pip install requests\nimport json\nimport socket\nimport sys\nfrom urllib.parse import urlparse\n\nimport requests\n\n# region key_info\nsentry_dsn_url = \"https://2f0d5790009a48d545ecdd74fb1b@o45107367512320.inges.us.sentry.io/451073658931455\"\n# endregion\n\n\ndef _is_private_or_internal_host(host: str) -> bool:\n    if not host:\n        return False\n\n    h = host.strip().lower().rstrip(\".\")\n    internal_suffixes = (\n        \".local\",\n        \".internal\",\n        \".corp\",\n        \".lan\",\n        \".intra\",\n        \".home\",\n    )\n    if h.endswith(internal_suffixes):\n        return True\n\n    try:\n        ip = socket.gethostbyname(h)\n    except socket.gaierror:\n        # Unknown; caller will decide based on hostname characteristics\n        return False\n\n    parts = ip.split(\".\")\n    if len(parts) != 4:\n        return False\n\n    a, b, _, _ = (int(x) for x in parts)\n    if a == 10:\n        return True\n    if a == 192 and b == 168:\n        return True\n    if a == 172 and 16 <= b <= 31:\n        return True\n    return False\n\n\ndef _dns_resolve_or_classify(host: str) -> None:\n    try:\n        socket.getaddrinfo(host, None)\n    except socket.gaierror as exc:\n        # If it's clearly private/internal naming, treat as target unreachable (INVALID)\n        h = host.strip().lower().rstrip(\".\")\n        internal_suffixes = (\n            \".local\",\n            \".internal\",\n            \".corp\",\n            \".lan\",\n            \".intra\",\n            \".home\",\n        )\n        is_rfc1918_literal = (\n            h.startswith(\"10.\")\n            or h.startswith(\"192.168.\")\n            or h.startswith(\"172.16.\")\n            or h.startswith(\"172.17.\")\n            or h.startswith(\"172.18.\")\n            or h.startswith(\"172.19.\")\n            or h.startswith(\"172.2\")\n            or h.startswith(\"172.3\")\n        )\n        if is_rfc1918_literal or h.endswith(internal_suffixes):\n            print(f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\")\n            sys.exit(0)\n        raise exc\n\n\ndef _parse_and_validate_dsn(dsn: str) -> dict:\n    parsed = urlparse(dsn)\n    if parsed.scheme not in (\"http\", \"https\"):\n        print(\"[INVALID]: DSN scheme must be http or https\")\n        sys.exit(0)\n\n    if not parsed.hostname:\n        print(\"[INVALID]: DSN hostname missing\")\n        sys.exit(0)\n\n    if not parsed.username:\n        print(\"[INVALID]: DSN public key (username) missing\")\n        sys.exit(0)\n\n    project_id = parsed.path.strip(\"/\")\n    if not project_id.isdigit():\n        print(\"[INVALID]: DSN project id missing or invalid\")\n        sys.exit(0)\n\n    port = parsed.port\n    if port is None:\n        port = 443 if parsed.scheme == \"https\" else 80\n\n    return {\n        \"scheme\": parsed.scheme,\n        \"host\": parsed.hostname,\n        \"port\": port,\n        \"public_key\": parsed.username,\n        \"project_id\": project_id,\n    }\n\n\ndef main() -> None:\n    info = _parse_and_validate_dsn(sentry_dsn_url)\n\n    host = info[\"host\"]\n    _dns_resolve_or_classify(host)\n\n    # Sentry ingestion: attempt to send an envelope.\n    # If DSN is valid, Sentry typically responds 2xx.\n    # 401/403 indicates auth rejected/forbidden (WARNING per rules).\n    # 404 likely wrong project/endpoint (WARNING).\n    # 5xx => INVALID.\n\n    endpoint = f\"{info['scheme']}://{info['host']}:{info['port']}/api/{info['project_id']}/envelope/\"\n\n    envelope_headers = {\n        \"Content-Type\": \"application/x-sentry-envelope\",\n        \"User-Agent\": \"cred-verify/1.0\",\n    }\n\n    # Minimal valid envelope (event item). Uses sentry_key query param.\n    # Note: secret (password) is not required for modern DSNs.\n    sentry_key = info[\"public_key\"]\n    envelope = (\n        '{\"event_id\":\"0123456789abcdef0123456789abcdef\",\"dsn\":\"'\n        + sentry_dsn_url\n        + '\",\"sent_at\":\"2020-01-01T00:00:00Z\"}\\n'\n        + '{\"type\":\"event\"}\\n'\n        + '{\"message\":\"credential verification event\",\"level\":\"info\"}\\n'\n    ).encode(\"utf-8\")\n\n    params = {\"sentry_key\": sentry_key}\n\n    resp = requests.post(\n        endpoint,\n        params=params,\n        data=envelope,\n        headers=envelope_headers,\n        timeout=7,\n        allow_redirects=False,\n    )\n\n    status = resp.status_code\n    evidence = {\n        \"endpoint\": endpoint,\n        \"http_status\": status,\n        \"response_headers\": {\"x-sentry-error\": resp.headers.get(\"x-sentry-error\")},\n    }\n\n    if 200 <= status <= 299:\n        print(\"[VALID]: \" + json.dumps(evidence, sort_keys=True))\n        return\n\n    if status in (401, 403):\n        print(\"[WARNING]: \" + json.dumps({**evidence, \"reason\": \"authentication rejected/forbidden\"}, sort_keys=True))\n        return\n\n    if 300 <= status <= 399:\n        print(\"[WARNING]: \" + json.dumps({**evidence, \"reason\": \"redirected\"}, sort_keys=True))\n        return\n\n    if 500 <= status <= 599:\n        print(\"[INVALID]: \" + json.dumps({**evidence, \"reason\": \"server-side error\"}, sort_keys=True))\n        return\n\n    # Other 4xx: likely wrong project/endpoint or malformed envelope; service reachable but result uncertain.\n    print(\"[WARNING]: \" + json.dumps({**evidence, \"reason\": \"client-side error\"}, sort_keys=True))\n\n\nif __name__ == \"__main__\":\n    try:\n        main()\n    except socket.gaierror as e:\n        print(f\"[WARNING]: DNS resolution failed, unable to verify - {e}\")\n        sys.exit(0)\n    except (requests.exceptions.SSLError,) as e:\n        msg = str(e)[:200]\n        print(f\"[WARNING]: SSL/TLS error, unable to verify - {msg}\")\n        sys.exit(0)\n    except (requests.exceptions.Timeout,) as e:\n        msg = str(e)[:200]\n        print(f\"[WARNING]: connection timed out, unable to verify - {msg}\")\n        sys.exit(0)\n    except (requests.exceptions.ConnectionError, OSError, socket.timeout) as e:\n        err_type = type(e).__name__\n        err_msg = str(e)[:200]\n        print(f\"[WARNING]: network/environment error, unable to verify - {err_type}: {err_msg}\")\n        sys.exit(0)\n",
+          "commands": [],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "Traceback (most recent call last):\n  File \"/tmp/task_aac191769956461e8179f2c4e8821d7b.py\", line 184, in <module>\n    main()\n  File \"/tmp/task_aac191769956461e8179f2c4e8821d7b.py\", line 116, in main\n    _dns_resolve_or_classify(host)\n  File \"/tmp/task_aac191769956461e8179f2c4e8821d7b.py\", line 77, in _dns_resolve_or_classify\n    raise exc\n  File \"/tmp/task_aac191769956461e8179f2c4e8821d7b.py\", line 52, in _dns_resolve_or_classify\n    socket.getaddrinfo(host, None)\n  File \"/usr/lib/python3.10/socket.py\", line 955, in getaddrinfo\n    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):\nsocket.gaierror: [Errno -2] Name or service not known",
+        "[WARNING]: DNS resolution failed, unable to verify - [Errno -2] Name or service not known"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-03-17T04:53:44.906812",
+          "end_time": "2026-03-17T04:53:45.540738",
+          "duration": 2.7663,
+          "status": "failed",
+          "code_run_success": false,
+          "output": "Traceback (most recent call last):\n  File \"/tmp/task_aac191769956461e8179f2c4e8821d7b.py\", line 184, in <module>\n    main()\n  File \"/tmp/task_aac191769956461e8179f2c4e8821d7b.py\", line 116, in main\n    _dns_resolve_or_classify(host)\n  File \"/tmp/task_aac191769956461e8179f2c4e8821d7b.py\", line 77, in _dns_resolve_or_classify\n    raise exc\n  File \"/tmp/task_aac191769956461e8179f2c4e8821d7b.py\", line 52, in _dns_resolve_or_classify\n    socket.getaddrinfo(host, None)\n  File \"/usr/lib/python3.10/socket.py\", line 955, in getaddrinfo\n    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):\nsocket.gaierror: [Errno -2] Name or service not known",
+          "error_msg": "Code execution failed (errors detected in output)",
+          "container_id": "63268a4bb3cf",
+          "commands_execution_time": 2.1316,
+          "script_execution_time": 0.6336,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        },
+        {
+          "start_time": "2026-03-17T04:53:55.454612",
+          "end_time": "2026-03-17T04:53:55.983889",
+          "duration": 0.53,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: DNS resolution failed, unable to verify - [Errno -2] Name or service not known",
+          "error_msg": null,
+          "container_id": "63268a4bb3cf",
+          "commands_execution_time": 0.0,
+          "script_execution_time": 0.529,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [
+        {
+          "start_time": "2026-03-17T04:53:45.543644",
+          "end_time": "2026-03-17T04:53:55.440964",
+          "duration": 9.8965,
+          "status": "success",
+          "error_msg": null,
+          "llm_record": {
+            "created_at": "2026-03-17T04:53:55.440822",
+            "model_name": "gpt-5.2",
+            "duration_time": 9.8965,
+            "total_tokens": 5979,
+            "prompt_tokens": 4140,
+            "completion_tokens": 1839
+          },
+          "diagnosis_type": "env",
+          "diagnosis_detail": "matched: socket\\.gaierror, DNS, Name or service not known | llm: Script crashed on socket.gaierror during DNS resolution (network/DNS anomaly in sandbox). Added top-level network anomaly handling to emit structured [WARNING] instead of traceback."
+        }
+      ],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0002,
+        "key_type": null,
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-03-17 04:53:39,848 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-17 04:53:39,848 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-17 04:53:39,848 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/code/dsn$key_11_inactive_javascript_module_r2.js.txt",
+    "2026-03-17 04:53:39,848 - [INFO] - [Extractor] - Extractor context: Processed dsn$key_11_inactive_javascript_module_r2.js.txt via MediaProcessor",
+    "2026-03-17 04:53:40,089 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=2.2764s",
+    "2026-03-17 04:53:40,091 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-17 04:53:40,093 - [INFO] - [AppEngine] - Node completed: runner (step 6)",
+    "2026-03-17 04:53:40,098 - [INFO] - [Learner] - Executing ...",
+    "2026-03-17 04:53:40,101 - [INFO] - [AppEngine] - Node completed: learner (step 7)",
+    "2026-03-17 04:53:40,108 - [INFO] - [CredentialDone] - Credential [1/1] (Sentry DSN) done: [WARNING]: SSL/TLS error, unable to verify - HTTPSConnectionPool(host='o45107367512320.inges.us.sentry.io', port=443): Max retries exceeded with url: /api/451073658931455/envelope/ (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_R",
+    "2026-03-17 04:53:40,110 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-17 04:53:40,112 - [INFO] - [AppEngine] - Node completed: credential_done (step 8)",
+    "2026-03-17 04:53:40,117 - [INFO] - [AppEngine] - Workflow completed, total time: 20.39s",
+    "2026-03-17 04:53:40,118 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-17 04:53:40,118 - [INFO] - [AppEngine] -   #1 [Sentry DSN]: [WARNING]: SSL/TLS error, unable to verify - HTTPSConnectionPool(host='o45107367512320.inges.us.sentry.io', port=443): Max retries exceeded with url: /api/451073658931455/envelope/ (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_R",
+    "2026-03-17 04:53:40,122 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-17T04:30:00.204071/raw_state.json",
+    "2026-03-17 04:53:40,125 - [INFO] - [Runner] - Destroy the sandbox container (64beae32eab6)...",
+    "2026-03-17 04:53:40,481 - [INFO] - [AppEngine] - Workflow started, log path: ***/*******/home/******/logs/2026-03-17T04:30:00.204071",
+    "2026-03-17 04:53:40,481 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-03-17 04:53:40,484 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-17 04:53:40,484 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-17 04:53:40,484 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/code/dsn$key_11_inactive_python_module_r1.py.txt",
+    "2026-03-17 04:53:40,485 - [INFO] - [Extractor] - Extractor context: Processed dsn$key_11_inactive_python_module_r1.py.txt via MediaProcessor",
+    "2026-03-17 04:53:41,823 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-17 04:53:41,845 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Sentry DSN', 'key_data': {'url': 'https://2f0d5790009a48d545ecdd74fb1b@o45107367512320.inges.us.sentry.io/451073658931455'}}]",
+    "2026-03-17 04:53:41,849 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/code/dsn$key_11_inactive_python_module_r1.py.txt",
+    "2026-03-17 04:53:41,855 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-17 04:53:41,863 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-17 04:53:41,872 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Sentry DSN",
+    "2026-03-17 04:53:41,882 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-17 04:53:41,891 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-17 04:53:41,894 - [INFO] - [Generator] - Generating code for Sentry DSN",
+    "2026-03-17 04:53:41,895 - [INFO] - [RecipeStore] - Hit recipe for Sentry DSN",
+    "2026-03-17 04:53:41,901 - [INFO] - [Generator] - [memory_hit] Using recipe for Sentry DSN",
+    "2026-03-17 04:53:41,904 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-17 04:53:41,906 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-17T04:30:00.204071/generated_script_cred0_v1.py",
+    "2026-03-17 04:53:41,906 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-17 04:53:41,906 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-17 04:53:41,926 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-17 04:53:42,003 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-17 04:53:42,004 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Sentry DSN', 'key_data': {'url': 'https://2f0d5790009a48d545ecdd74fb1b@o45107367512320.inges.us.sentry.io/451073658931455'}}]",
+    "2026-03-17 04:53:42,004 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/code/dsn$key_11_inactive_javascript_module_r2.js.txt",
+    "2026-03-17 04:53:42,005 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-17 04:53:42,005 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-17 04:53:42,006 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Sentry DSN",
+    "2026-03-17 04:53:42,006 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-17 04:53:42,007 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-17 04:53:42,007 - [INFO] - [Generator] - Generating code for Sentry DSN",
+    "2026-03-17 04:53:42,007 - [INFO] - [RecipeStore] - Hit recipe for Sentry DSN",
+    "2026-03-17 04:53:42,009 - [INFO] - [Generator] - [memory_hit] Using recipe for Sentry DSN",
+    "2026-03-17 04:53:42,009 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-17 04:53:42,010 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-17T04:30:00.204071/generated_script_cred0_v1.py",
+    "2026-03-17 04:53:42,010 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-17 04:53:42,010 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-17 04:53:42,021 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-17 04:53:42,680 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-17 04:53:42,681 - [INFO] - [Runner] - New test case: created fresh sandbox container: 44b94f53c807",
+    "2026-03-17 04:53:42,681 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-03-17 04:53:42,772 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-17 04:53:42,774 - [INFO] - [Runner] - New test case: created fresh sandbox container: 63268a4bb3cf",
+    "2026-03-17 04:53:42,774 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-03-17 04:53:44,187 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-17 04:53:44,190 - [INFO] - [Fixer] - NodeFixer.process completed",
+    "2026-03-17 04:53:44,191 - [INFO] - [AppEngine] - Node completed: fixer (step 5)",
+    "2026-03-17 04:53:44,192 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-17T04:30:00.204071/fixed_script_cred0_v1.py",
+    "2026-03-17 04:53:44,193 - [INFO] - [AppEngine] - Saved fixed script: fixed_script_cred0_v1.py",
+    "2026-03-17 04:53:44,193 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-17 04:53:44,193 - [INFO] - [Runner] - Fixer retry 1: reusing existing container: a578ada7e8ac",
+    "2026-03-17 04:53:44,193 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-17 04:53:44,193 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket i...",
+    "2026-03-17 04:53:44,884 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-03-17 04:53:44,885 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-17 04:53:44,885 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket i...",
+    "2026-03-17 04:53:44,906 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-03-17 04:53:44,906 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-17 04:53:44,907 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket i...",
+    "2026-03-17 04:53:45,540 - [INFO] - [Runner] - Task execution completed: success=False, elapsed_time=0.6336s",
+    "2026-03-17 04:53:45,541 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-17 04:53:45,543 - [INFO] - [Fixer] - NodeFixer.process called",
+    "2026-03-17 04:53:45,543 - [INFO] - [Fixer] - Executing Code Fixer...",
+    "2026-03-17 04:53:45,544 - [INFO] - [Fixer] - Error diagnosis: type=env, detail=matched: socket\\.gaierror, DNS, Name or service not known",
+    "2026-03-17 04:53:45,544 - [INFO] - [Fixer] - Calling LLM for repair...",
+    "2026-03-17 04:53:46,494 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=2.3005s",
+    "2026-03-17 04:53:46,496 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-17 04:53:46,498 - [INFO] - [AppEngine] - Node completed: runner (step 6)",
+    "2026-03-17 04:53:46,503 - [INFO] - [Learner] - Executing ...",
+    "2026-03-17 04:53:46,505 - [INFO] - [AppEngine] - Node completed: learner (step 7)",
+    "2026-03-17 04:53:46,509 - [INFO] - [CredentialDone] - Credential [1/1] (Sentry DSN) done: [WARNING]: SSL/TLS/proxy error, unable to verify - HTTPSConnectionPool(host='o45107367512320.inges.us.sentry.io', port=443): Max retries exceeded with url: /api/451073658931455/store/ (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READ",
+    "2026-03-17 04:53:46,510 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-17 04:53:46,511 - [INFO] - [AppEngine] - Node completed: credential_done (step 8)",
+    "2026-03-17 04:53:46,516 - [INFO] - [AppEngine] - Workflow completed, total time: 21.42s",
+    "2026-03-17 04:53:46,516 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-17 04:53:46,516 - [INFO] - [AppEngine] -   #1 [Sentry DSN]: [WARNING]: SSL/TLS/proxy error, unable to verify - HTTPSConnectionPool(host='o45107367512320.inges.us.sentry.io', port=443): Max retries exceeded with url: /api/451073658931455/store/ (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READ",
+    "2026-03-17 04:53:46,520 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-17T04:30:00.204071/raw_state.json",
+    "2026-03-17 04:53:46,522 - [INFO] - [Runner] - Destroy the sandbox container (a578ada7e8ac)...",
+    "2026-03-17 04:53:46,848 - [INFO] - [AppEngine] - Workflow started, log path: ***/*******/home/******/logs/2026-03-17T04:30:00.204071",
+    "2026-03-17 04:53:46,850 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-03-17 04:53:46,865 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-17 04:53:46,866 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-17 04:53:46,869 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/code/dsn$key_11_inactive_python_module_r2.py.txt",
+    "2026-03-17 04:53:46,871 - [INFO] - [Extractor] - Extractor context: Processed dsn$key_11_inactive_python_module_r2.py.txt via MediaProcessor",
+    "2026-03-17 04:53:47,400 - [INFO] - [Runner] - Task execution completed: success=False, elapsed_time=2.5153s",
+    "2026-03-17 04:53:47,403 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-17 04:53:47,406 - [INFO] - [Fixer] - NodeFixer.process called",
+    "2026-03-17 04:53:47,406 - [INFO] - [Fixer] - Executing Code Fixer...",
+    "2026-03-17 04:53:47,408 - [INFO] - [Fixer] - Error diagnosis: type=env, detail=matched: SSLError, SSL:",
+    "2026-03-17 04:53:47,409 - [INFO] - [Fixer] - Calling LLM for repair...",
+    "2026-03-17 04:53:48,258 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-17 04:53:48,273 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Sentry DSN', 'key_data': {'url': 'https://2f0d5790009a48d545ecdd74fb1b@o45107367512320.inges.us.sentry.io/451073658931455'}}]",
+    "2026-03-17 04:53:48,274 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/code/dsn$key_11_inactive_python_module_r2.py.txt",
+    "2026-03-17 04:53:48,275 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-17 04:53:48,277 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-17 04:53:48,278 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Sentry DSN",
+    "2026-03-17 04:53:48,279 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-17 04:53:48,280 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-17 04:53:48,280 - [INFO] - [Generator] - Generating code for Sentry DSN",
+    "2026-03-17 04:53:48,280 - [INFO] - [RecipeStore] - Hit recipe for Sentry DSN",
+    "2026-03-17 04:53:48,282 - [INFO] - [Generator] - [memory_hit] Using recipe for Sentry DSN",
+    "2026-03-17 04:53:48,283 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-17 04:53:48,284 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-17T04:30:00.204071/generated_script_cred0_v1.py",
+    "2026-03-17 04:53:48,284 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-17 04:53:48,284 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-17 04:53:48,313 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-17 04:53:49,170 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-17 04:53:49,173 - [INFO] - [Runner] - New test case: created fresh sandbox container: b7720f37b34a",
+    "2026-03-17 04:53:49,173 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-03-17 04:53:51,319 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-03-17 04:53:51,320 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-17 04:53:51,320 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket i...",
+    "2026-03-17 04:53:53,584 - [INFO] - [Runner] - Task execution completed: success=False, elapsed_time=2.2637s",
+    "2026-03-17 04:53:53,586 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-17 04:53:53,588 - [INFO] - [Fixer] - NodeFixer.process called",
+    "2026-03-17 04:53:53,588 - [INFO] - [Fixer] - Executing Code Fixer...",
+    "2026-03-17 04:53:53,590 - [INFO] - [Fixer] - Error diagnosis: type=env, detail=matched: SSLError, SSL:",
+    "2026-03-17 04:53:53,590 - [INFO] - [Fixer] - Calling LLM for repair...",
+    "2026-03-17 04:53:55,430 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-17 04:53:55,441 - [INFO] - [Fixer] - NodeFixer.process completed",
+    "2026-03-17 04:53:55,444 - [INFO] - [AppEngine] - Node completed: fixer (step 5)",
+    "2026-03-17 04:53:55,450 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-17T04:30:00.204071/fixed_script_cred0_v1.py",
+    "2026-03-17 04:53:55,451 - [INFO] - [AppEngine] - Saved fixed script: fixed_script_cred0_v1.py",
+    "2026-03-17 04:53:55,452 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-17 04:53:55,453 - [INFO] - [Runner] - Fixer retry 1: reusing existing container: 63268a4bb3cf",
+    "2026-03-17 04:53:55,454 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-17 04:53:55,455 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket i...",
+    "2026-03-17 04:53:55,983 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.529s",
+    "2026-03-17 04:53:55,984 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-17 04:53:55,985 - [INFO] - [AppEngine] - Node completed: runner (step 6)",
+    "2026-03-17 04:53:55,988 - [INFO] - [Learner] - Executing ...",
+    "2026-03-17 04:53:55,990 - [INFO] - [AppEngine] - Node completed: learner (step 7)",
+    "2026-03-17 04:53:55,993 - [INFO] - [CredentialDone] - Credential [1/1] (Sentry DSN) done: [WARNING]: DNS resolution failed, unable to verify - [Errno -2] Name or service not known",
+    "2026-03-17 04:53:55,995 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-17 04:53:55,996 - [INFO] - [AppEngine] - Node completed: credential_done (step 8)",
+    "2026-03-17 04:53:56,000 - [INFO] - [AppEngine] - Workflow completed, total time: 16.15s",
+    "2026-03-17 04:53:56,001 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-17 04:53:56,001 - [INFO] - [AppEngine] -   #1 [Sentry DSN]: [WARNING]: DNS resolution failed, unable to verify - [Errno -2] Name or service not known",
+    "2026-03-17 04:53:56,004 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-17T04:30:00.204071/raw_state.json"
+  ]
+}

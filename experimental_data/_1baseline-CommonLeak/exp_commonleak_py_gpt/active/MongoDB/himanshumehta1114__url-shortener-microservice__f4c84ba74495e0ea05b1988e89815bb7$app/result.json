@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/MongoDB/himanshumehta1114__url-shortener-microservice__f4c84ba74495e0ea05b1988e89815bb7$app.js",
+  "result": "INVALID",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "himanshumehta1114__url-shortener-microservice__f4c84ba74495e0ea05b1988e89815bb7",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10",
+  "total_time_s": 5.65,
+  "generation_time_s": 5.09,
+  "execution_time_s": 0.56,
+  "token_usage": {
+    "prompt_tokens": 3102,
+    "completion_tokens": 368,
+    "total_tokens": 3470
+  },
+  "timestamp": "2026-04-12 17:17:44",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

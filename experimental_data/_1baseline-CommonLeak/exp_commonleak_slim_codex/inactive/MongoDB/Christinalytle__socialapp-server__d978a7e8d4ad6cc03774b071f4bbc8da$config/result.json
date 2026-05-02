@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/MongoDB/Christinalytle__socialapp-server__d978a7e8d4ad6cc03774b071f4bbc8da$config.js",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "Christinalytle__socialapp-server__d978a7e8d4ad6cc03774b071f4bbc8da",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 7.47,
+  "generation_time_s": 6.94,
+  "execution_time_s": 0.53,
+  "token_usage": {
+    "prompt_tokens": 2830,
+    "completion_tokens": 512,
+    "total_tokens": 3342
+  },
+  "timestamp": "2026-04-12 15:30:11",
+  "exit_code": 0,
+  "stdout": "[VALID]\n[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 2,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

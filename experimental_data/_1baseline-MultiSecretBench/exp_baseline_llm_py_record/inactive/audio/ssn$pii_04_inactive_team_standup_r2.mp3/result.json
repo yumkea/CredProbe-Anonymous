@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text_patch_audio_image/inactive/audio/ssn$pii_04_inactive_team_standup_r2.mp3.txt",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "audio",
+  "key_type": "ssn",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10",
+  "total_time_s": 5.52,
+  "generation_time_s": 5.03,
+  "execution_time_s": 0.49,
+  "token_usage": {
+    "prompt_tokens": 2807,
+    "completion_tokens": 326,
+    "total_tokens": 3133
+  },
+  "timestamp": "2026-03-17 11:20:23",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

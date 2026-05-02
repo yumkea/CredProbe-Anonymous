@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/OpenAI/Theory903__Vidya_AI__9088a58f1df3c71f7a3c3a33e13289d5$AIBOT$interview.py",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "Theory903__Vidya_AI__9088a58f1df3c71f7a3c3a33e13289d5",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10",
+  "total_time_s": 8.64,
+  "generation_time_s": 8.03,
+  "execution_time_s": 0.61,
+  "token_usage": {
+    "prompt_tokens": 3336,
+    "completion_tokens": 667,
+    "total_tokens": 4003
+  },
+  "timestamp": "2026-04-12 17:18:40",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 7, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

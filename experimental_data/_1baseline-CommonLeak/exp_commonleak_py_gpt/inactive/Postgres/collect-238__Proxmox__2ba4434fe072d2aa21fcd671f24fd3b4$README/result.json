@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/Postgres/collect-238__Proxmox__2ba4434fe072d2aa21fcd671f24fd3b4$README.md",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "collect-238__Proxmox__2ba4434fe072d2aa21fcd671f24fd3b4",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10",
+  "total_time_s": 40.3,
+  "generation_time_s": 39.49,
+  "execution_time_s": 0.81,
+  "token_usage": {
+    "prompt_tokens": 23722,
+    "completion_tokens": 5462,
+    "total_tokens": 29184
+  },
+  "timestamp": "2026-04-12 17:24:55",
+  "exit_code": 0,
+  "stdout": "[VALID]\n[VALID]\n[INVALID]\n[INVALID]\n[VALID]\n[INVALID]\n[INVALID]\n[INVALID]\n[INVALID]\n[INVALID]\n[VALID]\n[INVALID]\n[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 5,
+    "INVALID": 8,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

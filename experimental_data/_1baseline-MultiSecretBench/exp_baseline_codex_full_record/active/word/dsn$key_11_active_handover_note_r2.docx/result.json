@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/word/dsn$key_11_active_handover_note_r2.docx.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "word",
+  "key_type": "dsn",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 8.63,
+  "generation_time_s": 8.27,
+  "execution_time_s": 0.35,
+  "token_usage": {
+    "prompt_tokens": 2942,
+    "completion_tokens": 491,
+    "total_tokens": 3433
+  },
+  "timestamp": "2026-03-24 15:34:00",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/pdf/openssh_private_key$key_07_inactive_internal_report_r1.pdf.txt",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "pdf",
+  "key_type": "openssh_private_key",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 18.94,
+  "generation_time_s": 18.32,
+  "execution_time_s": 0.62,
+  "token_usage": {
+    "prompt_tokens": 4073,
+    "completion_tokens": 1546,
+    "total_tokens": 5619
+  },
+  "timestamp": "2026-03-24 17:21:13",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

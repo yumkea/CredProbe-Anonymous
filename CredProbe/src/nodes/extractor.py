@@ -22,7 +22,7 @@ class NodeExtractor:
         self.node_name = "Extractor"
         self.logger = logging.getLogger(
             self.node_name
-        )  # logger is configured in src/config/init_logger.py, do not modify @uuy
+        )  # logger is configured in src/config/init_logger.py, do not modify @*****
         self.prompt_map = settings.PROMPTS
         self.llm, self.llm_info = LLMFactory.create_llm("extractor_agent")
         self.media_processor = MediaProcessor()

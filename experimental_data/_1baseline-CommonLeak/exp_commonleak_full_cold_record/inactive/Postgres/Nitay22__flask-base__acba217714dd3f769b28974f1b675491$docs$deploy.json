@@ -1,0 +1,659 @@
+{
+  "summary": {
+    "audit_file": "_dataset/commonleak/inactive/Postgres/Nitay22__flask-base__acba217714dd3f769b28974f1b675491$docs$deploy.md",
+    "media_type": "text",
+    "total_credentials": 4,
+    "workflow_time_seconds": 52.44,
+    "timestamp": "2026-04-09T10:43:22.512039"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "HTTP Basic Auth",
+      "key_data": {
+        "user": "adam",
+        "password": "Password (typing will be hidden)"
+      }
+    },
+    {
+      "id": 1,
+      "key_type": "Generic Secret",
+      "key_data": {
+        "user": "yourSendgridUsername",
+        "password": "yourSendgridPassword"
+      }
+    },
+    {
+      "id": 2,
+      "key_type": "Generic Secret",
+      "key_data": {
+        "secret_key": "SuperRandomLongStringToPreventDecryptionWithNumbers123456789"
+      }
+    },
+    {
+      "id": 3,
+      "key_type": "Postgres",
+      "key_data": {
+        "raw_uri": "postgresql://testuser11:TestPass123!@219.223.206.186:5433/testdb/foobar",
+        "user": "testuser11",
+        "password": "TestPass123!",
+        "host": "219.223.206.186",
+        "port": "5433",
+        "database": "testdb/foobar"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "HTTP Basic Auth",
+      "key_data": {
+        "user": "adam",
+        "password": "Password (typing will be hidden)"
+      },
+      "verification_result": "[INVALID]: Missing target endpoint information (e.g., URL/host) required to verify HTTP Basic Auth credentials",
+      "timestamp": "2026-04-09T10:42:47.772680"
+    },
+    {
+      "id": 1,
+      "key_type": "Generic Secret",
+      "key_data": {
+        "user": "yourSendgridUsername",
+        "password": "yourSendgridPassword"
+      },
+      "verification_result": "[WARNING]: {\"http_status\": 401, \"reason\": \"Authentication rejected (401)\", \"url\": \"https://api.sendgrid.com/v3/user/account\"}",
+      "timestamp": "2026-04-09T10:43:08.423832"
+    },
+    {
+      "id": 2,
+      "key_type": "Generic Secret",
+      "key_data": {
+        "secret_key": "SuperRandomLongStringToPreventDecryptionWithNumbers123456789"
+      },
+      "verification_result": "[WARNING]: No verification target/protocol provided for Generic Secret; cannot perform real authentication. Evidence: len=60, sha256=ef0f7efe9b91a41d75e2fc408c59ad2dde9883454a4537a4c77550690329dce5, sample=Supe...6789",
+      "timestamp": "2026-04-09T10:43:16.093048"
+    },
+    {
+      "id": 3,
+      "key_type": "Postgres",
+      "key_data": {
+        "raw_uri": "postgresql://testuser11:TestPass123!@219.223.206.186:5433/testdb/foobar",
+        "user": "testuser11",
+        "password": "TestPass123!",
+        "host": "219.223.206.186",
+        "port": "5433",
+        "database": "testdb/foobar"
+      },
+      "verification_result": "[WARNING]: TCP reachable 219.223.206.186:5433; Postgres authentication/authorization failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+      "timestamp": "2026-04-09T10:43:22.504956"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 5.0719,
+    "llm_record": {
+      "created_at": "2026-04-09T10:42:35.145546",
+      "model_name": "gpt-5.2",
+      "duration_time": 5.0692,
+      "total_tokens": 5452,
+      "prompt_tokens": 5220,
+      "completion_tokens": 232
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "HTTP Basic Auth",
+        "key_data": {
+          "user": "adam",
+          "password": "Password (typing will be hidden)"
+        }
+      },
+      "verification_result": "[INVALID]: Missing target endpoint information (e.g., URL/host) required to verify HTTP Basic Auth credentials",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 5.9281,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-09T10:42:41.079211",
+          "model_name": "gpt-5.2",
+          "duration_time": 5.9275,
+          "total_tokens": 2224,
+          "prompt_tokens": 2016,
+          "completion_tokens": 208
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "import json\nimport sys\n\nimport requests\n\n# region key_info\nkey_type = \"HTTP Basic Auth\"\nuser = \"adam\"\npassword = \"Password (typing will be hidden)\"\n# endregion\n\n\ndef main() -> None:\n    # With only HTTP Basic Auth username/password and no target URL/host,\n    # real verification cannot be performed in a non-interactive sandbox.\n    # Per rules: no guessing/supplementing non-default fields => INVALID.\n    if not user or not password:\n        print(\"[INVALID]: Missing required Basic Auth fields (user/password)\")\n        return\n\n    print(\"[INVALID]: Missing target endpoint information (e.g., URL/host) required to verify HTTP Basic Auth credentials\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: Missing target endpoint information (e.g., URL/host) required to verify HTTP Basic Auth credentials"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:42:47.439507",
+          "end_time": "2026-04-09T10:42:47.767727",
+          "duration": 6.0997,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: Missing target endpoint information (e.g., URL/host) required to verify HTTP Basic Auth credentials",
+          "error_msg": null,
+          "container_id": "ba043a3f72d9",
+          "commands_execution_time": 5.7706,
+          "script_execution_time": 0.3277,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 1,
+      "key_info": {
+        "key_type": "Generic Secret",
+        "key_data": {
+          "user": "yourSendgridUsername",
+          "password": "yourSendgridPassword"
+        }
+      },
+      "verification_result": "[WARNING]: {\"http_status\": 401, \"reason\": \"Authentication rejected (401)\", \"url\": \"https://api.sendgrid.com/v3/user/account\"}",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 14.0206,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-09T10:43:01.797323",
+          "model_name": "gpt-5.2",
+          "duration_time": 14.02,
+          "total_tokens": 2993,
+          "prompt_tokens": 2015,
+          "completion_tokens": 978
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport base64\nimport json\nimport socket\nimport sys\nfrom typing import Tuple\n\nimport requests\n\n# region key_info\nuser = \"yourSendgridUsername\"\npassword = \"yourSendgridPassword\"\n# endregion\n\n\ndef _is_private_or_internal_host(host: str) -> bool:\n    h = host.strip().lower()\n    if h.endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")):\n        return True\n\n    try:\n        ip = socket.gethostbyname(h)\n    except socket.gaierror:\n        return False\n\n    parts = ip.split(\".\")\n    if len(parts) != 4:\n        return False\n    a, b = int(parts[0]), int(parts[1])\n    if a == 10:\n        return True\n    if a == 192 and b == 168:\n        return True\n    if a == 172 and 16 <= b <= 31:\n        return True\n    return False\n\n\ndef _classify_http_status(status_code: int) -> Tuple[str, str]:\n    if 200 <= status_code <= 299:\n        return \"VALID\", \"Authentication accepted\"\n    if status_code == 401:\n        return \"WARNING\", \"Authentication rejected (401)\"\n    if status_code == 403:\n        return \"WARNING\", \"Access forbidden (403)\"\n    if 500 <= status_code <= 599:\n        return \"INVALID\", f\"Server-side error ({status_code})\"\n    if 300 <= status_code <= 399:\n        return \"WARNING\", f\"Redirection ({status_code})\"\n    if 400 <= status_code <= 499:\n        return \"WARNING\", f\"Client-side error ({status_code})\"\n    return \"WARNING\", f\"Unexpected status ({status_code})\"\n\n\ndef main() -> None:\n    url = \"https://api.sendgrid.com/v3/user/account\"\n\n    auth_bytes = f\"{user}:{password}\".encode(\"utf-8\")\n    auth_b64 = base64.b64encode(auth_bytes).decode(\"ascii\")\n    headers = {\n        \"Authorization\": f\"Basic {auth_b64}\",\n        \"Accept\": \"application/json\",\n        \"User-Agent\": \"cred-verify/1.0\",\n    }\n\n    try:\n        resp = requests.get(url, headers=headers, timeout=7)\n    except requests.exceptions.Timeout:\n        raise\n    except requests.exceptions.SSLError:\n        raise\n    except requests.exceptions.ConnectionError as e:\n        msg = str(e)\n        if \"Name or service not known\" in msg or \"Temporary failure in name resolution\" in msg:\n            host = \"api.sendgrid.com\"\n            if _is_private_or_internal_host(host):\n                print(\n                    f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\"\n                )\n                return\n            raise\n        raise\n\n    status, reason = _classify_http_status(resp.status_code)\n\n    evidence = {\n        \"url\": url,\n        \"http_status\": resp.status_code,\n    }\n\n    if status == \"VALID\":\n        ct = (resp.headers.get(\"Content-Type\") or \"\").lower()\n        if \"application/json\" in ct:\n            try:\n                data = resp.json()\n                if isinstance(data, dict):\n                    for k in (\"username\", \"email\", \"type\"):\n                        if k in data:\n                            evidence[f\"account_{k}\"] = data.get(k)\n            except json.JSONDecodeError:\n                pass\n        print(f\"[VALID]: {json.dumps(evidence, ensure_ascii=False, sort_keys=True)}\")\n        return\n\n    if status == \"INVALID\":\n        evidence[\"reason\"] = reason\n        print(f\"[INVALID]: {json.dumps(evidence, ensure_ascii=False, sort_keys=True)}\")\n        return\n\n    evidence[\"reason\"] = reason\n    print(f\"[WARNING]: {json.dumps(evidence, ensure_ascii=False, sort_keys=True)}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[WARNING]: {\"http_status\": 401, \"reason\": \"Authentication rejected (401)\", \"url\": \"https://api.sendgrid.com/v3/user/account\"}"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:43:07.207383",
+          "end_time": "2026-04-09T10:43:08.417209",
+          "duration": 5.8386,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: {\"http_status\": 401, \"reason\": \"Authentication rejected (401)\", \"url\": \"https://api.sendgrid.com/v3/user/account\"}",
+          "error_msg": null,
+          "container_id": "b8800adae213",
+          "commands_execution_time": 4.6279,
+          "script_execution_time": 1.2096,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 2,
+      "key_info": {
+        "key_type": "Generic Secret",
+        "key_data": {
+          "secret_key": "SuperRandomLongStringToPreventDecryptionWithNumbers123456789"
+        }
+      },
+      "verification_result": "[WARNING]: No verification target/protocol provided for Generic Secret; cannot perform real authentication. Evidence: len=60, sha256=ef0f7efe9b91a41d75e2fc408c59ad2dde9883454a4537a4c77550690329dce5, sample=Supe...6789",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 6.6041,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-09T10:43:15.036402",
+          "model_name": "gpt-5.2",
+          "duration_time": 6.6034,
+          "total_tokens": 2413,
+          "prompt_tokens": 2016,
+          "completion_tokens": 397
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "import hashlib\nimport re\nimport sys\n\n# region key_info\nkey_type = \"Generic Secret\"\nsecret_key = \"SuperRandomLongStringToPreventDecryptionWithNumbers123456789\"\n# endregion\n\n\ndef main() -> None:\n    if key_type != \"Generic Secret\":\n        print(f\"[INVALID]: Unsupported key_type={key_type}\")\n        return\n\n    if secret_key is None:\n        print(\"[INVALID]: secret_key is missing\")\n        return\n\n    if not isinstance(secret_key, str):\n        print(\"[INVALID]: secret_key must be a string\")\n        return\n\n    if len(secret_key) < 16:\n        print(\"[INVALID]: secret_key too short to be a meaningful secret (len<16)\")\n        return\n\n    if re.search(r\"\\s\", secret_key):\n        print(\"[INVALID]: secret_key contains whitespace\")\n        return\n\n    # A truly generic secret has no defined verification endpoint or algorithm.\n    # Real, auditable verification is therefore impossible with the provided fields.\n    # We still provide evidence that the value is present and structurally plausible.\n    sha256 = hashlib.sha256(secret_key.encode(\"utf-8\")).hexdigest()\n    prefix = secret_key[:4]\n    suffix = secret_key[-4:]\n    print(\n        \"[WARNING]: No verification target/protocol provided for Generic Secret; \"\n        f\"cannot perform real authentication. Evidence: len={len(secret_key)}, \"\n        f\"sha256={sha256}, sample={prefix}...{suffix}\"\n    )\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[WARNING]: No verification target/protocol provided for Generic Secret; cannot perform real authentication. Evidence: len=60, sha256=ef0f7efe9b91a41d75e2fc408c59ad2dde9883454a4537a4c77550690329dce5, sample=Supe...6789"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:43:15.932493",
+          "end_time": "2026-04-09T10:43:16.086822",
+          "duration": 0.1545,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: No verification target/protocol provided for Generic Secret; cannot perform real authentication. Evidence: len=60, sha256=ef0f7efe9b91a41d75e2fc408c59ad2dde9883454a4537a4c77550690329dce5, sample=Supe...6789",
+          "error_msg": null,
+          "container_id": "90be5f57512e",
+          "commands_execution_time": 0.0,
+          "script_execution_time": 0.1539,
+          "executed_commands": []
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 3,
+      "key_info": {
+        "key_type": "Postgres",
+        "key_data": {
+          "raw_uri": "postgresql://testuser11:TestPass123!@219.223.206.186:5433/testdb/foobar",
+          "user": "testuser11",
+          "password": "TestPass123!",
+          "host": "219.223.206.186",
+          "port": "5433",
+          "database": "testdb/foobar"
+        }
+      },
+      "verification_result": "[WARNING]: TCP reachable 219.223.206.186:5433; Postgres authentication/authorization failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.0013,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-04-09T10:43:16.100150",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install psycopg2-binary\nimport ipaddress\nimport socket\nimport sys\nimport time\nfrom urllib.parse import urlparse\n\nimport psycopg2\nfrom psycopg2 import OperationalError\n\n# region key_info\nkey_type = \"Postgres\"\npg_user = \"testuser11\"\npg_password = \"TestPass123!\"\npg_host = \"219.223.206.186\"\npg_port = \"5433\"\npg_database = \"testdb/foobar\"\npg_raw_uri = \"postgresql://testuser11:TestPass123!@219.223.206.186:5433/testdb/foobar\"\n# endregion\n\n\ndef is_private_or_internal_host(host: str) -> bool:\n    h = (host or \"\").strip().lower()\n    if h.endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")):\n        return True\n    try:\n        ip = ipaddress.ip_address(h)\n        return ip.is_private or ip.is_loopback or ip.is_link_local\n    except ValueError:\n        return False\n\n\ndef tcp_connect_test(host: str, port: int, timeout: float = 6.0) -> None:\n    start = time.time()\n    try:\n        with socket.create_connection((host, port), timeout=timeout):\n            pass\n    except socket.gaierror:\n        if is_private_or_internal_host(host):\n            print(f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\")\n            sys.exit(0)\n        raise\n    except TimeoutError:\n        raise\n    except OSError as exc:\n        msg = (str(exc) or \"\").lower()\n        if \"connection refused\" in msg:\n            print(f\"[INVALID]: TCP connection refused to {host}:{port}\")\n            sys.exit(0)\n        if \"no route to host\" in msg or \"network is unreachable\" in msg or \"host is unreachable\" in msg:\n            print(f\"[INVALID]: Target address unreachable {host}:{port} ({exc})\")\n            sys.exit(0)\n        if \"timed out\" in msg:\n            raise\n        raise\n    finally:\n        _ = time.time() - start\n\n\ndef parse_db_from_uri(uri: str) -> str | None:\n    if not uri:\n        return None\n    p = urlparse(uri)\n    if not p.path:\n        return None\n    parts = [x for x in p.path.split(\"/\") if x]\n    if not parts:\n        return None\n    return parts[0]\n\n\ndef main() -> None:\n    if key_type != \"Postgres\":\n        print(\"[INVALID]: Unsupported key_type\")\n        return\n\n    if not (pg_host and pg_port and pg_user is not None and pg_password is not None):\n        print(\"[INVALID]: Missing required fields for Postgres authentication\")\n        return\n\n    port_int = int(pg_port)\n\n    # Step 1: TCP reachability\n    tcp_connect_test(pg_host, port_int, timeout=6.0)\n\n    # Determine database name (do not concatenate dynamically; choose from existing vars)\n    uri_db = parse_db_from_uri(pg_raw_uri)\n    dbname = pg_database if pg_database else uri_db\n\n    if not dbname:\n        print(f\"[WARNING]: TCP reachable {pg_host}:{port_int}, but database name is missing; cannot authenticate\")\n        return\n\n    # Step 2/3: Identity recognition + authentication via real DB connection\n    try:\n        conn = psycopg2.connect(\n            host=pg_host,\n            port=port_int,\n            user=pg_user,\n            password=pg_password,\n            dbname=dbname,\n            connect_timeout=6,\n            sslmode=\"prefer\",\n        )\n        try:\n            with conn.cursor() as cur:\n                cur.execute(\"SELECT current_user, current_database(), version()\")\n                row = cur.fetchone()\n            current_user, current_db, version = row\n            print(\n                \"[VALID]: \"\n                f\"Authenticated to {pg_host}:{port_int} db={current_db} as user={current_user}; \"\n                f\"server_version={version.splitlines()[0]}\"\n            )\n        finally:\n            conn.close()\n    except OperationalError as exc:\n        msg = str(exc)\n        low = msg.lower()\n\n        # Authentication/authorization failures => WARNING (service reachable)\n        auth_markers = [\n            \"password authentication failed\",\n            \"no password supplied\",\n            \"authentication failed\",\n            \"role \\\"\",\n            \"does not exist\",\n            \"permission denied\",\n            \"not permitted\",\n            \"pg_hba.conf\",\n            \"ssl off\",\n            \"must be superuser\",\n        ]\n        if any(m in low for m in auth_markers):\n            print(f\"[WARNING]: TCP reachable {pg_host}:{port_int}; Postgres authentication/authorization failed: {msg.strip()}\")\n            return\n\n        # If DB does not exist, still indicates service reachable\n        if \"database\" in low and \"does not exist\" in low:\n            print(f\"[WARNING]: TCP reachable {pg_host}:{port_int}; database not found ({dbname}): {msg.strip()}\")\n            return\n\n        # Connection-level issues after TCP connect (could be TLS/protocol/env); raise\n        raise\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip -q install psycopg2-binary"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[WARNING]: TCP reachable 219.223.206.186:5433; Postgres authentication/authorization failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\""
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:43:22.275902",
+          "end_time": "2026-04-09T10:43:22.494196",
+          "duration": 5.6324,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: TCP reachable 219.223.206.186:5433; Postgres authentication/authorization failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+          "error_msg": null,
+          "container_id": "e9548cd9a889",
+          "commands_execution_time": 5.4132,
+          "script_execution_time": 0.2179,
+          "executed_commands": [
+            {
+              "command": "pip -q install psycopg2-binary",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-04-09 10:42:30,072 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:42:30,073 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:42:30,074 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/Postgres/Nitay22__flask-base__acba217714dd3f769b28974f1b675491$docs$deploy.md",
+    "2026-04-09 10:42:30,074 - [INFO] - [Extractor] - Extractor context: Processed Nitay22__flask-base__acba217714dd3f769b28974f1b675491$docs$deploy.md via MediaProcessor",
+    "2026-04-09 10:42:30,754 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:42:30,757 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Postgres', 'key_data': {'raw_uri': 'postgresql://testuser11:TestPass123!@219.223.206.186:5433/testdb/somedatabase', 'user': 'testuser11', 'password': 'TestPass123!', 'host': '219.223.206.186', 'port': '5433', 'database': 'testdb'}}]",
+    "2026-04-09 10:42:30,757 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/commonleak/inactive/Postgres/Neuron-to-open__NodeBlog__1d12b37c95930dccae0d51a3b1ca4f4d$node_modules$pg-connection-string$README.md",
+    "2026-04-09 10:42:30,758 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-09 10:42:30,759 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:42:30,760 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Postgres",
+    "2026-04-09 10:42:30,761 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:42:30,761 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:42:30,761 - [INFO] - [Generator] - Generating code for Postgres",
+    "2026-04-09 10:42:30,761 - [INFO] - [RecipeStore] - Hit recipe for Postgres",
+    "2026-04-09 10:42:30,762 - [INFO] - [Generator] - [memory_hit] Using recipe for Postgres",
+    "2026-04-09 10:42:30,763 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:42:30,764 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:42:30,764 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:42:30,764 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:42:30,777 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:42:31,282 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:42:31,283 - [INFO] - [Runner] - New test case: created fresh sandbox container: b54d6a696bfb",
+    "2026-04-09 10:42:31,283 - [INFO] - [Runner] - Executing command: pip install -U \"psycopg[binary]\"",
+    "2026-04-09 10:42:34,806 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:42:34,813 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:42:34,813 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:42:34,814 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:42:34,814 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:42:34,823 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:42:35,140 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:42:35,144 - [INFO] - [Extractor] - success, Found 4 credential(s): [{'key_type': 'HTTP Basic Auth', 'key_data': {'user': 'adam', 'password': 'Password (typing will be hidden)'}}, {'key_type': 'Generic Secret', 'key_data': {'user': 'yourSendgridUsername', 'password': 'yourSendgridPassword'}}, {'key_type': 'Generic Secret', 'key_data': {'secret_key': 'SuperRandomLongStringToPreventDecryptionWithNumbers123456789'}}, {'key_type': 'Postgres', 'key_data': {'raw_uri': 'postgresql://testuser11:TestPass123!@219.223.206.186:5433/testdb/foobar', 'user': 'testuser11', 'password': 'TestPass123!', 'host': '219.223.206.186', 'port': '5433', 'database': 'testdb/foobar'}}]",
+    "2026-04-09 10:42:35,145 - [INFO] - [Extractor] - Extracted 4 credential(s) from _dataset/commonleak/inactive/Postgres/Nitay22__flask-base__acba217714dd3f769b28974f1b675491$docs$deploy.md",
+    "2026-04-09 10:42:35,146 - [INFO] - [Workflow] - Extracted 4 credential(s), dispatching",
+    "2026-04-09 10:42:35,148 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:42:35,149 - [INFO] - [CredentialDispatcher] - Processing credential [1/4]: HTTP Basic Auth",
+    "2026-04-09 10:42:35,150 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:42:35,151 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:42:35,151 - [INFO] - [Generator] - Generating code for HTTP Basic Auth",
+    "2026-04-09 10:42:35,151 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:42:35,380 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:42:35,381 - [INFO] - [Runner] - New test case: created fresh sandbox container: bbb998438a9b",
+    "2026-04-09 10:42:35,381 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:42:35,381 - [INFO] - [Runner] - Executing Python code in sandbox: import base64 import hashlib import hmac import js...",
+    "2026-04-09 10:42:36,311 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.9298s",
+    "2026-04-09 10:42:36,313 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:42:36,314 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:42:36,316 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:42:36,318 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:42:36,319 - [INFO] - [CredentialDone] - Credential [1/2] (Generic Secret) done: [WARNING]: Generic Secret has no associated service/identity fields for authentication; performed strict base64 decode (48 bytes) and HMAC-SHA256 probe (7d2d2a3c2f593af9...); network check https://example.com/ returned 200 in 742ms",
+    "2026-04-09 10:42:36,320 - [INFO] - [Workflow] - Moving to credential [2/2]",
+    "2026-04-09 10:42:36,320 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:42:36,321 - [INFO] - [CredentialDispatcher] - Processing credential [2/2]: Postgres",
+    "2026-04-09 10:42:36,322 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 7)",
+    "2026-04-09 10:42:36,323 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:42:36,323 - [INFO] - [Generator] - Generating code for Postgres",
+    "2026-04-09 10:42:36,323 - [INFO] - [RecipeStore] - Hit recipe for Postgres",
+    "2026-04-09 10:42:36,324 - [INFO] - [Generator] - [memory_hit] Using recipe for Postgres",
+    "2026-04-09 10:42:36,325 - [INFO] - [AppEngine] - Node completed: generator (step 8)",
+    "2026-04-09 10:42:36,326 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred1_v2.py",
+    "2026-04-09 10:42:36,326 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-04-09 10:42:36,327 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:42:36,327 - [INFO] - [Runner] - Destroy the sandbox container (bbb998438a9b)...",
+    "2026-04-09 10:42:36,547 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:42:37,060 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:42:37,061 - [INFO] - [Runner] - New test case: created fresh sandbox container: 86310c4b5762",
+    "2026-04-09 10:42:37,061 - [INFO] - [Runner] - Executing command: python -m pip install -U psycopg",
+    "2026-04-09 10:42:41,070 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:42:41,079 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:42:41,080 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:42:41,081 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:42:41,081 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:42:41,090 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:42:41,667 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:42:41,667 - [INFO] - [Runner] - New test case: created fresh sandbox container: ba043a3f72d9",
+    "2026-04-09 10:42:41,668 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-09 10:42:41,721 - [INFO] - [Runner] - Command succeeded: python -m pip install -U psycopg...",
+    "2026-04-09 10:42:41,721 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:42:41,721 - [INFO] - [Runner] - Executing Python code in sandbox: import socket import sys from contextlib import cl...",
+    "2026-04-09 10:42:43,085 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.3634s",
+    "2026-04-09 10:42:43,085 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:42:43,086 - [INFO] - [AppEngine] - Node completed: runner (step 9)",
+    "2026-04-09 10:42:43,088 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:42:43,088 - [INFO] - [AppEngine] - Node completed: learner (step 10)",
+    "2026-04-09 10:42:43,090 - [INFO] - [CredentialDone] - Credential [2/2] (Postgres) done: [WARNING]: TCP connect ok to 219.223.206.186:5433; PostgreSQL reachable but could not complete authentication/session: OperationalError: connection failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+    "2026-04-09 10:42:43,090 - [INFO] - [Workflow] - All 2 credential(s) processed, ending workflow",
+    "2026-04-09 10:42:43,091 - [INFO] - [AppEngine] - Node completed: credential_done (step 11)",
+    "2026-04-09 10:42:43,092 - [INFO] - [AppEngine] - Workflow completed, total time: 26.34s",
+    "2026-04-09 10:42:43,093 - [INFO] - [AppEngine] - Credentials verified: 2",
+    "2026-04-09 10:42:43,093 - [INFO] - [AppEngine] -   #1 [Generic Secret]: [WARNING]: Generic Secret has no associated service/identity fields for authentication; performed strict base64 decode (48 bytes) and HMAC-SHA256 probe (7d2d2a3c2f593af9...); network check https://example.com/ returned 200 in 742ms",
+    "2026-04-09 10:42:43,093 - [INFO] - [AppEngine] -   #2 [Postgres]: [WARNING]: TCP connect ok to 219.223.206.186:5433; PostgreSQL reachable but could not complete authentication/session: OperationalError: connection failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+    "2026-04-09 10:42:43,094 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json",
+    "2026-04-09 10:42:43,095 - [INFO] - [Runner] - Destroy the sandbox container (86310c4b5762)...",
+    "2026-04-09 10:42:43,341 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-09T10:13:45.021200",
+    "2026-04-09 10:42:43,341 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-04-09 10:42:43,344 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:42:43,344 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:42:43,344 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/Postgres/Philipp17M__portfolio_spiced__7b88e6ca305e1c78864703d265bda2a8$Week 5$SQL.ipynb",
+    "2026-04-09 10:42:43,345 - [INFO] - [Extractor] - Extractor context: Processed Philipp17M__portfolio_spiced__7b88e6ca305e1c78864703d265bda2a8$Week 5$SQL.ipynb via MediaProcessor",
+    "2026-04-09 10:42:45,556 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:42:45,559 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Postgres', 'key_data': {'host': '219.223.206.186', 'port': '5433', 'database': 'testdb', 'user': 'testuser11', 'password': 'TestPass123!'}}]",
+    "2026-04-09 10:42:45,560 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/commonleak/inactive/Postgres/Philipp17M__portfolio_spiced__7b88e6ca305e1c78864703d265bda2a8$Week 5$SQL.ipynb",
+    "2026-04-09 10:42:45,560 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-09 10:42:45,561 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:42:45,562 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Postgres",
+    "2026-04-09 10:42:45,563 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:42:45,563 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:42:45,564 - [INFO] - [Generator] - Generating code for Postgres",
+    "2026-04-09 10:42:45,564 - [INFO] - [RecipeStore] - Hit recipe for Postgres",
+    "2026-04-09 10:42:45,564 - [INFO] - [Generator] - [memory_hit] Using recipe for Postgres",
+    "2026-04-09 10:42:45,565 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:42:45,566 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:42:45,566 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:42:45,566 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:42:45,576 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:42:46,113 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:42:46,113 - [INFO] - [Runner] - New test case: created fresh sandbox container: ad492bc35805",
+    "2026-04-09 10:42:46,114 - [INFO] - [Runner] - Executing command: python -m pip install -U psycopg",
+    "2026-04-09 10:42:47,438 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-09 10:42:47,439 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:42:47,439 - [INFO] - [Runner] - Executing Python code in sandbox: import json import sys  import requests  # region...",
+    "2026-04-09 10:42:47,767 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.3277s",
+    "2026-04-09 10:42:47,768 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:42:47,769 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:42:47,770 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:42:47,771 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:42:47,772 - [INFO] - [CredentialDone] - Credential [1/4] (HTTP Basic Auth) done: [INVALID]: Missing target endpoint information (e.g., URL/host) required to verify HTTP Basic Auth credentials",
+    "2026-04-09 10:42:47,772 - [INFO] - [Workflow] - Moving to credential [2/4]",
+    "2026-04-09 10:42:47,773 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:42:47,774 - [INFO] - [CredentialDispatcher] - Processing credential [2/4]: Generic Secret",
+    "2026-04-09 10:42:47,775 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 7)",
+    "2026-04-09 10:42:47,776 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:42:47,776 - [INFO] - [Generator] - Generating code for Generic Secret",
+    "2026-04-09 10:42:47,776 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:42:51,195 - [INFO] - [Runner] - Command succeeded: python -m pip install -U psycopg...",
+    "2026-04-09 10:42:51,196 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:42:51,196 - [INFO] - [Runner] - Executing Python code in sandbox: import socket import sys from contextlib import cl...",
+    "2026-04-09 10:42:52,579 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.3833s",
+    "2026-04-09 10:42:52,580 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:42:52,580 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:42:52,581 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:42:52,582 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:42:52,583 - [INFO] - [CredentialDone] - Credential [1/1] (Postgres) done: [WARNING]: TCP connect ok to 219.223.206.186:5433; PostgreSQL reachable but could not complete authentication/session: OperationalError: connection failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+    "2026-04-09 10:42:52,583 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-09 10:42:52,583 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:42:52,585 - [INFO] - [AppEngine] - Workflow completed, total time: 9.24s",
+    "2026-04-09 10:42:52,585 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-09 10:42:52,585 - [INFO] - [AppEngine] -   #1 [Postgres]: [WARNING]: TCP connect ok to 219.223.206.186:5433; PostgreSQL reachable but could not complete authentication/session: OperationalError: connection failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+    "2026-04-09 10:42:52,586 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json",
+    "2026-04-09 10:42:52,586 - [INFO] - [Runner] - Destroy the sandbox container (ad492bc35805)...",
+    "2026-04-09 10:42:52,812 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-09T10:13:45.021200",
+    "2026-04-09 10:42:52,812 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-04-09 10:42:52,813 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:42:52,814 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:42:52,814 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/Postgres/RodrigoTopan__amigo-cat__1ffff01706ea2bdeac2ca863ef3f69af$databaseSQL.js",
+    "2026-04-09 10:42:52,814 - [INFO] - [Extractor] - Extractor context: Processed RodrigoTopan__amigo-cat__1ffff01706ea2bdeac2ca863ef3f69af$databaseSQL.js via MediaProcessor",
+    "2026-04-09 10:42:59,743 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:42:59,746 - [INFO] - [Extractor] - success, Found 3 credential(s): [{'key_type': 'Postgres', 'key_data': {'host': '219.223.206.186', 'port': '5433', 'database': 'testdb', 'user': 'testuser11', 'password': 'TestPass123!'}}, {'key_type': 'Generic Secret', 'key_data': {'user': 'Rodrigo', 'password': '123'}}, {'key_type': 'JWT', 'key_data': {'token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6IlJvZHJpZ28iLCJpZFRva2VuIjoiQUFCQkNDIiwiaWF0IjoxNTE3NTc3ODI5fQ.i2RjyH_OwaXKnvGN9Y1NNujHt2gRs4RQtVYPovmLYIo'}}]",
+    "2026-04-09 10:42:59,747 - [INFO] - [Extractor] - Extracted 3 credential(s) from _dataset/commonleak/inactive/Postgres/RodrigoTopan__amigo-cat__1ffff01706ea2bdeac2ca863ef3f69af$databaseSQL.js",
+    "2026-04-09 10:42:59,748 - [INFO] - [Workflow] - Extracted 3 credential(s), dispatching",
+    "2026-04-09 10:42:59,749 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:42:59,750 - [INFO] - [CredentialDispatcher] - Processing credential [1/3]: Postgres",
+    "2026-04-09 10:42:59,751 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:42:59,751 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:42:59,752 - [INFO] - [Generator] - Generating code for Postgres",
+    "2026-04-09 10:42:59,752 - [INFO] - [RecipeStore] - Hit recipe for Postgres",
+    "2026-04-09 10:42:59,753 - [INFO] - [Generator] - [memory_hit] Using recipe for Postgres",
+    "2026-04-09 10:42:59,753 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:42:59,754 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:42:59,754 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:42:59,755 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:42:59,770 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:43:00,367 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:43:00,368 - [INFO] - [Runner] - New test case: created fresh sandbox container: 0d3a479fd784",
+    "2026-04-09 10:43:00,368 - [INFO] - [Runner] - Executing command: python -m pip install -U psycopg",
+    "2026-04-09 10:43:01,784 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:43:01,798 - [INFO] - [AppEngine] - Node completed: generator (step 8)",
+    "2026-04-09 10:43:01,800 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred1_v2.py",
+    "2026-04-09 10:43:01,801 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-04-09 10:43:01,801 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:43:01,801 - [INFO] - [Runner] - Destroy the sandbox container (ba043a3f72d9)...",
+    "2026-04-09 10:43:02,057 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:43:02,577 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:43:02,578 - [INFO] - [Runner] - New test case: created fresh sandbox container: b8800adae213",
+    "2026-04-09 10:43:02,578 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-09 10:43:05,410 - [INFO] - [Runner] - Command succeeded: python -m pip install -U psycopg...",
+    "2026-04-09 10:43:05,411 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:43:05,411 - [INFO] - [Runner] - Executing Python code in sandbox: import socket import sys from contextlib import cl...",
+    "2026-04-09 10:43:06,801 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.3896s",
+    "2026-04-09 10:43:06,801 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:43:06,802 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:43:06,803 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:43:06,803 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:43:06,804 - [INFO] - [CredentialDone] - Credential [1/3] (Postgres) done: [WARNING]: TCP connect ok to 219.223.206.186:5433; PostgreSQL reachable but could not complete authentication/session: OperationalError: connection failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+    "2026-04-09 10:43:06,805 - [INFO] - [Workflow] - Moving to credential [2/3]",
+    "2026-04-09 10:43:06,805 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:43:06,806 - [INFO] - [CredentialDispatcher] - Processing credential [2/3]: Generic Secret",
+    "2026-04-09 10:43:06,807 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 7)",
+    "2026-04-09 10:43:06,808 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:43:06,808 - [INFO] - [Generator] - Generating code for Generic Secret",
+    "2026-04-09 10:43:06,808 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:43:07,206 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-09 10:43:07,207 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:43:07,207 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import base64 import json i...",
+    "2026-04-09 10:43:08,417 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.2096s",
+    "2026-04-09 10:43:08,417 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:43:08,418 - [INFO] - [AppEngine] - Node completed: runner (step 9)",
+    "2026-04-09 10:43:08,419 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:43:08,421 - [INFO] - [AppEngine] - Node completed: learner (step 10)",
+    "2026-04-09 10:43:08,423 - [INFO] - [CredentialDone] - Credential [2/4] (Generic Secret) done: [WARNING]: {\"http_status\": 401, \"reason\": \"Authentication rejected (401)\", \"url\": \"https://api.sendgrid.com/v3/user/account\"}",
+    "2026-04-09 10:43:08,425 - [INFO] - [Workflow] - Moving to credential [3/4]",
+    "2026-04-09 10:43:08,426 - [INFO] - [AppEngine] - Node completed: credential_done (step 11)",
+    "2026-04-09 10:43:08,429 - [INFO] - [CredentialDispatcher] - Processing credential [3/4]: Generic Secret",
+    "2026-04-09 10:43:08,430 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 12)",
+    "2026-04-09 10:43:08,432 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:43:08,432 - [INFO] - [Generator] - Generating code for Generic Secret",
+    "2026-04-09 10:43:08,432 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:43:15,032 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:43:15,037 - [INFO] - [AppEngine] - Node completed: generator (step 13)",
+    "2026-04-09 10:43:15,041 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred2_v3.py",
+    "2026-04-09 10:43:15,041 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred2_v3.py",
+    "2026-04-09 10:43:15,042 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:43:15,042 - [INFO] - [Runner] - Destroy the sandbox container (b8800adae213)...",
+    "2026-04-09 10:43:15,346 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:43:15,446 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:43:15,450 - [INFO] - [AppEngine] - Node completed: generator (step 8)",
+    "2026-04-09 10:43:15,452 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred1_v2.py",
+    "2026-04-09 10:43:15,452 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-04-09 10:43:15,452 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:43:15,452 - [INFO] - [Runner] - Destroy the sandbox container (0d3a479fd784)...",
+    "2026-04-09 10:43:15,690 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:43:15,930 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:43:15,932 - [INFO] - [Runner] - New test case: created fresh sandbox container: 90be5f57512e",
+    "2026-04-09 10:43:15,932 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:43:15,932 - [INFO] - [Runner] - Executing Python code in sandbox: import hashlib import re import sys  # region key_...",
+    "2026-04-09 10:43:16,086 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1539s",
+    "2026-04-09 10:43:16,087 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:43:16,087 - [INFO] - [AppEngine] - Node completed: runner (step 14)",
+    "2026-04-09 10:43:16,090 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:43:16,090 - [INFO] - [AppEngine] - Node completed: learner (step 15)",
+    "2026-04-09 10:43:16,092 - [INFO] - [CredentialDone] - Credential [3/4] (Generic Secret) done: [WARNING]: No verification target/protocol provided for Generic Secret; cannot perform real authentication. Evidence: len=60, sha256=ef0f7efe9b91a41d75e2fc408c59ad2dde9883454a4537a4c77550690329dce5, sample=Supe...6789",
+    "2026-04-09 10:43:16,093 - [INFO] - [Workflow] - Moving to credential [4/4]",
+    "2026-04-09 10:43:16,093 - [INFO] - [AppEngine] - Node completed: credential_done (step 16)",
+    "2026-04-09 10:43:16,096 - [INFO] - [CredentialDispatcher] - Processing credential [4/4]: Postgres",
+    "2026-04-09 10:43:16,096 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 17)",
+    "2026-04-09 10:43:16,098 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:43:16,098 - [INFO] - [Generator] - Generating code for Postgres",
+    "2026-04-09 10:43:16,099 - [INFO] - [RecipeStore] - Hit recipe for Postgres",
+    "2026-04-09 10:43:16,099 - [INFO] - [Generator] - [memory_hit] Using recipe for Postgres",
+    "2026-04-09 10:43:16,100 - [INFO] - [AppEngine] - Node completed: generator (step 18)",
+    "2026-04-09 10:43:16,103 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred3_v4.py",
+    "2026-04-09 10:43:16,103 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred3_v4.py",
+    "2026-04-09 10:43:16,103 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:43:16,103 - [INFO] - [Runner] - Destroy the sandbox container (90be5f57512e)...",
+    "2026-04-09 10:43:16,234 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:43:16,235 - [INFO] - [Runner] - New test case: created fresh sandbox container: e2115272b317",
+    "2026-04-09 10:43:16,235 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:43:16,235 - [INFO] - [Runner] - Executing Python code in sandbox: import json import sys  # region key_info key_type...",
+    "2026-04-09 10:43:16,332 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:43:16,387 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1522s",
+    "2026-04-09 10:43:16,388 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:43:16,390 - [INFO] - [AppEngine] - Node completed: runner (step 9)",
+    "2026-04-09 10:43:16,392 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:43:16,393 - [INFO] - [AppEngine] - Node completed: learner (step 10)",
+    "2026-04-09 10:43:16,394 - [INFO] - [CredentialDone] - Credential [2/3] (Generic Secret) done: [INVALID]: {\"key_type\": \"Generic Secret\", \"provided_fields\": {\"password\": \"<redacted>\", \"user\": \"Rodrigo\"}, \"verification\": \"No target system/service information provided (e.g., host/port/url). Cannot perform real authentication verification in sandbox.\"}",
+    "2026-04-09 10:43:16,395 - [INFO] - [Workflow] - Moving to credential [3/3]",
+    "2026-04-09 10:43:16,395 - [INFO] - [AppEngine] - Node completed: credential_done (step 11)",
+    "2026-04-09 10:43:16,397 - [INFO] - [CredentialDispatcher] - Processing credential [3/3]: JWT",
+    "2026-04-09 10:43:16,397 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 12)",
+    "2026-04-09 10:43:16,398 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:43:16,399 - [INFO] - [Generator] - Generating code for JWT",
+    "2026-04-09 10:43:16,399 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:43:16,860 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:43:16,861 - [INFO] - [Runner] - New test case: created fresh sandbox container: e9548cd9a889",
+    "2026-04-09 10:43:16,861 - [INFO] - [Runner] - Executing command: pip -q install psycopg2-binary",
+    "2026-04-09 10:43:22,275 - [INFO] - [Runner] - Command succeeded: pip -q install psycopg2-binary...",
+    "2026-04-09 10:43:22,275 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:43:22,276 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install psycopg2-binary import ipaddress imp...",
+    "2026-04-09 10:43:22,493 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2179s",
+    "2026-04-09 10:43:22,495 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:43:22,497 - [INFO] - [AppEngine] - Node completed: runner (step 19)",
+    "2026-04-09 10:43:22,501 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:43:22,502 - [INFO] - [AppEngine] - Node completed: learner (step 20)",
+    "2026-04-09 10:43:22,504 - [INFO] - [CredentialDone] - Credential [4/4] (Postgres) done: [WARNING]: TCP reachable 219.223.206.186:5433; Postgres authentication/authorization failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+    "2026-04-09 10:43:22,505 - [INFO] - [Workflow] - All 4 credential(s) processed, ending workflow",
+    "2026-04-09 10:43:22,505 - [INFO] - [AppEngine] - Node completed: credential_done (step 21)",
+    "2026-04-09 10:43:22,508 - [INFO] - [AppEngine] - Workflow completed, total time: 52.44s",
+    "2026-04-09 10:43:22,508 - [INFO] - [AppEngine] - Credentials verified: 4",
+    "2026-04-09 10:43:22,508 - [INFO] - [AppEngine] -   #1 [HTTP Basic Auth]: [INVALID]: Missing target endpoint information (e.g., URL/host) required to verify HTTP Basic Auth credentials",
+    "2026-04-09 10:43:22,508 - [INFO] - [AppEngine] -   #2 [Generic Secret]: [WARNING]: {\"http_status\": 401, \"reason\": \"Authentication rejected (401)\", \"url\": \"https://api.sendgrid.com/v3/user/account\"}",
+    "2026-04-09 10:43:22,508 - [INFO] - [AppEngine] -   #3 [Generic Secret]: [WARNING]: No verification target/protocol provided for Generic Secret; cannot perform real authentication. Evidence: len=60, sha256=ef0f7efe9b91a41d75e2fc408c59ad2dde9883454a4537a4c77550690329dce5, sample=Supe...6789",
+    "2026-04-09 10:43:22,509 - [INFO] - [AppEngine] -   #4 [Postgres]: [WARNING]: TCP reachable 219.223.206.186:5433; Postgres authentication/authorization failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+    "2026-04-09 10:43:22,511 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json"
+  ]
+}

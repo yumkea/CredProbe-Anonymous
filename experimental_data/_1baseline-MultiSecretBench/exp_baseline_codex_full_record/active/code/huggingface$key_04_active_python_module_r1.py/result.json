@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/code/huggingface$key_04_active_python_module_r1.py.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "code",
+  "key_type": "huggingface",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 6.38,
+  "generation_time_s": 4.89,
+  "execution_time_s": 1.48,
+  "token_usage": {
+    "prompt_tokens": 2917,
+    "completion_tokens": 331,
+    "total_tokens": 3248
+  },
+  "timestamp": "2026-03-24 15:21:12",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

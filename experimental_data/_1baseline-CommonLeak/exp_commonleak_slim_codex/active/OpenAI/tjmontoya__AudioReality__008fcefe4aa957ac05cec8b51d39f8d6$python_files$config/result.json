@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/OpenAI/tjmontoya__AudioReality__008fcefe4aa957ac05cec8b51d39f8d6$python_files$config.py",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "tjmontoya__AudioReality__008fcefe4aa957ac05cec8b51d39f8d6",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 11.49,
+  "generation_time_s": 10.75,
+  "execution_time_s": 0.74,
+  "token_usage": {
+    "prompt_tokens": 2953,
+    "completion_tokens": 609,
+    "total_tokens": 3562
+  },
+  "timestamp": "2026-04-12 15:28:00",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 2, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

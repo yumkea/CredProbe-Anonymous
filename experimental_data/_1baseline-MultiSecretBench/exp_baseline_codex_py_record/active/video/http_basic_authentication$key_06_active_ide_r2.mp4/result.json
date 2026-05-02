@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/video/http_basic_authentication$key_06_active_ide_r2.mp4.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "video",
+  "key_type": "http_basic_authentication",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 7.1,
+  "generation_time_s": 6.23,
+  "execution_time_s": 0.86,
+  "token_usage": {
+    "prompt_tokens": 7749,
+    "completion_tokens": 240,
+    "total_tokens": 7989
+  },
+  "timestamp": "2026-03-24 17:07:20",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

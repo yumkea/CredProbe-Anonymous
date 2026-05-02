@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/MongoDB/mongomock$tests$connection_string$test$valid-unix_socket-absolute.json",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "mongomock",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 17.58,
+  "generation_time_s": 6.17,
+  "execution_time_s": 11.41,
+  "token_usage": {
+    "prompt_tokens": 4655,
+    "completion_tokens": 385,
+    "total_tokens": 5040
+  },
+  "timestamp": "2026-04-12 15:50:46",
+  "exit_code": 0,
+  "stdout": "[INVALID]\n[VALID]\n[INVALID]\n[VALID]\n[VALID]\n[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 4,
+    "INVALID": 2,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

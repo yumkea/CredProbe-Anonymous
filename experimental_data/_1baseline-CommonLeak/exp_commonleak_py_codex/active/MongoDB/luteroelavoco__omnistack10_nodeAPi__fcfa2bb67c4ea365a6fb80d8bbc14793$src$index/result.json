@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/MongoDB/luteroelavoco__omnistack10_nodeAPi__fcfa2bb67c4ea365a6fb80d8bbc14793$src$index.js",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "luteroelavoco__omnistack10_nodeAPi__fcfa2bb67c4ea365a6fb80d8bbc14793",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 8.1,
+  "generation_time_s": 7.38,
+  "execution_time_s": 0.72,
+  "token_usage": {
+    "prompt_tokens": 2943,
+    "completion_tokens": 422,
+    "total_tokens": 3365
+  },
+  "timestamp": "2026-04-12 14:57:29",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 4, in <module>\n    from pymongo import MongoClient\nModuleNotFoundError: No module named 'pymongo'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

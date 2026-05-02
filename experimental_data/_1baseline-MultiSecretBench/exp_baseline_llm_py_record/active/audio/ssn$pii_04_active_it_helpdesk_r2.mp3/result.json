@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text_patch_audio_image/active/audio/ssn$pii_04_active_it_helpdesk_r2.mp3.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "audio",
+  "key_type": "ssn",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10",
+  "total_time_s": 5.75,
+  "generation_time_s": 5.24,
+  "execution_time_s": 0.51,
+  "token_usage": {
+    "prompt_tokens": 2813,
+    "completion_tokens": 315,
+    "total_tokens": 3128
+  },
+  "timestamp": "2026-03-17 11:18:59",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

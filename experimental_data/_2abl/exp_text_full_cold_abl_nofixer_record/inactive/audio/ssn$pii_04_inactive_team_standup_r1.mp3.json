@@ -1,0 +1,206 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/inactive/audio/ssn$pii_04_inactive_team_standup_r1.mp3.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 2.1,
+    "timestamp": "2026-04-20T16:40:57.316479"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": false
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "SSN",
+      "key_data": {
+        "ssn": "000123456"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "SSN",
+      "key_data": {
+        "ssn": "000123456"
+      },
+      "verification_result": "[WARNING]: SSN invalid format: area number 000 is not allowed",
+      "timestamp": "2026-04-20T16:40:57.313232"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 1.3867,
+    "llm_record": {
+      "created_at": "2026-04-20T16:40:56.598905",
+      "model_name": "gpt-5.2",
+      "duration_time": 1.3856,
+      "total_tokens": 2525,
+      "prompt_tokens": 2488,
+      "completion_tokens": 37
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "SSN",
+        "key_data": {
+          "ssn": "000123456"
+        }
+      },
+      "verification_result": "[WARNING]: SSN invalid format: area number 000 is not allowed",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.0012,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-04-20T16:40:56.602821",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "import re\nimport sys\n\n# region key_info\nssn = \"000123456\"\n# endregion\n\n\ndef main() -> None:\n    # US SSN basic validity checks (format + known invalid patterns)\n    # Evidence is purely format-based per PII rule (no network verification).\n    s = ssn.strip()\n\n    if not re.fullmatch(r\"\\d{9}\", s):\n        print(\"[WARNING]: SSN must be exactly 9 digits\")\n        return\n\n    area = int(s[0:3])\n    group = int(s[3:5])\n    serial = int(s[5:9])\n\n    # Known invalid patterns (SSA rules / common constraints)\n    # - Area cannot be 000, 666, or 900-999\n    # - Group cannot be 00\n    # - Serial cannot be 0000\n    if area == 0:\n        print(\"[WARNING]: SSN invalid format: area number 000 is not allowed\")\n        return\n    if area == 666:\n        print(\"[WARNING]: SSN invalid format: area number 666 is not allowed\")\n        return\n    if 900 <= area <= 999:\n        print(\"[WARNING]: SSN invalid format: area number 900-999 is not allowed\")\n        return\n    if group == 0:\n        print(\"[WARNING]: SSN invalid format: group number 00 is not allowed\")\n        return\n    if serial == 0:\n        print(\"[WARNING]: SSN invalid format: serial number 0000 is not allowed\")\n        return\n\n    print(f\"[VALID]: SSN has valid 9-digit format and passes basic SSA invalid-pattern checks (area={area:03d}, group={group:02d}, serial={serial:04d})\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[WARNING]: SSN invalid format: area number 000 is not allowed"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-20T16:40:57.190549",
+          "end_time": "2026-04-20T16:40:57.309291",
+          "duration": 0.119,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: SSN invalid format: area number 000 is not allowed",
+          "error_msg": null,
+          "container_id": "4db5a57e3741",
+          "commands_execution_time": 0.0,
+          "script_execution_time": 0.1185,
+          "executed_commands": []
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-04-20 16:40:55,211 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:40:55,212 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:40:55,212 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/audio/ssn$pii_04_inactive_team_standup_r1.mp3.txt",
+    "2026-04-20 16:40:55,212 - [INFO] - [Extractor] - Extractor context: Processed ssn$pii_04_inactive_team_standup_r1.mp3.txt via MediaProcessor",
+    "2026-04-20 16:40:55,259 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:40:55,260 - [INFO] - [Runner] - New test case: created fresh sandbox container: 68ff90966a14",
+    "2026-04-20 16:40:55,261 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:40:55,261 - [INFO] - [Runner] - Executing Python code in sandbox: import re import sys  # region key_info ssn = \"000...",
+    "2026-04-20 16:40:55,378 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1171s",
+    "2026-04-20 16:40:55,379 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-20 16:40:55,380 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:40:55,380 - [INFO] - [Learner] - Executing ...",
+    "2026-04-20 16:40:55,381 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-20 16:40:55,382 - [INFO] - [CredentialDone] - Credential [1/1] (SSN) done: [WARNING]: Invalid SSN area number: 000",
+    "2026-04-20 16:40:55,382 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:40:55,383 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-20 16:40:55,384 - [INFO] - [AppEngine] - Workflow completed, total time: 1.85s",
+    "2026-04-20 16:40:55,384 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:40:55,384 - [INFO] - [AppEngine] -   #1 [SSN]: [WARNING]: Invalid SSN area number: 000",
+    "2026-04-20 16:40:55,385 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:19:23.570344/raw_state.json",
+    "2026-04-20 16:40:55,385 - [INFO] - [Runner] - Destroy the sandbox container (68ff90966a14)...",
+    "2026-04-20 16:40:55,539 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:19:23.570344",
+    "2026-04-20 16:40:55,540 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=False",
+    "2026-04-20 16:40:55,540 - [INFO] - [AppEngine] - [Config] Fixer (self-correction) is DISABLED",
+    "2026-04-20 16:40:55,541 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:40:55,541 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:40:55,541 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/audio/ssn$pii_04_inactive_team_standup_r2.mp3.txt",
+    "2026-04-20 16:40:55,542 - [INFO] - [Extractor] - Extractor context: Processed ssn$pii_04_inactive_team_standup_r2.mp3.txt via MediaProcessor",
+    "2026-04-20 16:40:56,052 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:40:56,054 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'SSN', 'key_data': {'ssn': '123456'}}]",
+    "2026-04-20 16:40:56,054 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/audio/ssn$pii_04_inactive_phone_verification_r2.mp3.txt",
+    "2026-04-20 16:40:56,055 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:40:56,056 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:40:56,057 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: SSN",
+    "2026-04-20 16:40:56,057 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:40:56,058 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:40:56,059 - [INFO] - [Generator] - Generating code for SSN",
+    "2026-04-20 16:40:56,059 - [INFO] - [RecipeStore] - Hit recipe for SSN",
+    "2026-04-20 16:40:56,060 - [INFO] - [Generator] - [memory_hit] Using recipe for SSN",
+    "2026-04-20 16:40:56,060 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:40:56,061 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:19:23.570344/generated_script_cred0_v1.py",
+    "2026-04-20 16:40:56,061 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:40:56,062 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:40:56,071 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:40:56,597 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:40:56,598 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'SSN', 'key_data': {'ssn': '000123456'}}]",
+    "2026-04-20 16:40:56,598 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/audio/ssn$pii_04_inactive_team_standup_r1.mp3.txt",
+    "2026-04-20 16:40:56,599 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:40:56,599 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:40:56,600 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: SSN",
+    "2026-04-20 16:40:56,600 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:40:56,601 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:40:56,601 - [INFO] - [Generator] - Generating code for SSN",
+    "2026-04-20 16:40:56,601 - [INFO] - [RecipeStore] - Hit recipe for SSN",
+    "2026-04-20 16:40:56,602 - [INFO] - [Generator] - [memory_hit] Using recipe for SSN",
+    "2026-04-20 16:40:56,603 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:40:56,603 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:19:23.570344/generated_script_cred0_v1.py",
+    "2026-04-20 16:40:56,604 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:40:56,604 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:40:56,612 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:40:56,638 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:40:56,639 - [INFO] - [Runner] - New test case: created fresh sandbox container: 22d1efaeeb86",
+    "2026-04-20 16:40:56,639 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:40:56,639 - [INFO] - [Runner] - Executing Python code in sandbox: import json import re import sys  # region key_inf...",
+    "2026-04-20 16:40:56,805 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1655s",
+    "2026-04-20 16:40:56,805 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-20 16:40:56,806 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:40:56,807 - [INFO] - [Learner] - Executing ...",
+    "2026-04-20 16:40:56,808 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-20 16:40:56,809 - [INFO] - [CredentialDone] - Credential [1/1] (SSN) done: [WARNING]: SSN must contain exactly 9 digits; normalized_ssn=123456",
+    "2026-04-20 16:40:56,810 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:40:56,810 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-20 16:40:56,811 - [INFO] - [AppEngine] - Workflow completed, total time: 1.86s",
+    "2026-04-20 16:40:56,811 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:40:56,811 - [INFO] - [AppEngine] -   #1 [SSN]: [WARNING]: SSN must contain exactly 9 digits; normalized_ssn=123456",
+    "2026-04-20 16:40:56,812 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:19:23.570344/raw_state.json",
+    "2026-04-20 16:40:56,813 - [INFO] - [Runner] - Destroy the sandbox container (22d1efaeeb86)...",
+    "2026-04-20 16:40:57,023 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:19:23.570344",
+    "2026-04-20 16:40:57,024 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=False",
+    "2026-04-20 16:40:57,024 - [INFO] - [AppEngine] - [Config] Fixer (self-correction) is DISABLED",
+    "2026-04-20 16:40:57,025 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:40:57,025 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:40:57,025 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/code/aws$key_08_inactive_config_file_r1.env.txt",
+    "2026-04-20 16:40:57,026 - [INFO] - [Extractor] - Extractor context: Processed aws$key_08_inactive_config_file_r1.env.txt via MediaProcessor",
+    "2026-04-20 16:40:57,189 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:40:57,190 - [INFO] - [Runner] - New test case: created fresh sandbox container: 4db5a57e3741",
+    "2026-04-20 16:40:57,190 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:40:57,190 - [INFO] - [Runner] - Executing Python code in sandbox: import re import sys  # region key_info ssn = \"000...",
+    "2026-04-20 16:40:57,309 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1185s",
+    "2026-04-20 16:40:57,309 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-20 16:40:57,310 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:40:57,311 - [INFO] - [Learner] - Executing ...",
+    "2026-04-20 16:40:57,312 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-20 16:40:57,313 - [INFO] - [CredentialDone] - Credential [1/1] (SSN) done: [WARNING]: SSN invalid format: area number 000 is not allowed",
+    "2026-04-20 16:40:57,313 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:40:57,314 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-20 16:40:57,315 - [INFO] - [AppEngine] - Workflow completed, total time: 2.10s",
+    "2026-04-20 16:40:57,315 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:40:57,315 - [INFO] - [AppEngine] -   #1 [SSN]: [WARNING]: SSN invalid format: area number 000 is not allowed",
+    "2026-04-20 16:40:57,316 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:19:23.570344/raw_state.json"
+  ]
+}

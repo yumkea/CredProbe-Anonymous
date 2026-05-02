@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/pdf/dsn$key_11_inactive_internal_report_r2.pdf.txt",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "pdf",
+  "key_type": "dsn",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 8.98,
+  "generation_time_s": 8.67,
+  "execution_time_s": 0.31,
+  "token_usage": {
+    "prompt_tokens": 2938,
+    "completion_tokens": 460,
+    "total_tokens": 3398
+  },
+  "timestamp": "2026-03-24 15:45:01",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

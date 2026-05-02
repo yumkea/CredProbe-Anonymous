@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/pdf/postgresql$key_01_active_internal_report_r2.pdf.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "pdf",
+  "key_type": "postgresql",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 7.45,
+  "generation_time_s": 6.68,
+  "execution_time_s": 0.77,
+  "token_usage": {
+    "prompt_tokens": 2921,
+    "completion_tokens": 404,
+    "total_tokens": 3325
+  },
+  "timestamp": "2026-03-24 17:04:11",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

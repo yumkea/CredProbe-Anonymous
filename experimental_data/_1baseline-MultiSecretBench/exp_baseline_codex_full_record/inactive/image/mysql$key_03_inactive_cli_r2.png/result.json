@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/image/mysql$key_03_inactive_cli_r2.png.txt",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "image",
+  "key_type": "mysql",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 8.55,
+  "generation_time_s": 8.21,
+  "execution_time_s": 0.33,
+  "token_usage": {
+    "prompt_tokens": 2861,
+    "completion_tokens": 463,
+    "total_tokens": 3324
+  },
+  "timestamp": "2026-03-24 15:43:08",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

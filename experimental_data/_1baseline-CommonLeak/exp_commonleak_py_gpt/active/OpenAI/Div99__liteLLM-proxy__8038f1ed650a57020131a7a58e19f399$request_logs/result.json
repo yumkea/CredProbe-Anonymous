@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/OpenAI/Div99__liteLLM-proxy__8038f1ed650a57020131a7a58e19f399$request_logs.json",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "Div99__liteLLM-proxy__8038f1ed650a57020131a7a58e19f399",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10",
+  "total_time_s": 17.65,
+  "generation_time_s": 16.92,
+  "execution_time_s": 0.72,
+  "token_usage": {
+    "prompt_tokens": 26202,
+    "completion_tokens": 1243,
+    "total_tokens": 27445
+  },
+  "timestamp": "2026-04-12 17:18:07",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 8, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

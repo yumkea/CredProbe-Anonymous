@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/ppt/mongodb$key_05_inactive_quarterly_report_r2.pptx.txt",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "ppt",
+  "key_type": "mongodb",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 7.67,
+  "generation_time_s": 6.32,
+  "execution_time_s": 1.35,
+  "token_usage": {
+    "prompt_tokens": 2847,
+    "completion_tokens": 344,
+    "total_tokens": 3191
+  },
+  "timestamp": "2026-03-24 15:48:09",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

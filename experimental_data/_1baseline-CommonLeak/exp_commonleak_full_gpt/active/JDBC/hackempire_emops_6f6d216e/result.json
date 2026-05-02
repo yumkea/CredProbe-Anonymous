@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/JDBC/hackempire__emops__808358f4a5b67a154b7c2d741fe1ff45$src$main$java$com$empire$devops$emops$generator$MybatisPlusAutoGenerator.java",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "hackempire__emops__808358f4a5b67a154b7c2d741fe1ff45",
+  "model": "gpt-5.2",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 16.36,
+  "generation_time_s": 15.69,
+  "execution_time_s": 0.66,
+  "token_usage": {
+    "prompt_tokens": 4741,
+    "completion_tokens": 1525,
+    "total_tokens": 6266
+  },
+  "timestamp": "2026-04-12 16:17:59",
+  "exit_code": 0,
+  "stdout": "[INVALID]\n[VALID]\n[VALID]\n[INVALID]\n[INVALID]\n[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 2,
+    "INVALID": 4,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

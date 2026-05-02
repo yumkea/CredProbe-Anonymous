@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/code/redis$key_09_inactive_python_module_r1.py.txt",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "code",
+  "key_type": "redis",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 5.3,
+  "generation_time_s": 4.63,
+  "execution_time_s": 0.67,
+  "token_usage": {
+    "prompt_tokens": 2910,
+    "completion_tokens": 274,
+    "total_tokens": 3184
+  },
+  "timestamp": "2026-03-24 16:17:56",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

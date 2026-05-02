@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/word/mongodb$key_05_active_handover_note_r2.docx.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "word",
+  "key_type": "mongodb",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 8.34,
+  "generation_time_s": 7.07,
+  "execution_time_s": 1.27,
+  "token_usage": {
+    "prompt_tokens": 2925,
+    "completion_tokens": 416,
+    "total_tokens": 3341
+  },
+  "timestamp": "2026-03-24 15:34:48",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

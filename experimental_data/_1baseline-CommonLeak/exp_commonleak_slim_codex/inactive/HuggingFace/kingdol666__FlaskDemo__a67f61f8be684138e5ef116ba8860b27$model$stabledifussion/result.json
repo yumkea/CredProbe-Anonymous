@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/HuggingFace/kingdol666__FlaskDemo__a67f61f8be684138e5ef116ba8860b27$model$stabledifussion.py",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "kingdol666__FlaskDemo__a67f61f8be684138e5ef116ba8860b27",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 5.57,
+  "generation_time_s": 4.89,
+  "execution_time_s": 0.67,
+  "token_usage": {
+    "prompt_tokens": 2926,
+    "completion_tokens": 381,
+    "total_tokens": 3307
+  },
+  "timestamp": "2026-04-12 15:29:14",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 2, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

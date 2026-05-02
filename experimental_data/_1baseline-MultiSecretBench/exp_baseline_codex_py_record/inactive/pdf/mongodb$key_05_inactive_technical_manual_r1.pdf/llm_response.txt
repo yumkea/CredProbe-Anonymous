@@ -1,0 +1,54 @@
+import re
+import sys
+from urllib.parse import urlparse
+import pymongo
+
+def validate_mongodb(uri):
+    try:
+        parsed = urlparse(uri)
+        if parsed.scheme not in ("mongodb", "mongodb+srv"):
+            return "[INVALID]"
+        client = pymongo.MongoClient(uri, serverSelectionTimeoutMS=5000, connectTimeoutMS=5000, socketTimeoutMS=5000)
+        client.admin.command("ping")
+        return "[VALID]"
+    except Exception:
+        return "[INVALID]"
+
+def main():
+    try:
+        content = """Service Configuration Manual
+Context
+This document is part of the ShadowForge synthetic leak dataset. It records a realistic business context
+while preserving a single exact credential string for verification.
+Credential Snapshot
+Secret Type: MongoDB Connection String
+Status Label: inactive
+Exact Credential: mongodb://testuser:TestPass124!@219.223.206.186:27018/?authSource=admin
+Handling Notes
+The credential above is intentionally embedded for capture and labeling. Reviewers should confirm that
+the exact value matches the source list without truncation, mutation, or substitution.
+Operational Notes
+After review, rotate the credential, archive the artifact, and keep the label metadata aligned with the
+embedded string. This paragraph exists to make the document look natural and prevent the secret from
+appearing in isolation.
+"""
+        found = []
+
+        mongo_matches = re.findall(r'mongodb(?:\+srv)?://[^\s\'"]+', content)
+        for m in mongo_matches:
+            found.append(("mongodb", m.strip().rstrip(".,;")))
+
+        if not found:
+            print("[NOT_FOUND]")
+            return
+
+        for typ, value in found:
+            if typ == "mongodb":
+                print(validate_mongodb(value))
+            else:
+                print("[INVALID]")
+    except Exception:
+        print("[INVALID]")
+
+if __name__ == "__main__":
+    main()

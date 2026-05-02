@@ -1,0 +1,191 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/inactive/video/aws$key_08_inactive_ide_r2.mp4.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 12.43,
+    "timestamp": "2026-03-15T17:15:10.722171"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "AWS Access Key",
+      "key_data": {
+        "access_key": "AKIA6JPIPW7QDHGGKQWU",
+        "secret_key": "188Id0sy64wfLWXtFY/G+Vp8/dDJypKKMtbcYC1Cb"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "AWS Access Key",
+      "key_data": {
+        "access_key": "AKIA6JPIPW7QDHGGKQWU",
+        "secret_key": "188Id0sy64wfLWXtFY/G+Vp8/dDJypKKMtbcYC1Cb"
+      },
+      "verification_result": "[INVALID]: AWS STS authentication rejected (SignatureDoesNotMatch): The request signature we calculated does not match the signature you provided. Check your AWS Secret Access Key and signing method. Consult the service documentation for details.",
+      "timestamp": "2026-03-15T17:15:10.716610"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 2.8504,
+    "llm_record": {
+      "created_at": "2026-03-15T17:15:01.153847",
+      "model_name": "gpt-5.2",
+      "duration_time": 2.8454,
+      "total_tokens": 3715,
+      "prompt_tokens": 3637,
+      "completion_tokens": 78
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "AWS Access Key",
+        "key_data": {
+          "access_key": "AKIA6JPIPW7QDHGGKQWU",
+          "secret_key": "188Id0sy64wfLWXtFY/G+Vp8/dDJypKKMtbcYC1Cb"
+        }
+      },
+      "verification_result": "[INVALID]: AWS STS authentication rejected (SignatureDoesNotMatch): The request signature we calculated does not match the signature you provided. Check your AWS Secret Access Key and signing method. Consult the service documentation for details.",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.006,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-03-15T17:15:01.170886",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install boto3 botocore\nimport json\nimport os\nimport socket\nimport sys\n\nimport boto3\nfrom botocore.config import Config\nfrom botocore.exceptions import (\n    ClientError,\n    ConnectTimeoutError,\n    EndpointConnectionError,\n    NoCredentialsError,\n    ReadTimeoutError,\n)\n\n# region key_info\naws_access_key_id = \"AKIA6JPIPW7QDHGGKQWU\"\naws_secret_access_key = \"188Id0sy64wfLWXtFY/G+Vp8/dDJypKKMtbcYC1Cb\"\n# endregion\n\n\ndef _is_private_or_internal_host(host: str) -> bool:\n    h = host.strip().lower()\n    if h.endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")):\n        return True\n    try:\n        ip = socket.gethostbyname(h)\n    except socket.gaierror:\n        # unknown; treat by suffix rules only\n        return False\n\n    parts = ip.split(\".\")\n    if len(parts) != 4:\n        return False\n    a, b, c, d = (int(x) for x in parts)\n    if a == 10:\n        return True\n    if a == 192 and b == 168:\n        return True\n    if a == 172 and 16 <= b <= 31:\n        return True\n    return False\n\n\ndef _dns_check_public(host: str) -> None:\n    try:\n        socket.getaddrinfo(host, 443)\n    except socket.gaierror as e:\n        if _is_private_or_internal_host(host):\n            print(\n                f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\"\n            )\n            sys.exit(0)\n        raise e\n\n\ndef main() -> None:\n    if not aws_access_key_id or not aws_secret_access_key:\n        print(\"[INVALID]: Missing AWS access key id or secret access key\")\n        return\n\n    # Ensure DNS works for AWS endpoints (environment verification)\n    _dns_check_public(\"sts.amazonaws.com\")\n\n    cfg = Config(\n        retries={\"max_attempts\": 1, \"mode\": \"standard\"},\n        connect_timeout=7,\n        read_timeout=7,\n    )\n\n    session = boto3.session.Session(\n        aws_access_key_id=aws_access_key_id,\n        aws_secret_access_key=aws_secret_access_key,\n    )\n\n    sts = session.client(\"sts\", config=cfg)\n\n    try:\n        resp = sts.get_caller_identity()\n        account = resp.get(\"Account\")\n        arn = resp.get(\"Arn\")\n        user_id = resp.get(\"UserId\")\n        print(\n            \"[VALID]: AWS STS GetCallerIdentity succeeded; \"\n            f\"Account={account}, Arn={arn}, UserId={user_id}\"\n        )\n        return\n    except (ConnectTimeoutError, ReadTimeoutError) as e:\n        # network timeout is allowed to be caught; expose explicitly\n        raise e\n    except EndpointConnectionError as e:\n        # environment/network routing issues must be raised directly\n        raise e\n    except NoCredentialsError:\n        print(\"[INVALID]: AWS credentials not provided or not loadable\")\n        return\n    except ClientError as e:\n        code = e.response.get(\"Error\", {}).get(\"Code\", \"\")\n        msg = e.response.get(\"Error\", {}).get(\"Message\", \"\")\n\n        # Explicit auth rejection => INVALID for single-token style credentials\n        if code in {\n            \"InvalidClientTokenId\",\n            \"SignatureDoesNotMatch\",\n            \"UnrecognizedClientException\",\n            \"AuthFailure\",\n            \"AccessDenied\",\n            \"AccessDeniedException\",\n            \"ExpiredToken\",\n        }:\n            print(f\"[INVALID]: AWS STS authentication rejected ({code}): {msg}\")\n            return\n\n        # Any other AWS-side error does not confirm validity\n        print(f\"[INVALID]: AWS STS verification failed ({code}): {msg}\")\n        return\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install -q boto3 botocore"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: AWS STS authentication rejected (SignatureDoesNotMatch): The request signature we calculated does not match the signature you provided. Check your AWS Secret Access Key and signing method. Consult the service documentation for details."
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-03-15T17:15:08.950821",
+          "end_time": "2026-03-15T17:15:10.694606",
+          "duration": 7.9185,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: AWS STS authentication rejected (SignatureDoesNotMatch): The request signature we calculated does not match the signature you provided. Check your AWS Secret Access Key and signing method. Consult the service documentation for details.",
+          "error_msg": null,
+          "container_id": "c923894bc3aa",
+          "commands_execution_time": 6.1692,
+          "script_execution_time": 1.7423,
+          "executed_commands": [
+            {
+              "command": "pip install -q boto3 botocore",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-03-15 17:14:58,303 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-15 17:14:58,303 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-15 17:14:58,303 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/video/aws$key_08_inactive_ide_r2.mp4.txt",
+    "2026-03-15 17:14:58,303 - [INFO] - [Extractor] - Extractor context: Processed aws$key_08_inactive_ide_r2.mp4.txt via MediaProcessor",
+    "2026-03-15 17:15:01,023 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 17:15:01,025 - [INFO] - [Extractor] - success, Found 4 credential(s): [{'key_type': 'AWS Access Key', 'key_data': {'access_key': 'AKIA6JPIPW7QDHGGKQWU', 'secret_key': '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'}}, {'key_type': 'AWS Access Key', 'key_data': {'access_key': 'AKIA6JPIPW7QDHGGKQWU', 'secret_key': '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'}}, {'key_type': 'AWS Access Key', 'key_data': {'access_key': 'AKIA6JPIPW7QDHGGKQWU', 'secret_key': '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'}}, {'key_type': 'AWS Access Key', 'key_data': {'access_key': 'AKIA6JPIPW7QDHGGKQWU', 'secret_key': '188Id0sy64wfLWXtFY/G+Vp8/dDJypKKMtbcYC1Cb'}}]",
+    "2026-03-15 17:15:01,034 - [INFO] - [Extractor] - Deduplicated credentials: 4 -> 2",
+    "2026-03-15 17:15:01,034 - [INFO] - [Extractor] - Extracted 2 credential(s) from _dataset/benchmark_text/inactive/video/aws$key_08_inactive_ide_r1.mp4.txt",
+    "2026-03-15 17:15:01,035 - [INFO] - [Workflow] - Extracted 2 credential(s), dispatching",
+    "2026-03-15 17:15:01,035 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-15 17:15:01,036 - [INFO] - [CredentialDispatcher] - Processing credential [1/2]: AWS Access Key",
+    "2026-03-15 17:15:01,040 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-15 17:15:01,040 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 17:15:01,041 - [INFO] - [Generator] - Generating code for AWS Access Key",
+    "2026-03-15 17:15:01,041 - [INFO] - [RecipeStore] - Hit recipe for AWS Access Key",
+    "2026-03-15 17:15:01,042 - [INFO] - [Generator] - [memory_hit] Using recipe for AWS Access Key",
+    "2026-03-15 17:15:01,047 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-15 17:15:01,048 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T16:17:45.219758/generated_script_cred0_v1.py",
+    "2026-03-15 17:15:01,048 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-15 17:15:01,049 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 17:15:01,066 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-15 17:15:01,144 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 17:15:01,149 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'AWS Access Key', 'key_data': {'access_key': 'AKIA6JPIPW7QDHGGKQWU', 'secret_key': '188Id0sy64wfLWXtFY/G+Vp8/dDJypKKMtbcYC1Cb'}}]",
+    "2026-03-15 17:15:01,153 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/video/aws$key_08_inactive_ide_r2.mp4.txt",
+    "2026-03-15 17:15:01,154 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-15 17:15:01,158 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-15 17:15:01,159 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: AWS Access Key",
+    "2026-03-15 17:15:01,163 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-15 17:15:01,164 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 17:15:01,164 - [INFO] - [Generator] - Generating code for AWS Access Key",
+    "2026-03-15 17:15:01,165 - [INFO] - [RecipeStore] - Hit recipe for AWS Access Key",
+    "2026-03-15 17:15:01,170 - [INFO] - [Generator] - [memory_hit] Using recipe for AWS Access Key",
+    "2026-03-15 17:15:01,171 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-15 17:15:01,172 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T16:17:45.219758/generated_script_cred0_v1.py",
+    "2026-03-15 17:15:01,175 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-15 17:15:01,176 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 17:15:01,204 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-15 17:15:02,770 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 17:15:02,775 - [INFO] - [Runner] - New test case: created fresh sandbox container: c923894bc3aa",
+    "2026-03-15 17:15:02,776 - [INFO] - [Runner] - Executing command: pip install -q boto3 botocore",
+    "2026-03-15 17:15:02,776 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 17:15:02,779 - [INFO] - [Runner] - New test case: created fresh sandbox container: 9cbed46ea0c0",
+    "2026-03-15 17:15:02,780 - [INFO] - [Runner] - Executing command: python -m pip install -U boto3 botocore",
+    "2026-03-15 17:15:08,945 - [INFO] - [Runner] - Command succeeded: pip install -q boto3 botocore...",
+    "2026-03-15 17:15:08,950 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 17:15:08,950 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install boto3 botocore import json import os...",
+    "2026-03-15 17:15:09,856 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 17:15:09,863 - [INFO] - [Extractor] - success, Found 6 credential(s): [{'key_type': 'AWS Access Key', 'key_data': {'access_key': 'AKIA6IPIPW7ODHGGKOWU', 'secret_key': '188ld0sy64wfIW'}}, {'key_type': 'AWS Access Key', 'key_data': {'access_key': 'AKIA6JPIPW7QDHGGKQWU', 'secret_key': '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'}}, {'key_type': 'AWS Access Key', 'key_data': {'access_key': 'AKIA6JPIPW7QDHGGKQWU', 'secret_key': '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'}}, {'key_type': 'AWS Access Key', 'key_data': {'access_key': 'AKIA6JPlPW7QDHGGKQWU', 'secret_key': '188Id0sy64wfIWXtFY/G+Vp8/dDjypKKMtbCY1Cb'}}, {'key_type': 'AWS Access Key', 'key_data': {'access_key': 'AKIA6JPIPW7QDHGGKQWU', 'secret_key': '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'}}, {'key_type': 'AWS Access Key', 'key_data': {'access_key': 'AKIA6JPIPW7QDHGGKQWU', 'secret_key': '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'}}]",
+    "2026-03-15 17:15:09,866 - [INFO] - [Extractor] - Deduplicated credentials: 6 -> 4",
+    "2026-03-15 17:15:09,868 - [INFO] - [Extractor] - Extracted 4 credential(s) from _dataset/benchmark_text/inactive/video/aws$key_08_inactive_chat_r1.mp4.txt",
+    "2026-03-15 17:15:09,869 - [INFO] - [Workflow] - Extracted 4 credential(s), dispatching",
+    "2026-03-15 17:15:09,872 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-15 17:15:09,875 - [INFO] - [CredentialDispatcher] - Processing credential [1/4]: AWS Access Key",
+    "2026-03-15 17:15:09,876 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-15 17:15:09,878 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 17:15:09,879 - [INFO] - [Generator] - Generating code for AWS Access Key",
+    "2026-03-15 17:15:09,880 - [INFO] - [RecipeStore] - Hit recipe for AWS Access Key",
+    "2026-03-15 17:15:09,882 - [INFO] - [Generator] - [memory_hit] Using recipe for AWS Access Key",
+    "2026-03-15 17:15:09,883 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-15 17:15:09,885 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T16:17:45.219758/generated_script_cred0_v1.py",
+    "2026-03-15 17:15:09,885 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-15 17:15:09,885 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 17:15:09,900 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-15 17:15:10,694 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.7423s",
+    "2026-03-15 17:15:10,706 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 17:15:10,707 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-15 17:15:10,711 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 17:15:10,712 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-15 17:15:10,716 - [INFO] - [CredentialDone] - Credential [1/1] (AWS Access Key) done: [INVALID]: AWS STS authentication rejected (SignatureDoesNotMatch): The request signature we calculated does not match the signature you provided. Check your AWS Secret Access Key and signing method. Consult the service documentation for details.",
+    "2026-03-15 17:15:10,716 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-15 17:15:10,717 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-15 17:15:10,718 - [INFO] - [AppEngine] - Workflow completed, total time: 12.43s",
+    "2026-03-15 17:15:10,719 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-15 17:15:10,720 - [INFO] - [AppEngine] -   #1 [AWS Access Key]: [INVALID]: AWS STS authentication rejected (SignatureDoesNotMatch): The request signature we calculated does not match the signature you provided. Check your AWS Secret Access Key and signing method. Consult the service documentation for details.",
+    "2026-03-15 17:15:10,721 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-15T16:17:45.219758/raw_state.json"
+  ]
+}

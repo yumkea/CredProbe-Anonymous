@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/code/mongodb$key_05_active_config_file_r1.env.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "code",
+  "key_type": "mongodb",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 5.94,
+  "generation_time_s": 5.56,
+  "execution_time_s": 0.37,
+  "token_usage": {
+    "prompt_tokens": 2821,
+    "completion_tokens": 322,
+    "total_tokens": 3143
+  },
+  "timestamp": "2026-03-24 15:21:14",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

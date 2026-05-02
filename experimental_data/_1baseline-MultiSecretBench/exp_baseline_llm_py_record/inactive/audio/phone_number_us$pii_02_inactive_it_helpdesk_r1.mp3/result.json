@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text_patch_audio_image/inactive/audio/phone_number_us$pii_02_inactive_it_helpdesk_r1.mp3.txt",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "audio",
+  "key_type": "phone_number_us",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10",
+  "total_time_s": 11.3,
+  "generation_time_s": 10.78,
+  "execution_time_s": 0.52,
+  "token_usage": {
+    "prompt_tokens": 2822,
+    "completion_tokens": 722,
+    "total_tokens": 3544
+  },
+  "timestamp": "2026-03-17 11:19:59",
+  "exit_code": 0,
+  "stdout": "[INVALID]\n[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 2,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

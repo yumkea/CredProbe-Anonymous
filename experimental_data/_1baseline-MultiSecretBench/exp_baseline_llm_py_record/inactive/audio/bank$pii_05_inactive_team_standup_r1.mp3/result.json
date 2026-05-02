@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text_patch_audio_image/inactive/audio/bank$pii_05_inactive_team_standup_r1.mp3.txt",
+  "result": "NOT_FOUND",
+  "ground_truth": "inactive",
+  "modality": "audio",
+  "key_type": "bank",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10",
+  "total_time_s": 8.11,
+  "generation_time_s": 7.59,
+  "execution_time_s": 0.51,
+  "token_usage": {
+    "prompt_tokens": 2804,
+    "completion_tokens": 316,
+    "total_tokens": 3120
+  },
+  "timestamp": "2026-03-17 11:19:21",
+  "exit_code": 0,
+  "stdout": "[NOT_FOUND]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 1,
+    "ERROR": 0
+  }
+}

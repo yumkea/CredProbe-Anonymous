@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/JDBC/Tonterias2__jhipsterpress09__961939a88308621b92a99d28d8a556e0$k8s$jhp1$jhipsterpress$jhipsterpress-deployment.yml",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "Tonterias2__jhipsterpress09__961939a88308621b92a99d28d8a556e0",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 4.13,
+  "generation_time_s": 3.7,
+  "execution_time_s": 0.43,
+  "token_usage": {
+    "prompt_tokens": 3232,
+    "completion_tokens": 245,
+    "total_tokens": 3477
+  },
+  "timestamp": "2026-04-12 15:49:45",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

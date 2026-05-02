@@ -1,0 +1,239 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/inactive/video/aws$key_08_inactive_chat_r2.mp4.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 27.4,
+    "timestamp": "2026-03-15T11:56:25.141105"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "AWS Access Key",
+      "key_data": {
+        "access_key": "AKIA6JPIPW7QDHGGKQWU",
+        "secret_key": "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"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "AWS Access Key",
+      "key_data": {
+        "access_key": "AKIA6JPIPW7QDHGGKQWU",
+        "secret_key": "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"
+      },
+      "verification_result": "[INVALID]: AWS authentication rejected; ErrorCode=SignatureDoesNotMatch; Message=The request signature we calculated does not match the signature you provided. Check your AWS Secret Access Key and signing method. Consult the service documentation for details.",
+      "timestamp": "2026-03-15T11:56:25.136234"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 3.199,
+    "llm_record": {
+      "created_at": "2026-03-15T11:56:00.936224",
+      "model_name": "gpt-5.2",
+      "duration_time": 3.1977,
+      "total_tokens": 3131,
+      "prompt_tokens": 3054,
+      "completion_tokens": 77
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "AWS Access Key",
+        "key_data": {
+          "access_key": "AKIA6JPIPW7QDHGGKQWU",
+          "secret_key": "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"
+        }
+      },
+      "verification_result": "[INVALID]: AWS authentication rejected; ErrorCode=SignatureDoesNotMatch; Message=The request signature we calculated does not match the signature you provided. Check your AWS Secret Access Key and signing method. Consult the service documentation for details.",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.003,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-03-15T11:56:00.945037",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install boto3 botocore\nimport json\nimport os\nimport sys\nimport socket\n\nimport boto3\nfrom botocore.config import Config\nfrom botocore.exceptions import (\n    ClientError,\n    ConnectTimeoutError,\n    EndpointConnectionError,\n    ReadTimeoutError,\n)\n\n# region key_info\naccess_key = \"AKIA6JPIPW7QDHGGKQWU\"\nsecret_key = \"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\"\n# endregion\n\n\ndef _is_env_network_exception(exc: BaseException) -> bool:\n    \"\"\"Classify environment/network exceptions that must be raised directly.\"\"\"\n    # DNS / socket level\n    if isinstance(exc, socket.gaierror):\n        return True\n    if isinstance(exc, OSError) and getattr(exc, \"errno\", None) in {101, 113, 111, 104, 110}:\n        # Network unreachable, no route to host, connection refused, reset, timed out\n        # For AWS API verification, these are environment/path issues.\n        return True\n\n    # SSL/TLS issues\n    if isinstance(exc, (ssl.SSLError,)):\n        return True\n\n    return False\n\n\ndef main() -> None:\n    # Keep timeouts within 5-7 seconds as required.\n    cfg = Config(\n        connect_timeout=6,\n        read_timeout=6,\n        retries={\"max_attempts\": 1, \"mode\": \"standard\"},\n    )\n\n    # Use STS GetCallerIdentity which does not require specifying an AWS region.\n    # boto3/botocore will use the standard public endpoint.\n    sts = boto3.client(\n        \"sts\",\n        aws_access_key_id=access_key,\n        aws_secret_access_key=secret_key,\n        config=cfg,\n    )\n\n    try:\n        resp = sts.get_caller_identity()\n        account = resp.get(\"Account\")\n        arn = resp.get(\"Arn\")\n        user_id = resp.get(\"UserId\")\n        print(f\"[VALID]: sts:GetCallerIdentity succeeded; Account={account}; Arn={arn}; UserId={user_id}\")\n        return\n    except (ConnectTimeoutError, ReadTimeoutError) as e:\n        # Network timeout is allowed to be caught, but must be raised (environment issue).\n        raise\n    except EndpointConnectionError as e:\n        # Connection problems to AWS endpoint are environment issues; raise.\n        raise\n    except ClientError as e:\n        # Explicit authentication/authorization failures are business results.\n        code = e.response.get(\"Error\", {}).get(\"Code\", \"\")\n        msg = e.response.get(\"Error\", {}).get(\"Message\", \"\")\n\n        # Common invalid-credential indicators\n        if code in {\n            \"InvalidClientTokenId\",\n            \"SignatureDoesNotMatch\",\n            \"UnrecognizedClientException\",\n            \"InvalidAccessKeyId\",\n            \"AuthFailure\",\n        }:\n            print(f\"[INVALID]: AWS authentication rejected; ErrorCode={code}; Message={msg}\")\n            return\n\n        # Access denied or policy restriction: service reachable, identity may be valid but not permitted\n        if code in {\"AccessDenied\", \"AccessDeniedException\", \"UnauthorizedOperation\"}:\n            print(f\"[WARNING]: AWS reachable but access denied for sts:GetCallerIdentity; ErrorCode={code}; Message={msg}\")\n            return\n\n        # Any other AWS error: uncertain but service reachable\n        print(f\"[WARNING]: AWS responded with error; ErrorCode={code}; Message={msg}\")\n        return\n    except Exception as e:\n        # Do not conceal environment issues.\n        try:\n            import ssl  # noqa: F401\n        except Exception:\n            pass\n        if isinstance(e, socket.gaierror):\n            raise\n        # Any unexpected exception should crash (code defect or environment issue)\n        raise\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install -q boto3 botocore"
+          ],
+          "base_image": "python:3.10-slim"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: AWS authentication rejected; ErrorCode=SignatureDoesNotMatch; Message=The request signature we calculated does not match the signature you provided. Check your AWS Secret Access Key and signing method. Consult the service documentation for details."
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-03-15T11:56:22.786738",
+          "end_time": "2026-03-15T11:56:25.126370",
+          "duration": 23.2832,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: AWS authentication rejected; ErrorCode=SignatureDoesNotMatch; Message=The request signature we calculated does not match the signature you provided. Check your AWS Secret Access Key and signing method. Consult the service documentation for details.",
+          "error_msg": null,
+          "container_id": "7e6e1ec53175",
+          "commands_execution_time": 20.9428,
+          "script_execution_time": 2.3385,
+          "executed_commands": [
+            {
+              "command": "pip install -q boto3 botocore",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-03-15 11:55:57,737 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-15 11:55:57,737 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-15 11:55:57,737 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/video/aws$key_08_inactive_chat_r2.mp4.txt",
+    "2026-03-15 11:55:57,737 - [INFO] - [Extractor] - Extractor context: Processed aws$key_08_inactive_chat_r2.mp4.txt via MediaProcessor",
+    "2026-03-15 11:56:00,225 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 11:56:00,228 - [INFO] - [Extractor] - success, Found 2 credential(s): [{'key_type': 'AWS Access Key', 'key_data': {'access_key': 'AKIA6IPIPW7ODHGGKOWU', 'secret_key': '188ld0sy64wfIW'}}, {'key_type': 'AWS Access Key', 'key_data': {'access_key': 'AKIA6JPIPW7QDHGGKQWU', 'secret_key': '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'}}]",
+    "2026-03-15 11:56:00,228 - [INFO] - [Extractor] - Extracted 2 credential(s) from _dataset/benchmark_text/inactive/video/aws$key_08_inactive_chat_r1.mp4.txt",
+    "2026-03-15 11:56:00,229 - [INFO] - [Workflow] - Extracted 2 credential(s), dispatching",
+    "2026-03-15 11:56:00,230 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-15 11:56:00,231 - [INFO] - [CredentialDispatcher] - Processing credential [1/2]: AWS Access Key",
+    "2026-03-15 11:56:00,231 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-15 11:56:00,233 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 11:56:00,233 - [INFO] - [Generator] - Generating code for AWS Access Key",
+    "2026-03-15 11:56:00,233 - [INFO] - [RecipeStore] - Hit recipe for AWS Access Key",
+    "2026-03-15 11:56:00,235 - [INFO] - [Generator] - [memory_hit] Using recipe for AWS Access Key",
+    "2026-03-15 11:56:00,236 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-15 11:56:00,237 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/generated_script_cred0_v1.py",
+    "2026-03-15 11:56:00,237 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-15 11:56:00,238 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 11:56:00,270 - [INFO] - [Runner] - Initializing sandbox: python:3.10-slim",
+    "2026-03-15 11:56:00,932 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 11:56:00,935 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'AWS Access Key', 'key_data': {'access_key': 'AKIA6JPIPW7QDHGGKQWU', 'secret_key': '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'}}]",
+    "2026-03-15 11:56:00,936 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/video/aws$key_08_inactive_chat_r2.mp4.txt",
+    "2026-03-15 11:56:00,937 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-15 11:56:00,938 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-15 11:56:00,939 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: AWS Access Key",
+    "2026-03-15 11:56:00,940 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-15 11:56:00,941 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 11:56:00,942 - [INFO] - [Generator] - Generating code for AWS Access Key",
+    "2026-03-15 11:56:00,942 - [INFO] - [RecipeStore] - Hit recipe for AWS Access Key",
+    "2026-03-15 11:56:00,944 - [INFO] - [Generator] - [memory_hit] Using recipe for AWS Access Key",
+    "2026-03-15 11:56:00,945 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-15 11:56:00,947 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/generated_script_cred0_v1.py",
+    "2026-03-15 11:56:00,947 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-15 11:56:00,947 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 11:56:00,973 - [INFO] - [Runner] - Initializing sandbox: python:3.10-slim",
+    "2026-03-15 11:56:01,100 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 11:56:01,106 - [INFO] - [Runner] - New test case: created fresh sandbox container: abe9373e8eb4",
+    "2026-03-15 11:56:01,106 - [INFO] - [Runner] - Executing command: pip install boto3 botocore",
+    "2026-03-15 11:56:01,841 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 11:56:01,843 - [INFO] - [Runner] - New test case: created fresh sandbox container: 7e6e1ec53175",
+    "2026-03-15 11:56:01,843 - [INFO] - [Runner] - Executing command: pip install -q boto3 botocore",
+    "2026-03-15 11:56:03,085 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=5.6199s",
+    "2026-03-15 11:56:03,089 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 11:56:03,092 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-15 11:56:03,099 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 11:56:03,103 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-15 11:56:03,117 - [INFO] - [CredentialDone] - Credential [1/1] (Redis) done: [WARNING]: TCP reachable and Redis responded, but authentication failed for 219.223.206.186:6380 db=0: invalid username-password pair or user is disabled.",
+    "2026-03-15 11:56:03,120 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-15 11:56:03,123 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-15 11:56:03,131 - [INFO] - [AppEngine] - Workflow completed, total time: 25.08s",
+    "2026-03-15 11:56:03,132 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-15 11:56:03,132 - [INFO] - [AppEngine] -   #1 [Redis]: [WARNING]: TCP reachable and Redis responded, but authentication failed for 219.223.206.186:6380 db=0: invalid username-password pair or user is disabled.",
+    "2026-03-15 11:56:03,144 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/raw_state.json",
+    "2026-03-15 11:56:03,149 - [INFO] - [Runner] - Destroy the sandbox container (13e0f5eac71a)...",
+    "2026-03-15 11:56:03,503 - [INFO] - [AppEngine] - Workflow started, log path: ***/*******/home/******/logs/2026-03-15T10:48:00.913160",
+    "2026-03-15 11:56:03,504 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-15 11:56:03,504 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-15 11:56:03,505 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/video/aws$key_08_inactive_ide_r1.mp4.txt",
+    "2026-03-15 11:56:03,505 - [INFO] - [Extractor] - Extractor context: Processed aws$key_08_inactive_ide_r1.mp4.txt via MediaProcessor",
+    "2026-03-15 11:56:05,653 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 11:56:05,658 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'AWS Access Key', 'key_data': {'access_key': 'AKIA6JPIPW7QDHGGKQWU', 'secret_key': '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'}}]",
+    "2026-03-15 11:56:05,659 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/video/aws$key_08_inactive_ide_r1.mp4.txt",
+    "2026-03-15 11:56:05,660 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-15 11:56:05,661 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-15 11:56:05,664 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: AWS Access Key",
+    "2026-03-15 11:56:05,665 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-15 11:56:05,667 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 11:56:05,668 - [INFO] - [Generator] - Generating code for AWS Access Key",
+    "2026-03-15 11:56:05,668 - [INFO] - [RecipeStore] - Hit recipe for AWS Access Key",
+    "2026-03-15 11:56:05,671 - [INFO] - [Generator] - [memory_hit] Using recipe for AWS Access Key",
+    "2026-03-15 11:56:05,672 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-15 11:56:05,675 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/generated_script_cred0_v1.py",
+    "2026-03-15 11:56:05,675 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-15 11:56:05,676 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 11:56:05,728 - [INFO] - [Runner] - Initializing sandbox: python:3.10-slim",
+    "2026-03-15 11:56:06,571 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 11:56:06,574 - [INFO] - [Runner] - New test case: created fresh sandbox container: 73a9f73089dc",
+    "2026-03-15 11:56:06,574 - [INFO] - [Runner] - Executing command: pip install -q boto3 botocore",
+    "2026-03-15 11:56:20,247 - [INFO] - [Runner] - Command succeeded: pip install boto3 botocore...",
+    "2026-03-15 11:56:20,247 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 11:56:20,247 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install boto3 botocore import json import os...",
+    "2026-03-15 11:56:22,786 - [INFO] - [Runner] - Command succeeded: pip install -q boto3 botocore...",
+    "2026-03-15 11:56:22,786 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 11:56:22,786 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install boto3 botocore import json import os...",
+    "2026-03-15 11:56:22,798 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=2.5507s",
+    "2026-03-15 11:56:22,799 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 11:56:22,800 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-15 11:56:22,801 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 11:56:22,802 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-15 11:56:22,803 - [INFO] - [CredentialDone] - Credential [1/2] (AWS Access Key) done: [INVALID]: AWS STS rejected credentials (InvalidClientTokenId): The security token included in the request is invalid.",
+    "2026-03-15 11:56:22,804 - [INFO] - [Workflow] - Moving to credential [2/2]",
+    "2026-03-15 11:56:22,805 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-15 11:56:22,808 - [INFO] - [CredentialDispatcher] - Processing credential [2/2]: AWS Access Key",
+    "2026-03-15 11:56:22,809 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 7)",
+    "2026-03-15 11:56:22,812 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 11:56:22,812 - [INFO] - [Generator] - Generating code for AWS Access Key",
+    "2026-03-15 11:56:22,812 - [INFO] - [RecipeStore] - Hit recipe for AWS Access Key",
+    "2026-03-15 11:56:22,815 - [INFO] - [Generator] - [memory_hit] Using recipe for AWS Access Key",
+    "2026-03-15 11:56:22,816 - [INFO] - [AppEngine] - Node completed: generator (step 8)",
+    "2026-03-15 11:56:22,820 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/generated_script_cred1_v2.py",
+    "2026-03-15 11:56:22,821 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-03-15 11:56:22,821 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 11:56:22,821 - [INFO] - [Runner] - Destroy the sandbox container (abe9373e8eb4)...",
+    "2026-03-15 11:56:23,526 - [INFO] - [Runner] - Initializing sandbox: python:3.10-slim",
+    "2026-03-15 11:56:24,442 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 11:56:24,444 - [INFO] - [Runner] - New test case: created fresh sandbox container: 7cf4660fb09b",
+    "2026-03-15 11:56:24,445 - [INFO] - [Runner] - Executing command: pip install boto3 botocore",
+    "2026-03-15 11:56:25,026 - [INFO] - [Runner] - Command succeeded: pip install -q boto3 botocore...",
+    "2026-03-15 11:56:25,026 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 11:56:25,026 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install boto3 botocore import json import os...",
+    "2026-03-15 11:56:25,125 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=2.3385s",
+    "2026-03-15 11:56:25,127 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 11:56:25,129 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-15 11:56:25,133 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 11:56:25,134 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-15 11:56:25,136 - [INFO] - [CredentialDone] - Credential [1/1] (AWS Access Key) done: [INVALID]: AWS authentication rejected; ErrorCode=SignatureDoesNotMatch; Message=The request signature we calculated does not match the signature you provided. Check your AWS Secret Access Key and signing method. Consult the service documentation for details.",
+    "2026-03-15 11:56:25,136 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-15 11:56:25,137 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-15 11:56:25,138 - [INFO] - [AppEngine] - Workflow completed, total time: 27.40s",
+    "2026-03-15 11:56:25,139 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-15 11:56:25,139 - [INFO] - [AppEngine] -   #1 [AWS Access Key]: [INVALID]: AWS authentication rejected; ErrorCode=SignatureDoesNotMatch; Message=The request signature we calculated does not match the signature you provided. Check your AWS Secret Access Key and signing method. Consult the service documentation for details.",
+    "2026-03-15 11:56:25,140 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/raw_state.json"
+  ]
+}

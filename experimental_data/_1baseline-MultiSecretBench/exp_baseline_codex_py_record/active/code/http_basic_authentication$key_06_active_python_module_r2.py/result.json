@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/code/http_basic_authentication$key_06_active_python_module_r2.py.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "code",
+  "key_type": "http_basic_authentication",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 7.31,
+  "generation_time_s": 6.71,
+  "execution_time_s": 0.6,
+  "token_usage": {
+    "prompt_tokens": 2912,
+    "completion_tokens": 405,
+    "total_tokens": 3317
+  },
+  "timestamp": "2026-03-24 16:57:03",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

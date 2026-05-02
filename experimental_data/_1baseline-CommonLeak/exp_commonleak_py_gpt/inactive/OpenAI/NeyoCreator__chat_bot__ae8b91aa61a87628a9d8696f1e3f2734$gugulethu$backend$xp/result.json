@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/OpenAI/NeyoCreator__chat_bot__ae8b91aa61a87628a9d8696f1e3f2734$gugulethu$backend$xp.ts",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "NeyoCreator__chat_bot__ae8b91aa61a87628a9d8696f1e3f2734",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10",
+  "total_time_s": 9.76,
+  "generation_time_s": 9.22,
+  "execution_time_s": 0.54,
+  "token_usage": {
+    "prompt_tokens": 2988,
+    "completion_tokens": 642,
+    "total_tokens": 3630
+  },
+  "timestamp": "2026-04-12 17:23:30",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 5, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

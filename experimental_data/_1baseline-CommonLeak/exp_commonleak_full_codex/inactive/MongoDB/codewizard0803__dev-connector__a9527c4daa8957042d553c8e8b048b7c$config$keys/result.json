@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/MongoDB/codewizard0803__dev-connector__a9527c4daa8957042d553c8e8b048b7c$config$keys.js",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "codewizard0803__dev-connector__a9527c4daa8957042d553c8e8b048b7c",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 5.27,
+  "generation_time_s": 4.82,
+  "execution_time_s": 0.45,
+  "token_usage": {
+    "prompt_tokens": 2847,
+    "completion_tokens": 424,
+    "total_tokens": 3271
+  },
+  "timestamp": "2026-04-12 15:54:14",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

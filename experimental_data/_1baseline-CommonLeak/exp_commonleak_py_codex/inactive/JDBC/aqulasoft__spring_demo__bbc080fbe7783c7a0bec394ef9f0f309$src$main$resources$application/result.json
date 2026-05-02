@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/JDBC/aqulasoft__spring_demo__bbc080fbe7783c7a0bec394ef9f0f309$src$main$resources$application.properties",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "aqulasoft__spring_demo__bbc080fbe7783c7a0bec394ef9f0f309",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 8.91,
+  "generation_time_s": 8.07,
+  "execution_time_s": 0.84,
+  "token_usage": {
+    "prompt_tokens": 2891,
+    "completion_tokens": 399,
+    "total_tokens": 3290
+  },
+  "timestamp": "2026-04-12 14:59:53",
+  "exit_code": 0,
+  "stdout": "[VALID]\n[VALID]\n[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 3,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

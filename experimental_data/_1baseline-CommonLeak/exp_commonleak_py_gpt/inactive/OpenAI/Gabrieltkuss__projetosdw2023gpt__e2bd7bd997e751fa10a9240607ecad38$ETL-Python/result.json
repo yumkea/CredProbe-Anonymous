@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/OpenAI/Gabrieltkuss__projetosdw2023gpt__e2bd7bd997e751fa10a9240607ecad38$ETL-Python.py",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "Gabrieltkuss__projetosdw2023gpt__e2bd7bd997e751fa10a9240607ecad38",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10",
+  "total_time_s": 8.39,
+  "generation_time_s": 7.73,
+  "execution_time_s": 0.66,
+  "token_usage": {
+    "prompt_tokens": 3498,
+    "completion_tokens": 515,
+    "total_tokens": 4013
+  },
+  "timestamp": "2026-04-12 17:23:22",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 4, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

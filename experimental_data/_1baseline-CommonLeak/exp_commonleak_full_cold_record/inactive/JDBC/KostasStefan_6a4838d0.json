@@ -1,0 +1,228 @@
+{
+  "summary": {
+    "audit_file": "_dataset/commonleak/inactive/JDBC/KostasStefanidis__docker-images__716aee6e65abcdaa3655610234f1de1d$OracleVeridata$12.2.1.4$container-scripts$createOrStartVdtDomain.sh",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 6.49,
+    "timestamp": "2026-04-09T10:35:32.258897"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "MySQL",
+      "key_data": {
+        "host": "219.223.206.186",
+        "port": "3307",
+        "database": "testdb",
+        "user": "testuser",
+        "password": "TestPass124!"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "MySQL",
+      "key_data": {
+        "host": "219.223.206.186",
+        "port": "3307",
+        "database": "testdb",
+        "user": "testuser",
+        "password": "TestPass124!"
+      },
+      "verification_result": "[WARNING]: Service reachable at 219.223.206.186:3307; MySQL authentication rejected for user=testuser (error 1045)",
+      "timestamp": "2026-04-09T10:35:32.255718"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 4.6856,
+    "llm_record": {
+      "created_at": "2026-04-09T10:35:30.456352",
+      "model_name": "gpt-5.2",
+      "duration_time": 4.6832,
+      "total_tokens": 4881,
+      "prompt_tokens": 4808,
+      "completion_tokens": 73
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "MySQL",
+        "key_data": {
+          "host": "219.223.206.186",
+          "port": "3307",
+          "database": "testdb",
+          "user": "testuser",
+          "password": "TestPass124!"
+        }
+      },
+      "verification_result": "[WARNING]: Service reachable at 219.223.206.186:3307; MySQL authentication rejected for user=testuser (error 1045)",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.0013,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-04-09T10:35:30.464735",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install pymysql\nimport errno\nimport socket\nimport sys\n\nimport pymysql\n\n# region key_info\nhost = \"219.223.206.186\"\nport = 3307\ndatabase = \"testdb\"\nuser = \"testuser\"\npassword = \"TestPass124!\"\n# endregion\n\n\ndef _tcp_connect_test(target_host: str, target_port: int, timeout: float = 6.0) -> None:\n    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n    sock.settimeout(timeout)\n    try:\n        sock.connect((target_host, target_port))\n    except TimeoutError:\n        raise\n    except socket.timeout:\n        raise\n    except ConnectionRefusedError:\n        print(f\"[INVALID]: TCP connection refused to {target_host}:{target_port}\")\n        sys.exit(0)\n    except OSError as e:\n        if e.errno in (errno.ENETUNREACH, errno.EHOSTUNREACH):\n            print(\n                f\"[INVALID]: Network/host unreachable when connecting to {target_host}:{target_port} ({e})\"\n            )\n            sys.exit(0)\n        raise\n    finally:\n        try:\n            sock.close()\n        except Exception:\n            pass\n\n\ndef _mysql_auth_test(\n    target_host: str,\n    target_port: int,\n    target_user: str,\n    target_password: str,\n    target_db: str,\n    timeout: int = 6,\n) -> None:\n    conn = None\n    try:\n        conn = pymysql.connect(\n            host=target_host,\n            port=target_port,\n            user=target_user,\n            password=target_password,\n            database=target_db,\n            connect_timeout=timeout,\n            read_timeout=timeout,\n            write_timeout=timeout,\n            charset=\"utf8mb4\",\n            autocommit=True,\n            ssl=None,\n        )\n\n        with conn.cursor() as cur:\n            cur.execute(\"SELECT VERSION()\")\n            ver = cur.fetchone()\n            version_str = str(ver[0]) if ver and len(ver) > 0 else \"unknown\"\n\n        print(\n            f\"[VALID]: MySQL authentication succeeded to {target_host}:{target_port} db={target_db} user={target_user}; server_version={version_str}\"\n        )\n        sys.exit(0)\n\n    except (TimeoutError, socket.timeout) as e:\n        raise e\n\n    except pymysql.err.OperationalError as e:\n        code = None\n        msg = str(e)\n        if isinstance(e.args, tuple) and len(e.args) >= 1 and isinstance(e.args[0], int):\n            code = e.args[0]\n\n        if code in (1045,):\n            print(\n                f\"[WARNING]: Service reachable at {target_host}:{target_port}; MySQL authentication rejected for user={target_user} (error {code})\"\n            )\n            sys.exit(0)\n\n        if code in (1049,):\n            print(\n                f\"[WARNING]: MySQL authenticated/handshake reached at {target_host}:{target_port} but database not found db={target_db} (error {code})\"\n            )\n            sys.exit(0)\n\n        if code in (2003,):\n            if \"Connection refused\" in msg or \"Can't connect\" in msg:\n                print(f\"[INVALID]: Unable to connect to MySQL at {target_host}:{target_port} ({msg})\")\n                sys.exit(0)\n            raise\n\n        if code in (2013, 2006):\n            raise\n\n        raise\n\n    finally:\n        if conn is not None:\n            try:\n                conn.close()\n            except Exception:\n                pass\n\n\ndef main() -> None:\n    _tcp_connect_test(host, port, timeout=6.0)\n    _mysql_auth_test(host, port, user, password, database, timeout=6)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install pymysql"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[WARNING]: Service reachable at 219.223.206.186:3307; MySQL authentication rejected for user=testuser (error 1045)"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:35:32.041963",
+          "end_time": "2026-04-09T10:35:32.252222",
+          "duration": 1.2411,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: Service reachable at 219.223.206.186:3307; MySQL authentication rejected for user=testuser (error 1045)",
+          "error_msg": null,
+          "container_id": "4b98ae554803",
+          "commands_execution_time": 1.0291,
+          "script_execution_time": 0.21,
+          "executed_commands": [
+            {
+              "command": "pip install pymysql",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-04-09 10:35:25,770 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:35:25,770 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:35:25,771 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/JDBC/KostasStefanidis__docker-images__716aee6e65abcdaa3655610234f1de1d$OracleVeridata$12.2.1.4$container-scripts$createOrStartVdtDomain.sh, default to 'text'",
+    "2026-04-09 10:35:25,771 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/JDBC/KostasStefanidis__docker-images__716aee6e65abcdaa3655610234f1de1d$OracleVeridata$12.2.1.4$container-scripts$createOrStartVdtDomain.sh",
+    "2026-04-09 10:35:25,771 - [INFO] - [Extractor] - Extractor context: Processed KostasStefanidis__docker-images__716aee6e65abcdaa3655610234f1de1d$OracleVeridata$12.2.1.4$container-scripts$createOrStartVdtDomain.sh via MediaProcessor",
+    "2026-04-09 10:35:25,964 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:35:25,966 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Postgres', 'key_data': {'host': '219.223.206.186', 'port': '5433', 'database': 'testdb', 'user': 'testuser11', 'password': 'TestPass123!', 'raw_uri': 'postgresql://testuser11:TestPass123!@219.223.206.186:5433/testdb'}}]",
+    "2026-04-09 10:35:25,966 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/commonleak/inactive/JDBC/GispoCoding__infraO-open__5cfce829909bbe927903a7cc0f0fe1b3$docker-compose.yml",
+    "2026-04-09 10:35:25,966 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/JDBC/GispoCoding__infraO-open__5cfce829909bbe927903a7cc0f0fe1b3$docker-compose.yml, default to 'text'",
+    "2026-04-09 10:35:25,966 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-09 10:35:25,967 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:35:25,967 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Postgres",
+    "2026-04-09 10:35:25,968 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:35:25,969 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:35:25,969 - [INFO] - [Generator] - Generating code for Postgres",
+    "2026-04-09 10:35:25,969 - [INFO] - [RecipeStore] - Hit recipe for Postgres",
+    "2026-04-09 10:35:25,969 - [INFO] - [Generator] - [memory_hit] Using recipe for Postgres",
+    "2026-04-09 10:35:25,970 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:35:25,971 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:35:25,971 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:35:25,971 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:35:25,986 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:35:26,514 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:35:26,516 - [INFO] - [Runner] - New test case: created fresh sandbox container: 1f59570c4dd4",
+    "2026-04-09 10:35:26,516 - [INFO] - [Runner] - Executing command: pip install psycopg2-binary",
+    "2026-04-09 10:35:27,821 - [INFO] - [Runner] - Command succeeded: pip install psycopg2-binary...",
+    "2026-04-09 10:35:27,821 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:35:27,822 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install psycopg2-binary import socket import...",
+    "2026-04-09 10:35:28,051 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2293s",
+    "2026-04-09 10:35:28,052 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:35:28,052 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:35:28,053 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:35:28,054 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:35:28,055 - [INFO] - [CredentialDone] - Credential [1/1] (Postgres) done: [WARNING]: TCP reachable at 219.223.206.186:5433; PostgreSQL authentication/authorization failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+    "2026-04-09 10:35:28,055 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-09 10:35:28,056 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:35:28,057 - [INFO] - [AppEngine] - Workflow completed, total time: 4.87s",
+    "2026-04-09 10:35:28,057 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-09 10:35:28,057 - [INFO] - [AppEngine] -   #1 [Postgres]: [WARNING]: TCP reachable at 219.223.206.186:5433; PostgreSQL authentication/authorization failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+    "2026-04-09 10:35:28,058 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json",
+    "2026-04-09 10:35:28,059 - [INFO] - [Runner] - Destroy the sandbox container (1f59570c4dd4)...",
+    "2026-04-09 10:35:28,264 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-09T10:13:45.021200",
+    "2026-04-09 10:35:28,264 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-04-09 10:35:28,265 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:35:28,266 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:35:28,266 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/JDBC/SriramCoder__LibraryApplicationJavaFX__ca6a4ade1feca4326414496a4092027e$Final Project Java FX$src$DAO$DataSource.java",
+    "2026-04-09 10:35:28,266 - [INFO] - [Extractor] - Extractor context: Processed SriramCoder__LibraryApplicationJavaFX__ca6a4ade1feca4326414496a4092027e$Final Project Java FX$src$DAO$DataSource.java via MediaProcessor",
+    "2026-04-09 10:35:30,452 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:35:30,455 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'MySQL', 'key_data': {'host': '219.223.206.186', 'port': '3307', 'database': 'testdb', 'user': 'testuser', 'password': 'TestPass124!'}}]",
+    "2026-04-09 10:35:30,456 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/commonleak/inactive/JDBC/KostasStefanidis__docker-images__716aee6e65abcdaa3655610234f1de1d$OracleVeridata$12.2.1.4$container-scripts$createOrStartVdtDomain.sh",
+    "2026-04-09 10:35:30,456 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/JDBC/KostasStefanidis__docker-images__716aee6e65abcdaa3655610234f1de1d$OracleVeridata$12.2.1.4$container-scripts$createOrStartVdtDomain.sh, default to 'text'",
+    "2026-04-09 10:35:30,457 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-09 10:35:30,458 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:35:30,460 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: MySQL",
+    "2026-04-09 10:35:30,461 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:35:30,463 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:35:30,463 - [INFO] - [Generator] - Generating code for MySQL",
+    "2026-04-09 10:35:30,463 - [INFO] - [RecipeStore] - Hit recipe for MySQL",
+    "2026-04-09 10:35:30,464 - [INFO] - [Generator] - [memory_hit] Using recipe for MySQL",
+    "2026-04-09 10:35:30,465 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:35:30,466 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:35:30,466 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:35:30,466 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:35:30,481 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:35:31,009 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:35:31,010 - [INFO] - [Runner] - New test case: created fresh sandbox container: 4b98ae554803",
+    "2026-04-09 10:35:31,011 - [INFO] - [Runner] - Executing command: pip install pymysql",
+    "2026-04-09 10:35:31,098 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:35:31,099 - [INFO] - [Extractor] - success, Found 2 credential(s): [{'key_type': 'MySQL', 'key_data': {'host': '219.223.206.186', 'port': '3307', 'database': 'testdb', 'user': 'testuser', 'password': 'TestPass124!'}}, {'key_type': 'MySQL', 'key_data': {'url': 'jdbc:mysql://219.223.206.186:3307/testdb?user=testuser&password=TestPass124!', 'user': 'fpuser', 'password': '510'}}]",
+    "2026-04-09 10:35:31,100 - [INFO] - [Extractor] - Deduplicated credentials: 2 -> 1",
+    "2026-04-09 10:35:31,101 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/commonleak/inactive/JDBC/SriramCoder__LibraryApplicationJavaFX__ca6a4ade1feca4326414496a4092027e$Final Project Java FX$src$DAO$DataSource.java",
+    "2026-04-09 10:35:31,102 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-09 10:35:31,102 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:35:31,103 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: MySQL",
+    "2026-04-09 10:35:31,104 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:35:31,104 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:35:31,105 - [INFO] - [Generator] - Generating code for MySQL",
+    "2026-04-09 10:35:31,105 - [INFO] - [RecipeStore] - Hit recipe for MySQL",
+    "2026-04-09 10:35:31,106 - [INFO] - [Generator] - [memory_hit] Using recipe for MySQL",
+    "2026-04-09 10:35:31,107 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:35:31,109 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:35:31,109 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:35:31,110 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:35:31,121 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:35:31,659 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:35:31,659 - [INFO] - [Runner] - New test case: created fresh sandbox container: 5521bf4c6258",
+    "2026-04-09 10:35:31,660 - [INFO] - [Runner] - Executing command: pip install pymysql",
+    "2026-04-09 10:35:31,715 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:35:32,040 - [INFO] - [Runner] - Command succeeded: pip install pymysql...",
+    "2026-04-09 10:35:32,040 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:35:32,042 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymysql import errno import socket i...",
+    "2026-04-09 10:35:32,252 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.21s",
+    "2026-04-09 10:35:32,252 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:35:32,253 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:35:32,254 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:35:32,254 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:35:32,255 - [INFO] - [CredentialDone] - Credential [1/1] (MySQL) done: [WARNING]: Service reachable at 219.223.206.186:3307; MySQL authentication rejected for user=testuser (error 1045)",
+    "2026-04-09 10:35:32,255 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-09 10:35:32,256 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:35:32,257 - [INFO] - [AppEngine] - Workflow completed, total time: 6.49s",
+    "2026-04-09 10:35:32,257 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-09 10:35:32,257 - [INFO] - [AppEngine] -   #1 [MySQL]: [WARNING]: Service reachable at 219.223.206.186:3307; MySQL authentication rejected for user=testuser (error 1045)",
+    "2026-04-09 10:35:32,258 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json"
+  ]
+}

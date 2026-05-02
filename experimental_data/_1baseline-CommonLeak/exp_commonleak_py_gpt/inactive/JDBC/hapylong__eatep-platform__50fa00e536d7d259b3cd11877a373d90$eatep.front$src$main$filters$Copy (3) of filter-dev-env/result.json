@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/JDBC/hapylong__eatep-platform__50fa00e536d7d259b3cd11877a373d90$eatep.front$src$main$filters$Copy (3) of filter-dev-env.properties",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "hapylong__eatep-platform__50fa00e536d7d259b3cd11877a373d90",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10",
+  "total_time_s": 19.99,
+  "generation_time_s": 19.17,
+  "execution_time_s": 0.82,
+  "token_usage": {
+    "prompt_tokens": 4178,
+    "completion_tokens": 1596,
+    "total_tokens": 5774
+  },
+  "timestamp": "2026-04-12 17:22:09",
+  "exit_code": 0,
+  "stdout": "[INVALID]\n[INVALID]\n[INVALID]\n[VALID]\n[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 4,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

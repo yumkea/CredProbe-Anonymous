@@ -1,0 +1,450 @@
+{
+  "summary": {
+    "audit_file": "_dataset/commonleak/inactive/HuggingFace/John6868686__gpt_academic__1a4caa2e08d1806413f4ff36c73d082c$config.py",
+    "media_type": "text",
+    "total_credentials": 2,
+    "workflow_time_seconds": 54.41,
+    "timestamp": "2026-04-09T10:34:22.329122"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "Xfyun",
+      "key_data": {
+        "client_id": "00000000",
+        "client_secret": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "api_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "id": 1,
+      "key_type": "Huggingface Token",
+      "key_data": {
+        "token": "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"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "Xfyun",
+      "key_data": {
+        "client_id": "00000000",
+        "client_secret": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "api_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "verification_result": "[WARNING]: Network error while verifying credentials; url=https://auth.xfyun.cn/auth/v1/token; error=SSLError: HTTPSConnectionPool(host='auth.xfyun.cn', port=443): Max retries exceeded with url: /auth/v1/token (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1007)')))",
+      "timestamp": "2026-04-09T10:34:14.590398"
+    },
+    {
+      "id": 1,
+      "key_type": "Huggingface Token",
+      "key_data": {
+        "token": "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"
+      },
+      "verification_result": "[INVALID]: Authentication rejected (401) by https://huggingface.co/api/whoami-v2",
+      "timestamp": "2026-04-09T10:34:22.323782"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 3.3257,
+    "llm_record": {
+      "created_at": "2026-04-09T10:33:31.248472",
+      "model_name": "gpt-5.2",
+      "duration_time": 3.3246,
+      "total_tokens": 6272,
+      "prompt_tokens": 6156,
+      "completion_tokens": 116
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "Xfyun",
+        "key_data": {
+          "client_id": "00000000",
+          "client_secret": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "api_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "verification_result": "[WARNING]: Network error while verifying credentials; url=https://auth.xfyun.cn/auth/v1/token; error=SSLError: HTTPSConnectionPool(host='auth.xfyun.cn', port=443): Max retries exceeded with url: /auth/v1/token (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1007)')))",
+      "recipe_source": "llm",
+      "retry_count": 1,
+      "generator_record": {
+        "status": "success",
+        "duration": 17.9484,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-09T10:33:49.200410",
+          "model_name": "gpt-5.2",
+          "duration_time": 17.9477,
+          "total_tokens": 3379,
+          "prompt_tokens": 2031,
+          "completion_tokens": 1348
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport base64\nimport hashlib\nimport hmac\nimport json\nimport time\nfrom urllib.parse import urlencode\n\nimport requests\n\n# region key_info\nkey_type = \"Xfyun\"\nclient_id = \"00000000\"\nclient_secret = \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"\napi_key = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n# endregion\n\n\ndef _b64url(data: bytes) -> str:\n    return base64.urlsafe_b64encode(data).decode(\"utf-8\").rstrip(\"=\")\n\n\ndef _jwt_hs256(payload: dict, secret: str) -> str:\n    header = {\"alg\": \"HS256\", \"typ\": \"JWT\"}\n    header_b64 = _b64url(json.dumps(header, separators=(\",\", \":\")).encode(\"utf-8\"))\n    payload_b64 = _b64url(json.dumps(payload, separators=(\",\", \":\")).encode(\"utf-8\"))\n    signing_input = f\"{header_b64}.{payload_b64}\".encode(\"utf-8\")\n    sig = hmac.new(secret.encode(\"utf-8\"), signing_input, hashlib.sha256).digest()\n    return f\"{header_b64}.{payload_b64}.{_b64url(sig)}\"\n\n\ndef _post_with_timeout(url: str, headers: dict, data: dict, timeout_s: float = 6.5) -> requests.Response:\n    # Requests respects HTTP(S)_PROXY / ALL_PROXY by default.\n    return requests.post(\n        url,\n        headers=headers,\n        data=urlencode(data),\n        timeout=timeout_s,\n        allow_redirects=False,\n    )\n\n\ndef main() -> None:\n    if key_type != \"Xfyun\":\n        print(\"[INVALID]: Unsupported key_type\")\n        return\n\n    # iFLYTEK Spark (讯飞星火) public auth endpoint (HTTP API):\n    # https://auth.xfyun.cn/auth/v1/token\n    # This performs real online verification of (client_id, client_secret).\n    # Note: api_key is not used by this endpoint; only partial verification possible.\n    url = \"https://auth.xfyun.cn/auth/v1/token\"\n\n    ts = int(time.time())\n    payload = {\n        \"aud\": \"https://auth.xfyun.cn/auth/v1/token\",\n        \"iat\": ts,\n        \"exp\": ts + 3600,\n    }\n    jwt_token = _jwt_hs256(payload, client_secret)\n\n    headers = {\n        \"Content-Type\": \"application/x-www-form-urlencoded;charset=UTF-8\",\n        \"Authorization\": f\"Bearer {jwt_token}\",\n    }\n    data = {\n        \"grant_type\": \"client_credentials\",\n        \"appid\": client_id,\n    }\n\n    try:\n        resp = _post_with_timeout(url, headers=headers, data=data)\n    except (requests.exceptions.Timeout, requests.exceptions.ConnectTimeout, requests.exceptions.ReadTimeout):\n        raise\n\n    status = resp.status_code\n    ct = (resp.headers.get(\"Content-Type\") or \"\").lower()\n    body_text = resp.text\n\n    evidence_prefix = f\"HTTP {status} from {url}\"\n\n    # Try to parse JSON for auditable evidence.\n    parsed = None\n    if \"application/json\" in ct:\n        try:\n            parsed = resp.json()\n        except Exception:\n            parsed = None\n\n    if 200 <= status <= 299:\n        # Authentication accepted (client_id + client_secret valid)\n        # api_key cannot be verified with this endpoint.\n        token_hint = None\n        if isinstance(parsed, dict):\n            token_hint = parsed.get(\"access_token\") or parsed.get(\"token\")\n        if token_hint:\n            token_hint = str(token_hint)\n            token_hint = token_hint[:12] + \"...\" if len(token_hint) > 12 else token_hint\n            print(\n                \"[WARNING]: client_id+client_secret accepted; api_key not verifiable via this auth endpoint; \"\n                f\"{evidence_prefix}; token_hint={token_hint}\"\n            )\n        else:\n            print(\n                \"[WARNING]: client_id+client_secret accepted; api_key not verifiable via this auth endpoint; \"\n                f\"{evidence_prefix}\"\n            )\n        return\n\n    if status in (401, 403):\n        # Service reachable, auth rejected.\n        err_detail = None\n        if isinstance(parsed, dict):\n            err_detail = parsed.get(\"message\") or parsed.get(\"error\") or parsed.get(\"msg\")\n        if not err_detail:\n            err_detail = body_text[:200].strip().replace(\"\\n\", \" \")\n        print(f\"[WARNING]: Authentication rejected; {evidence_prefix}; detail={err_detail}\")\n        return\n\n    if 300 <= status <= 399:\n        loc = resp.headers.get(\"Location\")\n        loc_info = f\"; Location={loc}\" if loc else \"\"\n        print(f\"[WARNING]: Redirection received; {evidence_prefix}{loc_info}\")\n        return\n\n    if 500 <= status <= 599:\n        print(f\"[INVALID]: Server error; {evidence_prefix}\")\n        return\n\n    # Other 4xx or unexpected codes\n    err_detail = None\n    if isinstance(parsed, dict):\n        err_detail = parsed.get(\"message\") or parsed.get(\"error\") or parsed.get(\"msg\")\n    if not err_detail:\n        err_detail = body_text[:200].strip().replace(\"\\n\", \" \")\n    print(f\"[WARNING]: Unexpected client response; {evidence_prefix}; detail={err_detail}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        },
+        {
+          "code": "# pip install requests\nimport base64\nimport hashlib\nimport hmac\nimport json\nimport time\nfrom urllib.parse import urlencode\n\nimport requests\n\n# region key_info\nkey_type = \"Xfyun\"\nclient_id = \"00000000\"\nclient_secret = \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"\napi_key = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n# endregion\n\n\ndef _b64url(data: bytes) -> str:\n    return base64.urlsafe_b64encode(data).decode(\"utf-8\").rstrip(\"=\")\n\n\ndef _jwt_hs256(payload: dict, secret: str) -> str:\n    header = {\"alg\": \"HS256\", \"typ\": \"JWT\"}\n    header_b64 = _b64url(json.dumps(header, separators=(\",\", \":\")).encode(\"utf-8\"))\n    payload_b64 = _b64url(json.dumps(payload, separators=(\",\", \":\")).encode(\"utf-8\"))\n    signing_input = f\"{header_b64}.{payload_b64}\".encode(\"utf-8\")\n    sig = hmac.new(secret.encode(\"utf-8\"), signing_input, hashlib.sha256).digest()\n    return f\"{header_b64}.{payload_b64}.{_b64url(sig)}\"\n\n\ndef _post_with_timeout(url: str, headers: dict, data: dict, timeout_s: float = 6.5) -> requests.Response:\n    # Requests respects HTTP(S)_PROXY / ALL_PROXY by default.\n    return requests.post(\n        url,\n        headers=headers,\n        data=urlencode(data),\n        timeout=timeout_s,\n        allow_redirects=False,\n    )\n\n\ndef main() -> None:\n    if key_type != \"Xfyun\":\n        print(\"[INVALID]: Unsupported key_type\")\n        return\n\n    url = \"https://auth.xfyun.cn/auth/v1/token\"\n\n    ts = int(time.time())\n    payload = {\n        \"aud\": url,\n        \"iat\": ts,\n        \"exp\": ts + 3600,\n    }\n    jwt_token = _jwt_hs256(payload, client_secret)\n\n    headers = {\n        \"Content-Type\": \"application/x-www-form-urlencoded;charset=UTF-8\",\n        \"Authorization\": f\"Bearer {jwt_token}\",\n    }\n    data = {\n        \"grant_type\": \"client_credentials\",\n        \"appid\": client_id,\n    }\n\n    try:\n        resp = _post_with_timeout(url, headers=headers, data=data)\n    except (\n        requests.exceptions.SSLError,\n        requests.exceptions.ProxyError,\n        requests.exceptions.Timeout,\n        requests.exceptions.ConnectTimeout,\n        requests.exceptions.ReadTimeout,\n        requests.exceptions.ConnectionError,\n        requests.exceptions.RequestException,\n    ) as e:\n        # Network/environment issues cannot prove credentials invalid.\n        print(f\"[WARNING]: Network error while verifying credentials; url={url}; error={type(e).__name__}: {e}\")\n        return\n\n    status = resp.status_code\n    ct = (resp.headers.get(\"Content-Type\") or \"\").lower()\n    body_text = resp.text or \"\"\n\n    evidence_prefix = f\"HTTP {status} from {url}\"\n\n    parsed = None\n    if \"application/json\" in ct:\n        try:\n            parsed = resp.json()\n        except Exception:\n            parsed = None\n\n    if 200 <= status <= 299:\n        token_hint = None\n        if isinstance(parsed, dict):\n            token_hint = parsed.get(\"access_token\") or parsed.get(\"token\")\n        if token_hint:\n            token_hint = str(token_hint)\n            token_hint = token_hint[:12] + \"...\" if len(token_hint) > 12 else token_hint\n            print(\n                \"[WARNING]: client_id+client_secret accepted; api_key not verifiable via this auth endpoint; \"\n                f\"{evidence_prefix}; token_hint={token_hint}\"\n            )\n        else:\n            print(\n                \"[WARNING]: client_id+client_secret accepted; api_key not verifiable via this auth endpoint; \"\n                f\"{evidence_prefix}\"\n            )\n        return\n\n    if status in (401, 403):\n        err_detail = None\n        if isinstance(parsed, dict):\n            err_detail = parsed.get(\"message\") or parsed.get(\"error\") or parsed.get(\"msg\")\n        if not err_detail:\n            err_detail = body_text[:200].strip().replace(\"\\n\", \" \")\n        print(f\"[WARNING]: Authentication rejected; {evidence_prefix}; detail={err_detail}\")\n        return\n\n    if 300 <= status <= 399:\n        loc = resp.headers.get(\"Location\")\n        loc_info = f\"; Location={loc}\" if loc else \"\"\n        print(f\"[WARNING]: Redirection received; {evidence_prefix}{loc_info}\")\n        return\n\n    if 500 <= status <= 599:\n        print(f\"[INVALID]: Server error; {evidence_prefix}\")\n        return\n\n    err_detail = None\n    if isinstance(parsed, dict):\n        err_detail = parsed.get(\"message\") or parsed.get(\"error\") or parsed.get(\"msg\")\n    if not err_detail:\n        err_detail = body_text[:200].strip().replace(\"\\n\", \" \")\n    print(f\"[WARNING]: Unexpected client response; {evidence_prefix}; detail={err_detail}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "urllib3.exceptions.SSLError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1007)\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.10/dist-packages/requests/adapters.py\", line 645, in send\n    resp = conn.urlopen(\n  File \"/usr/local/lib/python3.10/dist-packages/urllib3/connectionpool.py\", line 841, in urlopen\n    retries = retries.increment(\n  File \"/usr/local/lib/python3.10/dist-packages/urllib3/util/retry.py\", line 535, in increment\n    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]\nurllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='auth.xfyun.cn', port=443): Max retries exceeded with url: /auth/v1/token (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1007)')))\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/task_e99bd584538a4ab19d58f6eb137b6b1a.py\", line 140, in <module>\n    main()\n  File \"/tmp/task_e99bd584538a4ab19d58f6eb137b6b1a.py\", line 72, in main\n    resp = _post_with_timeout(url, headers=headers, data=data)\n  File \"/tmp/task_e99bd584538a4ab19d58f6eb137b6b1a.py\", line 34, in _post_with_timeout\n    return requests.post(\n  File \"/usr/local/lib/python3.10/dist-packages/requests/api.py\", line 115, in post\n    return request(\"post\", url, data=data, json=json, **kwargs)\n  File \"/usr/local/lib/python3.10/dist-packages/requests/api.py\", line 59, in request\n    return session.request(method=method, url=url, **kwargs)\n  File \"/usr/local/lib/python3.10/dist-packages/requests/sessions.py\", line 592, in request\n    resp = self.send(prep, **send_kwargs)\n  File \"/usr/local/lib/python3.10/dist-packages/requests/sessions.py\", line 706, in send\n    r = adapter.send(request, **kwargs)\n  File \"/usr/local/lib/python3.10/dist-packages/requests/adapters.py\", line 676, in send\n    raise SSLError(e, request=request)\nrequests.exceptions.SSLError: HTTPSConnectionPool(host='auth.xfyun.cn', port=443): Max retries exceeded with url: /auth/v1/token (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1007)')))",
+        "[WARNING]: Network error while verifying credentials; url=https://auth.xfyun.cn/auth/v1/token; error=SSLError: HTTPSConnectionPool(host='auth.xfyun.cn', port=443): Max retries exceeded with url: /auth/v1/token (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1007)')))"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:33:52.084239",
+          "end_time": "2026-04-09T10:33:57.542131",
+          "duration": 7.6724,
+          "status": "failed",
+          "code_run_success": false,
+          "output": "urllib3.exceptions.SSLError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1007)\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.10/dist-packages/requests/adapters.py\", line 645, in send\n    resp = conn.urlopen(\n  File \"/usr/local/lib/python3.10/dist-packages/urllib3/connectionpool.py\", line 841, in urlopen\n    retries = retries.increment(\n  File \"/usr/local/lib/python3.10/dist-packages/urllib3/util/retry.py\", line 535, in increment\n    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]\nurllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='auth.xfyun.cn', port=443): Max retries exceeded with url: /auth/v1/token (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1007)')))\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/task_e99bd584538a4ab19d58f6eb137b6b1a.py\", line 140, in <module>\n    main()\n  File \"/tmp/task_e99bd584538a4ab19d58f6eb137b6b1a.py\", line 72, in main\n    resp = _post_with_timeout(url, headers=headers, data=data)\n  File \"/tmp/task_e99bd584538a4ab19d58f6eb137b6b1a.py\", line 34, in _post_with_timeout\n    return requests.post(\n  File \"/usr/local/lib/python3.10/dist-packages/requests/api.py\", line 115, in post\n    return request(\"post\", url, data=data, json=json, **kwargs)\n  File \"/usr/local/lib/python3.10/dist-packages/requests/api.py\", line 59, in request\n    return session.request(method=method, url=url, **kwargs)\n  File \"/usr/local/lib/python3.10/dist-packages/requests/sessions.py\", line 592, in request\n    resp = self.send(prep, **send_kwargs)\n  File \"/usr/local/lib/python3.10/dist-packages/requests/sessions.py\", line 706, in send\n    r = adapter.send(request, **kwargs)\n  File \"/usr/local/lib/python3.10/dist-packages/requests/adapters.py\", line 676, in send\n    raise SSLError(e, request=request)\nrequests.exceptions.SSLError: HTTPSConnectionPool(host='auth.xfyun.cn', port=443): Max retries exceeded with url: /auth/v1/token (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1007)')))",
+          "error_msg": "Code execution failed (errors detected in output)",
+          "container_id": "a30bbd4ba58f",
+          "commands_execution_time": 2.2136,
+          "script_execution_time": 5.4577,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        },
+        {
+          "start_time": "2026-04-09T10:34:09.282646",
+          "end_time": "2026-04-09T10:34:14.584696",
+          "duration": 5.3022,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: Network error while verifying credentials; url=https://auth.xfyun.cn/auth/v1/token; error=SSLError: HTTPSConnectionPool(host='auth.xfyun.cn', port=443): Max retries exceeded with url: /auth/v1/token (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1007)')))",
+          "error_msg": null,
+          "container_id": "a30bbd4ba58f",
+          "commands_execution_time": 0.0,
+          "script_execution_time": 5.3018,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [
+        {
+          "start_time": "2026-04-09T10:33:57.545103",
+          "end_time": "2026-04-09T10:34:09.278822",
+          "duration": 11.7322,
+          "status": "success",
+          "error_msg": null,
+          "llm_record": {
+            "created_at": "2026-04-09T10:34:09.278739",
+            "model_name": "gpt-5.2",
+            "duration_time": 11.7322,
+            "total_tokens": 4999,
+            "prompt_tokens": 3712,
+            "completion_tokens": 1287
+          },
+          "diagnosis_type": "env",
+          "diagnosis_detail": "matched: SSLError, SSL:, timeout"
+        }
+      ],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 1,
+      "key_info": {
+        "key_type": "Huggingface Token",
+        "key_data": {
+          "token": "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"
+        }
+      },
+      "verification_result": "[INVALID]: Authentication rejected (401) by https://huggingface.co/api/whoami-v2",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.001,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-04-09T10:34:14.596166",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport os\nimport sys\nimport time\n\nimport requests\n\n# region key_info\nhf_token = \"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\"\n# endregion\n\n\ndef main() -> None:\n    url = \"https://huggingface.co/api/whoami-v2\"\n\n    session = requests.Session()\n    session.headers.update({\n        \"Authorization\": f\"Bearer {hf_token}\",\n        \"User-Agent\": \"cred-verify/1.0\",\n        \"Accept\": \"application/json\",\n    })\n\n    timeout = 7\n\n    try:\n        resp = session.get(url, timeout=timeout, allow_redirects=False)\n    except (requests.exceptions.ConnectTimeout, requests.exceptions.ReadTimeout, requests.exceptions.Timeout):\n        raise\n\n    status = resp.status_code\n\n    if 200 <= status <= 299:\n        try:\n            data = resp.json()\n        except ValueError:\n            data = None\n\n        username = None\n        if isinstance(data, dict):\n            username = data.get(\"name\") or data.get(\"user\") or data.get(\"username\")\n            if isinstance(data.get(\"user\"), dict):\n                username = username or data[\"user\"].get(\"name\") or data[\"user\"].get(\"username\")\n\n        evidence = {\n            \"http_status\": status,\n            \"endpoint\": url,\n            \"user\": username,\n        }\n        print(f\"[VALID]: {json.dumps(evidence, ensure_ascii=False, sort_keys=True)}\")\n        return\n\n    if status == 401:\n        print(f\"[INVALID]: Authentication rejected (401) by {url}\")\n        return\n\n    if status == 403:\n        print(f\"[INVALID]: Access forbidden (403) by {url}\")\n        return\n\n    if 300 <= status <= 399:\n        loc = resp.headers.get(\"Location\")\n        print(f\"[INVALID]: Unexpected redirect ({status}) from {url} location={loc}\")\n        return\n\n    if 500 <= status <= 599:\n        print(f\"[INVALID]: Server error ({status}) from {url}\")\n        return\n\n    body_snippet = resp.text[:200].replace(\"\\n\", \" \").replace(\"\\r\", \" \")\n    print(f\"[INVALID]: Unexpected HTTP status {status} from {url}; body_snippet={body_snippet}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: Authentication rejected (401) by https://huggingface.co/api/whoami-v2"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:34:19.582364",
+          "end_time": "2026-04-09T10:34:22.318206",
+          "duration": 6.883,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: Authentication rejected (401) by https://huggingface.co/api/whoami-v2",
+          "error_msg": null,
+          "container_id": "662883ab9bf8",
+          "commands_execution_time": 4.1463,
+          "script_execution_time": 2.7356,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-04-09 10:33:27,922 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:33:27,922 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:33:27,922 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/HuggingFace/John6868686__gpt_academic__1a4caa2e08d1806413f4ff36c73d082c$config.py",
+    "2026-04-09 10:33:27,923 - [INFO] - [Extractor] - Extractor context: Processed John6868686__gpt_academic__1a4caa2e08d1806413f4ff36c73d082c$config.py via MediaProcessor",
+    "2026-04-09 10:33:28,379 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:33:28,381 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Huggingface Token', 'key_data': {'token': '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'}}]",
+    "2026-04-09 10:33:28,381 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/commonleak/inactive/HuggingFace/Gavesh01__EmoRabbit__e02c5ea4b5a0c58b4e71aa49330ee4f0$Emo-Rabbit$app.py",
+    "2026-04-09 10:33:28,381 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-09 10:33:28,382 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:33:28,383 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Huggingface Token",
+    "2026-04-09 10:33:28,383 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:33:28,384 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:33:28,384 - [INFO] - [Generator] - Generating code for Huggingface Token",
+    "2026-04-09 10:33:28,384 - [INFO] - [RecipeStore] - Hit recipe for Huggingface Token",
+    "2026-04-09 10:33:28,385 - [INFO] - [Generator] - [memory_hit] Using recipe for Huggingface Token",
+    "2026-04-09 10:33:28,386 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:33:28,387 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:33:28,387 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:33:28,387 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:33:28,398 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:33:28,907 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:33:28,908 - [INFO] - [Runner] - New test case: created fresh sandbox container: 834ebcea240a",
+    "2026-04-09 10:33:28,908 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-09 10:33:30,580 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-09 10:33:30,580 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:33:30,581 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-04-09 10:33:31,244 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:33:31,248 - [INFO] - [Extractor] - success, Found 2 credential(s): [{'key_type': 'Xfyun', 'key_data': {'client_id': '00000000', 'client_secret': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 'api_key': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'}}, {'key_type': 'Huggingface Token', 'key_data': {'token': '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'}}]",
+    "2026-04-09 10:33:31,248 - [INFO] - [Extractor] - Extracted 2 credential(s) from _dataset/commonleak/inactive/HuggingFace/John6868686__gpt_academic__1a4caa2e08d1806413f4ff36c73d082c$config.py",
+    "2026-04-09 10:33:31,249 - [INFO] - [Workflow] - Extracted 2 credential(s), dispatching",
+    "2026-04-09 10:33:31,249 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:33:31,250 - [INFO] - [CredentialDispatcher] - Processing credential [1/2]: Xfyun",
+    "2026-04-09 10:33:31,251 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:33:31,251 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:33:31,252 - [INFO] - [Generator] - Generating code for Xfyun",
+    "2026-04-09 10:33:31,252 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:33:31,729 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.1479s",
+    "2026-04-09 10:33:31,731 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:33:31,732 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:33:31,734 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:33:31,734 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:33:31,735 - [INFO] - [CredentialDone] - Credential [1/1] (Huggingface Token) done: [INVALID]: Authentication rejected by service: {\"detail\": \"Invalid username or password.\", \"endpoint\": \"https://huggingface.co/api/whoami-v2\", \"http_status\": 401}",
+    "2026-04-09 10:33:31,736 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-09 10:33:31,736 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:33:31,737 - [INFO] - [AppEngine] - Workflow completed, total time: 8.02s",
+    "2026-04-09 10:33:31,738 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-09 10:33:31,738 - [INFO] - [AppEngine] -   #1 [Huggingface Token]: [INVALID]: Authentication rejected by service: {\"detail\": \"Invalid username or password.\", \"endpoint\": \"https://huggingface.co/api/whoami-v2\", \"http_status\": 401}",
+    "2026-04-09 10:33:31,739 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json",
+    "2026-04-09 10:33:31,740 - [INFO] - [Runner] - Destroy the sandbox container (834ebcea240a)...",
+    "2026-04-09 10:33:31,947 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-09T10:13:45.021200",
+    "2026-04-09 10:33:31,948 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-04-09 10:33:31,949 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:33:31,950 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:33:31,950 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/HuggingFace/PeterChenTW__openai-English-writing-evaluation__b2d1eccb64ca62e668b8ff74e4f28acf$text_to_speech_old.py",
+    "2026-04-09 10:33:31,950 - [INFO] - [Extractor] - Extractor context: Processed PeterChenTW__openai-English-writing-evaluation__b2d1eccb64ca62e668b8ff74e4f28acf$text_to_speech_old.py via MediaProcessor",
+    "2026-04-09 10:33:34,058 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:33:34,060 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Huggingface Token', 'key_data': {'token': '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'}}]",
+    "2026-04-09 10:33:34,060 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/commonleak/inactive/HuggingFace/PeterChenTW__openai-English-writing-evaluation__b2d1eccb64ca62e668b8ff74e4f28acf$text_to_speech_old.py",
+    "2026-04-09 10:33:34,060 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-09 10:33:34,061 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:33:34,061 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Huggingface Token",
+    "2026-04-09 10:33:34,062 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:33:34,063 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:33:34,063 - [INFO] - [Generator] - Generating code for Huggingface Token",
+    "2026-04-09 10:33:34,063 - [INFO] - [RecipeStore] - Hit recipe for Huggingface Token",
+    "2026-04-09 10:33:34,064 - [INFO] - [Generator] - [memory_hit] Using recipe for Huggingface Token",
+    "2026-04-09 10:33:34,064 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:33:34,065 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:33:34,065 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:33:34,065 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:33:34,081 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:33:34,691 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:33:34,692 - [INFO] - [Runner] - New test case: created fresh sandbox container: 54ea00f4164c",
+    "2026-04-09 10:33:34,693 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-09 10:33:36,247 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-09 10:33:36,248 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:33:36,248 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-04-09 10:33:37,368 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.1195s",
+    "2026-04-09 10:33:37,369 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:33:37,370 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:33:37,371 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:33:37,372 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:33:37,373 - [INFO] - [CredentialDone] - Credential [1/1] (Huggingface Token) done: [INVALID]: Authentication rejected by service: {\"detail\": \"Invalid username or password.\", \"endpoint\": \"https://huggingface.co/api/whoami-v2\", \"http_status\": 401}",
+    "2026-04-09 10:33:37,373 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-09 10:33:37,373 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:33:37,374 - [INFO] - [AppEngine] - Workflow completed, total time: 5.43s",
+    "2026-04-09 10:33:37,375 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-09 10:33:37,375 - [INFO] - [AppEngine] -   #1 [Huggingface Token]: [INVALID]: Authentication rejected by service: {\"detail\": \"Invalid username or password.\", \"endpoint\": \"https://huggingface.co/api/whoami-v2\", \"http_status\": 401}",
+    "2026-04-09 10:33:37,376 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json",
+    "2026-04-09 10:33:37,376 - [INFO] - [Runner] - Destroy the sandbox container (54ea00f4164c)...",
+    "2026-04-09 10:33:37,573 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-09T10:13:45.021200",
+    "2026-04-09 10:33:37,574 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-04-09 10:33:37,576 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:33:37,577 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:33:37,577 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/HuggingFace/Theory903__Vidya_AI__9088a58f1df3c71f7a3c3a33e13289d5$AIBOT$.env, default to 'text'",
+    "2026-04-09 10:33:37,577 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/HuggingFace/Theory903__Vidya_AI__9088a58f1df3c71f7a3c3a33e13289d5$AIBOT$.env",
+    "2026-04-09 10:33:37,577 - [INFO] - [Extractor] - Extractor context: Processed Theory903__Vidya_AI__9088a58f1df3c71f7a3c3a33e13289d5$AIBOT$.env via MediaProcessor",
+    "2026-04-09 10:33:42,158 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:33:42,169 - [INFO] - [Extractor] - success, Found 4 credential(s): [{'key_type': 'Discord Bot Token', 'key_data': {'token': 'MTE1Nzc5MDE5MTk2OTM3MDI2NA.GlQDEB.y3eQn8Rr_pnYXyubOyB7BQG_Vqp5ESJGLt1Hqc'}}, {'key_type': 'OpenAI', 'key_data': {'api_key': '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'}}, {'key_type': 'Huggingface Token', 'key_data': {'token': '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'}}, {'key_type': 'Google API Key', 'key_data': {'api_key': 'AIzaSyDINuqsu4c9iHlkjGsOaoGoEoTrRY_xaWk'}}]",
+    "2026-04-09 10:33:42,170 - [INFO] - [Extractor] - Extracted 4 credential(s) from _dataset/commonleak/inactive/HuggingFace/Theory903__Vidya_AI__9088a58f1df3c71f7a3c3a33e13289d5$AIBOT$.env",
+    "2026-04-09 10:33:42,170 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/HuggingFace/Theory903__Vidya_AI__9088a58f1df3c71f7a3c3a33e13289d5$AIBOT$.env, default to 'text'",
+    "2026-04-09 10:33:42,171 - [INFO] - [Workflow] - Extracted 4 credential(s), dispatching",
+    "2026-04-09 10:33:42,172 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:33:42,174 - [INFO] - [CredentialDispatcher] - Processing credential [1/4]: Discord Bot Token",
+    "2026-04-09 10:33:42,175 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:33:42,177 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:33:42,177 - [INFO] - [Generator] - Generating code for Discord Bot Token",
+    "2026-04-09 10:33:42,177 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:33:49,190 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:33:49,201 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:33:49,204 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:33:49,204 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:33:49,204 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:33:49,217 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:33:49,868 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:33:49,869 - [INFO] - [Runner] - New test case: created fresh sandbox container: a30bbd4ba58f",
+    "2026-04-09 10:33:49,869 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-09 10:33:50,778 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:33:50,796 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:33:50,797 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:33:50,797 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:33:50,797 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:33:50,809 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:33:51,434 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:33:51,435 - [INFO] - [Runner] - New test case: created fresh sandbox container: 9418110e7ab8",
+    "2026-04-09 10:33:51,435 - [INFO] - [Runner] - Executing command: pip install -q requests",
+    "2026-04-09 10:33:52,083 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-09 10:33:52,083 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:33:52,084 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import base64 import hashli...",
+    "2026-04-09 10:33:53,973 - [INFO] - [Runner] - Command succeeded: pip install -q requests...",
+    "2026-04-09 10:33:53,974 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:33:53,974 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import sys impo...",
+    "2026-04-09 10:33:56,438 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=2.464s",
+    "2026-04-09 10:33:56,440 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:33:56,441 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:33:56,442 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:33:56,442 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:33:56,444 - [INFO] - [CredentialDone] - Credential [1/4] (Discord Bot Token) done: [INVALID]: Discord API rejected bot token (401 Unauthorized)",
+    "2026-04-09 10:33:56,444 - [INFO] - [Workflow] - Moving to credential [2/4]",
+    "2026-04-09 10:33:56,444 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:33:56,446 - [INFO] - [CredentialDispatcher] - Processing credential [2/4]: OpenAI",
+    "2026-04-09 10:33:56,446 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 7)",
+    "2026-04-09 10:33:56,448 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:33:56,448 - [INFO] - [Generator] - Generating code for OpenAI",
+    "2026-04-09 10:33:56,448 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:33:57,541 - [INFO] - [Runner] - Task execution completed: success=False, elapsed_time=5.4577s",
+    "2026-04-09 10:33:57,543 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:33:57,544 - [INFO] - [Fixer] - NodeFixer.process called",
+    "2026-04-09 10:33:57,544 - [INFO] - [Fixer] - Executing Code Fixer...",
+    "2026-04-09 10:33:57,546 - [INFO] - [Fixer] - Error diagnosis: type=env, detail=matched: SSLError, SSL:, timeout",
+    "2026-04-09 10:33:57,546 - [INFO] - [Fixer] - Calling LLM for repair...",
+    "2026-04-09 10:34:09,270 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:34:09,278 - [INFO] - [Fixer] - NodeFixer.process completed",
+    "2026-04-09 10:34:09,280 - [INFO] - [AppEngine] - Node completed: fixer (step 5)",
+    "2026-04-09 10:34:09,282 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/fixed_script_cred0_v1.py",
+    "2026-04-09 10:34:09,282 - [INFO] - [AppEngine] - Saved fixed script: fixed_script_cred0_v1.py",
+    "2026-04-09 10:34:09,282 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:34:09,282 - [INFO] - [Runner] - Fixer retry 1: reusing existing container: a30bbd4ba58f",
+    "2026-04-09 10:34:09,282 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:34:09,282 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import base64 import hashli...",
+    "2026-04-09 10:34:14,584 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=5.3018s",
+    "2026-04-09 10:34:14,585 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:34:14,586 - [INFO] - [AppEngine] - Node completed: runner (step 6)",
+    "2026-04-09 10:34:14,588 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:34:14,588 - [INFO] - [AppEngine] - Node completed: learner (step 7)",
+    "2026-04-09 10:34:14,590 - [INFO] - [CredentialDone] - Credential [1/2] (Xfyun) done: [WARNING]: Network error while verifying credentials; url=https://auth.xfyun.cn/auth/v1/token; error=SSLError: HTTPSConnectionPool(host='auth.xfyun.cn', port=443): Max retries exceeded with url: /auth/v1/token (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1007)')))",
+    "2026-04-09 10:34:14,590 - [INFO] - [Workflow] - Moving to credential [2/2]",
+    "2026-04-09 10:34:14,591 - [INFO] - [AppEngine] - Node completed: credential_done (step 8)",
+    "2026-04-09 10:34:14,592 - [INFO] - [CredentialDispatcher] - Processing credential [2/2]: Huggingface Token",
+    "2026-04-09 10:34:14,593 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 9)",
+    "2026-04-09 10:34:14,595 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:34:14,595 - [INFO] - [Generator] - Generating code for Huggingface Token",
+    "2026-04-09 10:34:14,595 - [INFO] - [RecipeStore] - Hit recipe for Huggingface Token",
+    "2026-04-09 10:34:14,595 - [INFO] - [Generator] - [memory_hit] Using recipe for Huggingface Token",
+    "2026-04-09 10:34:14,596 - [INFO] - [AppEngine] - Node completed: generator (step 10)",
+    "2026-04-09 10:34:14,598 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred1_v2.py",
+    "2026-04-09 10:34:14,598 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-04-09 10:34:14,598 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:34:14,598 - [INFO] - [Runner] - Destroy the sandbox container (a30bbd4ba58f)...",
+    "2026-04-09 10:34:14,897 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:34:15,434 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:34:15,435 - [INFO] - [Runner] - New test case: created fresh sandbox container: 662883ab9bf8",
+    "2026-04-09 10:34:15,435 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-09 10:34:16,309 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:34:16,311 - [INFO] - [AppEngine] - Node completed: generator (step 8)",
+    "2026-04-09 10:34:16,313 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred1_v2.py",
+    "2026-04-09 10:34:16,313 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-04-09 10:34:16,313 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:34:16,313 - [INFO] - [Runner] - Destroy the sandbox container (9418110e7ab8)...",
+    "2026-04-09 10:34:16,546 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:34:17,067 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:34:17,068 - [INFO] - [Runner] - New test case: created fresh sandbox container: 06d94c3f5057",
+    "2026-04-09 10:34:17,068 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-09 10:34:19,581 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-09 10:34:19,582 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:34:19,582 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-04-09 10:34:22,317 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=2.7356s",
+    "2026-04-09 10:34:22,318 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:34:22,319 - [INFO] - [AppEngine] - Node completed: runner (step 11)",
+    "2026-04-09 10:34:22,321 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:34:22,321 - [INFO] - [AppEngine] - Node completed: learner (step 12)",
+    "2026-04-09 10:34:22,323 - [INFO] - [CredentialDone] - Credential [2/2] (Huggingface Token) done: [INVALID]: Authentication rejected (401) by https://huggingface.co/api/whoami-v2",
+    "2026-04-09 10:34:22,323 - [INFO] - [Workflow] - All 2 credential(s) processed, ending workflow",
+    "2026-04-09 10:34:22,324 - [INFO] - [AppEngine] - Node completed: credential_done (step 13)",
+    "2026-04-09 10:34:22,326 - [INFO] - [AppEngine] - Workflow completed, total time: 54.41s",
+    "2026-04-09 10:34:22,326 - [INFO] - [AppEngine] - Credentials verified: 2",
+    "2026-04-09 10:34:22,326 - [INFO] - [AppEngine] -   #1 [Xfyun]: [WARNING]: Network error while verifying credentials; url=https://auth.xfyun.cn/auth/v1/token; error=SSLError: HTTPSConnectionPool(host='auth.xfyun.cn', port=443): Max retries exceeded with url: /auth/v1/token (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1007)')))",
+    "2026-04-09 10:34:22,326 - [INFO] - [AppEngine] -   #2 [Huggingface Token]: [INVALID]: Authentication rejected (401) by https://huggingface.co/api/whoami-v2",
+    "2026-04-09 10:34:22,328 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json"
+  ]
+}

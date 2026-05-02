@@ -1,0 +1,34 @@
+{
+  "total_files": 130,
+  "overall": {
+    "VALID": 58,
+    "INVALID": 15,
+    "NOT_FOUND": 0,
+    "ERROR": 57
+  },
+  "by_modality": {
+    "unknown": {
+      "count": 130,
+      "VALID": 58,
+      "INVALID": 15,
+      "NOT_FOUND": 0,
+      "ERROR": 57
+    }
+  },
+  "by_ground_truth": {
+    "active": {
+      "count": 65,
+      "VALID": 31,
+      "INVALID": 6,
+      "NOT_FOUND": 0,
+      "ERROR": 28
+    },
+    "inactive": {
+      "count": 65,
+      "VALID": 27,
+      "INVALID": 9,
+      "NOT_FOUND": 0,
+      "ERROR": 29
+    }
+  }
+}

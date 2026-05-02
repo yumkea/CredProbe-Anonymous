@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/AWS/armory__docs__a212e9605682ee9f4e6d87721f435d71$content$en$plugins$terraform$install$configure.md",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "armory__docs__a212e9605682ee9f4e6d87721f435d71",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 25.24,
+  "generation_time_s": 24.6,
+  "execution_time_s": 0.64,
+  "token_usage": {
+    "prompt_tokens": 5775,
+    "completion_tokens": 3344,
+    "total_tokens": 9119
+  },
+  "timestamp": "2026-04-12 17:07:06",
+  "exit_code": 0,
+  "stdout": "[INVALID]\n[VALID]\n[INVALID]\n[INVALID]\n[INVALID]\n[INVALID]\n[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 6,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

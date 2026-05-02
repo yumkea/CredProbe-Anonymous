@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/MongoDB/AlSajid__DIU-exam-management-app__02f16e9223b3f2a1c95dda36971b8ea9$.env",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "AlSajid__DIU-exam-management-app__02f16e9223b3f2a1c95dda36971b8ea9",
+  "model": "gpt-5.2",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 12.91,
+  "generation_time_s": 12.1,
+  "execution_time_s": 0.81,
+  "token_usage": {
+    "prompt_tokens": 2934,
+    "completion_tokens": 803,
+    "total_tokens": 3737
+  },
+  "timestamp": "2026-04-12 16:18:39",
+  "exit_code": 0,
+  "stdout": "[VALID]\n[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 2,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

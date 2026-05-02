@@ -1,0 +1,250 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/active/image/http_basic_authentication$key_06_active_config_r2.png.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 21.82,
+    "timestamp": "2026-04-20T16:39:27.916350"
+  },
+  "config": {
+    "enable_memory": false,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "HTTP Basic Auth",
+      "key_data": {
+        "url": "http://testuser:TestPass123!@219.223.206.186:11451",
+        "user": "testuser",
+        "password": "TestPass123!",
+        "host": "219.223.206.186",
+        "port": "11451"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "HTTP Basic Auth",
+      "key_data": {
+        "url": "http://testuser:TestPass123!@219.223.206.186:11451",
+        "user": "testuser",
+        "password": "TestPass123!",
+        "host": "219.223.206.186",
+        "port": "11451"
+      },
+      "verification_result": "[VALID]: HTTP Basic Auth accepted; evidence={\"url\": \"http://219.223.206.186:11451/\", \"http_status\": 200, \"reason\": \"OK\"}",
+      "timestamp": "2026-04-20T16:39:27.912827"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 1.5699,
+    "llm_record": {
+      "created_at": "2026-04-20T16:39:07.669767",
+      "model_name": "gpt-5.2",
+      "duration_time": 1.5685,
+      "total_tokens": 2619,
+      "prompt_tokens": 2527,
+      "completion_tokens": 92
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "HTTP Basic Auth",
+        "key_data": {
+          "url": "http://testuser:TestPass123!@219.223.206.186:11451",
+          "user": "testuser",
+          "password": "TestPass123!",
+          "host": "219.223.206.186",
+          "port": "11451"
+        }
+      },
+      "verification_result": "[VALID]: HTTP Basic Auth accepted; evidence={\"url\": \"http://219.223.206.186:11451/\", \"http_status\": 200, \"reason\": \"OK\"}",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 18.1594,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-20T16:39:25.832877",
+          "model_name": "gpt-5.2",
+          "duration_time": 18.1586,
+          "total_tokens": 3690,
+          "prompt_tokens": 2057,
+          "completion_tokens": 1633
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport base64\nimport json\nimport socket\nfrom urllib.parse import urlparse\n\nimport requests\n\n# region key_info\nkey_type = \"HTTP Basic Auth\"\nurl = \"http://testuser:TestPass123!@219.223.206.186:11451\"\nuser = \"testuser\"\npassword = \"TestPass123!\"\nhost = \"219.223.206.186\"\nport = 11451\n# endregion\n\n\ndef _is_private_or_internal_host(hostname: str) -> bool:\n    h = (hostname or \"\").strip().lower().rstrip(\".\")\n    if not h:\n        return True\n\n    private_suffixes = (\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")\n    if any(h.endswith(suf) for suf in private_suffixes):\n        return True\n\n    try:\n        # IP check\n        packed = socket.inet_pton(socket.AF_INET, h)\n        ip = socket.inet_ntop(socket.AF_INET, packed)\n        octets = [int(x) for x in ip.split(\".\")]\n        if octets[0] == 10:\n            return True\n        if octets[0] == 192 and octets[1] == 168:\n            return True\n        if octets[0] == 172 and 16 <= octets[1] <= 31:\n            return True\n        if octets[0] == 127:\n            return True\n        if octets[0] == 169 and octets[1] == 254:\n            return True\n        return False\n    except OSError:\n        # Not an IPv4 literal\n        return False\n\n\ndef _build_auth_header(username: str, passwd: str) -> str:\n    token = base64.b64encode(f\"{username}:{passwd}\".encode(\"utf-8\")).decode(\"ascii\")\n    return f\"Basic {token}\"\n\n\ndef _classify_http_status(status_code: int) -> str:\n    if 200 <= status_code <= 299:\n        return \"VALID\"\n    if status_code in (401, 403):\n        return \"WARNING\"\n    if 300 <= status_code <= 399:\n        return \"WARNING\"\n    if 500 <= status_code <= 599:\n        return \"INVALID\"\n    if 400 <= status_code <= 499:\n        return \"WARNING\"\n    return \"WARNING\"\n\n\ndef main() -> None:\n    parsed = urlparse(url)\n    scheme = parsed.scheme or \"http\"\n\n    if scheme not in (\"http\", \"https\"):\n        print(f\"[INVALID]: unsupported URL scheme for HTTP Basic Auth: {scheme}\")\n        return\n\n    target_host = host\n    target_port = int(port)\n\n    # Use requests directly (proxy-aware). Network timeout: 6 seconds.\n    session = requests.Session()\n    headers = {\n        \"Authorization\": _build_auth_header(user, password),\n        \"User-Agent\": \"cred-verify/1.0\",\n        \"Accept\": \"*/*\",\n        \"Connection\": \"close\",\n    }\n\n    # Prefer a lightweight probe endpoint; fall back to root.\n    candidate_paths = []\n    if parsed.path and parsed.path != \"/\":\n        candidate_paths.append(parsed.path)\n    candidate_paths.extend([\"/\", \"/health\", \"/status\", \"/api/health\", \"/v1/health\"])\n\n    last_exc = None\n    last_resp = None\n\n    for path in candidate_paths:\n        probe_url = f\"{scheme}://{target_host}:{target_port}{path}\"\n        try:\n            resp = session.get(\n                probe_url,\n                headers=headers,\n                timeout=6,\n                allow_redirects=False,\n            )\n            last_resp = resp\n            # If we got any HTTP response, service is reachable.\n            status = resp.status_code\n            verdict = _classify_http_status(status)\n\n            evidence = {\n                \"url\": probe_url,\n                \"http_status\": status,\n                \"reason\": resp.reason,\n            }\n\n            if verdict == \"VALID\":\n                print(f\"[VALID]: HTTP Basic Auth accepted; evidence={json.dumps(evidence, ensure_ascii=False)}\")\n                return\n\n            if verdict == \"INVALID\":\n                print(f\"[INVALID]: server-side error during verification; evidence={json.dumps(evidence, ensure_ascii=False)}\")\n                return\n\n            # WARNING cases\n            if status == 401:\n                print(\n                    f\"[WARNING]: service reachable but authentication rejected (401); \"\n                    f\"evidence={json.dumps(evidence, ensure_ascii=False)}\"\n                )\n                return\n            if status == 403:\n                print(\n                    f\"[WARNING]: service reachable but access forbidden (403); \"\n                    f\"evidence={json.dumps(evidence, ensure_ascii=False)}\"\n                )\n                return\n            if 300 <= status <= 399:\n                loc = resp.headers.get(\"Location\")\n                evidence[\"location\"] = loc\n                print(\n                    f\"[WARNING]: service reachable but redirected (3xx); \"\n                    f\"evidence={json.dumps(evidence, ensure_ascii=False)}\"\n                )\n                return\n\n            # Other 4xx or unexpected codes\n            print(\n                f\"[WARNING]: service reachable but verification inconclusive; \"\n                f\"evidence={json.dumps(evidence, ensure_ascii=False)}\"\n            )\n            return\n\n        except requests.exceptions.ConnectTimeout as e:\n            # Allowed to catch timeout: treat as target unreachable (not environment).\n            last_exc = e\n            continue\n        except requests.exceptions.ReadTimeout as e:\n            last_exc = e\n            continue\n        except requests.exceptions.ConnectionError as e:\n            # DNS failure handling for private/internal hostnames only.\n            cause = getattr(e, \"__cause__\", None)\n            if isinstance(cause, socket.gaierror):\n                if _is_private_or_internal_host(target_host):\n                    print(f\"[INVALID]: DNS resolution failed for private/internal host {target_host} - target unreachable\")\n                    return\n                raise\n            # If it's a refused connection, classify as INVALID (target address/port incorrect).\n            msg = str(e).lower()\n            if \"connection refused\" in msg:\n                print(f\"[INVALID]: connection refused to {target_host}:{target_port}\")\n                return\n            # Other connection errors are environment or network path issues: raise.\n            raise\n\n    # If all attempts timed out, treat as unreachable.\n    if last_exc is not None and last_resp is None:\n        print(f\"[INVALID]: target unreachable (timeout) to {target_host}:{target_port}\")\n        return\n\n    # Fallback (should not normally happen)\n    print(f\"[INVALID]: unable to verify credentials for {target_host}:{target_port}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[VALID]: HTTP Basic Auth accepted; evidence={\"url\": \"http://219.223.206.186:11451/\", \"http_status\": 200, \"reason\": \"OK\"}"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-20T16:39:27.636614",
+          "end_time": "2026-04-20T16:39:27.910641",
+          "duration": 1.5736,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[VALID]: HTTP Basic Auth accepted; evidence={\"url\": \"http://219.223.206.186:11451/\", \"http_status\": 200, \"reason\": \"OK\"}",
+          "error_msg": null,
+          "container_id": "0ce1f94c5e4f",
+          "commands_execution_time": 1.2991,
+          "script_execution_time": 0.2738,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": null
+    }
+  ],
+  "logs": [
+    "2026-04-20 16:39:06,099 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:39:06,099 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:39:06,100 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/image/http_basic_authentication$key_06_active_config_r2.png.txt",
+    "2026-04-20 16:39:06,100 - [INFO] - [Extractor] - Extractor context: Processed http_basic_authentication$key_06_active_config_r2.png.txt via MediaProcessor",
+    "2026-04-20 16:39:07,667 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:39:07,669 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'HTTP Basic Auth', 'key_data': {'url': 'http://testuser:TestPass123!@219.223.206.186:11451', 'user': 'testuser', 'password': 'TestPass123!', 'host': '219.223.206.186', 'port': '11451'}}]",
+    "2026-04-20 16:39:07,669 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/image/http_basic_authentication$key_06_active_config_r2.png.txt",
+    "2026-04-20 16:39:07,670 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:39:07,671 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:39:07,671 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: HTTP Basic Auth",
+    "2026-04-20 16:39:07,672 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:39:07,673 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:39:07,673 - [INFO] - [Generator] - Generating code for HTTP Basic Auth",
+    "2026-04-20 16:39:07,673 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:39:07,673 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:39:07,699 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:39:07,701 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'HTTP Basic Auth', 'key_data': {'url': 'http://testuser:TestPass123!@219.223.206.186:11451'}}]",
+    "2026-04-20 16:39:07,701 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/image/http_basic_authentication$key_06_active_config_r1.png.txt",
+    "2026-04-20 16:39:07,701 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:39:07,703 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:39:07,705 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: HTTP Basic Auth",
+    "2026-04-20 16:39:07,705 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:39:07,706 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:39:07,706 - [INFO] - [Generator] - Generating code for HTTP Basic Auth",
+    "2026-04-20 16:39:07,706 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:39:07,706 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:39:18,660 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:39:18,663 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:39:18,664 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 16:39:18,665 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:39:18,665 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:39:18,674 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:39:19,284 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:39:19,285 - [INFO] - [Runner] - New test case: created fresh sandbox container: 11adcb48cec4",
+    "2026-04-20 16:39:19,285 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-20 16:39:20,528 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-20 16:39:20,528 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:39:20,529 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import base64 import json i...",
+    "2026-04-20 16:39:20,728 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:39:20,814 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2846s",
+    "2026-04-20 16:39:20,815 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:39:20,815 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:39:20,817 - [INFO] - [CredentialDone] - Credential [1/1] (HTTP Basic Auth) done: [VALID]: HTTP Basic Auth accepted; status=200; final_url=http://219.223.206.186:11451/; content_type=text/html; content_length=177; server=nginx/1.29.5",
+    "2026-04-20 16:39:20,818 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:39:20,818 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 16:39:20,820 - [INFO] - [AppEngine] - Workflow completed, total time: 21.91s",
+    "2026-04-20 16:39:20,820 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:39:20,820 - [INFO] - [AppEngine] -   #1 [HTTP Basic Auth]: [VALID]: HTTP Basic Auth accepted; status=200; final_url=http://219.223.206.186:11451/; content_type=text/html; content_length=177; server=nginx/1.29.5",
+    "2026-04-20 16:39:20,822 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json",
+    "2026-04-20 16:39:20,822 - [INFO] - [Runner] - Destroy the sandbox container (11adcb48cec4)...",
+    "2026-04-20 16:39:21,041 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:24:51.917232",
+    "2026-04-20 16:39:21,042 - [INFO] - [AppEngine] - [Config] enable_memory=False | enable_diagnosis=True",
+    "2026-04-20 16:39:21,042 - [INFO] - [AppEngine] - [Config] Memory recall (Generator) and Learner are DISABLED",
+    "2026-04-20 16:39:21,044 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:39:21,044 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:39:21,044 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/image/huggingface$key_04_active_chat_r1.png.txt",
+    "2026-04-20 16:39:21,045 - [INFO] - [Extractor] - Extractor context: Processed huggingface$key_04_active_chat_r1.png.txt via MediaProcessor",
+    "2026-04-20 16:39:21,356 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:39:21,357 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 16:39:21,357 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:39:21,357 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:39:21,366 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:39:21,875 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:39:21,876 - [INFO] - [Runner] - New test case: created fresh sandbox container: 7453779c842c",
+    "2026-04-20 16:39:21,876 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-20 16:39:22,355 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:39:22,356 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Huggingface Token', 'key_data': {'token': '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'}}]",
+    "2026-04-20 16:39:22,357 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/image/huggingface$key_04_active_chat_r1.png.txt",
+    "2026-04-20 16:39:22,359 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:39:22,360 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:39:22,360 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Huggingface Token",
+    "2026-04-20 16:39:22,361 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:39:22,361 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:39:22,362 - [INFO] - [Generator] - Generating code for Huggingface Token",
+    "2026-04-20 16:39:22,362 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:39:22,365 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:39:23,746 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-20 16:39:23,746 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:39:23,747 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import base64 import ipaddr...",
+    "2026-04-20 16:39:24,012 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2655s",
+    "2026-04-20 16:39:24,013 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:39:24,013 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:39:24,014 - [INFO] - [CredentialDone] - Credential [1/1] (HTTP Basic Auth) done: [VALID]: {\"http_status\": 200, \"server\": \"nginx/1.29.5\", \"url\": \"http://219.223.206.186:11451/\"}",
+    "2026-04-20 16:39:24,015 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:39:24,015 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 16:39:24,016 - [INFO] - [AppEngine] - Workflow completed, total time: 18.61s",
+    "2026-04-20 16:39:24,017 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:39:24,017 - [INFO] - [AppEngine] -   #1 [HTTP Basic Auth]: [VALID]: {\"http_status\": 200, \"server\": \"nginx/1.29.5\", \"url\": \"http://219.223.206.186:11451/\"}",
+    "2026-04-20 16:39:24,018 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json",
+    "2026-04-20 16:39:24,018 - [INFO] - [Runner] - Destroy the sandbox container (7453779c842c)...",
+    "2026-04-20 16:39:24,248 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:24:51.917232",
+    "2026-04-20 16:39:24,248 - [INFO] - [AppEngine] - [Config] enable_memory=False | enable_diagnosis=True",
+    "2026-04-20 16:39:24,248 - [INFO] - [AppEngine] - [Config] Memory recall (Generator) and Learner are DISABLED",
+    "2026-04-20 16:39:24,249 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:39:24,250 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:39:24,250 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/image/huggingface$key_04_active_chat_r2.png.txt",
+    "2026-04-20 16:39:24,250 - [INFO] - [Extractor] - Extractor context: Processed huggingface$key_04_active_chat_r2.png.txt via MediaProcessor",
+    "2026-04-20 16:39:25,830 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:39:25,833 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:39:25,834 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 16:39:25,834 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:39:25,834 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:39:25,843 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:39:26,336 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:39:26,336 - [INFO] - [Runner] - New test case: created fresh sandbox container: 0ce1f94c5e4f",
+    "2026-04-20 16:39:26,337 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-20 16:39:26,945 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:39:26,946 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Huggingface Token', 'key_data': {'token': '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'}}]",
+    "2026-04-20 16:39:26,946 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/image/huggingface$key_04_active_chat_r2.png.txt",
+    "2026-04-20 16:39:26,948 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:39:26,949 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:39:26,950 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Huggingface Token",
+    "2026-04-20 16:39:26,951 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:39:26,952 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:39:26,953 - [INFO] - [Generator] - Generating code for Huggingface Token",
+    "2026-04-20 16:39:26,953 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:39:26,953 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:39:27,636 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-20 16:39:27,636 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:39:27,636 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import base64 import json i...",
+    "2026-04-20 16:39:27,910 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2738s",
+    "2026-04-20 16:39:27,911 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:39:27,911 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:39:27,912 - [INFO] - [CredentialDone] - Credential [1/1] (HTTP Basic Auth) done: [VALID]: HTTP Basic Auth accepted; evidence={\"url\": \"http://219.223.206.186:11451/\", \"http_status\": 200, \"reason\": \"OK\"}",
+    "2026-04-20 16:39:27,913 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:39:27,913 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 16:39:27,914 - [INFO] - [AppEngine] - Workflow completed, total time: 21.82s",
+    "2026-04-20 16:39:27,914 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:39:27,914 - [INFO] - [AppEngine] -   #1 [HTTP Basic Auth]: [VALID]: HTTP Basic Auth accepted; evidence={\"url\": \"http://219.223.206.186:11451/\", \"http_status\": 200, \"reason\": \"OK\"}",
+    "2026-04-20 16:39:27,915 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json"
+  ]
+}

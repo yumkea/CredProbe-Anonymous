@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/code/postgresql$key_01_inactive_javascript_module_r1.js.txt",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "code",
+  "key_type": "postgresql",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 6.29,
+  "generation_time_s": 5.91,
+  "execution_time_s": 0.38,
+  "token_usage": {
+    "prompt_tokens": 2886,
+    "completion_tokens": 392,
+    "total_tokens": 3278
+  },
+  "timestamp": "2026-03-24 15:40:59",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

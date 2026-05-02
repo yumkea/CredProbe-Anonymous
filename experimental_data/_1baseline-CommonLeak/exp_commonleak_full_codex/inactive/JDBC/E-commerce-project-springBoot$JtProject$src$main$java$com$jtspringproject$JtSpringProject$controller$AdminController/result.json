@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/JDBC/E-commerce-project-springBoot$JtProject$src$main$java$com$jtspringproject$JtSpringProject$controller$AdminController.java",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "E-commerce-project-springBoot",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 22.64,
+  "generation_time_s": 22.23,
+  "execution_time_s": 0.41,
+  "token_usage": {
+    "prompt_tokens": 4756,
+    "completion_tokens": 2519,
+    "total_tokens": 7275
+  },
+  "timestamp": "2026-04-12 15:53:00",
+  "exit_code": 0,
+  "stdout": "[VALID]\n[VALID]\n[VALID]\n[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 4,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/image/mysql$key_03_active_config_r1.png.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "image",
+  "key_type": "mysql",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 8.12,
+  "generation_time_s": 7.56,
+  "execution_time_s": 0.54,
+  "token_usage": {
+    "prompt_tokens": 2843,
+    "completion_tokens": 467,
+    "total_tokens": 3310
+  },
+  "timestamp": "2026-03-24 15:25:10",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

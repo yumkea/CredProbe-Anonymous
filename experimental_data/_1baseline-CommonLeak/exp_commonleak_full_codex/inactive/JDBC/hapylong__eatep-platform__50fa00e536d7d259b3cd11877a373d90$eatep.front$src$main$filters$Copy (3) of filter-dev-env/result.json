@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/JDBC/hapylong__eatep-platform__50fa00e536d7d259b3cd11877a373d90$eatep.front$src$main$filters$Copy (3) of filter-dev-env.properties",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "hapylong__eatep-platform__50fa00e536d7d259b3cd11877a373d90",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 45.71,
+  "generation_time_s": 10.26,
+  "execution_time_s": 35.45,
+  "token_usage": {
+    "prompt_tokens": 4178,
+    "completion_tokens": 977,
+    "total_tokens": 5155
+  },
+  "timestamp": "2026-04-12 15:53:32",
+  "exit_code": 0,
+  "stdout": "[INVALID]\n[INVALID]\n[INVALID]\n[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 4,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

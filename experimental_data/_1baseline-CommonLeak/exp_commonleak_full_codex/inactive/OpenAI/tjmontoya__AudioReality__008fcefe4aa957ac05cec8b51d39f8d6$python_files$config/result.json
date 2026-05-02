@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/OpenAI/tjmontoya__AudioReality__008fcefe4aa957ac05cec8b51d39f8d6$python_files$config.py",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "tjmontoya__AudioReality__008fcefe4aa957ac05cec8b51d39f8d6",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 8.54,
+  "generation_time_s": 6.97,
+  "execution_time_s": 1.57,
+  "token_usage": {
+    "prompt_tokens": 2953,
+    "completion_tokens": 637,
+    "total_tokens": 3590
+  },
+  "timestamp": "2026-04-12 15:55:12",
+  "exit_code": 0,
+  "stdout": "[INVALID]\n[VALID]\n[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 2,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

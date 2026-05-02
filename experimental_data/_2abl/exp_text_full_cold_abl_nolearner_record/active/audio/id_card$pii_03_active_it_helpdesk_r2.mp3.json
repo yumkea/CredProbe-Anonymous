@@ -1,0 +1,210 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/active/audio/id_card$pii_03_active_it_helpdesk_r2.mp3.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 7.63,
+    "timestamp": "2026-04-20T16:25:50.123837"
+  },
+  "config": {
+    "enable_memory": false,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "ID Number",
+      "key_data": {
+        "id_number": "11010519491231002X"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "ID Number",
+      "key_data": {
+        "id_number": "11010519491231002X"
+      },
+      "verification_result": "[VALID]: ID number format/checksum valid (normalized=11010519491231002X)",
+      "timestamp": "2026-04-20T16:25:50.119569"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 1.703,
+    "llm_record": {
+      "created_at": "2026-04-20T16:25:44.199120",
+      "model_name": "gpt-5.2",
+      "duration_time": 1.7008,
+      "total_tokens": 2537,
+      "prompt_tokens": 2496,
+      "completion_tokens": 41
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "ID Number",
+        "key_data": {
+          "id_number": "11010519491231002X"
+        }
+      },
+      "verification_result": "[VALID]: ID number format/checksum valid (normalized=11010519491231002X)",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 3.8471,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-20T16:25:48.050872",
+          "model_name": "gpt-5.2",
+          "duration_time": 3.8458,
+          "total_tokens": 2276,
+          "prompt_tokens": 2010,
+          "completion_tokens": 266
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install python-stdnum\nimport sys\n\nfrom stdnum.cn import ric\n\n# region key_info\nkey_type = \"ID Number\"\nid_number = \"11010519491231002X\"\n# endregion\n\n\ndef main() -> None:\n    if key_type != \"ID Number\":\n        print(f\"[INVALID]: Unsupported key_type: {key_type}\")\n        return\n\n    try:\n        is_valid = ric.is_valid(id_number)\n    except Exception:\n        raise\n\n    if not is_valid:\n        print(\"[WARNING]: ID number format/checksum invalid (ric.is_valid returned False)\")\n        return\n\n    try:\n        normalized = ric.validate(id_number)\n    except Exception as exc:\n        print(f\"[WARNING]: ID number failed strict validation: {type(exc).__name__}: {exc}\")\n        return\n\n    print(f\"[VALID]: ID number format/checksum valid (normalized={normalized})\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install -q python-stdnum"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[VALID]: ID number format/checksum valid (normalized=11010519491231002X)"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-20T16:25:49.887701",
+          "end_time": "2026-04-20T16:25:50.116934",
+          "duration": 1.4257,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[VALID]: ID number format/checksum valid (normalized=11010519491231002X)",
+          "error_msg": null,
+          "container_id": "5d959141f70f",
+          "commands_execution_time": 1.1956,
+          "script_execution_time": 0.2288,
+          "executed_commands": [
+            {
+              "command": "pip install -q python-stdnum",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": null
+    }
+  ],
+  "logs": [
+    "2026-04-20 16:25:42,495 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:25:42,496 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:25:42,496 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/audio/id_card$pii_03_active_it_helpdesk_r2.mp3.txt",
+    "2026-04-20 16:25:42,496 - [INFO] - [Extractor] - Extractor context: Processed id_card$pii_03_active_it_helpdesk_r2.mp3.txt via MediaProcessor",
+    "2026-04-20 16:25:42,666 - [INFO] - [Runner] - Command succeeded: pip install -q python-stdnum...",
+    "2026-04-20 16:25:42,666 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:25:42,666 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install python-stdnum import sys  # region k...",
+    "2026-04-20 16:25:42,886 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2194s",
+    "2026-04-20 16:25:42,887 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:25:42,888 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:25:42,889 - [INFO] - [CredentialDone] - Credential [1/1] (id_number) done: [VALID]: Chinese resident ID number format is valid; canonical=11010519491231002X",
+    "2026-04-20 16:25:42,889 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:25:42,890 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 16:25:42,891 - [INFO] - [AppEngine] - Workflow completed, total time: 6.86s",
+    "2026-04-20 16:25:42,891 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:25:42,891 - [INFO] - [AppEngine] -   #1 [id_number]: [VALID]: Chinese resident ID number format is valid; canonical=11010519491231002X",
+    "2026-04-20 16:25:42,892 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json",
+    "2026-04-20 16:25:42,892 - [INFO] - [Runner] - Destroy the sandbox container (f46705b43458)...",
+    "2026-04-20 16:25:43,154 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:24:51.917232",
+    "2026-04-20 16:25:43,154 - [INFO] - [AppEngine] - [Config] enable_memory=False | enable_diagnosis=True",
+    "2026-04-20 16:25:43,155 - [INFO] - [AppEngine] - [Config] Memory recall (Generator) and Learner are DISABLED",
+    "2026-04-20 16:25:43,156 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:25:43,156 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:25:43,156 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/audio/id_card$pii_03_active_meeting_voice_note_r1.mp3.txt",
+    "2026-04-20 16:25:43,156 - [INFO] - [Extractor] - Extractor context: Processed id_card$pii_03_active_meeting_voice_note_r1.mp3.txt via MediaProcessor",
+    "2026-04-20 16:25:44,196 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:25:44,197 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'ID Number', 'key_data': {'id_number': '11010519491231002X'}}]",
+    "2026-04-20 16:25:44,199 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/audio/id_card$pii_03_active_it_helpdesk_r2.mp3.txt",
+    "2026-04-20 16:25:44,199 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:25:44,200 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:25:44,201 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: ID Number",
+    "2026-04-20 16:25:44,201 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:25:44,203 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:25:44,203 - [INFO] - [Generator] - Generating code for ID Number",
+    "2026-04-20 16:25:44,204 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:25:44,204 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:25:45,406 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:25:45,411 - [INFO] - [Fixer] - NodeFixer.process completed",
+    "2026-04-20 16:25:45,412 - [INFO] - [AppEngine] - Node completed: fixer (step 5)",
+    "2026-04-20 16:25:45,413 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/fixed_script_cred0_v1.py",
+    "2026-04-20 16:25:45,414 - [INFO] - [AppEngine] - Saved fixed script: fixed_script_cred0_v1.py",
+    "2026-04-20 16:25:45,414 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:25:45,414 - [INFO] - [Runner] - Fixer retry 1: reusing existing container: 6e2dd8b96684",
+    "2026-04-20 16:25:45,414 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:25:45,415 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install luhnchecker import sys  import luhnc...",
+    "2026-04-20 16:25:45,423 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:25:45,426 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'ID Number', 'key_data': {'id_number': '11010519491231002X'}}]",
+    "2026-04-20 16:25:45,426 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/audio/id_card$pii_03_active_meeting_voice_note_r1.mp3.txt",
+    "2026-04-20 16:25:45,427 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:25:45,428 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:25:45,429 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: ID Number",
+    "2026-04-20 16:25:45,430 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:25:45,430 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:25:45,431 - [INFO] - [Generator] - Generating code for ID Number",
+    "2026-04-20 16:25:45,431 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:25:45,431 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:25:45,542 - [INFO] - [Runner] - Task execution completed: success=False, elapsed_time=0.1274s",
+    "2026-04-20 16:25:45,543 - [INFO] - [AppEngine] - Node completed: runner (step 6)",
+    "2026-04-20 16:25:45,544 - [INFO] - [Fixer] - NodeFixer.process called",
+    "2026-04-20 16:25:45,544 - [INFO] - [Fixer] - Executing Code Fixer...",
+    "2026-04-20 16:25:45,545 - [INFO] - [Fixer] - Error diagnosis: type=env, detail=matched: ImportError",
+    "2026-04-20 16:25:45,545 - [INFO] - [Fixer] - Calling LLM for repair...",
+    "2026-04-20 16:25:48,045 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:25:48,051 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:25:48,054 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 16:25:48,054 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:25:48,055 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:25:48,068 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:25:48,690 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:25:48,691 - [INFO] - [Runner] - New test case: created fresh sandbox container: 5d959141f70f",
+    "2026-04-20 16:25:48,691 - [INFO] - [Runner] - Executing command: pip install -q python-stdnum",
+    "2026-04-20 16:25:49,409 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:25:49,414 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:25:49,415 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 16:25:49,415 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:25:49,416 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:25:49,426 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:25:49,886 - [INFO] - [Runner] - Command succeeded: pip install -q python-stdnum...",
+    "2026-04-20 16:25:49,887 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:25:49,887 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install python-stdnum import sys  from stdnu...",
+    "2026-04-20 16:25:49,956 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:25:49,957 - [INFO] - [Runner] - New test case: created fresh sandbox container: dd28ebc09b04",
+    "2026-04-20 16:25:49,957 - [INFO] - [Runner] - Executing command: pip install -q python-stdnum",
+    "2026-04-20 16:25:50,025 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:25:50,030 - [INFO] - [Fixer] - NodeFixer.process completed",
+    "2026-04-20 16:25:50,031 - [INFO] - [AppEngine] - Node completed: fixer (step 7)",
+    "2026-04-20 16:25:50,032 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/fixed_script_cred0_v2.py",
+    "2026-04-20 16:25:50,033 - [INFO] - [AppEngine] - Saved fixed script: fixed_script_cred0_v2.py",
+    "2026-04-20 16:25:50,033 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:25:50,033 - [INFO] - [Runner] - Fixer retry 2: reusing existing container: 6e2dd8b96684",
+    "2026-04-20 16:25:50,033 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:25:50,034 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install luhnchecker import sys  import luhnc...",
+    "2026-04-20 16:25:50,116 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2288s",
+    "2026-04-20 16:25:50,117 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:25:50,118 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:25:50,119 - [INFO] - [CredentialDone] - Credential [1/1] (ID Number) done: [VALID]: ID number format/checksum valid (normalized=11010519491231002X)",
+    "2026-04-20 16:25:50,119 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:25:50,120 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 16:25:50,121 - [INFO] - [AppEngine] - Workflow completed, total time: 7.63s",
+    "2026-04-20 16:25:50,121 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:25:50,122 - [INFO] - [AppEngine] -   #1 [ID Number]: [VALID]: ID number format/checksum valid (normalized=11010519491231002X)",
+    "2026-04-20 16:25:50,123 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json"
+  ]
+}

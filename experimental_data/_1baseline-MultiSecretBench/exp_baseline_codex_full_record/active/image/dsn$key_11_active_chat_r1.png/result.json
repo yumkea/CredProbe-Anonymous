@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/image/dsn$key_11_active_chat_r1.png.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "image",
+  "key_type": "dsn",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 6.32,
+  "generation_time_s": 5.94,
+  "execution_time_s": 0.36,
+  "token_usage": {
+    "prompt_tokens": 2889,
+    "completion_tokens": 384,
+    "total_tokens": 3273
+  },
+  "timestamp": "2026-03-24 15:23:26",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/code/github$key_10_inactive_config_file_r2.env.txt",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "code",
+  "key_type": "github",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 8.72,
+  "generation_time_s": 7.13,
+  "execution_time_s": 1.59,
+  "token_usage": {
+    "prompt_tokens": 2824,
+    "completion_tokens": 416,
+    "total_tokens": 3240
+  },
+  "timestamp": "2026-03-24 15:38:41",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

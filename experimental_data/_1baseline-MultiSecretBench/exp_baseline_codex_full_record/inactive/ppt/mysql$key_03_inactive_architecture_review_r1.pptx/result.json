@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/ppt/mysql$key_03_inactive_architecture_review_r1.pptx.txt",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "ppt",
+  "key_type": "mysql",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 10.04,
+  "generation_time_s": 8.9,
+  "execution_time_s": 1.14,
+  "token_usage": {
+    "prompt_tokens": 2844,
+    "completion_tokens": 575,
+    "total_tokens": 3419
+  },
+  "timestamp": "2026-03-24 15:48:09",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

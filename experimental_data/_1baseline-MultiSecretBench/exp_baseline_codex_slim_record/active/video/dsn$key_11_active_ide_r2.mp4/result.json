@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/video/dsn$key_11_active_ide_r2.mp4.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "video",
+  "key_type": "dsn",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 8.57,
+  "generation_time_s": 8.02,
+  "execution_time_s": 0.55,
+  "token_usage": {
+    "prompt_tokens": 4223,
+    "completion_tokens": 509,
+    "total_tokens": 4732
+  },
+  "timestamp": "2026-03-24 16:08:48",
+  "exit_code": 0,
+  "stdout": "[INVALID]\n[VALID]\n[INVALID]\n[INVALID]\n[INVALID]\n[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 5,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

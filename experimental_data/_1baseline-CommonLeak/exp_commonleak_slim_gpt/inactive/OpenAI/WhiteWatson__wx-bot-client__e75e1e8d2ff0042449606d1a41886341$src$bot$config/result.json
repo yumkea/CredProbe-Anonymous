@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/OpenAI/WhiteWatson__wx-bot-client__e75e1e8d2ff0042449606d1a41886341$src$bot$config.ts",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "WhiteWatson__wx-bot-client__e75e1e8d2ff0042449606d1a41886341",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 12.66,
+  "generation_time_s": 12.03,
+  "execution_time_s": 0.63,
+  "token_usage": {
+    "prompt_tokens": 2988,
+    "completion_tokens": 824,
+    "total_tokens": 3812
+  },
+  "timestamp": "2026-04-12 17:10:31",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 5, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

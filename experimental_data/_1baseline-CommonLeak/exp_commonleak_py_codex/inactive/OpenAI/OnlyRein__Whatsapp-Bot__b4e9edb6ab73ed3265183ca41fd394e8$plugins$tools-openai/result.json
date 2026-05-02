@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/OpenAI/OnlyRein__Whatsapp-Bot__b4e9edb6ab73ed3265183ca41fd394e8$plugins$tools-openai.js",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "OnlyRein__Whatsapp-Bot__b4e9edb6ab73ed3265183ca41fd394e8",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 7.96,
+  "generation_time_s": 7.24,
+  "execution_time_s": 0.72,
+  "token_usage": {
+    "prompt_tokens": 3099,
+    "completion_tokens": 442,
+    "total_tokens": 3541
+  },
+  "timestamp": "2026-04-12 15:01:06",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 2, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/active/word/redis$key_09_active_handover_note_r1.docx.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 16.35,
+    "timestamp": "2026-04-20T17:07:00.947560"
+  },
+  "config": {
+    "enable_memory": false,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "Redis",
+      "key_data": {
+        "host": "219.223.206.186",
+        "port": "6380",
+        "database": "0",
+        "password": "TestPass123!",
+        "raw_uri": "redis://:TestPass123!@219.223.206.186:6380/0"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "Redis",
+      "key_data": {
+        "host": "219.223.206.186",
+        "port": "6380",
+        "database": "0",
+        "password": "TestPass123!",
+        "raw_uri": "redis://:TestPass123!@219.223.206.186:6380/0"
+      },
+      "verification_result": "[VALID]: PING ok; redis_version=7.4.7; redis_mode=standalone; db=0",
+      "timestamp": "2026-04-20T17:07:00.942256"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 1.8932,
+    "llm_record": {
+      "created_at": "2026-04-20T17:06:46.496159",
+      "model_name": "gpt-5.2",
+      "duration_time": 1.8908,
+      "total_tokens": 2693,
+      "prompt_tokens": 2603,
+      "completion_tokens": 90
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "Redis",
+        "key_data": {
+          "host": "219.223.206.186",
+          "port": "6380",
+          "database": "0",
+          "password": "TestPass123!",
+          "raw_uri": "redis://:TestPass123!@219.223.206.186:6380/0"
+        }
+      },
+      "verification_result": "[VALID]: PING ok; redis_version=7.4.7; redis_mode=standalone; db=0",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 12.3823,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-20T17:06:58.882971",
+          "model_name": "gpt-5.2",
+          "duration_time": 12.3812,
+          "total_tokens": 3147,
+          "prompt_tokens": 2055,
+          "completion_tokens": 1092
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install redis\nimport socket\nimport sys\nfrom urllib.parse import urlparse\n\nimport redis\n\n# region key_info\nkey_type = \"Redis\"\nhost = \"219.223.206.186\"\nport = 6380\ndatabase = 0\npassword = \"TestPass123!\"\nraw_uri = \"redis://:TestPass123!@219.223.206.186:6380/0\"\n# endregion\n\n\ndef _is_private_host(h: str) -> bool:\n    lh = h.lower().strip()\n    if lh.endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")):\n        return True\n    try:\n        ip = socket.gethostbyname(lh)\n    except socket.gaierror:\n        # Caller decides whether to treat this as INVALID (private) or raise (public)\n        return False\n    if ip.startswith(\"10.\") or ip.startswith(\"192.168.\"):\n        return True\n    if ip.startswith(\"172.\"):\n        try:\n            second = int(ip.split(\".\")[1])\n            if 16 <= second <= 31:\n                return True\n        except Exception:\n            return False\n    return False\n\n\ndef _tcp_check(h: str, p: int, timeout: float = 6.0) -> None:\n    try:\n        with socket.create_connection((h, p), timeout=timeout):\n            return\n    except socket.gaierror as e:\n        if _is_private_host(h) or h.lower().endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")):\n            print(f\"[INVALID]: DNS resolution failed for private/internal host {h} - target unreachable\")\n            sys.exit(0)\n        raise\n    except (TimeoutError, socket.timeout):\n        raise\n    except ConnectionRefusedError:\n        print(f\"[INVALID]: Connection refused to {h}:{p} - service not accepting connections\")\n        sys.exit(0)\n\n\ndef _parse_db_from_uri(uri: str) -> int | None:\n    if not uri:\n        return None\n    u = urlparse(uri)\n    if u.path and u.path != \"/\":\n        try:\n            return int(u.path.lstrip(\"/\"))\n        except ValueError:\n            return None\n    return 0\n\n\ndef main() -> None:\n    if key_type != \"Redis\":\n        raise ValueError(\"Unsupported key_type\")\n\n    if not host or not port:\n        print(\"[INVALID]: Missing host or port\")\n        return\n\n    _tcp_check(host, int(port), timeout=6.0)\n\n    db_from_uri = _parse_db_from_uri(raw_uri)\n    db_to_use = database if database is not None else db_from_uri\n    if db_to_use is None:\n        db_to_use = 0\n\n    client = redis.Redis(\n        host=host,\n        port=int(port),\n        db=int(db_to_use),\n        password=password,\n        socket_connect_timeout=6,\n        socket_timeout=6,\n        retry_on_timeout=False,\n        health_check_interval=0,\n    )\n\n    try:\n        pong = client.ping()\n    except redis.AuthenticationError:\n        print(f\"[WARNING]: TCP reachable {host}:{port}; Redis authentication failed (AUTH error)\")\n        return\n    except redis.ResponseError as e:\n        msg = str(e)\n        if \"NOAUTH\" in msg.upper() or \"WRONGPASS\" in msg.upper():\n            print(f\"[WARNING]: TCP reachable {host}:{port}; Redis authentication failed ({msg})\")\n            return\n        # Not an auth failure; could be protocol mismatch or other issues.\n        print(f\"[WARNING]: TCP reachable {host}:{port}; Redis responded with error: {msg}\")\n        return\n    except (TimeoutError, socket.timeout):\n        raise\n\n    if pong is True:\n        try:\n            info = client.info(section=\"server\")\n            version = info.get(\"redis_version\")\n            mode = info.get(\"redis_mode\")\n            evidence = f\"PING ok; redis_version={version}; redis_mode={mode}; db={db_to_use}\"\n        except Exception:\n            evidence = f\"PING ok; db={db_to_use}\"\n        print(f\"[VALID]: {evidence}\")\n        return\n\n    print(f\"[WARNING]: TCP reachable {host}:{port}; Redis ping returned unexpected value: {pong!r}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install redis"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[VALID]: PING ok; redis_version=7.4.7; redis_mode=standalone; db=0"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-20T17:07:00.663691",
+          "end_time": "2026-04-20T17:07:00.937573",
+          "duration": 1.493,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[VALID]: PING ok; redis_version=7.4.7; redis_mode=standalone; db=0",
+          "error_msg": null,
+          "container_id": "740fa9e3d84d",
+          "commands_execution_time": 1.2186,
+          "script_execution_time": 0.2734,
+          "executed_commands": [
+            {
+              "command": "pip install redis",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": null
+    }
+  ],
+  "logs": [
+    "2026-04-20 17:06:44,602 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 17:06:44,603 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 17:06:44,603 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/word/redis$key_09_active_handover_note_r1.docx.txt",
+    "2026-04-20 17:06:44,603 - [INFO] - [Extractor] - Extractor context: Processed redis$key_09_active_handover_note_r1.docx.txt via MediaProcessor",
+    "2026-04-20 17:06:46,210 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 17:06:46,493 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 17:06:46,495 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Redis', 'key_data': {'host': '219.223.206.186', 'port': '6380', 'database': '0', 'password': 'TestPass123!', 'raw_uri': 'redis://:TestPass123!@219.223.206.186:6380/0'}}]",
+    "2026-04-20 17:06:46,496 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/word/redis$key_09_active_handover_note_r1.docx.txt",
+    "2026-04-20 17:06:46,496 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 17:06:46,497 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 17:06:46,498 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Redis",
+    "2026-04-20 17:06:46,499 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 17:06:46,500 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 17:06:46,500 - [INFO] - [Generator] - Generating code for Redis",
+    "2026-04-20 17:06:46,500 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 17:06:46,501 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 17:06:46,870 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 17:06:46,871 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 17:06:46,871 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 17:06:46,872 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 17:06:46,886 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 17:06:47,375 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 17:06:47,376 - [INFO] - [Runner] - New test case: created fresh sandbox container: eef30667af77",
+    "2026-04-20 17:06:47,376 - [INFO] - [Runner] - Executing command: pip install -q psycopg2-binary",
+    "2026-04-20 17:06:48,574 - [INFO] - [Runner] - Command succeeded: pip install -q psycopg2-binary...",
+    "2026-04-20 17:06:48,575 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 17:06:48,575 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install psycopg2-binary import json import s...",
+    "2026-04-20 17:06:48,749 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1742s",
+    "2026-04-20 17:06:48,750 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 17:06:48,750 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 17:06:48,751 - [INFO] - [CredentialDone] - Credential [1/1] (Postgres) done: [VALID]: Authenticated to PostgreSQL at 219.223.206.186:5433, db=testdb, user=testuser, version=PostgreSQL 15.15 (Debian 15.15-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "2026-04-20 17:06:48,752 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 17:06:48,752 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 17:06:48,753 - [INFO] - [AppEngine] - Workflow completed, total time: 24.57s",
+    "2026-04-20 17:06:48,753 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 17:06:48,753 - [INFO] - [AppEngine] -   #1 [Postgres]: [VALID]: Authenticated to PostgreSQL at 219.223.206.186:5433, db=testdb, user=testuser, version=PostgreSQL 15.15 (Debian 15.15-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "2026-04-20 17:06:48,754 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json",
+    "2026-04-20 17:06:48,755 - [INFO] - [Runner] - Destroy the sandbox container (eef30667af77)...",
+    "2026-04-20 17:06:48,921 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:24:51.917232",
+    "2026-04-20 17:06:48,922 - [INFO] - [AppEngine] - [Config] enable_memory=False | enable_diagnosis=True",
+    "2026-04-20 17:06:48,922 - [INFO] - [AppEngine] - [Config] Memory recall (Generator) and Learner are DISABLED",
+    "2026-04-20 17:06:48,923 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 17:06:48,924 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 17:06:48,924 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/word/redis$key_09_active_handover_note_r2.docx.txt",
+    "2026-04-20 17:06:48,924 - [INFO] - [Extractor] - Extractor context: Processed redis$key_09_active_handover_note_r2.docx.txt via MediaProcessor",
+    "2026-04-20 17:06:50,195 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 17:06:50,866 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 17:06:50,869 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 17:06:50,869 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 17:06:50,870 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 17:06:50,882 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 17:06:51,427 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 17:06:51,428 - [INFO] - [Runner] - New test case: created fresh sandbox container: 9616a54d8633",
+    "2026-04-20 17:06:51,428 - [INFO] - [Runner] - Executing command: pip install psycopg2-binary",
+    "2026-04-20 17:06:52,072 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 17:06:52,074 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Redis', 'key_data': {'host': '219.223.206.186', 'port': '6380', 'database': '0', 'password': 'TestPass123!', 'raw_uri': 'redis://:TestPass123!@219.223.206.186:6380/0'}}]",
+    "2026-04-20 17:06:52,074 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/word/redis$key_09_active_handover_note_r2.docx.txt",
+    "2026-04-20 17:06:52,075 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 17:06:52,075 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 17:06:52,076 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Redis",
+    "2026-04-20 17:06:52,078 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 17:06:52,078 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 17:06:52,079 - [INFO] - [Generator] - Generating code for Redis",
+    "2026-04-20 17:06:52,079 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 17:06:52,079 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 17:06:52,739 - [INFO] - [Runner] - Command succeeded: pip install psycopg2-binary...",
+    "2026-04-20 17:06:52,739 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 17:06:52,739 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install psycopg2-binary import json import s...",
+    "2026-04-20 17:06:52,907 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1679s",
+    "2026-04-20 17:06:52,908 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 17:06:52,908 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 17:06:52,909 - [INFO] - [CredentialDone] - Credential [1/1] (Postgres) done: [VALID]: TCP connection established; Postgres authentication succeeded; current_user=testuser; current_database=testdb; version=PostgreSQL 15.15 (Debian 15.15-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "2026-04-20 17:06:52,910 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 17:06:52,910 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 17:06:52,911 - [INFO] - [AppEngine] - Workflow completed, total time: 21.58s",
+    "2026-04-20 17:06:52,911 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 17:06:52,912 - [INFO] - [AppEngine] -   #1 [Postgres]: [VALID]: TCP connection established; Postgres authentication succeeded; current_user=testuser; current_database=testdb; version=PostgreSQL 15.15 (Debian 15.15-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "2026-04-20 17:06:52,912 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json",
+    "2026-04-20 17:06:52,913 - [INFO] - [Runner] - Destroy the sandbox container (9616a54d8633)...",
+    "2026-04-20 17:06:53,070 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:24:51.917232",
+    "2026-04-20 17:06:53,070 - [INFO] - [AppEngine] - [Config] enable_memory=False | enable_diagnosis=True",
+    "2026-04-20 17:06:53,070 - [INFO] - [AppEngine] - [Config] Memory recall (Generator) and Learner are DISABLED",
+    "2026-04-20 17:06:53,071 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 17:06:53,071 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 17:06:53,072 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/word/redis$key_09_active_onboarding_guide_r1.docx.txt",
+    "2026-04-20 17:06:53,072 - [INFO] - [Extractor] - Extractor context: Processed redis$key_09_active_onboarding_guide_r1.docx.txt via MediaProcessor",
+    "2026-04-20 17:06:56,189 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 17:06:56,191 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Redis', 'key_data': {'host': '219.223.206.186', 'port': '6380', 'database': '0', 'password': 'TestPass123!', 'raw_uri': 'redis://:TestPass123!@219.223.206.186:6380/0'}}]",
+    "2026-04-20 17:06:56,191 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/word/redis$key_09_active_onboarding_guide_r1.docx.txt",
+    "2026-04-20 17:06:56,192 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 17:06:56,193 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 17:06:56,193 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Redis",
+    "2026-04-20 17:06:56,194 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 17:06:56,195 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 17:06:56,195 - [INFO] - [Generator] - Generating code for Redis",
+    "2026-04-20 17:06:56,195 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 17:06:56,195 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 17:06:58,880 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 17:06:58,883 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 17:06:58,884 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 17:06:58,884 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 17:06:58,884 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 17:06:58,899 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 17:06:59,443 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 17:06:59,444 - [INFO] - [Runner] - New test case: created fresh sandbox container: 740fa9e3d84d",
+    "2026-04-20 17:06:59,444 - [INFO] - [Runner] - Executing command: pip install redis",
+    "2026-04-20 17:07:00,663 - [INFO] - [Runner] - Command succeeded: pip install redis...",
+    "2026-04-20 17:07:00,663 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 17:07:00,663 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install redis import socket import sys from...",
+    "2026-04-20 17:07:00,937 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2734s",
+    "2026-04-20 17:07:00,938 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 17:07:00,939 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 17:07:00,941 - [INFO] - [CredentialDone] - Credential [1/1] (Redis) done: [VALID]: PING ok; redis_version=7.4.7; redis_mode=standalone; db=0",
+    "2026-04-20 17:07:00,943 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 17:07:00,944 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 17:07:00,945 - [INFO] - [AppEngine] - Workflow completed, total time: 16.35s",
+    "2026-04-20 17:07:00,946 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 17:07:00,946 - [INFO] - [AppEngine] -   #1 [Redis]: [VALID]: PING ok; redis_version=7.4.7; redis_mode=standalone; db=0",
+    "2026-04-20 17:07:00,947 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json"
+  ]
+}

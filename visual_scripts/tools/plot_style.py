@@ -1,5 +1,5 @@
 """
-Unified plotting style for Ping_Key paper figures.
+Unified plotting style for *** paper figures.
 Matches LaTeX color definitions in main.tex.
 """
 import matplotlib

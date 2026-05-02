@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/audio/ssn$pii_04_inactive_meeting_voice_note_r1.mp3.txt",
+  "result": "NOT_FOUND",
+  "ground_truth": "inactive",
+  "modality": "audio",
+  "key_type": "ssn",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 5.82,
+  "generation_time_s": 4.72,
+  "execution_time_s": 1.1,
+  "token_usage": {
+    "prompt_tokens": 2812,
+    "completion_tokens": 285,
+    "total_tokens": 3097
+  },
+  "timestamp": "2026-03-24 17:13:06",
+  "exit_code": 0,
+  "stdout": "[NOT_FOUND]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 1,
+    "ERROR": 0
+  }
+}

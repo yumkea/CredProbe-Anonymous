@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/Postgres/BladeHunter__aida__35fd2ed5273a9ba908a8da028ae58fdf$conf$application.conf",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "BladeHunter__aida__35fd2ed5273a9ba908a8da028ae58fdf",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 6.81,
+  "generation_time_s": 6.28,
+  "execution_time_s": 0.53,
+  "token_usage": {
+    "prompt_tokens": 4572,
+    "completion_tokens": 501,
+    "total_tokens": 5073
+  },
+  "timestamp": "2026-04-12 15:55:16",
+  "exit_code": 0,
+  "stdout": "[VALID]\n[INVALID]\n[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 2,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

@@ -61,7 +61,7 @@ Executes validation scripts inside an isolated Docker environment and records st
 Analyzes failures when script execution does not succeed and automatically repairs the code or dependency environment, forming a self-correction loop.
 
 6. `Learner`
-Abstracts successful validation procedures into reusable templates and writes them into the local memory store for future reuse on similar credentials.
+Abstracts successful validation procedures into reusable templates and writes them into the local memory store for future reuse on similar credentials. 
 
 Overall, CredProbe does not simply decide whether something looks like a credential. It aims to provide an executable, observable, and reusable verification process.
 

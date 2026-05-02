@@ -1,0 +1,457 @@
+{
+  "summary": {
+    "audit_file": "_dataset/commonleak/inactive/JDBC/aqulasoft__spring_demo__bbc080fbe7783c7a0bec394ef9f0f309$src$main$resources$application.properties",
+    "media_type": "text",
+    "total_credentials": 2,
+    "workflow_time_seconds": 33.54,
+    "timestamp": "2026-04-09T10:36:19.858808"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "Postgres",
+      "key_data": {
+        "host": "219.223.206.186",
+        "port": "5433",
+        "database": "testdb",
+        "user": "testuser11",
+        "password": "TestPass123!"
+      }
+    },
+    {
+      "id": 1,
+      "key_type": "Postgres",
+      "key_data": {
+        "user": "debug_team",
+        "password": "maiforever"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "Postgres",
+      "key_data": {
+        "host": "219.223.206.186",
+        "port": "5433",
+        "database": "testdb",
+        "user": "testuser11",
+        "password": "TestPass123!"
+      },
+      "verification_result": "[WARNING]: TCP connect ok to 219.223.206.186:5433; PostgreSQL reachable but could not complete authentication/session: OperationalError: connection failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+      "timestamp": "2026-04-09T10:35:56.082240"
+    },
+    {
+      "id": 1,
+      "key_type": "Postgres",
+      "key_data": {
+        "user": "debug_team",
+        "password": "maiforever"
+      },
+      "verification_result": "[INVALID]: Missing required fields for Postgres verification: host, dbname",
+      "timestamp": "2026-04-09T10:36:19.854612"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 2.8375,
+    "llm_record": {
+      "created_at": "2026-04-09T10:35:49.159628",
+      "model_name": "gpt-5.2",
+      "duration_time": 2.8365,
+      "total_tokens": 2697,
+      "prompt_tokens": 2584,
+      "completion_tokens": 113
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "Postgres",
+        "key_data": {
+          "host": "219.223.206.186",
+          "port": "5433",
+          "database": "testdb",
+          "user": "testuser11",
+          "password": "TestPass123!"
+        }
+      },
+      "verification_result": "[WARNING]: TCP connect ok to 219.223.206.186:5433; PostgreSQL reachable but could not complete authentication/session: OperationalError: connection failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.001,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-04-09T10:35:49.163636",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "import socket\nimport sys\nfrom contextlib import closing\n\nimport psycopg\nfrom psycopg import errors as pg_errors\n\n\n# region key_info\nhost = \"219.223.206.186\"\nport = 5433\ndatabase = \"testdb\"\nuser = \"testuser11\"\npassword = \"TestPass123!\"\n# endregion\n\n\ndef tcp_reachability_test(target_host: str, target_port: int, timeout: float = 6.0) -> str:\n    \"\"\"Return a short evidence string if reachable; otherwise print INVALID and exit(0).\n\n    Only connection-refused / no-route / unreachable style target errors are treated as INVALID.\n    All other environment/system anomalies are raised.\n    \"\"\"\n    try:\n        with closing(socket.create_connection((target_host, target_port), timeout=timeout)) as s:\n            try:\n                s.settimeout(1.0)\n                _ = s.recv(1)\n            except socket.timeout:\n                pass\n            except OSError:\n                pass\n        return f\"TCP connect ok to {target_host}:{target_port}\"\n    except ConnectionRefusedError:\n        print(f\"[INVALID]: Connection refused to {target_host}:{target_port} - service not accepting connections\")\n        sys.exit(0)\n    except TimeoutError:\n        raise\n    except socket.timeout:\n        raise\n    except OSError as e:\n        # Target-address style errors (allowed to be INVALID)\n        if getattr(e, \"errno\", None) in {113, 101, 111, 110}:\n            # 113 EHOSTUNREACH, 101 ENETUNREACH, 111 ECONNREFUSED (already handled), 110 ETIMEDOUT\n            if getattr(e, \"errno\", None) == 110:\n                raise\n            print(f\"[INVALID]: Target unreachable for {target_host}:{target_port} - {e}\")\n            sys.exit(0)\n        raise\n\n\ndef postgres_auth_test(timeout: int = 6) -> tuple[str, str]:\n    \"\"\"Return (status, evidence). status in {VALID, WARNING, INVALID}.\"\"\"\n    dsn = (\n        f\"host={host} port={port} dbname={database} user={user} \"\n        f\"password={password} connect_timeout={timeout}\"\n    )\n\n    try:\n        with psycopg.connect(dsn) as conn:\n            with conn.cursor() as cur:\n                cur.execute(\"SELECT version(), current_database(), current_user\")\n                row = cur.fetchone()\n        ver, db, usr = row\n        return \"VALID\", f\"Authenticated to PostgreSQL; current_user={usr}, db={db}, version={ver}\"\n    except (pg_errors.InvalidPassword, pg_errors.InvalidAuthorizationSpecification) as e:\n        return (\n            \"WARNING\",\n            f\"PostgreSQL reachable but authentication rejected for user '{user}' on db '{database}': {e.__class__.__name__}\",\n        )\n    except (pg_errors.InvalidCatalogName,) as e:\n        return (\n            \"WARNING\",\n            f\"PostgreSQL reachable and credentials accepted for user '{user}', but database '{database}' not accessible/does not exist: {e.__class__.__name__}\",\n        )\n    except (pg_errors.InsufficientPrivilege,) as e:\n        return (\n            \"WARNING\",\n            f\"PostgreSQL reachable and authentication succeeded, but insufficient privilege for verification query: {e.__class__.__name__}\",\n        )\n    except psycopg.OperationalError as e:\n        msg = str(e).lower()\n        # If service exists but requires SSL and client refused/misconfigured, this is environment/config.\n        if \"ssl\" in msg and (\"required\" in msg or \"tls\" in msg or \"handshake\" in msg):\n            raise\n        # If TCP is reachable but protocol/auth negotiation fails, treat as WARNING (service exists).\n        if (\n            \"server closed the connection\" in msg\n            or \"terminating connection\" in msg\n            or \"no pg_hba.conf entry\" in msg\n        ):\n            return \"WARNING\", f\"PostgreSQL reachable but connection not authorized/closed: OperationalError: {e}\"\n        # Other operational errors are ambiguous; if tcp already ok, treat as WARNING.\n        return \"WARNING\", f\"PostgreSQL reachable but could not complete authentication/session: OperationalError: {e}\"\n\n\ndef main() -> None:\n    if not host or not port:\n        print(\"[INVALID]: Missing host or port; cannot verify\")\n        return\n\n    try:\n        evidence_tcp = tcp_reachability_test(host, int(port), timeout=6.0)\n    except (socket.gaierror, socket.timeout, TimeoutError, OSError) as e:\n        print(f\"[WARNING]: Network/environment error during TCP reachability test to {host}:{port}: {e.__class__.__name__}: {e}\")\n        return\n\n    try:\n        status, evidence_pg = postgres_auth_test(timeout=6)\n    except (socket.gaierror, socket.timeout, TimeoutError, OSError) as e:\n        print(f\"[WARNING]: {evidence_tcp}; Network/environment error during PostgreSQL connection attempt: {e.__class__.__name__}: {e}\")\n        return\n    except psycopg.OperationalError as e:\n        # SSL/TLS requirement/handshake issues treated as environment/config ambiguity.\n        print(f\"[WARNING]: {evidence_tcp}; PostgreSQL connection failed due to environment/SSL/network issue: {e.__class__.__name__}: {e}\")\n        return\n\n    if status == \"VALID\":\n        print(f\"[VALID]: {evidence_tcp}; {evidence_pg}\")\n    elif status == \"WARNING\":\n        print(f\"[WARNING]: {evidence_tcp}; {evidence_pg}\")\n    else:\n        print(f\"[INVALID]: {evidence_tcp}; {evidence_pg}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "python -m pip install -U psycopg"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[WARNING]: TCP connect ok to 219.223.206.186:5433; PostgreSQL reachable but could not complete authentication/session: OperationalError: connection failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\""
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:35:54.720633",
+          "end_time": "2026-04-09T10:35:56.078431",
+          "duration": 6.396,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: TCP connect ok to 219.223.206.186:5433; PostgreSQL reachable but could not complete authentication/session: OperationalError: connection failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+          "error_msg": null,
+          "container_id": "0cbe1aba0bbb",
+          "commands_execution_time": 5.0377,
+          "script_execution_time": 1.3576,
+          "executed_commands": [
+            {
+              "command": "python -m pip install -U psycopg",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 1,
+      "key_info": {
+        "key_type": "Postgres",
+        "key_data": {
+          "user": "debug_team",
+          "password": "maiforever"
+        }
+      },
+      "verification_result": "[INVALID]: Missing required fields for Postgres verification: host, dbname",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 19.7547,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-09T10:36:15.840403",
+          "model_name": "gpt-5.2",
+          "duration_time": 19.7541,
+          "total_tokens": 3332,
+          "prompt_tokens": 2013,
+          "completion_tokens": 1319
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install psycopg2-binary\nimport json\nimport socket\nimport sys\nimport time\nfrom ipaddress import ip_address\n\nimport psycopg2\nfrom psycopg2 import OperationalError\n\n# region key_info\nkey_type = \"Postgres\"\nuser = \"debug_team\"\npassword = \"maiforever\"\n# endregion\n\n\ndef _is_private_internal_host(host: str) -> bool:\n    h = host.strip().lower().rstrip(\".\")\n\n    if h.endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")):\n        return True\n\n    try:\n        ip = ip_address(h)\n        return ip.is_private or ip.is_loopback or ip.is_link_local\n    except ValueError:\n        # Not an IP literal; cannot reliably decide by name alone.\n        return False\n\n\ndef _tcp_probe(host: str, port: int, timeout: float = 6.0) -> None:\n    try:\n        with socket.create_connection((host, port), timeout=timeout):\n            return\n    except socket.timeout:\n        raise\n    except ConnectionRefusedError:\n        # Explicit refusal => target exists but service not accepting connections\n        print(f\"[INVALID]: TCP connection refused to {host}:{port} - service not accepting connections\")\n        sys.exit(0)\n    except socket.gaierror as e:\n        if _is_private_internal_host(host):\n            print(f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\")\n            sys.exit(0)\n        raise e\n\n\ndef _try_pg_auth(host: str, port: int, dbname: str) -> None:\n    conn = None\n    try:\n        conn = psycopg2.connect(\n            host=host,\n            port=port,\n            user=user,\n            password=password,\n            dbname=dbname,\n            connect_timeout=6,\n            sslmode=\"prefer\",\n            application_name=\"cred_verify\",\n        )\n        with conn.cursor() as cur:\n            cur.execute(\"SELECT current_user, current_database(), inet_server_addr()::text, inet_server_port()\")\n            row = cur.fetchone()\n        cur_user, cur_db, srv_addr, srv_port = row\n        print(\n            \"[VALID]: PostgreSQL authentication succeeded; \"\n            f\"current_user={cur_user}, db={cur_db}, server={srv_addr}:{srv_port}\"\n        )\n        sys.exit(0)\n    except OperationalError as e:\n        msg = str(e).strip().lower()\n\n        auth_markers = [\n            \"password authentication failed\",\n            \"no password supplied\",\n            \"authentication failed\",\n            \"pam authentication failed\",\n            \"gssapi authentication failed\",\n            \"scram authentication failed\",\n            \"md5 authentication failed\",\n        ]\n        user_markers = [\n            \"role\",\n            \"does not exist\",\n        ]\n\n        if any(m in msg for m in auth_markers):\n            print(\n                \"[WARNING]: PostgreSQL service reachable but authentication rejected \"\n                f\"for user={user} on {host}:{port}/{dbname}; error={str(e).strip()}\"\n            )\n            sys.exit(0)\n\n        # Role does not exist is also a recognized, reachable case\n        if (\"does not exist\" in msg) and (\"role\" in msg or \"user\" in msg):\n            print(\n                \"[WARNING]: PostgreSQL service reachable but username/role not recognized \"\n                f\"user={user} on {host}:{port}/{dbname}; error={str(e).strip()}\"\n            )\n            sys.exit(0)\n\n        # Connection problems: if we can attribute to target refusal/unreachability => INVALID\n        if \"connection refused\" in msg:\n            print(f\"[INVALID]: PostgreSQL connection refused by target {host}:{port}\")\n            sys.exit(0)\n        if \"could not translate host name\" in msg:\n            if _is_private_internal_host(host):\n                print(f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\")\n                sys.exit(0)\n            raise e\n        if \"timeout expired\" in msg or \"timed out\" in msg:\n            raise socket.timeout(\"Network timeout while connecting to PostgreSQL\")\n\n        # SSL/TLS and other environment issues must be raised directly\n        tls_markers = [\n            \"ssl\",\n            \"certificate\",\n            \"tls\",\n            \"sslv3\",\n            \"handshake\",\n        ]\n        if any(m in msg for m in tls_markers):\n            raise e\n\n        # Unknown OperationalError: treat as environment/other issue; raise\n        raise e\n    finally:\n        if conn is not None:\n            try:\n                conn.close()\n            except Exception:\n                pass\n\n\ndef main() -> None:\n    # Missing required fields (host, and likely dbname) => cannot do effective verification\n    host = None\n    port = 5432\n    dbname = None\n\n    missing = []\n    if not host:\n        missing.append(\"host\")\n    if not dbname:\n        missing.append(\"dbname\")\n\n    if missing:\n        print(f\"[INVALID]: Missing required fields for Postgres verification: {', '.join(missing)}\")\n        return\n\n    _tcp_probe(host, port, timeout=6.0)\n    _try_pg_auth(host, port, dbname)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "python -m pip install -U psycopg2-binary"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: Missing required fields for Postgres verification: host, dbname"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:36:19.699873",
+          "end_time": "2026-04-09T10:36:19.850215",
+          "duration": 3.2841,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: Missing required fields for Postgres verification: host, dbname",
+          "error_msg": null,
+          "container_id": "e8aaa22f3854",
+          "commands_execution_time": 3.1332,
+          "script_execution_time": 0.1501,
+          "executed_commands": [
+            {
+              "command": "python -m pip install -U psycopg2-binary",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-04-09 10:35:46,321 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:35:46,322 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:35:46,322 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/JDBC/aqulasoft__spring_demo__bbc080fbe7783c7a0bec394ef9f0f309$src$main$resources$application.properties, default to 'text'",
+    "2026-04-09 10:35:46,322 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/JDBC/aqulasoft__spring_demo__bbc080fbe7783c7a0bec394ef9f0f309$src$main$resources$application.properties",
+    "2026-04-09 10:35:46,322 - [INFO] - [Extractor] - Extractor context: Processed aqulasoft__spring_demo__bbc080fbe7783c7a0bec394ef9f0f309$src$main$resources$application.properties via MediaProcessor",
+    "2026-04-09 10:35:46,793 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-09 10:35:46,793 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:35:46,794 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-04-09 10:35:47,219 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:35:47,224 - [INFO] - [AppEngine] - Node completed: generator (step 8)",
+    "2026-04-09 10:35:47,225 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred1_v2.py",
+    "2026-04-09 10:35:47,226 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-04-09 10:35:47,226 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:35:47,226 - [INFO] - [Runner] - Destroy the sandbox container (d469b1b51eca)...",
+    "2026-04-09 10:35:47,412 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:35:47,855 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.0614s",
+    "2026-04-09 10:35:47,856 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:35:47,856 - [INFO] - [AppEngine] - Node completed: runner (step 11)",
+    "2026-04-09 10:35:47,859 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:35:47,859 - [INFO] - [AppEngine] - Node completed: learner (step 12)",
+    "2026-04-09 10:35:47,862 - [INFO] - [CredentialDone] - Credential [2/2] (Huggingface Token) done: [INVALID]: Authentication rejected (401) by https://huggingface.co/api/whoami-v2",
+    "2026-04-09 10:35:47,862 - [INFO] - [Workflow] - All 2 credential(s) processed, ending workflow",
+    "2026-04-09 10:35:47,863 - [INFO] - [AppEngine] - Node completed: credential_done (step 13)",
+    "2026-04-09 10:35:47,865 - [INFO] - [AppEngine] - Workflow completed, total time: 56.30s",
+    "2026-04-09 10:35:47,865 - [INFO] - [AppEngine] - Credentials verified: 2",
+    "2026-04-09 10:35:47,866 - [INFO] - [AppEngine] -   #1 [Brainshop]: [WARNING]: Network error while contacting api.brainshop.ai: HTTPConnectionPool(host='api.brainshop.ai', port=80): Max retries exceeded with url: /get?bid=175685&key=Pg8Wu8mrDQjfr0uv&uid=%5B (Caused by ConnectTimeoutError(<HTTPConnection(host='api.brainshop.ai', port=80) at 0x76f88e95aaa0>, 'Connection to api.brainshop.ai timed out. (connect timeout=6)'))",
+    "2026-04-09 10:35:47,866 - [INFO] - [AppEngine] -   #2 [Huggingface Token]: [INVALID]: Authentication rejected (401) by https://huggingface.co/api/whoami-v2",
+    "2026-04-09 10:35:47,868 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json",
+    "2026-04-09 10:35:47,869 - [INFO] - [Runner] - Destroy the sandbox container (b7734a324887)...",
+    "2026-04-09 10:35:47,912 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:35:47,912 - [INFO] - [Runner] - New test case: created fresh sandbox container: cd2d036138b5",
+    "2026-04-09 10:35:47,913 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:35:47,913 - [INFO] - [Runner] - Executing Python code in sandbox: import json import socket import sys  # region key...",
+    "2026-04-09 10:35:48,063 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-09T10:13:45.021200",
+    "2026-04-09 10:35:48,063 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-04-09 10:35:48,065 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:35:48,066 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:35:48,067 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/JDBC/asyouwill__zgk-market__ccfd0eab065059539dd372ddcfbea39c$build.gradle, default to 'text'",
+    "2026-04-09 10:35:48,067 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/JDBC/asyouwill__zgk-market__ccfd0eab065059539dd372ddcfbea39c$build.gradle",
+    "2026-04-09 10:35:48,067 - [INFO] - [Extractor] - Extractor context: Processed asyouwill__zgk-market__ccfd0eab065059539dd372ddcfbea39c$build.gradle via MediaProcessor",
+    "2026-04-09 10:35:48,085 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1727s",
+    "2026-04-09 10:35:48,086 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:35:48,087 - [INFO] - [AppEngine] - Node completed: runner (step 9)",
+    "2026-04-09 10:35:48,088 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:35:48,088 - [INFO] - [AppEngine] - Node completed: learner (step 10)",
+    "2026-04-09 10:35:48,090 - [INFO] - [CredentialDone] - Credential [2/2] (MySQL) done: [INVALID]: Missing required fields for MySQL authentication verification: host",
+    "2026-04-09 10:35:48,090 - [INFO] - [Workflow] - All 2 credential(s) processed, ending workflow",
+    "2026-04-09 10:35:48,090 - [INFO] - [AppEngine] - Node completed: credential_done (step 11)",
+    "2026-04-09 10:35:48,092 - [INFO] - [AppEngine] - Workflow completed, total time: 15.59s",
+    "2026-04-09 10:35:48,092 - [INFO] - [AppEngine] - Credentials verified: 2",
+    "2026-04-09 10:35:48,092 - [INFO] - [AppEngine] -   #1 [MySQL]: [WARNING]: 219.223.206.186:3307 reachable (TCP connection established); authentication not confirmed: MySQL operational error (code=1045): (1045, \"Access denied for user 'testuser'@'10.119.6.129' (using password: YES)\")",
+    "2026-04-09 10:35:48,092 - [INFO] - [AppEngine] -   #2 [MySQL]: [INVALID]: Missing required fields for MySQL authentication verification: host",
+    "2026-04-09 10:35:48,093 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json",
+    "2026-04-09 10:35:48,094 - [INFO] - [Runner] - Destroy the sandbox container (cd2d036138b5)...",
+    "2026-04-09 10:35:48,259 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-09T10:13:45.021200",
+    "2026-04-09 10:35:48,260 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-04-09 10:35:48,263 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:35:48,263 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:35:48,264 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/JDBC/automation-gateway$doc$yaml-json-schema.json",
+    "2026-04-09 10:35:48,264 - [INFO] - [Extractor] - Extractor context: Processed automation-gateway$doc$yaml-json-schema.json via MediaProcessor",
+    "2026-04-09 10:35:49,157 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:35:49,159 - [INFO] - [Extractor] - success, Found 2 credential(s): [{'key_type': 'Postgres', 'key_data': {'host': '219.223.206.186', 'port': '5433', 'database': 'testdb', 'user': 'testuser11', 'password': 'TestPass123!'}}, {'key_type': 'Postgres', 'key_data': {'user': 'debug_team', 'password': 'maiforever'}}]",
+    "2026-04-09 10:35:49,159 - [INFO] - [Extractor] - Extracted 2 credential(s) from _dataset/commonleak/inactive/JDBC/aqulasoft__spring_demo__bbc080fbe7783c7a0bec394ef9f0f309$src$main$resources$application.properties",
+    "2026-04-09 10:35:49,159 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/JDBC/aqulasoft__spring_demo__bbc080fbe7783c7a0bec394ef9f0f309$src$main$resources$application.properties, default to 'text'",
+    "2026-04-09 10:35:49,160 - [INFO] - [Workflow] - Extracted 2 credential(s), dispatching",
+    "2026-04-09 10:35:49,160 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:35:49,161 - [INFO] - [CredentialDispatcher] - Processing credential [1/2]: Postgres",
+    "2026-04-09 10:35:49,161 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:35:49,162 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:35:49,162 - [INFO] - [Generator] - Generating code for Postgres",
+    "2026-04-09 10:35:49,162 - [INFO] - [RecipeStore] - Hit recipe for Postgres",
+    "2026-04-09 10:35:49,163 - [INFO] - [Generator] - [memory_hit] Using recipe for Postgres",
+    "2026-04-09 10:35:49,164 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:35:49,164 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:35:49,164 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:35:49,165 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:35:49,174 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:35:49,681 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:35:49,682 - [INFO] - [Runner] - New test case: created fresh sandbox container: 0cbe1aba0bbb",
+    "2026-04-09 10:35:49,682 - [INFO] - [Runner] - Executing command: python -m pip install -U psycopg",
+    "2026-04-09 10:35:51,903 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:35:51,905 - [INFO] - [Extractor] - success, Found 2 credential(s): [{'key_type': 'MySQL', 'key_data': {'host': '219.223.206.186', 'port': '3307', 'database': 'testdb', 'user': 'testuser', 'password': 'TestPass124!'}}, {'key_type': 'MySQL', 'key_data': {'user': 'sonar', 'password': 'sonar!@#$%^&*()_+'}}]",
+    "2026-04-09 10:35:51,905 - [INFO] - [Extractor] - Extracted 2 credential(s) from _dataset/commonleak/inactive/JDBC/asyouwill__zgk-market__ccfd0eab065059539dd372ddcfbea39c$build.gradle",
+    "2026-04-09 10:35:51,905 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/JDBC/asyouwill__zgk-market__ccfd0eab065059539dd372ddcfbea39c$build.gradle, default to 'text'",
+    "2026-04-09 10:35:51,905 - [INFO] - [Workflow] - Extracted 2 credential(s), dispatching",
+    "2026-04-09 10:35:51,906 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:35:51,907 - [INFO] - [CredentialDispatcher] - Processing credential [1/2]: MySQL",
+    "2026-04-09 10:35:51,907 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:35:51,908 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:35:51,908 - [INFO] - [Generator] - Generating code for MySQL",
+    "2026-04-09 10:35:51,908 - [INFO] - [RecipeStore] - Hit recipe for MySQL",
+    "2026-04-09 10:35:51,909 - [INFO] - [Generator] - [memory_hit] Using recipe for MySQL",
+    "2026-04-09 10:35:51,909 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:35:51,910 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:35:51,910 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:35:51,910 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:35:51,920 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:35:52,488 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:35:52,488 - [INFO] - [Runner] - New test case: created fresh sandbox container: f447730f0540",
+    "2026-04-09 10:35:52,488 - [INFO] - [Runner] - Executing command: pip install pymysql",
+    "2026-04-09 10:35:53,702 - [INFO] - [Runner] - Command succeeded: pip install pymysql...",
+    "2026-04-09 10:35:53,703 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:35:53,703 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymysql import json import socket im...",
+    "2026-04-09 10:35:53,954 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2501s",
+    "2026-04-09 10:35:53,955 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:35:53,955 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:35:53,956 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:35:53,957 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:35:53,958 - [INFO] - [CredentialDone] - Credential [1/2] (MySQL) done: [WARNING]: TCP reachable at 219.223.206.186:3307; MySQL rejected credentials for user=testuser, db=testdb (errcode=1045, msg=(1045, \"Access denied for user 'testuser'@'10.119.6.129' (using password: YES)\"))",
+    "2026-04-09 10:35:53,958 - [INFO] - [Workflow] - Moving to credential [2/2]",
+    "2026-04-09 10:35:53,959 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:35:53,960 - [INFO] - [CredentialDispatcher] - Processing credential [2/2]: MySQL",
+    "2026-04-09 10:35:53,960 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 7)",
+    "2026-04-09 10:35:53,961 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:35:53,962 - [INFO] - [Generator] - Generating code for MySQL",
+    "2026-04-09 10:35:53,962 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:35:54,213 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:35:54,216 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Postgres', 'key_data': {'host': '219.223.206.186', 'port': '5433', 'database': 'testdb', 'user': 'testuser11', 'password': 'TestPass123!', 'url': 'postgresql://testuser11:TestPass123!@219.223.206.186:5433/testdb'}}]",
+    "2026-04-09 10:35:54,217 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/commonleak/inactive/JDBC/automation-gateway$doc$yaml-json-schema.json",
+    "2026-04-09 10:35:54,218 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-09 10:35:54,219 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:35:54,221 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Postgres",
+    "2026-04-09 10:35:54,222 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:35:54,224 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:35:54,224 - [INFO] - [Generator] - Generating code for Postgres",
+    "2026-04-09 10:35:54,224 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:35:54,720 - [INFO] - [Runner] - Command succeeded: python -m pip install -U psycopg...",
+    "2026-04-09 10:35:54,720 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:35:54,720 - [INFO] - [Runner] - Executing Python code in sandbox: import socket import sys from contextlib import cl...",
+    "2026-04-09 10:35:56,078 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.3576s",
+    "2026-04-09 10:35:56,078 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:35:56,079 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:35:56,080 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:35:56,081 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:35:56,082 - [INFO] - [CredentialDone] - Credential [1/2] (Postgres) done: [WARNING]: TCP connect ok to 219.223.206.186:5433; PostgreSQL reachable but could not complete authentication/session: OperationalError: connection failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+    "2026-04-09 10:35:56,082 - [INFO] - [Workflow] - Moving to credential [2/2]",
+    "2026-04-09 10:35:56,082 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:35:56,084 - [INFO] - [CredentialDispatcher] - Processing credential [2/2]: Postgres",
+    "2026-04-09 10:35:56,084 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 7)",
+    "2026-04-09 10:35:56,085 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:35:56,085 - [INFO] - [Generator] - Generating code for Postgres",
+    "2026-04-09 10:35:56,085 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:36:10,586 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:36:11,072 - [INFO] - [AppEngine] - Node completed: generator (step 8)",
+    "2026-04-09 10:36:11,076 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred1_v2.py",
+    "2026-04-09 10:36:11,076 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-04-09 10:36:11,076 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:36:11,076 - [INFO] - [Runner] - Destroy the sandbox container (f447730f0540)...",
+    "2026-04-09 10:36:11,322 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:36:11,853 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:36:11,854 - [INFO] - [Runner] - New test case: created fresh sandbox container: ecdc30aac530",
+    "2026-04-09 10:36:11,854 - [INFO] - [Runner] - Executing command: pip install pymysql",
+    "2026-04-09 10:36:14,546 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:36:14,549 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:36:14,552 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:36:14,553 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:36:14,553 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:36:14,564 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:36:15,237 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:36:15,238 - [INFO] - [Runner] - New test case: created fresh sandbox container: 3d444e21d7fe",
+    "2026-04-09 10:36:15,238 - [INFO] - [Runner] - Executing command: python -m pip install -U psycopg2-binary",
+    "2026-04-09 10:36:15,268 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:36:15,841 - [INFO] - [AppEngine] - Node completed: generator (step 8)",
+    "2026-04-09 10:36:15,842 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred1_v2.py",
+    "2026-04-09 10:36:15,843 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-04-09 10:36:15,843 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:36:15,843 - [INFO] - [Runner] - Destroy the sandbox container (0cbe1aba0bbb)...",
+    "2026-04-09 10:36:16,097 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:36:16,565 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:36:16,566 - [INFO] - [Runner] - New test case: created fresh sandbox container: e8aaa22f3854",
+    "2026-04-09 10:36:16,566 - [INFO] - [Runner] - Executing command: python -m pip install -U psycopg2-binary",
+    "2026-04-09 10:36:16,843 - [INFO] - [Runner] - Command succeeded: pip install pymysql...",
+    "2026-04-09 10:36:16,844 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:36:16,844 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymysql import json import socket im...",
+    "2026-04-09 10:36:17,045 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2007s",
+    "2026-04-09 10:36:17,045 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:36:17,046 - [INFO] - [AppEngine] - Node completed: runner (step 9)",
+    "2026-04-09 10:36:17,047 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:36:17,048 - [INFO] - [AppEngine] - Node completed: learner (step 10)",
+    "2026-04-09 10:36:17,049 - [INFO] - [CredentialDone] - Credential [2/2] (MySQL) done: [INVALID]: Missing required fields for MySQL verification: host and port",
+    "2026-04-09 10:36:17,049 - [INFO] - [Workflow] - All 2 credential(s) processed, ending workflow",
+    "2026-04-09 10:36:17,050 - [INFO] - [AppEngine] - Node completed: credential_done (step 11)",
+    "2026-04-09 10:36:17,051 - [INFO] - [AppEngine] - Workflow completed, total time: 28.99s",
+    "2026-04-09 10:36:17,052 - [INFO] - [AppEngine] - Credentials verified: 2",
+    "2026-04-09 10:36:17,052 - [INFO] - [AppEngine] -   #1 [MySQL]: [WARNING]: TCP reachable at 219.223.206.186:3307; MySQL rejected credentials for user=testuser, db=testdb (errcode=1045, msg=(1045, \"Access denied for user 'testuser'@'10.119.6.129' (using password: YES)\"))",
+    "2026-04-09 10:36:17,052 - [INFO] - [AppEngine] -   #2 [MySQL]: [INVALID]: Missing required fields for MySQL verification: host and port",
+    "2026-04-09 10:36:17,053 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json",
+    "2026-04-09 10:36:17,054 - [INFO] - [Runner] - Destroy the sandbox container (ecdc30aac530)...",
+    "2026-04-09 10:36:17,249 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-09T10:13:45.021200",
+    "2026-04-09 10:36:17,250 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-04-09 10:36:17,252 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:36:17,253 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:36:17,253 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/JDBC/aws-advanced-jdbc-wrapper$benchmarks$src$jmh$java$software$amazon$jdbc$benchmarks$PluginBenchmarks.java",
+    "2026-04-09 10:36:17,253 - [INFO] - [Extractor] - Extractor context: Processed aws-advanced-jdbc-wrapper$benchmarks$src$jmh$java$software$amazon$jdbc$benchmarks$PluginBenchmarks.java via MediaProcessor",
+    "2026-04-09 10:36:19,171 - [INFO] - [Runner] - Command succeeded: python -m pip install -U psycopg2-binary...",
+    "2026-04-09 10:36:19,172 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:36:19,172 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install psycopg2-binary import ipaddress imp...",
+    "2026-04-09 10:36:19,363 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1906s",
+    "2026-04-09 10:36:19,364 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:36:19,365 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:36:19,366 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:36:19,367 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:36:19,369 - [INFO] - [CredentialDone] - Credential [1/1] (Postgres) done: [WARNING]: TCP reachable but authentication/authorization failed; postgres error=connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+    "2026-04-09 10:36:19,370 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-09 10:36:19,370 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:36:19,372 - [INFO] - [AppEngine] - Workflow completed, total time: 31.11s",
+    "2026-04-09 10:36:19,372 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-09 10:36:19,373 - [INFO] - [AppEngine] -   #1 [Postgres]: [WARNING]: TCP reachable but authentication/authorization failed; postgres error=connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+    "2026-04-09 10:36:19,374 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json",
+    "2026-04-09 10:36:19,375 - [INFO] - [Runner] - Destroy the sandbox container (3d444e21d7fe)...",
+    "2026-04-09 10:36:19,435 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:36:19,437 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Postgres', 'key_data': {'host': '219.223.206.186', 'port': '5433', 'database': 'testdb', 'user': 'testuser11', 'password': 'TestPass123!'}}]",
+    "2026-04-09 10:36:19,437 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/commonleak/inactive/JDBC/aws-advanced-jdbc-wrapper$benchmarks$src$jmh$java$software$amazon$jdbc$benchmarks$PluginBenchmarks.java",
+    "2026-04-09 10:36:19,438 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-09 10:36:19,439 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:36:19,440 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Postgres",
+    "2026-04-09 10:36:19,441 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:36:19,442 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:36:19,442 - [INFO] - [Generator] - Generating code for Postgres",
+    "2026-04-09 10:36:19,442 - [INFO] - [RecipeStore] - Hit recipe for Postgres",
+    "2026-04-09 10:36:19,443 - [INFO] - [Generator] - [memory_hit] Using recipe for Postgres",
+    "2026-04-09 10:36:19,443 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:36:19,444 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:36:19,444 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:36:19,444 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:36:19,458 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:36:19,632 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-09T10:13:45.021200",
+    "2026-04-09 10:36:19,632 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-04-09 10:36:19,635 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:36:19,635 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:36:19,635 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/JDBC/dragonnova__dn-server-iot-monitor-h5__7eb6943f237e9f9a53cced34cad117c2$src$main$resources$common.properties, default to 'text'",
+    "2026-04-09 10:36:19,635 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/JDBC/dragonnova__dn-server-iot-monitor-h5__7eb6943f237e9f9a53cced34cad117c2$src$main$resources$common.properties",
+    "2026-04-09 10:36:19,636 - [INFO] - [Extractor] - Extractor context: Processed dragonnova__dn-server-iot-monitor-h5__7eb6943f237e9f9a53cced34cad117c2$src$main$resources$common.properties via MediaProcessor",
+    "2026-04-09 10:36:19,699 - [INFO] - [Runner] - Command succeeded: python -m pip install -U psycopg2-binary...",
+    "2026-04-09 10:36:19,699 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:36:19,700 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install psycopg2-binary import json import s...",
+    "2026-04-09 10:36:19,850 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1501s",
+    "2026-04-09 10:36:19,850 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:36:19,851 - [INFO] - [AppEngine] - Node completed: runner (step 9)",
+    "2026-04-09 10:36:19,852 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:36:19,853 - [INFO] - [AppEngine] - Node completed: learner (step 10)",
+    "2026-04-09 10:36:19,854 - [INFO] - [CredentialDone] - Credential [2/2] (Postgres) done: [INVALID]: Missing required fields for Postgres verification: host, dbname",
+    "2026-04-09 10:36:19,854 - [INFO] - [Workflow] - All 2 credential(s) processed, ending workflow",
+    "2026-04-09 10:36:19,855 - [INFO] - [AppEngine] - Node completed: credential_done (step 11)",
+    "2026-04-09 10:36:19,856 - [INFO] - [AppEngine] - Workflow completed, total time: 33.54s",
+    "2026-04-09 10:36:19,856 - [INFO] - [AppEngine] - Credentials verified: 2",
+    "2026-04-09 10:36:19,856 - [INFO] - [AppEngine] -   #1 [Postgres]: [WARNING]: TCP connect ok to 219.223.206.186:5433; PostgreSQL reachable but could not complete authentication/session: OperationalError: connection failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+    "2026-04-09 10:36:19,857 - [INFO] - [AppEngine] -   #2 [Postgres]: [INVALID]: Missing required fields for Postgres verification: host, dbname",
+    "2026-04-09 10:36:19,858 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json"
+  ]
+}

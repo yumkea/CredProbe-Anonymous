@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/OpenAI/ahmedmahmoudac__medoztools__acbd7a87996aa5ed5f9ad932a13f772f$chat.html",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "ahmedmahmoudac__medoztools__acbd7a87996aa5ed5f9ad932a13f772f",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 9.28,
+  "generation_time_s": 8.85,
+  "execution_time_s": 0.43,
+  "token_usage": {
+    "prompt_tokens": 3255,
+    "completion_tokens": 358,
+    "total_tokens": 3613
+  },
+  "timestamp": "2026-04-12 17:10:34",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 1, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/video/openssh_private_key$key_07_inactive_chat_r2.mp4.txt",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "video",
+  "key_type": "openssh_private_key",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 42.55,
+  "generation_time_s": 42.19,
+  "execution_time_s": 0.36,
+  "token_usage": {
+    "prompt_tokens": 5548,
+    "completion_tokens": 3014,
+    "total_tokens": 8562
+  },
+  "timestamp": "2026-03-24 15:51:20",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

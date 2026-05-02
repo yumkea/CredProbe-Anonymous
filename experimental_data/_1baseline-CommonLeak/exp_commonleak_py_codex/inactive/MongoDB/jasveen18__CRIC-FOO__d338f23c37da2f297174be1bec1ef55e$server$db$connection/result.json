@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/MongoDB/jasveen18__CRIC-FOO__d338f23c37da2f297174be1bec1ef55e$server$db$connection.js",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "jasveen18__CRIC-FOO__d338f23c37da2f297174be1bec1ef55e",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 5.98,
+  "generation_time_s": 5.22,
+  "execution_time_s": 0.75,
+  "token_usage": {
+    "prompt_tokens": 2863,
+    "completion_tokens": 349,
+    "total_tokens": 3212
+  },
+  "timestamp": "2026-04-12 15:00:44",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 3, in <module>\n    import pymongo\nModuleNotFoundError: No module named 'pymongo'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

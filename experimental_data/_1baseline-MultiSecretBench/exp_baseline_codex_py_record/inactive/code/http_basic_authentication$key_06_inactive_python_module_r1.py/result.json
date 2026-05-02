@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/code/http_basic_authentication$key_06_inactive_python_module_r1.py.txt",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "code",
+  "key_type": "http_basic_authentication",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 11.87,
+  "generation_time_s": 10.65,
+  "execution_time_s": 1.22,
+  "token_usage": {
+    "prompt_tokens": 2913,
+    "completion_tokens": 540,
+    "total_tokens": 3453
+  },
+  "timestamp": "2026-03-24 17:14:14",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/OpenAI/NeyoCreator__chat_bot__ae8b91aa61a87628a9d8696f1e3f2734$gugulethu$backend$xp.ts",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "NeyoCreator__chat_bot__ae8b91aa61a87628a9d8696f1e3f2734",
+  "model": "gpt-5.2",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 7.34,
+  "generation_time_s": 5.81,
+  "execution_time_s": 1.52,
+  "token_usage": {
+    "prompt_tokens": 2988,
+    "completion_tokens": 600,
+    "total_tokens": 3588
+  },
+  "timestamp": "2026-04-12 16:25:48",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

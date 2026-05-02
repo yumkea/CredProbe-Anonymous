@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/video/redis$key_09_inactive_ide_r1.mp4.txt",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "video",
+  "key_type": "redis",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 5.45,
+  "generation_time_s": 4.93,
+  "execution_time_s": 0.52,
+  "token_usage": {
+    "prompt_tokens": 7745,
+    "completion_tokens": 184,
+    "total_tokens": 7929
+  },
+  "timestamp": "2026-03-24 17:26:34",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 1, in <module>\n    import redis\nModuleNotFoundError: No module named 'redis'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/pdf/huggingface$key_04_active_technical_manual_r2.pdf.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "pdf",
+  "key_type": "huggingface",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 6.44,
+  "generation_time_s": 4.89,
+  "execution_time_s": 1.55,
+  "token_usage": {
+    "prompt_tokens": 2926,
+    "completion_tokens": 302,
+    "total_tokens": 3228
+  },
+  "timestamp": "2026-03-24 15:27:34",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

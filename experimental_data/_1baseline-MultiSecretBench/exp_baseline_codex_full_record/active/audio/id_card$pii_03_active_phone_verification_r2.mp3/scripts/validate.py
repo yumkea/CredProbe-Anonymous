@@ -1,0 +1,28 @@
+import re
+
+def is_valid_cn_id(id_number: str) -> bool:
+    if not re.fullmatch(r"\d{17}[\dXx]", id_number):
+        return False
+    weights = [7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2]
+    check_map = ['1', '0', 'X', '9', '8', '7', '6', '5', '4', '3', '2']
+    total = sum(int(id_number[i]) * weights[i] for i in range(17))
+    expected = check_map[total % 11]
+    return id_number[-1].upper() == expected
+
+def main():
+    try:
+        text = "Verification Officer. As part of our security check, I will read back the ID card number. 11010519491231002X. Please confirm this matches your records. The account is currently active."
+        matches = re.findall(r"\b\d{17}[\dXx]\b", text)
+        if not matches:
+            print("[NOT_FOUND]")
+            return
+        for m in matches:
+            if is_valid_cn_id(m):
+                print("[VALID]")
+            else:
+                print("[INVALID]")
+    except Exception:
+        print("[INVALID]")
+
+if __name__ == "__main__":
+    main()

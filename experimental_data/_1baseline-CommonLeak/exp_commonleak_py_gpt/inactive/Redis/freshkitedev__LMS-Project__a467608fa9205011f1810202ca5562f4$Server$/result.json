@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/Redis/freshkitedev__LMS-Project__a467608fa9205011f1810202ca5562f4$Server$.env",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "freshkitedev__LMS-Project__a467608fa9205011f1810202ca5562f4",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10",
+  "total_time_s": 17.17,
+  "generation_time_s": 16.43,
+  "execution_time_s": 0.74,
+  "token_usage": {
+    "prompt_tokens": 2956,
+    "completion_tokens": 1138,
+    "total_tokens": 4094
+  },
+  "timestamp": "2026-04-12 17:25:19",
+  "exit_code": 0,
+  "stdout": "[INVALID]\n[INVALID]\n[INVALID]\n[VALID]\n[INVALID]\n[VALID]\n[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 3,
+    "INVALID": 4,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

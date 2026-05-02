@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/video/openai$key_02_active_chat_r1.mp4.txt",
+  "result": "INVALID",
+  "ground_truth": "active",
+  "modality": "video",
+  "key_type": "openai",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 16.95,
+  "generation_time_s": 13.0,
+  "execution_time_s": 3.95,
+  "token_usage": {
+    "prompt_tokens": 3939,
+    "completion_tokens": 973,
+    "total_tokens": 4912
+  },
+  "timestamp": "2026-03-24 15:32:43",
+  "exit_code": 0,
+  "stdout": "[INVALID]\n[INVALID]\n[INVALID]\n[INVALID]\n[INVALID]\n[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 6,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

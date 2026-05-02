@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/word/github$key_10_active_handover_note_r2.docx.txt",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "word",
+  "key_type": "github",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 10.13,
+  "generation_time_s": 9.65,
+  "execution_time_s": 0.47,
+  "token_usage": {
+    "prompt_tokens": 2927,
+    "completion_tokens": 578,
+    "total_tokens": 3505
+  },
+  "timestamp": "2026-03-24 16:11:18",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 2, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/MongoDB/hishamak18__Blog-APP__8e888c313b6d69c209b8c17594a43c55$Desktop$blog$backend$.env",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "hishamak18__Blog-APP__8e888c313b6d69c209b8c17594a43c55",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 5.56,
+  "generation_time_s": 4.84,
+  "execution_time_s": 0.71,
+  "token_usage": {
+    "prompt_tokens": 2816,
+    "completion_tokens": 325,
+    "total_tokens": 3141
+  },
+  "timestamp": "2026-04-12 17:09:37",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

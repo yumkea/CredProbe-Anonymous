@@ -1,0 +1,251 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/inactive/video/redis$key_09_inactive_chat_r2.mp4.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 20.81,
+    "timestamp": "2026-03-16T15:34:23.759980"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "Redis",
+      "key_data": {
+        "host": "219.223.206.186",
+        "port": "6380",
+        "database": "0",
+        "password": "TestPass124!"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "Redis",
+      "key_data": {
+        "host": "219.223.206.186",
+        "port": "6380",
+        "database": "0",
+        "password": "TestPass124!"
+      },
+      "verification_result": "[WARNING]: Redis reachable at 219.223.206.186:6380; authentication rejected: invalid username-password pair or user is disabled.",
+      "timestamp": "2026-03-16T15:34:23.754432"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 6.9832,
+    "llm_record": {
+      "created_at": "2026-03-16T15:34:09.934715",
+      "model_name": "gpt-5.2",
+      "duration_time": 6.9757,
+      "total_tokens": 2946,
+      "prompt_tokens": 2883,
+      "completion_tokens": 63
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "Redis",
+        "key_data": {
+          "host": "219.223.206.186",
+          "port": "6380",
+          "database": "0",
+          "password": "TestPass124!"
+        }
+      },
+      "verification_result": "[WARNING]: Redis reachable at 219.223.206.186:6380; authentication rejected: invalid username-password pair or user is disabled.",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.0021,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-03-16T15:34:09.978378",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install redis\nimport socket\nimport sys\nimport ssl\nfrom typing import Optional\n\nimport redis\n\n# region key_info\nkey_type = \"Redis\"\nhost = \"219.223.206.186\"\nport = 6380\ndatabase = 0\npassword = \"TestPass124!\"\n# endregion\n\n\ndef _is_private_or_internal_host(h: str) -> bool:\n    hl = h.lower().strip()\n    if hl.endswith(('.local', '.internal', '.corp', '.lan', '.intra', '.home')):\n        return True\n    try:\n        ip = socket.gethostbyname(hl)\n    except socket.gaierror:\n        return hl.startswith((\n            '10.', '192.168.', '172.16.', '172.17.', '172.18.', '172.19.',\n            '172.20.', '172.21.', '172.22.', '172.23.', '172.24.', '172.25.',\n            '172.26.', '172.27.', '172.28.', '172.29.', '172.30.', '172.31.'\n        ))\n    return ip.startswith((\n        '10.', '192.168.', '172.16.', '172.17.', '172.18.', '172.19.',\n        '172.20.', '172.21.', '172.22.', '172.23.', '172.24.', '172.25.',\n        '172.26.', '172.27.', '172.28.', '172.29.', '172.30.', '172.31.'\n    ))\n\n\ndef _tcp_reachability_test(h: str, p: int, timeout: float = 6.0) -> None:\n    try:\n        with socket.create_connection((h, p), timeout=timeout):\n            return\n    except ConnectionRefusedError:\n        print(f\"[INVALID]: TCP connection refused to {h}:{p} - target port not accepting connections\")\n        sys.exit(0)\n    except TimeoutError:\n        raise\n    except socket.timeout:\n        raise\n    except socket.gaierror as e:\n        if _is_private_or_internal_host(h):\n            print(f\"[INVALID]: DNS resolution failed for private/internal host {h} - target unreachable\")\n            sys.exit(0)\n        raise e\n    except OSError as e:\n        # Treat common target-address/network-path errors as INVALID; other OS errors bubble up.\n        if getattr(e, 'errno', None) in (113, 101, 10065, 10051, 10060):\n            print(f\"[INVALID]: Network unreachable when connecting to {h}:{p} - {e}\")\n            sys.exit(0)\n        raise\n\n\ndef _try_redis_auth(use_ssl: bool) -> Optional[str]:\n    # Returns evidence string if authenticated, otherwise None for auth failure.\n    client = redis.Redis(\n        host=host,\n        port=port,\n        db=database,\n        password=password,\n        socket_timeout=6,\n        socket_connect_timeout=6,\n        ssl=use_ssl,\n        ssl_cert_reqs=None if use_ssl else None,\n        decode_responses=True,\n    )\n\n    pong = client.ping()\n    if pong is True:\n        info = client.info(section=\"server\")\n        version = info.get(\"redis_version\")\n        mode = info.get(\"redis_mode\")\n        return f\"Authenticated to Redis at {host}:{port} db={database} (ssl={use_ssl}); PING=PONG; redis_version={version}; redis_mode={mode}\"\n\n    # Unexpected non-True PING result (shouldn't happen)\n    return f\"Authenticated to Redis at {host}:{port} db={database} (ssl={use_ssl}); PING={pong!r}\"\n\n\ndef main() -> None:\n    if key_type != \"Redis\":\n        print(f\"[INVALID]: Unsupported key_type {key_type!r} for this verifier\")\n        return\n\n    _tcp_reachability_test(host, port, timeout=6.0)\n\n    # Try plaintext first; if it looks like TLS-only, then try SSL.\n    # TLS/SSL anomalies must be raised (not converted to business statuses).\n    try:\n        evidence = _try_redis_auth(use_ssl=False)\n        print(f\"[VALID]: {evidence}\")\n        return\n    except redis.exceptions.AuthenticationError as e:\n        print(f\"[WARNING]: Redis reachable at {host}:{port}; authentication rejected: {e}\")\n        return\n    except (socket.timeout, TimeoutError) as e:\n        raise e\n    except redis.exceptions.TimeoutError as e:\n        raise e\n    except (ssl.SSLError, ssl.SSLZeroReturnError) as e:\n        raise e\n    except redis.exceptions.ConnectionError as e:\n        msg = str(e).lower()\n        # If the server speaks TLS-only, plaintext attempts often yield specific SSL/protocol hints.\n        tls_hint = any(s in msg for s in (\n            \"wrong version number\",\n            \"unknown protocol\",\n            \"tls\",\n            \"ssl\",\n            \"protocol error\",\n        ))\n        if not tls_hint:\n            # Service reachable already confirmed by TCP; connection error here usually means not Redis or handshake issue.\n            print(f\"[INVALID]: TCP reachable at {host}:{port} but Redis protocol connection failed (non-auth): {e}\")\n            return\n\n    # Try SSL/TLS if plaintext didn't succeed and looked like TLS-only.\n    try:\n        evidence = _try_redis_auth(use_ssl=True)\n        print(f\"[VALID]: {evidence}\")\n        return\n    except redis.exceptions.AuthenticationError as e:\n        print(f\"[WARNING]: Redis reachable at {host}:{port} (ssl=True); authentication rejected: {e}\")\n        return\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install redis"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[WARNING]: Redis reachable at 219.223.206.186:6380; authentication rejected: invalid username-password pair or user is disabled."
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-03-16T15:34:14.274267",
+          "end_time": "2026-03-16T15:34:23.739448",
+          "duration": 10.9489,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: Redis reachable at 219.223.206.186:6380; authentication rejected: invalid username-password pair or user is disabled.",
+          "error_msg": null,
+          "container_id": "c265cfa14071",
+          "commands_execution_time": 1.4828,
+          "script_execution_time": 9.4648,
+          "executed_commands": [
+            {
+              "command": "pip install redis",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-03-16 15:34:02,951 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-16 15:34:02,951 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-16 15:34:02,956 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/video/redis$key_09_inactive_chat_r2.mp4.txt",
+    "2026-03-16 15:34:02,957 - [INFO] - [Extractor] - Extractor context: Processed redis$key_09_inactive_chat_r2.mp4.txt via MediaProcessor",
+    "2026-03-16 15:34:06,190 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-16 15:34:06,192 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Redis', 'key_data': {'host': '219.223.206.186', 'port': '6380', 'database': '0', 'password': 'TestPass124!'}}]",
+    "2026-03-16 15:34:06,192 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/video/redis$key_09_inactive_chat_r1.mp4.txt",
+    "2026-03-16 15:34:06,193 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-16 15:34:06,193 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-16 15:34:06,201 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Redis",
+    "2026-03-16 15:34:06,202 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-16 15:34:06,202 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-16 15:34:06,202 - [INFO] - [Generator] - Generating code for Redis",
+    "2026-03-16 15:34:06,202 - [INFO] - [RecipeStore] - Hit recipe for Redis",
+    "2026-03-16 15:34:06,204 - [INFO] - [Generator] - [memory_hit] Using recipe for Redis",
+    "2026-03-16 15:34:06,215 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-16 15:34:06,216 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-16T14:42:28.476904/generated_script_cred0_v1.py",
+    "2026-03-16 15:34:06,216 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-16 15:34:06,216 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-16 15:34:06,238 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-16 15:34:07,198 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-16 15:34:07,199 - [INFO] - [Runner] - New test case: created fresh sandbox container: 955d2a1c5059",
+    "2026-03-16 15:34:07,199 - [INFO] - [Runner] - Executing command: pip install redis",
+    "2026-03-16 15:34:09,207 - [INFO] - [Runner] - Command succeeded: pip install redis...",
+    "2026-03-16 15:34:09,207 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-16 15:34:09,208 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install redis import socket import sys impor...",
+    "2026-03-16 15:34:09,908 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-16 15:34:09,934 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Redis', 'key_data': {'host': '219.223.206.186', 'port': '6380', 'database': '0', 'password': 'TestPass124!'}}]",
+    "2026-03-16 15:34:09,934 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/video/redis$key_09_inactive_chat_r2.mp4.txt",
+    "2026-03-16 15:34:09,935 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-16 15:34:09,955 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-16 15:34:09,956 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Redis",
+    "2026-03-16 15:34:09,957 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-16 15:34:09,976 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-16 15:34:09,976 - [INFO] - [Generator] - Generating code for Redis",
+    "2026-03-16 15:34:09,976 - [INFO] - [RecipeStore] - Hit recipe for Redis",
+    "2026-03-16 15:34:09,978 - [INFO] - [Generator] - [memory_hit] Using recipe for Redis",
+    "2026-03-16 15:34:09,978 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-16 15:34:09,998 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-16T14:42:28.476904/generated_script_cred0_v1.py",
+    "2026-03-16 15:34:09,999 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-16 15:34:09,999 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-16 15:34:10,030 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-16 15:34:12,786 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-16 15:34:12,790 - [INFO] - [Runner] - New test case: created fresh sandbox container: c265cfa14071",
+    "2026-03-16 15:34:12,790 - [INFO] - [Runner] - Executing command: pip install redis",
+    "2026-03-16 15:34:14,273 - [INFO] - [Runner] - Command succeeded: pip install redis...",
+    "2026-03-16 15:34:14,274 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-16 15:34:14,274 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install redis import socket import sys impor...",
+    "2026-03-16 15:34:14,858 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-16 15:34:15,429 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-16 15:34:15,432 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-16T14:42:28.476904/generated_script_cred0_v1.py",
+    "2026-03-16 15:34:15,432 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-16 15:34:15,432 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-16 15:34:15,462 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-16 15:34:16,193 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-16 15:34:16,194 - [INFO] - [Runner] - New test case: created fresh sandbox container: 5af124374f2c",
+    "2026-03-16 15:34:16,194 - [INFO] - [Runner] - Executing command: pip install -q psycopg2-binary",
+    "2026-03-16 15:34:17,289 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=8.0813s",
+    "2026-03-16 15:34:17,294 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-16 15:34:17,295 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-16 15:34:17,297 - [INFO] - [Learner] - Executing ...",
+    "2026-03-16 15:34:17,298 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-16 15:34:17,302 - [INFO] - [CredentialDone] - Credential [1/1] (Redis) done: [WARNING]: Redis reachable at 219.223.206.186:6380; authentication rejected: invalid username-password pair or user is disabled.",
+    "2026-03-16 15:34:17,303 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-16 15:34:17,304 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-16 15:34:17,307 - [INFO] - [AppEngine] - Workflow completed, total time: 16.98s",
+    "2026-03-16 15:34:17,307 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-16 15:34:17,308 - [INFO] - [AppEngine] -   #1 [Redis]: [WARNING]: Redis reachable at 219.223.206.186:6380; authentication rejected: invalid username-password pair or user is disabled.",
+    "2026-03-16 15:34:17,309 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-16T14:42:28.476904/raw_state.json",
+    "2026-03-16 15:34:17,314 - [INFO] - [Runner] - Destroy the sandbox container (955d2a1c5059)...",
+    "2026-03-16 15:34:17,564 - [INFO] - [AppEngine] - Workflow started, log path: ***/*******/home/******/logs/2026-03-16T14:42:28.476904",
+    "2026-03-16 15:34:17,564 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-03-16 15:34:17,566 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-16 15:34:17,566 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-16 15:34:17,566 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/video/redis$key_09_inactive_ide_r1.mp4.txt",
+    "2026-03-16 15:34:17,567 - [INFO] - [Extractor] - Extractor context: Processed redis$key_09_inactive_ide_r1.mp4.txt via MediaProcessor",
+    "2026-03-16 15:34:22,615 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-16 15:34:22,620 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Redis', 'key_data': {'host': '219.223.206.186', 'port': '6380', 'database': '0', 'password': 'TestPass124!', 'raw_uri': 'redis://:TestPass124!@219.223.206.186:6380/0'}}]",
+    "2026-03-16 15:34:22,624 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/video/redis$key_09_inactive_ide_r1.mp4.txt",
+    "2026-03-16 15:34:22,625 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-16 15:34:22,626 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-16 15:34:22,627 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Redis",
+    "2026-03-16 15:34:22,629 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-16 15:34:22,631 - [INFO] - [Runner] - Command succeeded: pip install -q psycopg2-binary...",
+    "2026-03-16 15:34:22,633 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-16 15:34:22,634 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install psycopg2-binary import socket import...",
+    "2026-03-16 15:34:22,632 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-16 15:34:22,640 - [INFO] - [Generator] - Generating code for Redis",
+    "2026-03-16 15:34:22,641 - [INFO] - [RecipeStore] - Hit recipe for Redis",
+    "2026-03-16 15:34:22,654 - [INFO] - [Generator] - [memory_hit] Using recipe for Redis",
+    "2026-03-16 15:34:22,660 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-16 15:34:22,662 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-16T14:42:28.476904/generated_script_cred0_v1.py",
+    "2026-03-16 15:34:22,662 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-16 15:34:22,662 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-16 15:34:22,687 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-16 15:34:22,898 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2644s",
+    "2026-03-16 15:34:22,899 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-16 15:34:22,901 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-16 15:34:22,904 - [INFO] - [Learner] - Executing ...",
+    "2026-03-16 15:34:22,906 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-16 15:34:22,908 - [INFO] - [CredentialDone] - Credential [1/1] (Postgres) done: [WARNING]: TCP reachable 219.223.206.186:5433; PostgreSQL auth/db check failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+    "2026-03-16 15:34:22,909 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-16 15:34:22,910 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-16 15:34:22,912 - [INFO] - [AppEngine] - Workflow completed, total time: 27.17s",
+    "2026-03-16 15:34:22,913 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-16 15:34:22,913 - [INFO] - [AppEngine] -   #1 [Postgres]: [WARNING]: TCP reachable 219.223.206.186:5433; PostgreSQL auth/db check failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+    "2026-03-16 15:34:22,915 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-16T14:42:28.476904/raw_state.json",
+    "2026-03-16 15:34:22,917 - [INFO] - [Runner] - Destroy the sandbox container (5af124374f2c)...",
+    "2026-03-16 15:34:23,174 - [INFO] - [AppEngine] - Workflow started, log path: ***/*******/home/******/logs/2026-03-16T14:42:28.476904",
+    "2026-03-16 15:34:23,174 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-03-16 15:34:23,176 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-16 15:34:23,176 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-16 15:34:23,179 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/video/redis$key_09_inactive_ide_r2.mp4.txt",
+    "2026-03-16 15:34:23,180 - [INFO] - [Extractor] - Extractor context: Processed redis$key_09_inactive_ide_r2.mp4.txt via MediaProcessor",
+    "2026-03-16 15:34:23,606 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-16 15:34:23,608 - [INFO] - [Runner] - New test case: created fresh sandbox container: b389c79e9a93",
+    "2026-03-16 15:34:23,609 - [INFO] - [Runner] - Executing command: pip install redis",
+    "2026-03-16 15:34:23,739 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=9.4648s",
+    "2026-03-16 15:34:23,740 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-16 15:34:23,741 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-16 15:34:23,751 - [INFO] - [Learner] - Executing ...",
+    "2026-03-16 15:34:23,752 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-16 15:34:23,754 - [INFO] - [CredentialDone] - Credential [1/1] (Redis) done: [WARNING]: Redis reachable at 219.223.206.186:6380; authentication rejected: invalid username-password pair or user is disabled.",
+    "2026-03-16 15:34:23,754 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-16 15:34:23,755 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-16 15:34:23,756 - [INFO] - [AppEngine] - Workflow completed, total time: 20.81s",
+    "2026-03-16 15:34:23,757 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-16 15:34:23,757 - [INFO] - [AppEngine] -   #1 [Redis]: [WARNING]: Redis reachable at 219.223.206.186:6380; authentication rejected: invalid username-password pair or user is disabled.",
+    "2026-03-16 15:34:23,759 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-16T14:42:28.476904/raw_state.json"
+  ]
+}

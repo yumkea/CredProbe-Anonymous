@@ -1,0 +1,203 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/active/image/mongodb$key_05_active_cli_r2.png.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 11.76,
+    "timestamp": "2026-03-15T11:03:24.127436"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "MongoDB",
+      "key_data": {
+        "host": "219.223.206.186",
+        "port": "27018",
+        "user": "testuser",
+        "password": "TestPass123!",
+        "database": "admin",
+        "raw_uri": "mongodb://testuser:TestPass123!@219.223.206.186:27018/?authSource=admin"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "MongoDB",
+      "key_data": {
+        "host": "219.223.206.186",
+        "port": "27018",
+        "user": "testuser",
+        "password": "TestPass123!",
+        "database": "admin",
+        "raw_uri": "mongodb://testuser:TestPass123!@219.223.206.186:27018/?authSource=admin"
+      },
+      "verification_result": "[VALID]: MongoDB authentication succeeded; ping ok=1 on 219.223.206.186:27018, db=admin, elapsed_ms=19",
+      "timestamp": "2026-03-15T11:03:24.122406"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 2.5511,
+    "llm_record": {
+      "created_at": "2026-03-15T11:03:14.921235",
+      "model_name": "gpt-5.2",
+      "duration_time": 2.5472,
+      "total_tokens": 2642,
+      "prompt_tokens": 2538,
+      "completion_tokens": 104
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "MongoDB",
+        "key_data": {
+          "host": "219.223.206.186",
+          "port": "27018",
+          "user": "testuser",
+          "password": "TestPass123!",
+          "database": "admin",
+          "raw_uri": "mongodb://testuser:TestPass123!@219.223.206.186:27018/?authSource=admin"
+        }
+      },
+      "verification_result": "[VALID]: MongoDB authentication succeeded; ping ok=1 on 219.223.206.186:27018, db=admin, elapsed_ms=19",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.0018,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-03-15T11:03:14.926753",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install pymongo\nimport json\nimport socket\nimport sys\nimport time\nfrom urllib.parse import urlparse\n\nfrom pymongo import MongoClient\nfrom pymongo.errors import ConfigurationError, ConnectionFailure, OperationFailure, ServerSelectionTimeoutError\n\n# region key_info\nkey_type = \"MongoDB\"\nhost = \"219.223.206.186\"\nport = 27018\nuser = \"testuser\"\npassword = \"TestPass123!\"\ndatabase = \"admin\"\nraw_uri = \"mongodb://testuser:TestPass123!@219.223.206.186:27018/?authSource=admin\"\n# endregion\n\n\ndef _is_private_or_internal_host(h: str) -> bool:\n    h_lower = (h or \"\").strip().lower()\n    if h_lower.endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")):\n        return True\n    try:\n        ip = socket.gethostbyname(h_lower)\n    except socket.gaierror:\n        return False\n\n    parts = ip.split(\".\")\n    if len(parts) != 4:\n        return False\n    a, b, c, d = (int(x) for x in parts)\n    if a == 10:\n        return True\n    if a == 192 and b == 168:\n        return True\n    if a == 172 and 16 <= b <= 31:\n        return True\n    return False\n\n\ndef _tcp_reachability_test(h: str, p: int, timeout_sec: float = 6.0) -> None:\n    try:\n        with socket.create_connection((h, p), timeout=timeout_sec):\n            return\n    except ConnectionRefusedError:\n        print(f\"[INVALID]: TCP connection refused to {h}:{p} - service/port not accepting connections\")\n        sys.exit(0)\n    except socket.timeout:\n        raise\n    except socket.gaierror as e:\n        if _is_private_or_internal_host(h):\n            print(f\"[INVALID]: DNS resolution failed for private/internal host {h} - target unreachable\")\n            sys.exit(0)\n        raise e\n\n\ndef _build_mongo_client() -> MongoClient:\n    # Use provided raw_uri as-is (no dynamic concatenation)\n    return MongoClient(\n        raw_uri,\n        serverSelectionTimeoutMS=6500,\n        connectTimeoutMS=6500,\n        socketTimeoutMS=6500,\n        retryWrites=False,\n        appname=\"cred-verify\",\n    )\n\n\ndef main() -> None:\n    if not host or not port:\n        print(\"[INVALID]: Missing host or port; cannot verify MongoDB reachability\")\n        return\n\n    _tcp_reachability_test(host, int(port), timeout_sec=6.5)\n\n    client = _build_mongo_client()\n\n    # Step 2/3: confirm service and authenticate by running an authenticated command.\n    try:\n        db = client[database]\n        start = time.time()\n        res = db.command(\"ping\")\n        elapsed_ms = int((time.time() - start) * 1000)\n        ok = res.get(\"ok\", 0)\n        if ok == 1 or ok is True:\n            print(\n                \"[VALID]: MongoDB authentication succeeded; \"\n                f\"ping ok=1 on {host}:{port}, db={database}, elapsed_ms={elapsed_ms}\"\n            )\n            return\n        print(\n            \"[WARNING]: MongoDB responded to authenticated ping but returned unexpected result; \"\n            f\"host={host}, port={port}, db={database}, result={json.dumps(res, default=str)}\"\n        )\n    except OperationFailure as e:\n        # Authentication / authorization failures should be WARNING if service is reachable.\n        msg = str(e)\n        code = getattr(e, \"code\", None)\n        if code in (18, 13) or \"Authentication failed\" in msg or \"auth\" in msg.lower() or \"not authorized\" in msg.lower():\n            print(\n                \"[WARNING]: MongoDB service reachable but authentication/authorization failed; \"\n                f\"host={host}, port={port}, db={database}, error={msg}\"\n            )\n            return\n        # Other server-side operation failures are treated as INVALID (service exists but cannot verify auth success)\n        print(\n            \"[INVALID]: MongoDB operation failed after reaching service; \"\n            f\"host={host}, port={port}, db={database}, error={msg}\"\n        )\n        return\n    except (ServerSelectionTimeoutError, ConnectionFailure) as e:\n        # If TCP succeeded but driver can't select server, treat as environment issue only for timeouts.\n        # ConnectionFailure could also indicate protocol mismatch; treat as INVALID because service not verifiable.\n        msg = str(e)\n        if isinstance(e, ServerSelectionTimeoutError):\n            raise e\n        print(\n            \"[INVALID]: MongoDB service not verifiable after TCP reachability; \"\n            f\"host={host}, port={port}, error={msg}\"\n        )\n        return\n    except ConfigurationError as e:\n        # URI/config issues are business-invalid\n        print(f\"[INVALID]: MongoDB client configuration/URI error: {e}\")\n        return\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install pymongo"
+          ],
+          "base_image": "python:3.10-slim"
+        }
+      ],
+      "runner_outputs": [
+        "[VALID]: MongoDB authentication succeeded; ping ok=1 on 219.223.206.186:27018, db=admin, elapsed_ms=19"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-03-15T11:03:23.106787",
+          "end_time": "2026-03-15T11:03:24.115478",
+          "duration": 8.404,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[VALID]: MongoDB authentication succeeded; ping ok=1 on 219.223.206.186:27018, db=admin, elapsed_ms=19",
+          "error_msg": null,
+          "container_id": "ae528c2e50f9",
+          "commands_execution_time": 7.3944,
+          "script_execution_time": 1.0085,
+          "executed_commands": [
+            {
+              "command": "pip install pymongo",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "success",
+        "duration": 0.0019,
+        "key_type": "MongoDB",
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-03-15 11:03:12,369 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-15 11:03:12,370 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-15 11:03:12,372 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/image/mongodb$key_05_active_cli_r2.png.txt",
+    "2026-03-15 11:03:12,372 - [INFO] - [Extractor] - Extractor context: Processed mongodb$key_05_active_cli_r2.png.txt via MediaProcessor",
+    "2026-03-15 11:03:12,382 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/generated_script_cred0_v1.py",
+    "2026-03-15 11:03:12,383 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-15 11:03:12,384 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 11:03:12,402 - [INFO] - [Runner] - Initializing sandbox: python:3.10-slim",
+    "2026-03-15 11:03:13,046 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 11:03:13,052 - [INFO] - [Runner] - New test case: created fresh sandbox container: c301910074cf",
+    "2026-03-15 11:03:13,053 - [INFO] - [Runner] - Executing command: pip install pymongo",
+    "2026-03-15 11:03:14,918 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 11:03:14,921 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'MongoDB', 'key_data': {'host': '219.223.206.186', 'port': '27018', 'user': 'testuser', 'password': 'TestPass123!', 'database': 'admin', 'raw_uri': 'mongodb://testuser:TestPass123!@219.223.206.186:27018/?authSource=admin'}}]",
+    "2026-03-15 11:03:14,921 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/image/mongodb$key_05_active_cli_r2.png.txt",
+    "2026-03-15 11:03:14,921 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-15 11:03:14,922 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-15 11:03:14,923 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: MongoDB",
+    "2026-03-15 11:03:14,924 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-15 11:03:14,924 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 11:03:14,924 - [INFO] - [Generator] - Generating code for MongoDB",
+    "2026-03-15 11:03:14,925 - [INFO] - [RecipeStore] - Hit recipe for MongoDB",
+    "2026-03-15 11:03:14,926 - [INFO] - [Generator] - [memory_hit] Using recipe for MongoDB",
+    "2026-03-15 11:03:14,927 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-15 11:03:14,928 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/generated_script_cred0_v1.py",
+    "2026-03-15 11:03:14,928 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-15 11:03:14,928 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 11:03:14,943 - [INFO] - [Runner] - Initializing sandbox: python:3.10-slim",
+    "2026-03-15 11:03:15,710 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 11:03:15,711 - [INFO] - [Runner] - New test case: created fresh sandbox container: ae528c2e50f9",
+    "2026-03-15 11:03:15,711 - [INFO] - [Runner] - Executing command: pip install pymongo",
+    "2026-03-15 11:03:16,585 - [INFO] - [Runner] - Command succeeded: pip install pymongo...",
+    "2026-03-15 11:03:16,586 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 11:03:16,586 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymongo import json import socket im...",
+    "2026-03-15 11:03:17,620 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.0339s",
+    "2026-03-15 11:03:17,622 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 11:03:17,623 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-15 11:03:17,627 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 11:03:17,627 - [INFO] - [Learner] - De-templatizing verified code...",
+    "2026-03-15 11:03:17,631 - [INFO] - [RecipeStore] - Updated success_count for MongoDB to 3",
+    "2026-03-15 11:03:17,631 - [INFO] - [Learner] - Recipe already exists in memory; incremented success_count.",
+    "2026-03-15 11:03:17,633 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-15 11:03:17,636 - [INFO] - [CredentialDone] - Credential [1/1] (MongoDB) done: [VALID]: 219.223.206.186:27018 reachable; MongoDB ping ok=1 (authenticated); elapsed=0.05s",
+    "2026-03-15 11:03:17,637 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-15 11:03:17,639 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-15 11:03:17,644 - [INFO] - [AppEngine] - Workflow completed, total time: 10.87s",
+    "2026-03-15 11:03:17,644 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-15 11:03:17,644 - [INFO] - [AppEngine] -   #1 [MongoDB]: [VALID]: 219.223.206.186:27018 reachable; MongoDB ping ok=1 (authenticated); elapsed=0.05s",
+    "2026-03-15 11:03:17,649 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/raw_state.json",
+    "2026-03-15 11:03:17,650 - [INFO] - [Runner] - Destroy the sandbox container (3119099574b2)...",
+    "2026-03-15 11:03:18,018 - [INFO] - [AppEngine] - Workflow started, log path: ***/*******/home/******/logs/2026-03-15T10:48:00.913160",
+    "2026-03-15 11:03:18,023 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-15 11:03:18,024 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-15 11:03:18,025 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/image/mongodb$key_05_active_config_r1.png.txt",
+    "2026-03-15 11:03:18,026 - [INFO] - [Extractor] - Extractor context: Processed mongodb$key_05_active_config_r1.png.txt via MediaProcessor",
+    "2026-03-15 11:03:20,534 - [INFO] - [Runner] - Command succeeded: pip install pymongo...",
+    "2026-03-15 11:03:20,534 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 11:03:20,535 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymongo import socket import sys imp...",
+    "2026-03-15 11:03:23,106 - [INFO] - [Runner] - Command succeeded: pip install pymongo...",
+    "2026-03-15 11:03:23,106 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 11:03:23,107 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymongo import json import socket im...",
+    "2026-03-15 11:03:24,115 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.0085s",
+    "2026-03-15 11:03:24,115 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 11:03:24,116 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-15 11:03:24,118 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 11:03:24,118 - [INFO] - [Learner] - De-templatizing verified code...",
+    "2026-03-15 11:03:24,119 - [INFO] - [RecipeStore] - Updated success_count for MongoDB to 4",
+    "2026-03-15 11:03:24,120 - [INFO] - [Learner] - Recipe already exists in memory; incremented success_count.",
+    "2026-03-15 11:03:24,120 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-15 11:03:24,122 - [INFO] - [CredentialDone] - Credential [1/1] (MongoDB) done: [VALID]: MongoDB authentication succeeded; ping ok=1 on 219.223.206.186:27018, db=admin, elapsed_ms=19",
+    "2026-03-15 11:03:24,122 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-15 11:03:24,123 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-15 11:03:24,125 - [INFO] - [AppEngine] - Workflow completed, total time: 11.76s",
+    "2026-03-15 11:03:24,125 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-15 11:03:24,125 - [INFO] - [AppEngine] -   #1 [MongoDB]: [VALID]: MongoDB authentication succeeded; ping ok=1 on 219.223.206.186:27018, db=admin, elapsed_ms=19",
+    "2026-03-15 11:03:24,126 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/raw_state.json"
+  ]
+}

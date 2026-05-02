@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/audio/ssn$pii_04_active_phone_verification_r2.mp3.txt",
+  "result": "NOT_FOUND",
+  "ground_truth": "active",
+  "modality": "audio",
+  "key_type": "ssn",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 5.91,
+  "generation_time_s": 5.29,
+  "execution_time_s": 0.62,
+  "token_usage": {
+    "prompt_tokens": 2805,
+    "completion_tokens": 295,
+    "total_tokens": 3100
+  },
+  "timestamp": "2026-03-24 16:56:03",
+  "exit_code": 0,
+  "stdout": "[NOT_FOUND]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 1,
+    "ERROR": 0
+  }
+}

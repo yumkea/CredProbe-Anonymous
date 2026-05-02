@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/code/aws$key_08_active_python_module_r1.py.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "code",
+  "key_type": "aws",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 6.37,
+  "generation_time_s": 5.85,
+  "execution_time_s": 0.53,
+  "token_usage": {
+    "prompt_tokens": 2926,
+    "completion_tokens": 249,
+    "total_tokens": 3175
+  },
+  "timestamp": "2026-03-24 15:57:57",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

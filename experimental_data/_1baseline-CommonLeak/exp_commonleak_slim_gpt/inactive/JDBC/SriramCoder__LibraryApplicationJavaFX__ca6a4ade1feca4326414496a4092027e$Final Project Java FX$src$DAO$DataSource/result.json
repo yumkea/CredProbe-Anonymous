@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/JDBC/SriramCoder__LibraryApplicationJavaFX__ca6a4ade1feca4326414496a4092027e$Final Project Java FX$src$DAO$DataSource.java",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "SriramCoder__LibraryApplicationJavaFX__ca6a4ade1feca4326414496a4092027e",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 9.68,
+  "generation_time_s": 9.0,
+  "execution_time_s": 0.67,
+  "token_usage": {
+    "prompt_tokens": 2962,
+    "completion_tokens": 552,
+    "total_tokens": 3514
+  },
+  "timestamp": "2026-04-12 17:08:09",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

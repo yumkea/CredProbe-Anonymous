@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/OpenAI/theSamyak__get-image-description__93fff071c8f392881aca0f2193e739ee$scanyoursurrounding.py",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "theSamyak__get-image-description__93fff071c8f392881aca0f2193e739ee",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10",
+  "total_time_s": 10.26,
+  "generation_time_s": 9.69,
+  "execution_time_s": 0.57,
+  "token_usage": {
+    "prompt_tokens": 3627,
+    "completion_tokens": 792,
+    "total_tokens": 4419
+  },
+  "timestamp": "2026-04-12 17:23:55",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 4, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

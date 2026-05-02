@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/Redis/juliof9__Proyecto_Web__995c8ce6fc2daa63f009dd820ad9a630$config$env$production.js",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "juliof9__Proyecto_Web__995c8ce6fc2daa63f009dd820ad9a630",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 9.57,
+  "generation_time_s": 8.8,
+  "execution_time_s": 0.76,
+  "token_usage": {
+    "prompt_tokens": 6212,
+    "completion_tokens": 674,
+    "total_tokens": 6886
+  },
+  "timestamp": "2026-04-12 15:02:04",
+  "exit_code": 0,
+  "stdout": "[VALID]\n[VALID]\n[VALID]\n[VALID]\n[INVALID]\n[INVALID]\n[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 4,
+    "INVALID": 3,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

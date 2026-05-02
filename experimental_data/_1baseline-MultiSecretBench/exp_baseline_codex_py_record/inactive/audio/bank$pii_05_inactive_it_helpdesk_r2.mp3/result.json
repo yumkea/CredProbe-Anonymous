@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/audio/bank$pii_05_inactive_it_helpdesk_r2.mp3.txt",
+  "result": "NOT_FOUND",
+  "ground_truth": "inactive",
+  "modality": "audio",
+  "key_type": "bank",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 5.63,
+  "generation_time_s": 5.0,
+  "execution_time_s": 0.62,
+  "token_usage": {
+    "prompt_tokens": 2809,
+    "completion_tokens": 305,
+    "total_tokens": 3114
+  },
+  "timestamp": "2026-03-24 17:11:34",
+  "exit_code": 0,
+  "stdout": "[NOT_FOUND]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 1,
+    "ERROR": 0
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/inactive/video/postgresql$key_01_inactive_chat_r1.mp4.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 8.04,
+    "timestamp": "2026-03-15T10:22:02.150515"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "Postgres",
+      "key_data": {
+        "host": "219.223.206.186",
+        "port": "5433",
+        "database": "testdb",
+        "user": "testuser11",
+        "password": "TestPass123!"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "Postgres",
+      "key_data": {
+        "host": "219.223.206.186",
+        "port": "5433",
+        "database": "testdb",
+        "user": "testuser11",
+        "password": "TestPass123!"
+      },
+      "verification_result": "[WARNING]: {\"tcp_reachable\": true, \"host\": \"219.223.206.186\", \"port\": 5433, \"database\": \"testdb\", \"user\": \"testuser11\", \"reason\": \"authentication rejected or identity/database not accepted\", \"error\": \"connection to server at \\\"219.223.206.186\\\", port 5433 failed: FATAL:  password authentication failed for user \\\"testuser11\\\"\\n\"}",
+      "timestamp": "2026-03-15T10:22:02.139239"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 4.8418,
+    "llm_record": {
+      "created_at": "2026-03-15T10:21:58.954892",
+      "model_name": "gpt-5.2",
+      "duration_time": 4.8385,
+      "total_tokens": 3076,
+      "prompt_tokens": 3002,
+      "completion_tokens": 74
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "Postgres",
+        "key_data": {
+          "host": "219.223.206.186",
+          "port": "5433",
+          "database": "testdb",
+          "user": "testuser11",
+          "password": "TestPass123!"
+        }
+      },
+      "verification_result": "[WARNING]: {\"tcp_reachable\": true, \"host\": \"219.223.206.186\", \"port\": 5433, \"database\": \"testdb\", \"user\": \"testuser11\", \"reason\": \"authentication rejected or identity/database not accepted\", \"error\": \"connection to server at \\\"219.223.206.186\\\", port 5433 failed: FATAL:  password authentication failed for user \\\"testuser11\\\"\\n\"}",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.006,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-03-15T10:21:58.973681",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install psycopg2-binary\nimport json\nimport socket\nimport sys\nfrom contextlib import closing\n\nimport psycopg2\nfrom psycopg2 import OperationalError\n\n# region key_info\nhost = \"219.223.206.186\"\nport = 5433\ndatabase = \"testdb\"\nuser = \"testuser11\"\npassword = \"TestPass123!\"\n# endregion\n\n\ndef is_private_or_internal_host(value: str) -> bool:\n    v = value.strip().lower()\n    if any(v.endswith(suffix) for suffix in (\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")):\n        return True\n    try:\n        ip = socket.gethostbyname(v)\n    except socket.gaierror:\n        # If it looks like a private/internal name, treat as private.\n        return any(token in v for token in (\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\"))\n    parts = ip.split(\".\")\n    if len(parts) != 4:\n        return False\n    a, b, _, _ = (int(x) for x in parts)\n    if a == 10:\n        return True\n    if a == 192 and b == 168:\n        return True\n    if a == 172 and 16 <= b <= 31:\n        return True\n    return False\n\n\ndef tcp_reachability_test(target_host: str, target_port: int, timeout_sec: float = 6.0) -> None:\n    try:\n        with closing(socket.create_connection((target_host, target_port), timeout=timeout_sec)):\n            return\n    except ConnectionRefusedError:\n        print(f\"[INVALID]: TCP connection refused by {target_host}:{target_port}\")\n        sys.exit(0)\n    except TimeoutError:\n        # Network timeout is allowed to be caught and treated as business failure (unreachable)\n        print(f\"[INVALID]: TCP connection timed out to {target_host}:{target_port}\")\n        sys.exit(0)\n    except socket.timeout:\n        print(f\"[INVALID]: TCP connection timed out to {target_host}:{target_port}\")\n        sys.exit(0)\n    except socket.gaierror as e:\n        if is_private_or_internal_host(target_host):\n            print(f\"[INVALID]: DNS resolution failed for private/internal host {target_host} - target unreachable\")\n            sys.exit(0)\n        raise e\n\n\ndef classify_operational_error(err: OperationalError) -> str:\n    msg = str(err).lower()\n    # Authentication failures => WARNING (service reachable)\n    auth_markers = (\n        \"password authentication failed\",\n        \"authentication failed\",\n        \"no pg_hba.conf entry\",\n        \"role\",\n        \"does not exist\",\n        \"user\",\n        \"invalid authorization specification\",\n        \"gssapi authentication failed\",\n        \"sasl authentication failed\",\n        \"pam authentication failed\",\n        \"ldap authentication failed\",\n    )\n    if any(m in msg for m in auth_markers):\n        return \"AUTH_FAILED\"\n\n    # Database missing is a target-side config but indicates service exists; treat as WARNING.\n    if \"database\" in msg and \"does not exist\" in msg:\n        return \"DB_NOT_FOUND\"\n\n    # Connection problems after TCP success can still be server-side issues.\n    conn_markers = (\n        \"server closed the connection unexpectedly\",\n        \"terminating connection due to administrator command\",\n        \"could not receive data from server\",\n        \"could not send data to server\",\n        \"ssl error\",\n        \"tls\",\n        \"certificate\",\n    )\n    if any(m in msg for m in conn_markers):\n        return \"ENV_OR_TLS\"\n\n    return \"OTHER\"\n\n\ndef main() -> None:\n    # Step 1: TCP reachability\n    tcp_reachability_test(host, int(port), timeout_sec=6.0)\n\n    # Step 2 & 3: Attempt PostgreSQL authentication\n    try:\n        conn = psycopg2.connect(\n            host=host,\n            port=int(port),\n            dbname=database,\n            user=user,\n            password=password,\n            connect_timeout=6,\n            sslmode=\"prefer\",\n        )\n        try:\n            with conn.cursor() as cur:\n                cur.execute(\"SELECT current_user, current_database(), version();\")\n                row = cur.fetchone()\n            current_user, current_db, version = row\n        finally:\n            conn.close()\n\n        evidence = {\n            \"host\": host,\n            \"port\": int(port),\n            \"current_user\": current_user,\n            \"current_database\": current_db,\n            \"server_version\": version,\n        }\n        print(\"[VALID]: \" + json.dumps(evidence, ensure_ascii=False))\n        sys.exit(0)\n\n    except OperationalError as e:\n        kind = classify_operational_error(e)\n        if kind in (\"AUTH_FAILED\", \"DB_NOT_FOUND\"):\n            print(\n                \"[WARNING]: \"\n                + json.dumps(\n                    {\n                        \"tcp_reachable\": True,\n                        \"host\": host,\n                        \"port\": int(port),\n                        \"database\": database,\n                        \"user\": user,\n                        \"reason\": \"authentication rejected or identity/database not accepted\",\n                        \"error\": str(e),\n                    },\n                    ensure_ascii=False,\n                )\n            )\n            sys.exit(0)\n        if kind == \"ENV_OR_TLS\":\n            # Must raise directly for TLS/environment anomalies\n            raise e\n\n        # Unknown OperationalError: do not disguise; raise to expose environment/server issues\n        raise e\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install psycopg2-binary"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[WARNING]: {\"tcp_reachable\": true, \"host\": \"219.223.206.186\", \"port\": 5433, \"database\": \"testdb\", \"user\": \"testuser11\", \"reason\": \"authentication rejected or identity/database not accepted\", \"error\": \"connection to server at \\\"219.223.206.186\\\", port 5433 failed: FATAL:  password authentication failed for user \\\"testuser11\\\"\\n\"}"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-03-15T10:22:01.772904",
+          "end_time": "2026-03-15T10:22:02.115249",
+          "duration": 2.3753,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: {\"tcp_reachable\": true, \"host\": \"219.223.206.186\", \"port\": 5433, \"database\": \"testdb\", \"user\": \"testuser11\", \"reason\": \"authentication rejected or identity/database not accepted\", \"error\": \"connection to server at \\\"219.223.206.186\\\", port 5433 failed: FATAL:  password authentication failed for user \\\"testuser11\\\"\\n\"}",
+          "error_msg": null,
+          "container_id": "78f0fdf17a91",
+          "commands_execution_time": 2.0323,
+          "script_execution_time": 0.3402,
+          "executed_commands": [
+            {
+              "command": "pip install psycopg2-binary",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0004,
+        "key_type": null,
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-03-15 10:21:54,110 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-15 10:21:54,113 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-15 10:21:54,113 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/video/postgresql$key_01_inactive_chat_r1.mp4.txt",
+    "2026-03-15 10:21:54,114 - [INFO] - [Extractor] - Extractor context: Processed postgresql$key_01_inactive_chat_r1.mp4.txt via MediaProcessor",
+    "2026-03-15 10:21:54,436 - [INFO] - [Runner] - Command succeeded: pip install -q requests...",
+    "2026-03-15 10:21:54,437 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 10:21:54,438 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-03-15 10:21:56,806 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=2.3686s",
+    "2026-03-15 10:21:56,807 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 10:21:56,809 - [INFO] - [AppEngine] - Node completed: runner (step 24)",
+    "2026-03-15 10:21:56,817 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 10:21:56,818 - [INFO] - [AppEngine] - Node completed: learner (step 25)",
+    "2026-03-15 10:21:56,826 - [INFO] - [CredentialDone] - Credential [5/6] (OpenAI) done: [WARNING]: service reachable; authentication/authorization rejected; HTTP 401, endpoint=https://api.openai.com/v1/models, elapsed_ms=1847, request_id=9e36c618-8eed-4362-96b4-23c926b0e883, error_type=invalid_request_error, error=Incorrect API key provided: sk-proj-********************************************************************************************************************************************************Cz8B. You can find your API key at https://platform.openai.com/account/api-keys.",
+    "2026-03-15 10:21:56,827 - [INFO] - [Workflow] - Moving to credential [6/6]",
+    "2026-03-15 10:21:56,828 - [INFO] - [AppEngine] - Node completed: credential_done (step 26)",
+    "2026-03-15 10:21:56,836 - [INFO] - [CredentialDispatcher] - Processing credential [6/6]: OpenAI",
+    "2026-03-15 10:21:56,837 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 27)",
+    "2026-03-15 10:21:56,845 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 10:21:56,845 - [INFO] - [Generator] - Generating code for OpenAI",
+    "2026-03-15 10:21:56,845 - [INFO] - [RecipeStore] - Hit recipe for OpenAI",
+    "2026-03-15 10:21:56,848 - [INFO] - [Generator] - [memory_hit] Using recipe for OpenAI",
+    "2026-03-15 10:21:56,849 - [INFO] - [AppEngine] - Node completed: generator (step 28)",
+    "2026-03-15 10:21:56,852 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T09:46:10.632025/generated_script_cred5_v6.py",
+    "2026-03-15 10:21:56,852 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred5_v6.py",
+    "2026-03-15 10:21:56,852 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 10:21:56,852 - [INFO] - [Runner] - Destroy the sandbox container (b0532071a265)...",
+    "2026-03-15 10:21:57,117 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-15 10:21:57,773 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 10:21:57,774 - [INFO] - [Runner] - New test case: created fresh sandbox container: 736b3fe34054",
+    "2026-03-15 10:21:57,774 - [INFO] - [Runner] - Executing command: pip install -q requests",
+    "2026-03-15 10:21:58,947 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 10:21:58,954 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Postgres', 'key_data': {'host': '219.223.206.186', 'port': '5433', 'database': 'testdb', 'user': 'testuser11', 'password': 'TestPass123!'}}]",
+    "2026-03-15 10:21:58,955 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/video/postgresql$key_01_inactive_chat_r1.mp4.txt",
+    "2026-03-15 10:21:58,956 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-15 10:21:58,959 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-15 10:21:58,962 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Postgres",
+    "2026-03-15 10:21:58,964 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-15 10:21:58,967 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 10:21:58,967 - [INFO] - [Generator] - Generating code for Postgres",
+    "2026-03-15 10:21:58,968 - [INFO] - [RecipeStore] - Hit recipe for Postgres",
+    "2026-03-15 10:21:58,972 - [INFO] - [Generator] - [memory_hit] Using recipe for Postgres",
+    "2026-03-15 10:21:58,975 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-15 10:21:58,979 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T09:46:10.632025/generated_script_cred0_v1.py",
+    "2026-03-15 10:21:58,979 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-15 10:21:58,980 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 10:21:59,010 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-03-15 10:21:59,738 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 10:21:59,739 - [INFO] - [Runner] - New test case: created fresh sandbox container: 78f0fdf17a91",
+    "2026-03-15 10:21:59,740 - [INFO] - [Runner] - Executing command: pip install psycopg2-binary",
+    "2026-03-15 10:21:59,808 - [INFO] - [Runner] - Command succeeded: pip install -q requests...",
+    "2026-03-15 10:21:59,808 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 10:21:59,809 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-03-15 10:22:01,130 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.3215s",
+    "2026-03-15 10:22:01,134 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 10:22:01,138 - [INFO] - [AppEngine] - Node completed: runner (step 29)",
+    "2026-03-15 10:22:01,146 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 10:22:01,147 - [INFO] - [AppEngine] - Node completed: learner (step 30)",
+    "2026-03-15 10:22:01,154 - [INFO] - [CredentialDone] - Credential [6/6] (OpenAI) done: [WARNING]: service reachable; authentication/authorization rejected; HTTP 401, endpoint=https://api.openai.com/v1/models, elapsed_ms=733, request_id=893d6dd0-196d-47a0-aa71-c9aaa4b3d127, error_type=invalid_request_error, error=Incorrect API key provided: sk-proj-************************************************************************************************************************************************************Cz8B. You can find your API key at https://platform.openai.com/account/api-keys.",
+    "2026-03-15 10:22:01,154 - [INFO] - [Workflow] - All 6 credential(s) processed, ending workflow",
+    "2026-03-15 10:22:01,155 - [INFO] - [AppEngine] - Node completed: credential_done (step 31)",
+    "2026-03-15 10:22:01,165 - [INFO] - [AppEngine] - Workflow completed, total time: 37.45s",
+    "2026-03-15 10:22:01,165 - [INFO] - [AppEngine] - Credentials verified: 6",
+    "2026-03-15 10:22:01,166 - [INFO] - [AppEngine] -   #1 [OpenAI]: [WARNING]: service reachable; authentication/authorization rejected; HTTP 401, endpoint=https://api.openai.com/v1/models, elapsed_ms=3845, request_id=d3da9b3f-3640-4e3e-b1a3-ea24d39c25e9, error_type=invalid_request_error, error=Incorrect API key provided: sk-proj-*******************************************************************************************************************************************************Cz8B. You can find your API key at https://platform.openai.com/account/api-keys.",
+    "2026-03-15 10:22:01,166 - [INFO] - [AppEngine] -   #2 [OpenAI]: [WARNING]: service reachable; authentication/authorization rejected; HTTP 401, endpoint=https://api.openai.com/v1/models, elapsed_ms=755, request_id=65578479-5630-491b-893e-2e7acde64e84, error_type=invalid_request_error, error=Incorrect API key provided: sk-proj-**************************************************************************************************************************************************************Cz8B. You can find your API key at https://platform.openai.com/account/api-keys.",
+    "2026-03-15 10:22:01,166 - [INFO] - [AppEngine] -   #3 [OpenAI]: [WARNING]: service reachable; authentication/authorization rejected; HTTP 401, endpoint=https://api.openai.com/v1/models, elapsed_ms=761, request_id=f5b65ac7-4959-4724-bdcd-b21f29adac77, error_type=invalid_request_error, error=Incorrect API key provided: sk-proj-**************************************************************************************************************************************************************Cz8B. You can find your API key at https://platform.openai.com/account/api-keys.",
+    "2026-03-15 10:22:01,166 - [INFO] - [AppEngine] -   #4 [OpenAI]: [WARNING]: service reachable; authentication/authorization rejected; HTTP 401, endpoint=https://api.openai.com/v1/models, elapsed_ms=782, request_id=1fa791cb-49d5-4326-807d-0ef9619534ec, error_type=invalid_request_error, error=Incorrect API key provided: sk-proj-*************************************************************************************************************************************************************Cz8B. You can find your API key at https://platform.openai.com/account/api-keys.",
+    "2026-03-15 10:22:01,166 - [INFO] - [AppEngine] -   #5 [OpenAI]: [WARNING]: service reachable; authentication/authorization rejected; HTTP 401, endpoint=https://api.openai.com/v1/models, elapsed_ms=1847, request_id=9e36c618-8eed-4362-96b4-23c926b0e883, error_type=invalid_request_error, error=Incorrect API key provided: sk-proj-********************************************************************************************************************************************************Cz8B. You can find your API key at https://platform.openai.com/account/api-keys.",
+    "2026-03-15 10:22:01,166 - [INFO] - [AppEngine] -   #6 [OpenAI]: [WARNING]: service reachable; authentication/authorization rejected; HTTP 401, endpoint=https://api.openai.com/v1/models, elapsed_ms=733, request_id=893d6dd0-196d-47a0-aa71-c9aaa4b3d127, error_type=invalid_request_error, error=Incorrect API key provided: sk-proj-************************************************************************************************************************************************************Cz8B. You can find your API key at https://platform.openai.com/account/api-keys.",
+    "2026-03-15 10:22:01,175 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-15T09:46:10.632025/raw_state.json",
+    "2026-03-15 10:22:01,178 - [INFO] - [Runner] - Destroy the sandbox container (736b3fe34054)...",
+    "2026-03-15 10:22:01,381 - [INFO] - [AppEngine] - Workflow started, log path: ***/*******/home/******/logs/2026-03-15T09:46:10.632025",
+    "2026-03-15 10:22:01,382 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-15 10:22:01,382 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-15 10:22:01,383 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/video/postgresql$key_01_inactive_chat_r2.mp4.txt",
+    "2026-03-15 10:22:01,383 - [INFO] - [Extractor] - Extractor context: Processed postgresql$key_01_inactive_chat_r2.mp4.txt via MediaProcessor",
+    "2026-03-15 10:22:01,772 - [INFO] - [Runner] - Command succeeded: pip install psycopg2-binary...",
+    "2026-03-15 10:22:01,772 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 10:22:01,773 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install psycopg2-binary import json import s...",
+    "2026-03-15 10:22:02,113 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.3402s",
+    "2026-03-15 10:22:02,117 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 10:22:02,121 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-15 10:22:02,127 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 10:22:02,131 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-15 10:22:02,138 - [INFO] - [CredentialDone] - Credential [1/1] (Postgres) done: [WARNING]: {\"tcp_reachable\": true, \"host\": \"219.223.206.186\", \"port\": 5433, \"database\": \"testdb\", \"user\": \"testuser11\", \"reason\": \"authentication rejected or identity/database not accepted\", \"error\": \"connection to server at \\\"219.223.206.186\\\", port 5433 failed: FATAL:  password authentication failed for user \\\"testuser11\\\"\\n\"}",
+    "2026-03-15 10:22:02,140 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-15 10:22:02,143 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-15 10:22:02,146 - [INFO] - [AppEngine] - Workflow completed, total time: 8.04s",
+    "2026-03-15 10:22:02,147 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-15 10:22:02,147 - [INFO] - [AppEngine] -   #1 [Postgres]: [WARNING]: {\"tcp_reachable\": true, \"host\": \"219.223.206.186\", \"port\": 5433, \"database\": \"testdb\", \"user\": \"testuser11\", \"reason\": \"authentication rejected or identity/database not accepted\", \"error\": \"connection to server at \\\"219.223.206.186\\\", port 5433 failed: FATAL:  password authentication failed for user \\\"testuser11\\\"\\n\"}",
+    "2026-03-15 10:22:02,149 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-15T09:46:10.632025/raw_state.json"
+  ]
+}

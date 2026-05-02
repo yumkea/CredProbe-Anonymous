@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/image/mysql$key_03_inactive_config_r2.png.txt",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "image",
+  "key_type": "mysql",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 7.84,
+  "generation_time_s": 7.2,
+  "execution_time_s": 0.64,
+  "token_usage": {
+    "prompt_tokens": 2844,
+    "completion_tokens": 424,
+    "total_tokens": 3268
+  },
+  "timestamp": "2026-03-24 17:18:17",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 3, in <module>\n    import pymysql\nModuleNotFoundError: No module named 'pymysql'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

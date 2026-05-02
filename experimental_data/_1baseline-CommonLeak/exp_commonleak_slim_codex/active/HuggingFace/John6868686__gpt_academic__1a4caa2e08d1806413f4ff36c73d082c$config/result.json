@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/HuggingFace/John6868686__gpt_academic__1a4caa2e08d1806413f4ff36c73d082c$config.py",
+  "result": "ERROR",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "John6868686__gpt_academic__1a4caa2e08d1806413f4ff36c73d082c",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 9.34,
+  "generation_time_s": 8.65,
+  "execution_time_s": 0.69,
+  "token_usage": {
+    "prompt_tokens": 6466,
+    "completion_tokens": 540,
+    "total_tokens": 7006
+  },
+  "timestamp": "2026-04-12 15:25:46",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 4, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

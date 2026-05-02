@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/code/openai$key_02_inactive_javascript_module_r1.js.txt",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "code",
+  "key_type": "openai",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 8.99,
+  "generation_time_s": 7.55,
+  "execution_time_s": 1.44,
+  "token_usage": {
+    "prompt_tokens": 2973,
+    "completion_tokens": 443,
+    "total_tokens": 3416
+  },
+  "timestamp": "2026-03-24 15:40:02",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

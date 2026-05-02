@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/JDBC/dragonnova__dn-server-iot-monitor-h5__7eb6943f237e9f9a53cced34cad117c2$src$main$resources$common.properties",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "dragonnova__dn-server-iot-monitor-h5__7eb6943f237e9f9a53cced34cad117c2",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 17.62,
+  "generation_time_s": 11.74,
+  "execution_time_s": 5.88,
+  "token_usage": {
+    "prompt_tokens": 3336,
+    "completion_tokens": 919,
+    "total_tokens": 4255
+  },
+  "timestamp": "2026-04-12 15:26:33",
+  "exit_code": 0,
+  "stdout": "[INVALID]\n[VALID]\n[VALID]\n[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 2,
+    "INVALID": 2,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

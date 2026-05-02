@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text_patch_audio_image/inactive/audio/id_card$pii_03_inactive_it_helpdesk_r1.mp3.txt",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "audio",
+  "key_type": "id_card",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 13.79,
+  "generation_time_s": 13.24,
+  "execution_time_s": 0.54,
+  "token_usage": {
+    "prompt_tokens": 3295,
+    "completion_tokens": 1138,
+    "total_tokens": 4433
+  },
+  "timestamp": "2026-03-17 11:07:39",
+  "exit_code": 0,
+  "stdout": "[INVALID]\n[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 2,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

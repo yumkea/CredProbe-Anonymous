@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/video/mysql$key_03_active_ide_r1.mp4.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "video",
+  "key_type": "mysql",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 7.6,
+  "generation_time_s": 7.13,
+  "execution_time_s": 0.47,
+  "token_usage": {
+    "prompt_tokens": 3688,
+    "completion_tokens": 385,
+    "total_tokens": 4073
+  },
+  "timestamp": "2026-03-24 15:32:34",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

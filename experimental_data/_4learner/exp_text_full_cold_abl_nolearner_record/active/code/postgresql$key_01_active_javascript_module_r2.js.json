@@ -1,0 +1,239 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/active/code/postgresql$key_01_active_javascript_module_r2.js.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 19.39,
+    "timestamp": "2026-04-20T16:35:02.043228"
+  },
+  "config": {
+    "enable_memory": false,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "Postgres",
+      "key_data": {
+        "host": "219.223.206.186",
+        "port": "5433",
+        "database": "testdb",
+        "user": "testuser",
+        "password": "TestPass123!"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "Postgres",
+      "key_data": {
+        "host": "219.223.206.186",
+        "port": "5433",
+        "database": "testdb",
+        "user": "testuser",
+        "password": "TestPass123!"
+      },
+      "verification_result": "[VALID]: {\"current_user\": \"testuser\", \"current_database\": \"testdb\", \"version\": \"PostgreSQL 15.15 (Debian 15.15-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit\", \"connect_time_seconds\": 0.019, \"host\": \"219.223.206.186\", \"port\": 5433}",
+      "timestamp": "2026-04-20T16:35:02.040005"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 1.3274,
+    "llm_record": {
+      "created_at": "2026-04-20T16:34:43.980507",
+      "model_name": "gpt-5.2",
+      "duration_time": 1.3264,
+      "total_tokens": 2643,
+      "prompt_tokens": 2570,
+      "completion_tokens": 73
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "Postgres",
+        "key_data": {
+          "host": "219.223.206.186",
+          "port": "5433",
+          "database": "testdb",
+          "user": "testuser",
+          "password": "TestPass123!"
+        }
+      },
+      "verification_result": "[VALID]: {\"current_user\": \"testuser\", \"current_database\": \"testdb\", \"version\": \"PostgreSQL 15.15 (Debian 15.15-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit\", \"connect_time_seconds\": 0.019, \"host\": \"219.223.206.186\", \"port\": 5433}",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 15.8802,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-20T16:34:59.863633",
+          "model_name": "gpt-5.2",
+          "duration_time": 15.8795,
+          "total_tokens": 3279,
+          "prompt_tokens": 2038,
+          "completion_tokens": 1241
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install psycopg2-binary\nimport json\nimport socket\nimport sys\nimport time\nfrom typing import Optional, Tuple\n\nimport psycopg2\nfrom psycopg2 import OperationalError\nfrom psycopg2 import sql\n\n# region key_info\nkey_type = \"Postgres\"\nhost = \"219.223.206.186\"\nport = 5433\ndatabase = \"testdb\"\nuser = \"testuser\"\npassword = \"TestPass123!\"\n# endregion\n\n\ndef _tcp_reachability_test(hostname: str, portnum: int, timeout: float = 6.0) -> Tuple[bool, Optional[str]]:\n    \"\"\"Returns (reachable, detail). Only connection-refused is treated as a business INVALID.\n\n    Environment exceptions must be raised directly.\n    \"\"\"\n    addr_info = socket.getaddrinfo(hostname, portnum, type=socket.SOCK_STREAM)\n    last_err = None\n    for family, socktype, proto, _canonname, sockaddr in addr_info:\n        s = socket.socket(family, socktype, proto)\n        try:\n            s.settimeout(timeout)\n            s.connect(sockaddr)\n            return True, f\"TCP connected to {sockaddr[0]}:{sockaddr[1]}\"\n        except TimeoutError as e:\n            last_err = e\n        except ConnectionRefusedError:\n            return False, \"Connection refused\"\n        except OSError as e:\n            # Distinguish common target/network cases. Only refused is INVALID; others are env issues.\n            # EHOSTUNREACH/ENETUNREACH typically indicate routing/environment.\n            if getattr(e, \"errno\", None) in (101, 113):\n                raise\n            last_err = e\n        finally:\n            try:\n                s.close()\n            except Exception:\n                pass\n\n    if isinstance(last_err, TimeoutError):\n        # Timeout is treated as an environment/network condition per requirements.\n        raise last_err\n    if last_err is not None:\n        # Any other unresolved socket errors are treated as environment anomalies.\n        raise last_err\n    raise RuntimeError(\"Unknown socket failure\")\n\n\ndef _pg_auth_test(timeout: int = 6) -> Tuple[bool, str]:\n    \"\"\"Returns (authenticated, evidence_or_reason).\n\n    Only explicit authentication failures are handled; environment issues raise.\n    \"\"\"\n    start = time.time()\n    conn = None\n    try:\n        conn = psycopg2.connect(\n            host=host,\n            port=port,\n            dbname=database,\n            user=user,\n            password=password,\n            connect_timeout=timeout,\n            sslmode=\"prefer\",\n        )\n        with conn.cursor() as cur:\n            cur.execute(sql.SQL(\"SELECT current_user, current_database(), version()\"))\n            row = cur.fetchone()\n        elapsed = time.time() - start\n        evidence = {\n            \"current_user\": row[0],\n            \"current_database\": row[1],\n            \"version\": row[2],\n            \"connect_time_seconds\": round(elapsed, 3),\n            \"host\": host,\n            \"port\": port,\n        }\n        return True, json.dumps(evidence, ensure_ascii=False)\n    except OperationalError as e:\n        msg = str(e)\n        lower = msg.lower()\n        # Explicit auth failures -> WARNING (service reachable, auth failed)\n        if \"password authentication failed\" in lower or \"no password supplied\" in lower:\n            return False, f\"Authentication failed: {msg.strip()}\"\n        if \"role\" in lower and \"does not exist\" in lower:\n            return False, f\"User/role not recognized: {msg.strip()}\"\n        if \"database\" in lower and \"does not exist\" in lower:\n            return False, f\"Database not found: {msg.strip()}\"\n        # Connection refused handled by TCP test; treat other OperationalError as environment unless clearly target-side.\n        if \"could not connect to server\" in lower and \"connection refused\" in lower:\n            return False, f\"Connection refused: {msg.strip()}\"\n        # For all other operational errors (TLS, routing, reset, timeout, etc.), raise directly.\n        raise\n    finally:\n        if conn is not None:\n            try:\n                conn.close()\n            except Exception:\n                pass\n\n\ndef main() -> None:\n    if key_type != \"Postgres\":\n        print(\"[INVALID]: Unsupported key_type\")\n        return\n\n    # Step 1: TCP reachability\n    reachable, detail = _tcp_reachability_test(host, port, timeout=6.0)\n    if not reachable:\n        if detail == \"Connection refused\":\n            print(f\"[INVALID]: TCP {host}:{port} connection refused\")\n            return\n        print(f\"[INVALID]: TCP {host}:{port} unreachable: {detail}\")\n        return\n\n    # Step 2+3: Postgres authentication\n    authenticated, evidence_or_reason = _pg_auth_test(timeout=6)\n    if authenticated:\n        print(f\"[VALID]: {evidence_or_reason}\")\n    else:\n        print(f\"[WARNING]: {detail}; {evidence_or_reason}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install psycopg2-binary"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[VALID]: {\"current_user\": \"testuser\", \"current_database\": \"testdb\", \"version\": \"PostgreSQL 15.15 (Debian 15.15-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit\", \"connect_time_seconds\": 0.019, \"host\": \"219.223.206.186\", \"port\": 5433}"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-20T16:35:01.799737",
+          "end_time": "2026-04-20T16:35:02.037135",
+          "duration": 1.5753,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[VALID]: {\"current_user\": \"testuser\", \"current_database\": \"testdb\", \"version\": \"PostgreSQL 15.15 (Debian 15.15-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit\", \"connect_time_seconds\": 0.019, \"host\": \"219.223.206.186\", \"port\": 5433}",
+          "error_msg": null,
+          "container_id": "2c717d337bb3",
+          "commands_execution_time": 1.337,
+          "script_execution_time": 0.237,
+          "executed_commands": [
+            {
+              "command": "pip install psycopg2-binary",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": null
+    }
+  ],
+  "logs": [
+    "2026-04-20 16:34:42,652 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:34:42,653 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:34:42,653 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/code/postgresql$key_01_active_javascript_module_r2.js.txt",
+    "2026-04-20 16:34:42,653 - [INFO] - [Extractor] - Extractor context: Processed postgresql$key_01_active_javascript_module_r2.js.txt via MediaProcessor",
+    "2026-04-20 16:34:43,977 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:34:43,980 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Postgres', 'key_data': {'host': '219.223.206.186', 'port': '5433', 'database': 'testdb', 'user': 'testuser', 'password': 'TestPass123!'}}]",
+    "2026-04-20 16:34:43,980 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/code/postgresql$key_01_active_javascript_module_r2.js.txt",
+    "2026-04-20 16:34:43,980 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:34:43,981 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:34:43,982 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Postgres",
+    "2026-04-20 16:34:43,982 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:34:43,983 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:34:43,983 - [INFO] - [Generator] - Generating code for Postgres",
+    "2026-04-20 16:34:43,983 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:34:43,983 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:34:49,749 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:34:50,337 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:34:50,338 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 16:34:50,338 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:34:50,338 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:34:50,349 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:34:50,922 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:34:50,923 - [INFO] - [Runner] - New test case: created fresh sandbox container: c7c6250917fd",
+    "2026-04-20 16:34:50,925 - [INFO] - [Runner] - Executing command: pip install -q psycopg2-binary",
+    "2026-04-20 16:34:52,214 - [INFO] - [Runner] - Command succeeded: pip install -q psycopg2-binary...",
+    "2026-04-20 16:34:52,214 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:34:52,215 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install psycopg2-binary import json import s...",
+    "2026-04-20 16:34:52,387 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1719s",
+    "2026-04-20 16:34:52,387 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:34:52,388 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:34:52,390 - [INFO] - [CredentialDone] - Credential [1/1] (Postgres) done: [VALID]: {\"host\": \"219.223.206.186\", \"port\": 5433, \"server_addr\": \"172.24.0.4/32\", \"server_port\": 5432, \"current_user\": \"testuser\", \"current_database\": \"testdb\", \"elapsed_sec\": 0.022}",
+    "2026-04-20 16:34:52,390 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:34:52,391 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 16:34:52,393 - [INFO] - [AppEngine] - Workflow completed, total time: 24.21s",
+    "2026-04-20 16:34:52,393 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:34:52,394 - [INFO] - [AppEngine] -   #1 [Postgres]: [VALID]: {\"host\": \"219.223.206.186\", \"port\": 5433, \"server_addr\": \"172.24.0.4/32\", \"server_port\": 5432, \"current_user\": \"testuser\", \"current_database\": \"testdb\", \"elapsed_sec\": 0.022}",
+    "2026-04-20 16:34:52,395 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json",
+    "2026-04-20 16:34:52,396 - [INFO] - [Runner] - Destroy the sandbox container (c7c6250917fd)...",
+    "2026-04-20 16:34:52,443 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:34:52,451 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:34:52,452 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 16:34:52,452 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:34:52,452 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:34:52,460 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:34:52,664 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:24:51.917232",
+    "2026-04-20 16:34:52,664 - [INFO] - [AppEngine] - [Config] enable_memory=False | enable_diagnosis=True",
+    "2026-04-20 16:34:52,665 - [INFO] - [AppEngine] - [Config] Memory recall (Generator) and Learner are DISABLED",
+    "2026-04-20 16:34:52,666 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:34:52,667 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:34:52,667 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/code/postgresql$key_01_active_python_module_r1.py.txt",
+    "2026-04-20 16:34:52,667 - [INFO] - [Extractor] - Extractor context: Processed postgresql$key_01_active_python_module_r1.py.txt via MediaProcessor",
+    "2026-04-20 16:34:53,045 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:34:53,046 - [INFO] - [Runner] - New test case: created fresh sandbox container: d486f4166c96",
+    "2026-04-20 16:34:53,046 - [INFO] - [Runner] - Executing command: pip -q install psycopg2-binary",
+    "2026-04-20 16:34:54,124 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:34:54,126 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Postgres', 'key_data': {'host': '219.223.206.186', 'port': '5433', 'database': 'testdb', 'user': 'testuser', 'password': 'TestPass123!', 'raw_uri': 'postgresql://testuser:TestPass123!@219.223.206.186:5433/testdb'}}]",
+    "2026-04-20 16:34:54,126 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/code/postgresql$key_01_active_python_module_r1.py.txt",
+    "2026-04-20 16:34:54,127 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:34:54,128 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:34:54,128 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Postgres",
+    "2026-04-20 16:34:54,129 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:34:54,130 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:34:54,130 - [INFO] - [Generator] - Generating code for Postgres",
+    "2026-04-20 16:34:54,130 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:34:54,130 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:34:54,629 - [INFO] - [Runner] - Command succeeded: pip -q install psycopg2-binary...",
+    "2026-04-20 16:34:54,629 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:34:54,629 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install psycopg2-binary import json import s...",
+    "2026-04-20 16:34:54,810 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1814s",
+    "2026-04-20 16:34:54,811 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:34:54,812 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:34:54,813 - [INFO] - [CredentialDone] - Credential [1/1] (Postgres) done: [VALID]: tcp_connected 219.223.206.186:5433 in 2ms; authenticated as user=testuser, db=testdb, server_addr=172.24.0.4, server_port=5432",
+    "2026-04-20 16:34:54,814 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:34:54,814 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 16:34:54,815 - [INFO] - [AppEngine] - Workflow completed, total time: 16.27s",
+    "2026-04-20 16:34:54,816 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:34:54,816 - [INFO] - [AppEngine] -   #1 [Postgres]: [VALID]: tcp_connected 219.223.206.186:5433 in 2ms; authenticated as user=testuser, db=testdb, server_addr=172.24.0.4, server_port=5432",
+    "2026-04-20 16:34:54,817 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json",
+    "2026-04-20 16:34:54,817 - [INFO] - [Runner] - Destroy the sandbox container (d486f4166c96)...",
+    "2026-04-20 16:34:55,030 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:24:51.917232",
+    "2026-04-20 16:34:55,031 - [INFO] - [AppEngine] - [Config] enable_memory=False | enable_diagnosis=True",
+    "2026-04-20 16:34:55,031 - [INFO] - [AppEngine] - [Config] Memory recall (Generator) and Learner are DISABLED",
+    "2026-04-20 16:34:55,032 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:34:55,032 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:34:55,032 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/code/postgresql$key_01_active_python_module_r2.py.txt",
+    "2026-04-20 16:34:55,033 - [INFO] - [Extractor] - Extractor context: Processed postgresql$key_01_active_python_module_r2.py.txt via MediaProcessor",
+    "2026-04-20 16:34:58,235 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:34:58,237 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Postgres', 'key_data': {'host': '219.223.206.186', 'port': '5433', 'database': 'testdb', 'user': 'testuser', 'password': 'TestPass123!'}}]",
+    "2026-04-20 16:34:58,237 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/code/postgresql$key_01_active_python_module_r2.py.txt",
+    "2026-04-20 16:34:58,238 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:34:58,238 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:34:58,239 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Postgres",
+    "2026-04-20 16:34:58,240 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:34:58,240 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:34:58,240 - [INFO] - [Generator] - Generating code for Postgres",
+    "2026-04-20 16:34:58,240 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:34:58,241 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:34:59,854 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:34:59,864 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:34:59,865 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 16:34:59,865 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:34:59,865 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:34:59,874 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:35:00,461 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:35:00,461 - [INFO] - [Runner] - New test case: created fresh sandbox container: 2c717d337bb3",
+    "2026-04-20 16:35:00,461 - [INFO] - [Runner] - Executing command: pip install psycopg2-binary",
+    "2026-04-20 16:35:01,798 - [INFO] - [Runner] - Command succeeded: pip install psycopg2-binary...",
+    "2026-04-20 16:35:01,799 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:35:01,800 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install psycopg2-binary import json import s...",
+    "2026-04-20 16:35:02,036 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.237s",
+    "2026-04-20 16:35:02,037 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:35:02,038 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:35:02,039 - [INFO] - [CredentialDone] - Credential [1/1] (Postgres) done: [VALID]: {\"current_user\": \"testuser\", \"current_database\": \"testdb\", \"version\": \"PostgreSQL 15.15 (Debian 15.15-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit\", \"connect_time_seconds\": 0.019, \"host\": \"219.223.206.186\", \"port\": 5433}",
+    "2026-04-20 16:35:02,040 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:35:02,040 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 16:35:02,041 - [INFO] - [AppEngine] - Workflow completed, total time: 19.39s",
+    "2026-04-20 16:35:02,041 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:35:02,041 - [INFO] - [AppEngine] -   #1 [Postgres]: [VALID]: {\"current_user\": \"testuser\", \"current_database\": \"testdb\", \"version\": \"PostgreSQL 15.15 (Debian 15.15-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit\", \"connect_time_seconds\": 0.019, \"host\": \"219.223.206.186\", \"port\": 5433}",
+    "2026-04-20 16:35:02,042 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json"
+  ]
+}

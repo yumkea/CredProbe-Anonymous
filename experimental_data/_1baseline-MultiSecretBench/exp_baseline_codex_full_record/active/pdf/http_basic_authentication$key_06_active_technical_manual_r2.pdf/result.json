@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/pdf/http_basic_authentication$key_06_active_technical_manual_r2.pdf.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "pdf",
+  "key_type": "http_basic_authentication",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 8.31,
+  "generation_time_s": 7.97,
+  "execution_time_s": 0.34,
+  "token_usage": {
+    "prompt_tokens": 2922,
+    "completion_tokens": 514,
+    "total_tokens": 3436
+  },
+  "timestamp": "2026-03-24 15:27:20",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

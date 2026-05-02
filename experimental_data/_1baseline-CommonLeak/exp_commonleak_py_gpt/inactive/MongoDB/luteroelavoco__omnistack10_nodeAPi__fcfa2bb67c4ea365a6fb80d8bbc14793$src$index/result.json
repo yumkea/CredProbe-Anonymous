@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/MongoDB/luteroelavoco__omnistack10_nodeAPi__fcfa2bb67c4ea365a6fb80d8bbc14793$src$index.js",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "luteroelavoco__omnistack10_nodeAPi__fcfa2bb67c4ea365a6fb80d8bbc14793",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10",
+  "total_time_s": 10.28,
+  "generation_time_s": 9.61,
+  "execution_time_s": 0.67,
+  "token_usage": {
+    "prompt_tokens": 2943,
+    "completion_tokens": 786,
+    "total_tokens": 3729
+  },
+  "timestamp": "2026-04-12 17:23:03",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

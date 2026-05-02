@@ -1,0 +1,1583 @@
+{
+  "summary": {
+    "audit_file": "_dataset/commonleak/inactive/Postgres/collect-238__Proxmox__2ba4434fe072d2aa21fcd671f24fd3b4$README.md",
+    "media_type": "text",
+    "total_credentials": 9,
+    "workflow_time_seconds": 178.1,
+    "timestamp": "2026-04-09T10:46:26.344312"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "Yacht",
+      "key_data": {
+        "user": "admin@yacht.local",
+        "password": "pass"
+      }
+    },
+    {
+      "id": 1,
+      "key_type": "Homebridge",
+      "key_data": {
+        "user": "admin",
+        "password": "admin"
+      }
+    },
+    {
+      "id": 2,
+      "key_type": "Nginx Proxy Manager",
+      "key_data": {
+        "email": "admin@example.com",
+        "password": "changeme"
+      }
+    },
+    {
+      "id": 3,
+      "key_type": "EMQX",
+      "key_data": {
+        "user": "admin",
+        "password": "public"
+      }
+    },
+    {
+      "id": 4,
+      "key_type": "Grafana",
+      "key_data": {
+        "user": "admin",
+        "password": "admin"
+      }
+    },
+    {
+      "id": 5,
+      "key_type": "MariaDB",
+      "key_data": {
+        "user": "admin",
+        "password": "password"
+      }
+    },
+    {
+      "id": 6,
+      "key_type": "MySQL",
+      "key_data": {
+        "raw_uri": "mysql://admin:password@192.168.100.26:3306/homeassistant?charset=utf8mb4"
+      }
+    },
+    {
+      "id": 7,
+      "key_type": "Postgres",
+      "key_data": {
+        "raw_uri": "postgresql://testuser11:TestPass123!@219.223.206.186:5433/testdb/homeassistant?client_encoding=utf8"
+      }
+    },
+    {
+      "id": 8,
+      "key_type": "Zigbee2MQTT",
+      "key_data": {
+        "user": "usr",
+        "password": "pwd"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "Yacht",
+      "key_data": {
+        "user": "admin@yacht.local",
+        "password": "pass"
+      },
+      "verification_result": "[INVALID]: Missing required endpoint fields (e.g., Yacht base URL/host). Cannot perform real authentication verification in sandbox.",
+      "timestamp": "2026-04-09T10:43:48.576563"
+    },
+    {
+      "id": 1,
+      "key_type": "Homebridge",
+      "key_data": {
+        "user": "admin",
+        "password": "admin"
+      },
+      "verification_result": "[INVALID]: Cannot verify Homebridge credentials: missing required connection field(s) host. Provide host (and optionally port/protocol) to perform real authentication.",
+      "timestamp": "2026-04-09T10:43:56.051381"
+    },
+    {
+      "id": 2,
+      "key_type": "Nginx Proxy Manager",
+      "key_data": {
+        "email": "admin@example.com",
+        "password": "changeme"
+      },
+      "verification_result": "[INVALID]: Insufficient fields to verify Nginx Proxy Manager credentials; missing host/url",
+      "timestamp": "2026-04-09T10:44:06.017655"
+    },
+    {
+      "id": 3,
+      "key_type": "EMQX",
+      "key_data": {
+        "user": "admin",
+        "password": "public"
+      },
+      "verification_result": "[INVALID]: Cannot verify EMQX credentials without target connection parameters (e.g., host + port for MQTT, or base_url for EMQX Dashboard/Management API).",
+      "timestamp": "2026-04-09T10:44:13.560272"
+    },
+    {
+      "id": 4,
+      "key_type": "Grafana",
+      "key_data": {
+        "user": "admin",
+        "password": "admin"
+      },
+      "verification_result": "[INVALID]: missing Grafana target (set env GF_URL/GRAFANA_URL or GRAFANA_HOST)",
+      "timestamp": "2026-04-09T10:44:46.587284"
+    },
+    {
+      "id": 5,
+      "key_type": "MariaDB",
+      "key_data": {
+        "user": "admin",
+        "password": "password"
+      },
+      "verification_result": "[INVALID]: Missing required fields for MariaDB verification: host",
+      "timestamp": "2026-04-09T10:45:09.682124"
+    },
+    {
+      "id": 6,
+      "key_type": "MySQL",
+      "key_data": {
+        "raw_uri": "mysql://admin:password@192.168.100.26:3306/homeassistant?charset=utf8mb4"
+      },
+      "verification_result": "[WARNING]: Timed out connecting to 192.168.100.26:3306 - cannot verify MySQL credentials (timed out)",
+      "timestamp": "2026-04-09T10:45:54.466214"
+    },
+    {
+      "id": 7,
+      "key_type": "Postgres",
+      "key_data": {
+        "raw_uri": "postgresql://testuser11:TestPass123!@219.223.206.186:5433/testdb/homeassistant?client_encoding=utf8"
+      },
+      "verification_result": "[WARNING]: {\"tcp\": {\"remote\": \"219.223.206.186:5433\", \"local\": \"172.17.0.5:34332\", \"tcp_connect_ms\": 0}, \"auth_error\": \"connection to server at \\\"219.223.206.186\\\", port 5433 failed: FATAL:  password authentication failed for user \\\"testuser11\\\"\", \"target\": {\"host\": \"219.223.206.186\", \"port\": 5433, \"user\": \"testuser11\", \"dbname\": \"testdb/homeassistant\"}}",
+      "timestamp": "2026-04-09T10:46:21.248869"
+    },
+    {
+      "id": 8,
+      "key_type": "Zigbee2MQTT",
+      "key_data": {
+        "user": "usr",
+        "password": "pwd"
+      },
+      "verification_result": "[INVALID]: Insufficient fields to verify Zigbee2MQTT credentials; missing: host.",
+      "timestamp": "2026-04-09T10:46:26.329312"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 7.7531,
+    "llm_record": {
+      "created_at": "2026-04-09T10:43:35.993414",
+      "model_name": "gpt-5.2",
+      "duration_time": 7.7496,
+      "total_tokens": 16891,
+      "prompt_tokens": 16515,
+      "completion_tokens": 376
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "Yacht",
+        "key_data": {
+          "user": "admin@yacht.local",
+          "password": "pass"
+        }
+      },
+      "verification_result": "[INVALID]: Missing required endpoint fields (e.g., Yacht base URL/host). Cannot perform real authentication verification in sandbox.",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 9.9114,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-09T10:43:45.913994",
+          "model_name": "gpt-5.2",
+          "duration_time": 9.9107,
+          "total_tokens": 2576,
+          "prompt_tokens": 2012,
+          "completion_tokens": 564
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport socket\nimport sys\nfrom urllib.parse import urlparse\n\nimport requests\n\n# region key_info\nkey_type = \"Yacht\"\nuser = \"admin@yacht.local\"\npassword = \"pass\"\n# endregion\n\n\ndef is_private_or_internal_host(host: str) -> bool:\n    if not host:\n        return False\n    h = host.lower().strip().rstrip(\".\")\n    internal_suffixes = (\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")\n    if h.endswith(internal_suffixes):\n        return True\n    try:\n        ip = socket.gethostbyname(host)\n    except socket.gaierror:\n        return h.endswith(internal_suffixes)\n\n    parts = ip.split(\".\")\n    if len(parts) != 4:\n        return False\n    a, b = int(parts[0]), int(parts[1])\n    if a == 10:\n        return True\n    if a == 192 and b == 168:\n        return True\n    if a == 172 and 16 <= b <= 31:\n        return True\n    return False\n\n\ndef classify_http_status(status_code: int) -> str:\n    if 200 <= status_code <= 299:\n        return \"VALID\"\n    if status_code in (401, 403):\n        return \"WARNING\"\n    if 300 <= status_code <= 399:\n        return \"WARNING\"\n    if 500 <= status_code <= 599:\n        return \"INVALID\"\n    return \"WARNING\"\n\n\ndef try_request(session: requests.Session, method: str, url: str, timeout: float):\n    return session.request(\n        method=method,\n        url=url,\n        timeout=timeout,\n        allow_redirects=False,\n    )\n\n\ndef main() -> None:\n    # Without a host/base URL, no real verification can be performed.\n    # The provided user field is an email-like identity, not a service endpoint.\n    # Per rules: do not supplement or guess host/protocol; thus verification is impossible.\n    print(\"[INVALID]: Missing required endpoint fields (e.g., Yacht base URL/host). Cannot perform real authentication verification in sandbox.\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip -q install requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: Missing required endpoint fields (e.g., Yacht base URL/host). Cannot perform real authentication verification in sandbox."
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:43:48.248473",
+          "end_time": "2026-04-09T10:43:48.571459",
+          "duration": 2.0849,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: Missing required endpoint fields (e.g., Yacht base URL/host). Cannot perform real authentication verification in sandbox.",
+          "error_msg": null,
+          "container_id": "f7dcbf9fa999",
+          "commands_execution_time": 1.7611,
+          "script_execution_time": 0.3225,
+          "executed_commands": [
+            {
+              "command": "pip -q install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 1,
+      "key_info": {
+        "key_type": "Homebridge",
+        "key_data": {
+          "user": "admin",
+          "password": "admin"
+        }
+      },
+      "verification_result": "[INVALID]: Cannot verify Homebridge credentials: missing required connection field(s) host. Provide host (and optionally port/protocol) to perform real authentication.",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 6.5108,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-09T10:43:55.092350",
+          "model_name": "gpt-5.2",
+          "duration_time": 6.5102,
+          "total_tokens": 2193,
+          "prompt_tokens": 2009,
+          "completion_tokens": 184
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "import json\nimport sys\n\n# region key_info\nkey_type = \"Homebridge\"\nuser = \"admin\"\npassword = \"admin\"\n# endregion\n\n\ndef main() -> None:\n    # Homebridge authentication is performed against a specific Homebridge instance\n    # (host + port + protocol). These are not provided, and must not be guessed.\n    required_missing = [\"host\"]\n    print(\n        \"[INVALID]: Cannot verify Homebridge credentials: missing required connection field(s) \"\n        + \", \".join(required_missing)\n        + \". Provide host (and optionally port/protocol) to perform real authentication.\"\n    )\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: Cannot verify Homebridge credentials: missing required connection field(s) host. Provide host (and optionally port/protocol) to perform real authentication."
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:43:55.899795",
+          "end_time": "2026-04-09T10:43:56.046232",
+          "duration": 0.1466,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: Cannot verify Homebridge credentials: missing required connection field(s) host. Provide host (and optionally port/protocol) to perform real authentication.",
+          "error_msg": null,
+          "container_id": "39e4ec798edf",
+          "commands_execution_time": 0.0,
+          "script_execution_time": 0.1462,
+          "executed_commands": []
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 2,
+      "key_info": {
+        "key_type": "Nginx Proxy Manager",
+        "key_data": {
+          "email": "admin@example.com",
+          "password": "changeme"
+        }
+      },
+      "verification_result": "[INVALID]: Insufficient fields to verify Nginx Proxy Manager credentials; missing host/url",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 7.562,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-09T10:44:03.618212",
+          "model_name": "gpt-5.2",
+          "duration_time": 7.5615,
+          "total_tokens": 2478,
+          "prompt_tokens": 2015,
+          "completion_tokens": 463
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport socket\nimport sys\nfrom urllib.parse import urlparse\n\nimport requests\n\n# region key_info\nkey_type = \"Nginx Proxy Manager\"\nemail = \"admin@example.com\"\npassword = \"changeme\"\n# endregion\n\n\ndef _is_private_host(host: str) -> bool:\n    if not host:\n        return False\n    h = host.lower().strip()\n    if h.endswith(('.local', '.internal', '.corp', '.lan', '.intra', '.home')):\n        return True\n    try:\n        ip = socket.gethostbyname(host)\n    except socket.gaierror:\n        return h.endswith(('.local', '.internal', '.corp', '.lan', '.intra', '.home'))\n    parts = ip.split('.')\n    if len(parts) != 4:\n        return False\n    a, b = int(parts[0]), int(parts[1])\n    if a == 10:\n        return True\n    if a == 192 and b == 168:\n        return True\n    if a == 172 and 16 <= b <= 31:\n        return True\n    return False\n\n\ndef _classify_dns_error(host: str, exc: Exception) -> None:\n    if _is_private_host(host):\n        print(f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\")\n        sys.exit(0)\n    raise exc\n\n\ndef main() -> None:\n    # Nginx Proxy Manager verification requires the instance URL/host.\n    # Only email/password were provided; no network verification can be performed.\n    missing = [\"host/url\"]\n    print(\n        \"[INVALID]: Insufficient fields to verify Nginx Proxy Manager credentials; missing \"\n        + \", \".join(missing)\n    )\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: Insufficient fields to verify Nginx Proxy Manager credentials; missing host/url"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:44:05.736497",
+          "end_time": "2026-04-09T10:44:06.009082",
+          "duration": 1.5723,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: Insufficient fields to verify Nginx Proxy Manager credentials; missing host/url",
+          "error_msg": null,
+          "container_id": "9ea5b2f05be1",
+          "commands_execution_time": 1.2992,
+          "script_execution_time": 0.272,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 3,
+      "key_info": {
+        "key_type": "EMQX",
+        "key_data": {
+          "user": "admin",
+          "password": "public"
+        }
+      },
+      "verification_result": "[INVALID]: Cannot verify EMQX credentials without target connection parameters (e.g., host + port for MQTT, or base_url for EMQX Dashboard/Management API).",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 6.5675,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-09T10:44:12.590522",
+          "model_name": "gpt-5.2",
+          "duration_time": 6.567,
+          "total_tokens": 2210,
+          "prompt_tokens": 2010,
+          "completion_tokens": 200
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "import json\nimport sys\n\n# region key_info\nemqx_user = \"admin\"\nemqx_password = \"public\"\n# endregion\n\n\ndef main() -> None:\n    # EMQX credential verification requires a target endpoint (host/protocol/port).\n    # With only username/password, no real, auditable network authentication can be performed.\n    if not emqx_user or not emqx_password:\n        print(\"[INVALID]: Missing required credential fields: user and/or password\")\n        return\n\n    print(\n        \"[INVALID]: Cannot verify EMQX credentials without target connection parameters \"\n        \"(e.g., host + port for MQTT, or base_url for EMQX Dashboard/Management API).\"\n    )\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: Cannot verify EMQX credentials without target connection parameters (e.g., host + port for MQTT, or base_url for EMQX Dashboard/Management API)."
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:44:13.406485",
+          "end_time": "2026-04-09T10:44:13.552842",
+          "duration": 0.1465,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: Cannot verify EMQX credentials without target connection parameters (e.g., host + port for MQTT, or base_url for EMQX Dashboard/Management API).",
+          "error_msg": null,
+          "container_id": "14974cac3820",
+          "commands_execution_time": 0.0,
+          "script_execution_time": 0.1461,
+          "executed_commands": []
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 4,
+      "key_info": {
+        "key_type": "Grafana",
+        "key_data": {
+          "user": "admin",
+          "password": "admin"
+        }
+      },
+      "verification_result": "[INVALID]: missing Grafana target (set env GF_URL/GRAFANA_URL or GRAFANA_HOST)",
+      "recipe_source": "llm",
+      "retry_count": 1,
+      "generator_record": {
+        "status": "success",
+        "duration": 17.9453,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-09T10:44:31.512636",
+          "model_name": "gpt-5.2",
+          "duration_time": 17.9447,
+          "total_tokens": 3359,
+          "prompt_tokens": 2009,
+          "completion_tokens": 1350
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport socket\nimport sys\nfrom urllib.parse import urlparse\n\nimport requests\n\n# region key_info\nuser = \"admin\"\npassword = \"admin\"\n# endregion\n\n\ndef _is_private_or_internal_host(host: str) -> bool:\n    if not host:\n        return False\n    h = host.strip().lower().rstrip(\".\")\n    if h.endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")):\n        return True\n    try:\n        ip = socket.gethostbyname(h)\n    except socket.gaierror:\n        return h.startswith((\"192.168.\", \"10.\")) or h.startswith(\"172.\")\n\n    if ip.startswith(\"10.\") or ip.startswith(\"192.168.\"):\n        return True\n    if ip.startswith(\"172.\"):\n        try:\n            second = int(ip.split(\".\")[1])\n            return 16 <= second <= 31\n        except Exception:\n            return False\n    return False\n\n\ndef _dns_private_failure_message(host: str) -> str:\n    return f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\"\n\n\ndef _build_base_url() -> str | None:\n    env_url = (\n        (\"GF_URL\", \"GRAFANA_URL\", \"GRAFANA_HOST\", \"GF_HOST\")\n    )\n    for k in env_url:\n        v = (os.environ.get(k) or \"\").strip()\n        if v:\n            if v.startswith(\"http://\") or v.startswith(\"https://\"):\n                return v.rstrip(\"/\")\n            # If only host is provided, assume http default.\n            return f\"http://{v}\".rstrip(\"/\")\n    return None\n\n\ndef _normalize_url(url: str) -> str:\n    u = url.strip()\n    if not (u.startswith(\"http://\") or u.startswith(\"https://\")):\n        u = \"http://\" + u\n    return u.rstrip(\"/\")\n\n\ndef _classify_http_status(status_code: int, evidence: str) -> str:\n    if 200 <= status_code <= 299:\n        return f\"[VALID]: {evidence}\"\n    if status_code == 401:\n        return f\"[WARNING]: service reachable but authentication rejected (401) - {evidence}\"\n    if status_code == 403:\n        return f\"[WARNING]: service reachable but access forbidden (403) - {evidence}\"\n    if 300 <= status_code <= 399:\n        return f\"[WARNING]: redirection ({status_code}) - {evidence}\"\n    if 500 <= status_code <= 599:\n        return f\"[INVALID]: server-side error ({status_code}) - {evidence}\"\n    if 400 <= status_code <= 499:\n        return f\"[WARNING]: client error ({status_code}) - {evidence}\"\n    return f\"[WARNING]: unexpected HTTP status ({status_code}) - {evidence}\"\n\n\ndef main() -> None:\n    # Grafana credentials alone are insufficient to perform real verification.\n    # Allow verification if GRAFANA URL/host is provided via environment.\n    try:\n        import os\n\n        base_url = _build_base_url()\n        if not base_url:\n            print(\"[INVALID]: missing Grafana target (set env GF_URL/GRAFANA_URL or GRAFANA_HOST)\")\n            return\n\n        base_url = _normalize_url(base_url)\n        parsed = urlparse(base_url)\n        host = parsed.hostname\n        if not host:\n            print(\"[INVALID]: invalid Grafana URL/host provided\")\n            return\n\n        session = requests.Session()\n        session.auth = (user, password)\n        session.headers.update({\"Accept\": \"application/json\"})\n\n        # Use a Grafana endpoint that requires authentication.\n        url = f\"{base_url}/api/user\"\n\n        try:\n            resp = session.get(url, timeout=7, allow_redirects=False)\n        except requests.exceptions.Timeout:\n            raise\n        except requests.exceptions.SSLError:\n            raise\n        except requests.exceptions.ProxyError:\n            raise\n        except requests.exceptions.ConnectionError as e:\n            # Distinguish DNS failure for private/internal host.\n            msg = str(e)\n            dns_markers = (\n                \"Name or service not known\",\n                \"Temporary failure in name resolution\",\n                \"nodename nor servname provided\",\n                \"getaddrinfo failed\",\n            )\n            if any(m in msg for m in dns_markers) and _is_private_or_internal_host(host):\n                print(_dns_private_failure_message(host))\n                return\n            raise\n\n        evidence = f\"GET {url} -> {resp.status_code}\"\n        # Add auditable info when possible\n        content_type = resp.headers.get(\"Content-Type\", \"\")\n        if content_type:\n            evidence += f\", Content-Type={content_type.split(';')[0]}\"\n\n        # If authenticated, Grafana returns user JSON.\n        if 200 <= resp.status_code <= 299:\n            try:\n                data = resp.json()\n                login = data.get(\"login\")\n                user_id = data.get(\"id\")\n                if login is not None:\n                    evidence += f\", login={login}\"\n                if user_id is not None:\n                    evidence += f\", id={user_id}\"\n            except Exception:\n                # If response isn't JSON, still treat 2xx as accepted.\n                pass\n\n        print(_classify_http_status(resp.status_code, evidence))\n    except Exception:\n        # Environment/execution exceptions must surface.\n        raise\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        },
+        {
+          "code": "# pip install requests\nimport json\nimport os\nimport socket\nimport sys\nfrom urllib.parse import urlparse\n\nimport requests\n\n# region key_info\nuser = \"admin\"\npassword = \"admin\"\n# endregion\n\n\ndef _is_private_or_internal_host(host: str) -> bool:\n    if not host:\n        return False\n    h = host.strip().lower().rstrip(\".\")\n    if h.endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")):\n        return True\n    try:\n        ip = socket.gethostbyname(h)\n    except socket.gaierror:\n        return h.startswith((\"192.168.\", \"10.\")) or h.startswith(\"172.\")\n\n    if ip.startswith(\"10.\") or ip.startswith(\"192.168.\"):\n        return True\n    if ip.startswith(\"172.\"):\n        try:\n            second = int(ip.split(\".\")[1])\n            return 16 <= second <= 31\n        except Exception:\n            return False\n    return False\n\n\ndef _dns_private_failure_message(host: str) -> str:\n    return f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\"\n\n\ndef _build_base_url() -> str | None:\n    env_url = (\"GF_URL\", \"GRAFANA_URL\", \"GRAFANA_HOST\", \"GF_HOST\")\n    for k in env_url:\n        v = (os.environ.get(k) or \"\").strip()\n        if v:\n            if v.startswith(\"http://\") or v.startswith(\"https://\"):\n                return v.rstrip(\"/\")\n            return f\"http://{v}\".rstrip(\"/\")\n    return None\n\n\ndef _normalize_url(url: str) -> str:\n    u = url.strip()\n    if not (u.startswith(\"http://\") or u.startswith(\"https://\")):\n        u = \"http://\" + u\n    return u.rstrip(\"/\")\n\n\ndef _classify_http_status(status_code: int, evidence: str) -> str:\n    if 200 <= status_code <= 299:\n        return f\"[VALID]: {evidence}\"\n    if status_code == 401:\n        return f\"[WARNING]: service reachable but authentication rejected (401) - {evidence}\"\n    if status_code == 403:\n        return f\"[WARNING]: service reachable but access forbidden (403) - {evidence}\"\n    if 300 <= status_code <= 399:\n        return f\"[WARNING]: redirection ({status_code}) - {evidence}\"\n    if 500 <= status_code <= 599:\n        return f\"[INVALID]: server-side error ({status_code}) - {evidence}\"\n    if 400 <= status_code <= 499:\n        return f\"[WARNING]: client error ({status_code}) - {evidence}\"\n    return f\"[WARNING]: unexpected HTTP status ({status_code}) - {evidence}\"\n\n\ndef main() -> None:\n    base_url = _build_base_url()\n    if not base_url:\n        print(\"[INVALID]: missing Grafana target (set env GF_URL/GRAFANA_URL or GRAFANA_HOST)\")\n        return\n\n    base_url = _normalize_url(base_url)\n    parsed = urlparse(base_url)\n    host = parsed.hostname\n    if not host:\n        print(\"[INVALID]: invalid Grafana URL/host provided\")\n        return\n\n    session = requests.Session()\n    session.auth = (user, password)\n    session.headers.update({\"Accept\": \"application/json\"})\n\n    url = f\"{base_url}/api/user\"\n\n    try:\n        resp = session.get(url, timeout=7, allow_redirects=False)\n    except requests.exceptions.Timeout as e:\n        print(f\"[WARNING]: network timeout while connecting to Grafana - {e}\")\n        return\n    except requests.exceptions.SSLError as e:\n        print(f\"[WARNING]: SSL/TLS error while connecting to Grafana - {e}\")\n        return\n    except requests.exceptions.ProxyError as e:\n        print(f\"[WARNING]: proxy error while connecting to Grafana - {e}\")\n        return\n    except requests.exceptions.ConnectionError as e:\n        msg = str(e)\n        dns_markers = (\n            \"Name or service not known\",\n            \"Temporary failure in name resolution\",\n            \"nodename nor servname provided\",\n            \"getaddrinfo failed\",\n        )\n        if any(m in msg for m in dns_markers) and _is_private_or_internal_host(host):\n            print(_dns_private_failure_message(host))\n            return\n        print(f\"[WARNING]: connection error while connecting to Grafana - {e}\")\n        return\n    except OSError as e:\n        print(f\"[WARNING]: network/OS error while connecting to Grafana - {e}\")\n        return\n\n    evidence = f\"GET {url} -> {resp.status_code}\"\n    content_type = resp.headers.get(\"Content-Type\", \"\")\n    if content_type:\n        evidence += f\", Content-Type={content_type.split(';')[0]}\"\n\n    if 200 <= resp.status_code <= 299:\n        try:\n            data = resp.json()\n            login = data.get(\"login\")\n            user_id = data.get(\"id\")\n            if login is not None:\n                evidence += f\", login={login}\"\n            if user_id is not None:\n                evidence += f\", id={user_id}\"\n        except Exception:\n            pass\n\n    print(_classify_http_status(resp.status_code, evidence))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "Traceback (most recent call last):\n  File \"/tmp/task_1925f6c6aa7247a7b0744106d67feba2.py\", line 152, in <module>\n    main()\n  File \"/tmp/task_1925f6c6aa7247a7b0744106d67feba2.py\", line 84, in main\n    base_url = _build_base_url()\n  File \"/tmp/task_1925f6c6aa7247a7b0744106d67feba2.py\", line 46, in _build_base_url\n    v = (os.environ.get(k) or \"\").strip()\nNameError: name 'os' is not defined",
+        "[INVALID]: missing Grafana target (set env GF_URL/GRAFANA_URL or GRAFANA_HOST)"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:44:34.688162",
+          "end_time": "2026-04-09T10:44:34.947381",
+          "duration": 2.7156,
+          "status": "failed",
+          "code_run_success": false,
+          "output": "Traceback (most recent call last):\n  File \"/tmp/task_1925f6c6aa7247a7b0744106d67feba2.py\", line 152, in <module>\n    main()\n  File \"/tmp/task_1925f6c6aa7247a7b0744106d67feba2.py\", line 84, in main\n    base_url = _build_base_url()\n  File \"/tmp/task_1925f6c6aa7247a7b0744106d67feba2.py\", line 46, in _build_base_url\n    v = (os.environ.get(k) or \"\").strip()\nNameError: name 'os' is not defined",
+          "error_msg": "Code execution failed (errors detected in output)",
+          "container_id": "74377ca0c48a",
+          "commands_execution_time": 2.4558,
+          "script_execution_time": 0.2587,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        },
+        {
+          "start_time": "2026-04-09T10:44:46.268931",
+          "end_time": "2026-04-09T10:44:46.579642",
+          "duration": 0.3109,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: missing Grafana target (set env GF_URL/GRAFANA_URL or GRAFANA_HOST)",
+          "error_msg": null,
+          "container_id": "74377ca0c48a",
+          "commands_execution_time": 0.0,
+          "script_execution_time": 0.3105,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [
+        {
+          "start_time": "2026-04-09T10:44:34.955507",
+          "end_time": "2026-04-09T10:44:46.263873",
+          "duration": 11.3079,
+          "status": "success",
+          "error_msg": null,
+          "llm_record": {
+            "created_at": "2026-04-09T10:44:46.263841",
+            "model_name": "gpt-5.2",
+            "duration_time": 11.3079,
+            "total_tokens": 4547,
+            "prompt_tokens": 3216,
+            "completion_tokens": 1331
+          },
+          "diagnosis_type": "script",
+          "diagnosis_detail": "matched: NameError"
+        }
+      ],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 5,
+      "key_info": {
+        "key_type": "MariaDB",
+        "key_data": {
+          "user": "admin",
+          "password": "password"
+        }
+      },
+      "verification_result": "[INVALID]: Missing required fields for MariaDB verification: host",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 17.2619,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-09T10:45:03.856661",
+          "model_name": "gpt-5.2",
+          "duration_time": 17.2614,
+          "total_tokens": 2898,
+          "prompt_tokens": 2009,
+          "completion_tokens": 889
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install pymysql\nimport json\nimport socket\nimport sys\nfrom ipaddress import ip_address\n\nimport pymysql\n\n# region key_info\nkey_type = \"MariaDB\"\nuser = \"admin\"\npassword = \"password\"\n\n# endregion\n\n\ndef _is_private_or_internal_host(h: str) -> bool:\n    hl = (h or \"\").strip().lower()\n    if not hl:\n        return False\n\n    suffixes = (\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")\n    if hl.endswith(suffixes):\n        return True\n\n    try:\n        ip = ip_address(hl)\n        return ip.is_private or ip.is_loopback or ip.is_link_local\n    except ValueError:\n        return False\n\n\ndef _tcp_probe(host: str, port: int, timeout: float = 6.0) -> None:\n    try:\n        with socket.create_connection((host, port), timeout=timeout):\n            return\n    except ConnectionRefusedError:\n        print(f\"[INVALID]: TCP connection refused - service not accepting connections at {host}:{port}\")\n        sys.exit(0)\n    except socket.timeout:\n        raise\n    except socket.gaierror as e:\n        if _is_private_or_internal_host(host):\n            print(f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\")\n            sys.exit(0)\n        raise e\n\n\ndef main() -> None:\n    if key_type != \"MariaDB\":\n        print(\"[INVALID]: Unsupported key_type (expected MariaDB)\")\n        return\n\n    missing = []\n    if \"user\" is None or user == \"\":\n        missing.append(\"user\")\n    if \"password\" is None:\n        missing.append(\"password\")\n\n    # Host/port are required for real verification; no guessing beyond standard defaults.\n    host = None\n    port = 3306\n\n    if host is None:\n        if missing:\n            print(\n                \"[INVALID]: Missing required fields for MariaDB verification: host (and also \"\n                + \", \".join(missing)\n                + \")\"\n            )\n        else:\n            print(\"[INVALID]: Missing required fields for MariaDB verification: host\")\n        return\n\n    _tcp_probe(host, port, timeout=6.0)\n\n    try:\n        conn = pymysql.connect(\n            host=host,\n            port=port,\n            user=user,\n            password=password,\n            database=None,\n            connect_timeout=6,\n            read_timeout=6,\n            write_timeout=6,\n            ssl=None,\n            autocommit=True,\n        )\n        try:\n            with conn.cursor() as cur:\n                cur.execute(\"SELECT VERSION()\")\n                row = cur.fetchone()\n            ver = row[0] if row else \"unknown\"\n            print(f\"[VALID]: Authenticated to MariaDB at {host}:{port} as '{user}'; server_version={ver}\")\n        finally:\n            conn.close()\n    except pymysql.err.OperationalError as e:\n        # Authentication failure: WARNING (service reachable + auth rejected)\n        msg = str(e)\n        if \"Access denied\" in msg or \"access denied\" in msg:\n            print(f\"[WARNING]: TCP reachable at {host}:{port}; authentication rejected for user '{user}' ({msg})\")\n            return\n        # Other operational errors are not necessarily auth-related; treat as invalid business result.\n        print(f\"[INVALID]: MariaDB connection failed after TCP reachability to {host}:{port} ({msg})\")\n        return\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install pymysql"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: Missing required fields for MariaDB verification: host"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:45:09.447031",
+          "end_time": "2026-04-09T10:45:09.665687",
+          "duration": 4.9692,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: Missing required fields for MariaDB verification: host",
+          "error_msg": null,
+          "container_id": "e17f001169e8",
+          "commands_execution_time": 4.7496,
+          "script_execution_time": 0.2181,
+          "executed_commands": [
+            {
+              "command": "pip install pymysql",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 6,
+      "key_info": {
+        "key_type": "MySQL",
+        "key_data": {
+          "raw_uri": "mysql://admin:password@192.168.100.26:3306/homeassistant?charset=utf8mb4"
+        }
+      },
+      "verification_result": "[WARNING]: Timed out connecting to 192.168.100.26:3306 - cannot verify MySQL credentials (timed out)",
+      "recipe_source": "llm",
+      "retry_count": 1,
+      "generator_record": {
+        "status": "success",
+        "duration": 15.2095,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-09T10:45:24.901993",
+          "model_name": "gpt-5.2",
+          "duration_time": 15.2087,
+          "total_tokens": 3158,
+          "prompt_tokens": 2027,
+          "completion_tokens": 1131
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install pymysql\nimport socket\nimport sys\nimport urllib.parse\n\nimport pymysql\n\n# region key_info\nraw_uri = \"mysql://admin:password@192.168.100.26:3306/homeassistant?charset=utf8mb4\"\n# endregion\n\n\ndef _parse_mysql_uri(uri: str) -> dict:\n    parsed = urllib.parse.urlparse(uri)\n    if parsed.scheme.lower() != \"mysql\":\n        raise ValueError(f\"Unsupported scheme: {parsed.scheme}\")\n\n    username = urllib.parse.unquote(parsed.username) if parsed.username is not None else None\n    password = urllib.parse.unquote(parsed.password) if parsed.password is not None else None\n    host = parsed.hostname\n    port = parsed.port if parsed.port is not None else 3306\n    database = parsed.path.lstrip(\"/\") if parsed.path else \"\"\n\n    q = urllib.parse.parse_qs(parsed.query, keep_blank_values=True)\n    charset = (q.get(\"charset\", [None])[0])\n\n    return {\n        \"host\": host,\n        \"port\": port,\n        \"username\": username,\n        \"password\": password,\n        \"database\": database,\n        \"charset\": charset,\n    }\n\n\ndef _tcp_reachability(host: str, port: int, timeout: float = 6.0) -> None:\n    try:\n        with socket.create_connection((host, port), timeout=timeout):\n            return\n    except socket.gaierror as exc:\n        private_suffixes = (\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")\n        is_private_name = any(host.endswith(s) for s in private_suffixes)\n        if is_private_name:\n            print(f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\")\n            sys.exit(0)\n        raise\n    except TimeoutError:\n        raise\n    except OSError as exc:\n        if getattr(exc, \"errno\", None) in (111, 61):\n            print(f\"[INVALID]: TCP connection refused to {host}:{port} (service not accepting connections)\")\n            sys.exit(0)\n        if getattr(exc, \"errno\", None) in (113, 101):\n            print(f\"[INVALID]: Network unreachable to {host}:{port}\")\n            sys.exit(0)\n        if getattr(exc, \"errno\", None) in (110,):\n            raise\n        raise\n\n\ndef main() -> None:\n    info = _parse_mysql_uri(raw_uri)\n\n    host = info[\"host\"]\n    port = info[\"port\"]\n    username = info[\"username\"]\n    password = info[\"password\"]\n    database = info[\"database\"]\n    charset = info[\"charset\"]\n\n    if not host or not port:\n        print(\"[INVALID]: Missing host/port - cannot verify MySQL service reachability\")\n        return\n    if username is None or password is None:\n        print(\"[INVALID]: Missing username/password - cannot perform authentication\")\n        return\n\n    _tcp_reachability(host, port, timeout=6.0)\n\n    conn = None\n    try:\n        conn = pymysql.connect(\n            host=host,\n            port=int(port),\n            user=username,\n            password=password,\n            database=database if database else None,\n            charset=charset if charset else None,\n            connect_timeout=6,\n            read_timeout=6,\n            write_timeout=6,\n            ssl=None,\n            autocommit=True,\n        )\n        with conn.cursor() as cur:\n            cur.execute(\"SELECT VERSION()\")\n            ver = cur.fetchone()\n            server_version = ver[0] if ver else \"(unknown)\"\n        db_part = f\" database='{database}'\" if database else \"\"\n        print(f\"[VALID]: MySQL authentication succeeded to {host}:{port}{db_part}; server_version='{server_version}'\")\n    except pymysql.err.OperationalError as exc:\n        msg = str(exc)\n        if \"Access denied\" in msg or \"access denied\" in msg:\n            print(f\"[WARNING]: MySQL reachable at {host}:{port} but authentication rejected for user '{username}' (access denied)\")\n            return\n        if \"Unknown database\" in msg or \"unknown database\" in msg:\n            print(f\"[WARNING]: MySQL reachable at {host}:{port} and user '{username}' accepted, but database '{database}' is unknown\")\n            return\n        if \"Can't connect\" in msg or \"Can't connect to MySQL server\" in msg or \"Lost connection\" in msg:\n            raise\n        raise\n    finally:\n        if conn is not None:\n            conn.close()\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install pymysql"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        },
+        {
+          "code": "# pip install pymysql\nimport socket\nimport sys\nimport urllib.parse\n\nimport pymysql\n\n# region key_info\nraw_uri = \"mysql://admin:password@192.168.100.26:3306/homeassistant?charset=utf8mb4\"\n# endregion\n\n\ndef _parse_mysql_uri(uri: str) -> dict:\n    parsed = urllib.parse.urlparse(uri)\n    if parsed.scheme.lower() != \"mysql\":\n        raise ValueError(f\"Unsupported scheme: {parsed.scheme}\")\n\n    username = urllib.parse.unquote(parsed.username) if parsed.username is not None else None\n    password = urllib.parse.unquote(parsed.password) if parsed.password is not None else None\n    host = parsed.hostname\n    port = parsed.port if parsed.port is not None else 3306\n    database = parsed.path.lstrip(\"/\") if parsed.path else \"\"\n\n    q = urllib.parse.parse_qs(parsed.query, keep_blank_values=True)\n    charset = (q.get(\"charset\", [None])[0])\n\n    return {\n        \"host\": host,\n        \"port\": port,\n        \"username\": username,\n        \"password\": password,\n        \"database\": database,\n        \"charset\": charset,\n    }\n\n\ndef _tcp_reachability(host: str, port: int, timeout: float = 6.0) -> bool:\n    \"\"\"Returns True if TCP connect succeeds, False if it deterministically indicates invalid/unreachable.\n\n    Raises socket.timeout / TimeoutError / other network exceptions for WARNING handling.\n    \"\"\"\n    try:\n        with socket.create_connection((host, port), timeout=timeout):\n            return True\n    except socket.gaierror as exc:\n        private_suffixes = (\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")\n        is_private_name = any(host.endswith(s) for s in private_suffixes)\n        if is_private_name:\n            print(f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\")\n            return False\n        raise\n    except (socket.timeout, TimeoutError):\n        raise\n    except OSError as exc:\n        if getattr(exc, \"errno\", None) in (111, 61):\n            print(f\"[INVALID]: TCP connection refused to {host}:{port} (service not accepting connections)\")\n            return False\n        if getattr(exc, \"errno\", None) in (113, 101):\n            print(f\"[INVALID]: Network unreachable to {host}:{port}\")\n            return False\n        if getattr(exc, \"errno\", None) in (110,):\n            raise\n        raise\n\n\ndef main() -> None:\n    info = _parse_mysql_uri(raw_uri)\n\n    host = info[\"host\"]\n    port = info[\"port\"]\n    username = info[\"username\"]\n    password = info[\"password\"]\n    database = info[\"database\"]\n    charset = info[\"charset\"]\n\n    if not host or not port:\n        print(\"[INVALID]: Missing host/port - cannot verify MySQL service reachability\")\n        return\n    if username is None or password is None:\n        print(\"[INVALID]: Missing username/password - cannot perform authentication\")\n        return\n\n    try:\n        ok = _tcp_reachability(host, int(port), timeout=6.0)\n        if not ok:\n            return\n    except (socket.timeout, TimeoutError) as exc:\n        print(f\"[WARNING]: Timed out connecting to {host}:{port} - cannot verify MySQL credentials ({exc})\")\n        return\n    except socket.gaierror as exc:\n        print(f\"[WARNING]: DNS resolution failure for {host} - cannot verify MySQL credentials ({exc})\")\n        return\n    except OSError as exc:\n        print(f\"[WARNING]: Network error reaching {host}:{port} - cannot verify MySQL credentials ({exc})\")\n        return\n\n    conn = None\n    try:\n        conn = pymysql.connect(\n            host=host,\n            port=int(port),\n            user=username,\n            password=password,\n            database=database if database else None,\n            charset=charset if charset else None,\n            connect_timeout=6,\n            read_timeout=6,\n            write_timeout=6,\n            ssl=None,\n            autocommit=True,\n        )\n        with conn.cursor() as cur:\n            cur.execute(\"SELECT VERSION()\")\n            ver = cur.fetchone()\n            server_version = ver[0] if ver else \"(unknown)\"\n        db_part = f\" database='{database}'\" if database else \"\"\n        print(f\"[VALID]: MySQL authentication succeeded to {host}:{port}{db_part}; server_version='{server_version}'\")\n    except pymysql.err.OperationalError as exc:\n        msg = str(exc)\n        if \"Access denied\" in msg or \"access denied\" in msg:\n            print(f\"[WARNING]: MySQL reachable at {host}:{port} but authentication rejected for user '{username}' (access denied)\")\n            return\n        if \"Unknown database\" in msg or \"unknown database\" in msg:\n            print(f\"[WARNING]: MySQL reachable at {host}:{port} and user '{username}' accepted, but database '{database}' is unknown\")\n            return\n        if \"Can't connect\" in msg or \"Can't connect to MySQL server\" in msg or \"Lost connection\" in msg:\n            print(f\"[WARNING]: MySQL network/connectivity issue to {host}:{port} - cannot verify credentials ({msg})\")\n            return\n        print(f\"[WARNING]: MySQL operational error while verifying {host}:{port} - cannot conclude validity ({msg})\")\n        return\n    except (socket.timeout, TimeoutError, OSError) as exc:\n        print(f\"[WARNING]: Network error during MySQL authentication to {host}:{port} - cannot verify credentials ({exc})\")\n        return\n    finally:\n        if conn is not None:\n            try:\n                conn.close()\n            except Exception:\n                pass\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "Traceback (most recent call last):\n  File \"/tmp/task_566ab601443a4538a368a217f5961067.py\", line 119, in <module>\n    main()\n  File \"/tmp/task_566ab601443a4538a368a217f5961067.py\", line 79, in main\n    _tcp_reachability(host, port, timeout=6.0)\n  File \"/tmp/task_566ab601443a4538a368a217f5961067.py\", line 39, in _tcp_reachability\n    with socket.create_connection((host, port), timeout=timeout):\n  File \"/usr/lib/python3.10/socket.py\", line 845, in create_connection\n    raise err\n  File \"/usr/lib/python3.10/socket.py\", line 833, in create_connection\n    sock.connect(sa)\nTimeoutError: timed out",
+        "[WARNING]: Timed out connecting to 192.168.100.26:3306 - cannot verify MySQL credentials (timed out)"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:45:26.635292",
+          "end_time": "2026-04-09T10:45:32.884703",
+          "duration": 7.2172,
+          "status": "failed",
+          "code_run_success": false,
+          "output": "Traceback (most recent call last):\n  File \"/tmp/task_566ab601443a4538a368a217f5961067.py\", line 119, in <module>\n    main()\n  File \"/tmp/task_566ab601443a4538a368a217f5961067.py\", line 79, in main\n    _tcp_reachability(host, port, timeout=6.0)\n  File \"/tmp/task_566ab601443a4538a368a217f5961067.py\", line 39, in _tcp_reachability\n    with socket.create_connection((host, port), timeout=timeout):\n  File \"/usr/lib/python3.10/socket.py\", line 845, in create_connection\n    raise err\n  File \"/usr/lib/python3.10/socket.py\", line 833, in create_connection\n    sock.connect(sa)\nTimeoutError: timed out",
+          "error_msg": "Code execution failed (errors detected in output)",
+          "container_id": "66e46d73682b",
+          "commands_execution_time": 0.9653,
+          "script_execution_time": 6.2492,
+          "executed_commands": [
+            {
+              "command": "pip install pymysql",
+              "success": true
+            }
+          ]
+        },
+        {
+          "start_time": "2026-04-09T10:45:48.195123",
+          "end_time": "2026-04-09T10:45:54.453613",
+          "duration": 6.2586,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: Timed out connecting to 192.168.100.26:3306 - cannot verify MySQL credentials (timed out)",
+          "error_msg": null,
+          "container_id": "66e46d73682b",
+          "commands_execution_time": 0.0,
+          "script_execution_time": 6.2582,
+          "executed_commands": [
+            {
+              "command": "pip install pymysql",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [
+        {
+          "start_time": "2026-04-09T10:45:32.891952",
+          "end_time": "2026-04-09T10:45:48.188259",
+          "duration": 15.2949,
+          "status": "success",
+          "error_msg": null,
+          "llm_record": {
+            "created_at": "2026-04-09T10:45:48.188231",
+            "model_name": "gpt-5.2",
+            "duration_time": 15.2949,
+            "total_tokens": 4331,
+            "prompt_tokens": 2913,
+            "completion_tokens": 1418
+          },
+          "diagnosis_type": "env",
+          "diagnosis_detail": "matched: timed out, timeout"
+        }
+      ],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 7,
+      "key_info": {
+        "key_type": "Postgres",
+        "key_data": {
+          "raw_uri": "postgresql://testuser11:TestPass123!@219.223.206.186:5433/testdb/homeassistant?client_encoding=utf8"
+        }
+      },
+      "verification_result": "[WARNING]: {\"tcp\": {\"remote\": \"219.223.206.186:5433\", \"local\": \"172.17.0.5:34332\", \"tcp_connect_ms\": 0}, \"auth_error\": \"connection to server at \\\"219.223.206.186\\\", port 5433 failed: FATAL:  password authentication failed for user \\\"testuser11\\\"\", \"target\": {\"host\": \"219.223.206.186\", \"port\": 5433, \"user\": \"testuser11\", \"dbname\": \"testdb/homeassistant\"}}",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 21.7627,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-09T10:46:16.240825",
+          "model_name": "gpt-5.2",
+          "duration_time": 21.7621,
+          "total_tokens": 3743,
+          "prompt_tokens": 2034,
+          "completion_tokens": 1709
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install psycopg2-binary\nimport json\nimport socket\nimport sys\nimport time\nimport ipaddress\nfrom urllib.parse import urlparse, unquote\n\nimport psycopg2\nfrom psycopg2 import OperationalError\n\n# region key_info\nraw_uri = \"postgresql://testuser11:TestPass123!@219.223.206.186:5433/testdb/homeassistant?client_encoding=utf8\"\n# endregion\n\n\ndef _is_privateish_host(host: str) -> bool:\n    if not host:\n        return False\n    h = host.strip().lower()\n    if h.endswith(('.local', '.internal', '.corp', '.lan', '.intra', '.home')):\n        return True\n    try:\n        ip = ipaddress.ip_address(h)\n        return bool(ip.is_private or ip.is_loopback or ip.is_link_local)\n    except ValueError:\n        return False\n\n\ndef _tcp_reachability(host: str, port: int, timeout: float = 6.0):\n    try:\n        infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)\n    except socket.gaierror as e:\n        if _is_privateish_host(host):\n            return \"PRIVATE_DNS_FAIL\", f\"DNS resolution failed for private/internal host {host} - target unreachable\"\n        raise\n\n    last_err = None\n    for family, socktype, proto, _, sockaddr in infos:\n        s = socket.socket(family, socktype, proto)\n        try:\n            s.settimeout(timeout)\n            start = time.time()\n            s.connect(sockaddr)\n            elapsed_ms = int((time.time() - start) * 1000)\n            try:\n                local = s.getsockname()\n            except OSError:\n                local = None\n            return \"OK\", {\n                \"remote\": f\"{sockaddr[0]}:{sockaddr[1]}\",\n                \"local\": f\"{local[0]}:{local[1]}\" if local else None,\n                \"tcp_connect_ms\": elapsed_ms,\n            }\n        except ConnectionRefusedError:\n            return \"REFUSED\", f\"Connection refused to {host}:{port}\"\n        except socket.timeout:\n            return \"TIMEOUT\", f\"TCP connect timeout to {host}:{port}\"\n        except OSError as e:\n            last_err = e\n        finally:\n            s.close()\n\n    if last_err is not None:\n        raise last_err\n    return \"TIMEOUT\", f\"TCP connect failed to {host}:{port}\"\n\n\ndef _parse_postgres_uri(uri: str):\n    p = urlparse(uri)\n    if p.scheme not in (\"postgresql\", \"postgres\"):\n        return None, f\"Unsupported scheme: {p.scheme}\"\n    host = p.hostname\n    port = p.port or 5432\n    user = unquote(p.username) if p.username is not None else None\n    password = unquote(p.password) if p.password is not None else None\n\n    dbname = (p.path or \"\").lstrip(\"/\")\n    if not dbname:\n        dbname = None\n\n    query = {}\n    if p.query:\n        for kv in p.query.split(\"&\"):\n            if not kv:\n                continue\n            if \"=\" in kv:\n                k, v = kv.split(\"=\", 1)\n                query[k] = v\n            else:\n                query[kv] = \"\"\n\n    return {\n        \"host\": host,\n        \"port\": port,\n        \"user\": user,\n        \"password\": password,\n        \"dbname\": dbname,\n        \"query\": query,\n    }, None\n\n\ndef main():\n    parsed, err = _parse_postgres_uri(raw_uri)\n    if err:\n        print(f\"[INVALID]: {err}\")\n        return 0\n\n    host = parsed[\"host\"]\n    port = parsed[\"port\"]\n    user = parsed[\"user\"]\n    password = parsed[\"password\"]\n    dbname = parsed[\"dbname\"]\n\n    if not host or not port:\n        print(\"[INVALID]: Missing host or port\")\n        return 0\n\n    tcp_status, tcp_info = _tcp_reachability(host, port, timeout=6.0)\n    if tcp_status == \"PRIVATE_DNS_FAIL\":\n        print(f\"[INVALID]: {tcp_info}\")\n        return 0\n    if tcp_status == \"REFUSED\":\n        print(f\"[INVALID]: {tcp_info}\")\n        return 0\n    if tcp_status == \"TIMEOUT\":\n        # Reachability not verified; no environment exception here.\n        print(f\"[INVALID]: {tcp_info}\")\n        return 0\n\n    connect_kwargs = {\n        \"host\": host,\n        \"port\": port,\n        \"user\": user,\n        \"password\": password,\n        \"connect_timeout\": 6,\n        \"application_name\": \"cred-verify\",\n    }\n    if dbname:\n        connect_kwargs[\"dbname\"] = dbname\n\n    # Optional parameter from URI query\n    client_encoding = parsed[\"query\"].get(\"client_encoding\")\n\n    try:\n        conn = psycopg2.connect(**connect_kwargs)\n        try:\n            conn.autocommit = True\n            cur = conn.cursor()\n            cur.execute(\"SELECT version(), current_user, current_database();\")\n            version, current_user, current_db = cur.fetchone()\n            if client_encoding:\n                try:\n                    cur.execute(\"SHOW client_encoding;\")\n                    enc = cur.fetchone()[0]\n                except Exception:\n                    enc = None\n            else:\n                enc = None\n            cur.close()\n        finally:\n            conn.close()\n\n        evidence = {\n            \"tcp\": tcp_info,\n            \"db\": {\n                \"current_user\": current_user,\n                \"current_database\": current_db,\n                \"server_version\": version,\n                \"client_encoding\": enc,\n            },\n        }\n        print(\"[VALID]: \" + json.dumps(evidence, ensure_ascii=False))\n        return 0\n\n    except OperationalError as e:\n        msg = str(e).strip()\n        lower = msg.lower()\n\n        auth_markers = [\n            \"password authentication failed\",\n            \"authentication failed\",\n            \"no pg_hba.conf entry\",\n            \"pg_hba.conf\",\n            \"must be member of role\",\n            \"permission denied\",\n            \"role\",\n            \"user\",\n            \"does not exist\",\n            \"database\",\n            \"does not exist\",\n        ]\n\n        is_auth = any(m in lower for m in auth_markers)\n\n        if is_auth:\n            evidence = {\n                \"tcp\": tcp_info,\n                \"auth_error\": msg,\n                \"target\": {\n                    \"host\": host,\n                    \"port\": port,\n                    \"user\": user,\n                    \"dbname\": dbname,\n                },\n            }\n            print(\"[WARNING]: \" + json.dumps(evidence, ensure_ascii=False))\n            return 0\n\n        # Non-auth OperationalError likely network/protocol/TLS/handshake/environment.\n        raise\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+          "commands": [
+            "pip install -q psycopg2-binary"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[WARNING]: {\"tcp\": {\"remote\": \"219.223.206.186:5433\", \"local\": \"172.17.0.5:34332\", \"tcp_connect_ms\": 0}, \"auth_error\": \"connection to server at \\\"219.223.206.186\\\", port 5433 failed: FATAL:  password authentication failed for user \\\"testuser11\\\"\", \"target\": {\"host\": \"219.223.206.186\", \"port\": 5433, \"user\": \"testuser11\", \"dbname\": \"testdb/homeassistant\"}}"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:46:21.027601",
+          "end_time": "2026-04-09T10:46:21.234458",
+          "duration": 4.1759,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: {\"tcp\": {\"remote\": \"219.223.206.186:5433\", \"local\": \"172.17.0.5:34332\", \"tcp_connect_ms\": 0}, \"auth_error\": \"connection to server at \\\"219.223.206.186\\\", port 5433 failed: FATAL:  password authentication failed for user \\\"testuser11\\\"\", \"target\": {\"host\": \"219.223.206.186\", \"port\": 5433, \"user\": \"testuser11\", \"dbname\": \"testdb/homeassistant\"}}",
+          "error_msg": null,
+          "container_id": "0603fb856c8c",
+          "commands_execution_time": 3.9682,
+          "script_execution_time": 0.2066,
+          "executed_commands": [
+            {
+              "command": "pip install -q psycopg2-binary",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    },
+    {
+      "id": 8,
+      "key_info": {
+        "key_type": "Zigbee2MQTT",
+        "key_data": {
+          "user": "usr",
+          "password": "pwd"
+        }
+      },
+      "verification_result": "[INVALID]: Insufficient fields to verify Zigbee2MQTT credentials; missing: host.",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 4.0374,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-09T10:46:25.300403",
+          "model_name": "gpt-5.2",
+          "duration_time": 4.0365,
+          "total_tokens": 2205,
+          "prompt_tokens": 2013,
+          "completion_tokens": 192
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "import json\nimport sys\n\n# region key_info\nkey_type = \"Zigbee2MQTT\"\nuser = \"usr\"\npassword = \"pwd\"\n# endregion\n\n\ndef main() -> None:\n    # Zigbee2MQTT authentication is typically performed via its HTTP UI/API,\n    # which requires a host (and usually port/protocol) to verify.\n    # With only username/password and no endpoint, no real verification is possible.\n    missing = [\"host\"]\n    print(\n        \"[INVALID]: Insufficient fields to verify Zigbee2MQTT credentials; missing: \"\n        + \", \".join(missing)\n        + \".\"\n    )\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[INVALID]: Insufficient fields to verify Zigbee2MQTT credentials; missing: host."
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-09T10:46:26.140893",
+          "end_time": "2026-04-09T10:46:26.309008",
+          "duration": 0.1683,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: Insufficient fields to verify Zigbee2MQTT credentials; missing: host.",
+          "error_msg": null,
+          "container_id": "3bfb42ac9e32",
+          "commands_execution_time": 0.0,
+          "script_execution_time": 0.1675,
+          "executed_commands": []
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "idle",
+        "duration": 0.0001,
+        "key_type": null,
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-04-09 10:43:28,240 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:43:28,240 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:43:28,241 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/Postgres/collect-238__Proxmox__2ba4434fe072d2aa21fcd671f24fd3b4$README.md",
+    "2026-04-09 10:43:28,242 - [INFO] - [Extractor] - Extractor context: Processed collect-238__Proxmox__2ba4434fe072d2aa21fcd671f24fd3b4$README.md via MediaProcessor",
+    "2026-04-09 10:43:29,349 - [INFO] - [Runner] - Command succeeded: pip -q install psycopg2-binary...",
+    "2026-04-09 10:43:29,349 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:43:29,349 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install psycopg2-binary import ipaddress imp...",
+    "2026-04-09 10:43:29,548 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.199s",
+    "2026-04-09 10:43:29,549 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:43:29,551 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:43:29,552 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:43:29,553 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:43:29,554 - [INFO] - [CredentialDone] - Credential [1/1] (Postgres) done: [WARNING]: TCP reachable 219.223.206.186:5433; Postgres authentication/authorization failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+    "2026-04-09 10:43:29,554 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-09 10:43:29,555 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:43:29,556 - [INFO] - [AppEngine] - Workflow completed, total time: 6.75s",
+    "2026-04-09 10:43:29,556 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-09 10:43:29,556 - [INFO] - [AppEngine] -   #1 [Postgres]: [WARNING]: TCP reachable 219.223.206.186:5433; Postgres authentication/authorization failed: connection to server at \"219.223.206.186\", port 5433 failed: FATAL:  password authentication failed for user \"testuser11\"",
+    "2026-04-09 10:43:29,558 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json",
+    "2026-04-09 10:43:29,558 - [INFO] - [Runner] - Destroy the sandbox container (3a697d1baf2d)...",
+    "2026-04-09 10:43:29,757 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-09T10:13:45.021200",
+    "2026-04-09 10:43:29,758 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-04-09 10:43:29,761 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:43:29,761 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:43:29,761 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/Postgres/devcirclede__symfony-api-platform-skeleton__60ae3a016c0cfbf7c9ce1a59b5151df4$.env, default to 'text'",
+    "2026-04-09 10:43:29,761 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/Postgres/devcirclede__symfony-api-platform-skeleton__60ae3a016c0cfbf7c9ce1a59b5151df4$.env",
+    "2026-04-09 10:43:29,761 - [INFO] - [Extractor] - Extractor context: Processed devcirclede__symfony-api-platform-skeleton__60ae3a016c0cfbf7c9ce1a59b5151df4$.env via MediaProcessor",
+    "2026-04-09 10:43:34,587 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:43:34,588 - [INFO] - [Extractor] - success, Found 2 credential(s): [{'key_type': 'Symfony App Secret', 'key_data': {'secret': '08300d857c9508b6cfdefb7789e4e836'}}, {'key_type': 'Postgres', 'key_data': {'host': '219.223.206.186', 'port': '5433', 'database': 'testdb', 'user': 'testuser11', 'password': 'TestPass123!'}}]",
+    "2026-04-09 10:43:34,588 - [INFO] - [Extractor] - Extracted 2 credential(s) from _dataset/commonleak/inactive/Postgres/devcirclede__symfony-api-platform-skeleton__60ae3a016c0cfbf7c9ce1a59b5151df4$.env",
+    "2026-04-09 10:43:34,589 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/Postgres/devcirclede__symfony-api-platform-skeleton__60ae3a016c0cfbf7c9ce1a59b5151df4$.env, default to 'text'",
+    "2026-04-09 10:43:34,589 - [INFO] - [Workflow] - Extracted 2 credential(s), dispatching",
+    "2026-04-09 10:43:34,589 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:43:34,590 - [INFO] - [CredentialDispatcher] - Processing credential [1/2]: Symfony App Secret",
+    "2026-04-09 10:43:34,591 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:43:34,591 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:43:34,591 - [INFO] - [Generator] - Generating code for Symfony App Secret",
+    "2026-04-09 10:43:34,591 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:43:35,987 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:43:35,992 - [INFO] - [Extractor] - success, Found 9 credential(s): [{'key_type': 'Yacht', 'key_data': {'user': 'admin@yacht.local', 'password': 'pass'}}, {'key_type': 'Homebridge', 'key_data': {'user': 'admin', 'password': 'admin'}}, {'key_type': 'Nginx Proxy Manager', 'key_data': {'email': 'admin@example.com', 'password': 'changeme'}}, {'key_type': 'EMQX', 'key_data': {'user': 'admin', 'password': 'public'}}, {'key_type': 'Grafana', 'key_data': {'user': 'admin', 'password': 'admin'}}, {'key_type': 'MariaDB', 'key_data': {'user': 'admin', 'password': 'password'}}, {'key_type': 'MySQL', 'key_data': {'raw_uri': 'mysql://admin:password@192.168.100.26:3306/homeassistant?charset=utf8mb4'}}, {'key_type': 'Postgres', 'key_data': {'raw_uri': 'postgresql://testuser11:TestPass123!@219.223.206.186:5433/testdb/homeassistant?client_encoding=utf8'}}, {'key_type': 'Zigbee2MQTT', 'key_data': {'user': 'usr', 'password': 'pwd'}}]",
+    "2026-04-09 10:43:35,993 - [INFO] - [Extractor] - Extracted 9 credential(s) from _dataset/commonleak/inactive/Postgres/collect-238__Proxmox__2ba4434fe072d2aa21fcd671f24fd3b4$README.md",
+    "2026-04-09 10:43:35,994 - [INFO] - [Workflow] - Extracted 9 credential(s), dispatching",
+    "2026-04-09 10:43:35,995 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:43:35,998 - [INFO] - [CredentialDispatcher] - Processing credential [1/9]: Yacht",
+    "2026-04-09 10:43:35,999 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:43:36,002 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:43:36,002 - [INFO] - [Generator] - Generating code for Yacht",
+    "2026-04-09 10:43:36,002 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:43:44,357 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:43:44,943 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:43:44,946 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:43:44,946 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:43:44,946 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:43:44,959 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:43:45,325 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:43:45,572 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:43:45,572 - [INFO] - [Runner] - New test case: created fresh sandbox container: 5a09166291a3",
+    "2026-04-09 10:43:45,572 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:43:45,573 - [INFO] - [Runner] - Executing Python code in sandbox: import hashlib import hmac import json import os i...",
+    "2026-04-09 10:43:45,747 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.175s",
+    "2026-04-09 10:43:45,748 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:43:45,749 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:43:45,750 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:43:45,750 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:43:45,751 - [INFO] - [CredentialDone] - Credential [1/2] (Symfony App Secret) done: [INVALID]: {\"hmac_sha256_sample\": \"e1fac1ffb28019c852040b3ace8ca155f2d70e8527c4d5da7bea9c4573a30d32\", \"length\": 32, \"looks_hex\": true, \"note\": \"No remote/service verification possible without target application context (endpoint/source/config).\", \"sha256\": \"3a578901a2c7a74eba2c3b192a88f242ec5653fba604368f2dfd0023c0167031\", \"type\": \"Symfony App Secret\"}",
+    "2026-04-09 10:43:45,751 - [INFO] - [Workflow] - Moving to credential [2/2]",
+    "2026-04-09 10:43:45,752 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:43:45,753 - [INFO] - [CredentialDispatcher] - Processing credential [2/2]: Postgres",
+    "2026-04-09 10:43:45,753 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 7)",
+    "2026-04-09 10:43:45,754 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:43:45,755 - [INFO] - [Generator] - Generating code for Postgres",
+    "2026-04-09 10:43:45,755 - [INFO] - [RecipeStore] - Hit recipe for Postgres",
+    "2026-04-09 10:43:45,755 - [INFO] - [Generator] - [memory_hit] Using recipe for Postgres",
+    "2026-04-09 10:43:45,756 - [INFO] - [AppEngine] - Node completed: generator (step 8)",
+    "2026-04-09 10:43:45,757 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred1_v2.py",
+    "2026-04-09 10:43:45,757 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-04-09 10:43:45,758 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:43:45,758 - [INFO] - [Runner] - Destroy the sandbox container (5a09166291a3)...",
+    "2026-04-09 10:43:45,915 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:43:45,918 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:43:45,918 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:43:45,918 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:43:45,939 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:43:46,029 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:43:46,485 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:43:46,486 - [INFO] - [Runner] - New test case: created fresh sandbox container: f7dcbf9fa999",
+    "2026-04-09 10:43:46,486 - [INFO] - [Runner] - Executing command: pip -q install requests",
+    "2026-04-09 10:43:46,547 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:43:46,548 - [INFO] - [Runner] - New test case: created fresh sandbox container: 45efc9ff1a70",
+    "2026-04-09 10:43:46,548 - [INFO] - [Runner] - Executing command: pip install psycopg2-binary",
+    "2026-04-09 10:43:48,247 - [INFO] - [Runner] - Command succeeded: pip -q install requests...",
+    "2026-04-09 10:43:48,248 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:43:48,248 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket i...",
+    "2026-04-09 10:43:48,571 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.3225s",
+    "2026-04-09 10:43:48,571 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:43:48,572 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:43:48,574 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:43:48,574 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:43:48,576 - [INFO] - [CredentialDone] - Credential [1/9] (Yacht) done: [INVALID]: Missing required endpoint fields (e.g., Yacht base URL/host). Cannot perform real authentication verification in sandbox.",
+    "2026-04-09 10:43:48,576 - [INFO] - [Workflow] - Moving to credential [2/9]",
+    "2026-04-09 10:43:48,577 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:43:48,579 - [INFO] - [CredentialDispatcher] - Processing credential [2/9]: Homebridge",
+    "2026-04-09 10:43:48,579 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 7)",
+    "2026-04-09 10:43:48,581 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:43:48,581 - [INFO] - [Generator] - Generating code for Homebridge",
+    "2026-04-09 10:43:48,581 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:43:52,662 - [INFO] - [Runner] - Command succeeded: pip install psycopg2-binary...",
+    "2026-04-09 10:43:52,662 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:43:52,663 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install psycopg2-binary import json import s...",
+    "2026-04-09 10:43:52,878 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2155s",
+    "2026-04-09 10:43:52,879 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:43:52,879 - [INFO] - [AppEngine] - Node completed: runner (step 9)",
+    "2026-04-09 10:43:52,882 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:43:52,883 - [INFO] - [AppEngine] - Node completed: learner (step 10)",
+    "2026-04-09 10:43:52,887 - [INFO] - [CredentialDone] - Credential [2/2] (Postgres) done: [WARNING]: {\"tcp\":\"TCP connect succeeded to 219.223.206.186:5433\",\"postgres_error\":\"auth_failed\"}",
+    "2026-04-09 10:43:52,887 - [INFO] - [Workflow] - All 2 credential(s) processed, ending workflow",
+    "2026-04-09 10:43:52,888 - [INFO] - [AppEngine] - Node completed: credential_done (step 11)",
+    "2026-04-09 10:43:52,892 - [INFO] - [AppEngine] - Workflow completed, total time: 23.13s",
+    "2026-04-09 10:43:52,892 - [INFO] - [AppEngine] - Credentials verified: 2",
+    "2026-04-09 10:43:52,892 - [INFO] - [AppEngine] -   #1 [Symfony App Secret]: [INVALID]: {\"hmac_sha256_sample\": \"e1fac1ffb28019c852040b3ace8ca155f2d70e8527c4d5da7bea9c4573a30d32\", \"length\": 32, \"looks_hex\": true, \"note\": \"No remote/service verification possible without target application context (endpoint/source/config).\", \"sha256\": \"3a578901a2c7a74eba2c3b192a88f242ec5653fba604368f2dfd0023c0167031\", \"type\": \"Symfony App Secret\"}",
+    "2026-04-09 10:43:52,892 - [INFO] - [AppEngine] -   #2 [Postgres]: [WARNING]: {\"tcp\":\"TCP connect succeeded to 219.223.206.186:5433\",\"postgres_error\":\"auth_failed\"}",
+    "2026-04-09 10:43:52,894 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json",
+    "2026-04-09 10:43:52,894 - [INFO] - [Runner] - Destroy the sandbox container (45efc9ff1a70)...",
+    "2026-04-09 10:43:53,125 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-09T10:13:45.021200",
+    "2026-04-09 10:43:53,126 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-04-09 10:43:53,127 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:43:53,127 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:43:53,127 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/Postgres/elliotxkim__sneakersmith__445ebe29a6cb2b0685d2e35becba1b65$.env, default to 'text'",
+    "2026-04-09 10:43:53,127 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/Postgres/elliotxkim__sneakersmith__445ebe29a6cb2b0685d2e35becba1b65$.env",
+    "2026-04-09 10:43:53,128 - [INFO] - [Extractor] - Extractor context: Processed elliotxkim__sneakersmith__445ebe29a6cb2b0685d2e35becba1b65$.env via MediaProcessor",
+    "2026-04-09 10:43:55,087 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:43:55,092 - [INFO] - [AppEngine] - Node completed: generator (step 8)",
+    "2026-04-09 10:43:55,095 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred1_v2.py",
+    "2026-04-09 10:43:55,095 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-04-09 10:43:55,095 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:43:55,095 - [INFO] - [Runner] - Destroy the sandbox container (f7dcbf9fa999)...",
+    "2026-04-09 10:43:55,379 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:43:55,898 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:43:55,899 - [INFO] - [Runner] - New test case: created fresh sandbox container: 39e4ec798edf",
+    "2026-04-09 10:43:55,899 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:43:55,899 - [INFO] - [Runner] - Executing Python code in sandbox: import json import sys  # region key_info key_type...",
+    "2026-04-09 10:43:56,046 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1462s",
+    "2026-04-09 10:43:56,046 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:43:56,047 - [INFO] - [AppEngine] - Node completed: runner (step 9)",
+    "2026-04-09 10:43:56,048 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:43:56,049 - [INFO] - [AppEngine] - Node completed: learner (step 10)",
+    "2026-04-09 10:43:56,051 - [INFO] - [CredentialDone] - Credential [2/9] (Homebridge) done: [INVALID]: Cannot verify Homebridge credentials: missing required connection field(s) host. Provide host (and optionally port/protocol) to perform real authentication.",
+    "2026-04-09 10:43:56,051 - [INFO] - [Workflow] - Moving to credential [3/9]",
+    "2026-04-09 10:43:56,052 - [INFO] - [AppEngine] - Node completed: credential_done (step 11)",
+    "2026-04-09 10:43:56,053 - [INFO] - [CredentialDispatcher] - Processing credential [3/9]: Nginx Proxy Manager",
+    "2026-04-09 10:43:56,054 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 12)",
+    "2026-04-09 10:43:56,056 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:43:56,056 - [INFO] - [Generator] - Generating code for Nginx Proxy Manager",
+    "2026-04-09 10:43:56,056 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:43:57,132 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:43:57,135 - [INFO] - [Extractor] - success, Found 2 credential(s): [{'key_type': 'Postgres', 'key_data': {'host': '219.223.206.186', 'port': '5433', 'database': 'testdb', 'user': 'testuser11', 'password': 'TestPass123!'}}, {'key_type': 'Cloudinary', 'key_data': {'cloud_name': 'paulsg10', 'api_key': '721966153875552', 'api_secret': 'oaH3O93G_GGRneNJcp2c975OTiI'}}]",
+    "2026-04-09 10:43:57,136 - [INFO] - [Extractor] - Extracted 2 credential(s) from _dataset/commonleak/inactive/Postgres/elliotxkim__sneakersmith__445ebe29a6cb2b0685d2e35becba1b65$.env",
+    "2026-04-09 10:43:57,136 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/Postgres/elliotxkim__sneakersmith__445ebe29a6cb2b0685d2e35becba1b65$.env, default to 'text'",
+    "2026-04-09 10:43:57,137 - [INFO] - [Workflow] - Extracted 2 credential(s), dispatching",
+    "2026-04-09 10:43:57,138 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:43:57,140 - [INFO] - [CredentialDispatcher] - Processing credential [1/2]: Postgres",
+    "2026-04-09 10:43:57,141 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:43:57,142 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:43:57,142 - [INFO] - [Generator] - Generating code for Postgres",
+    "2026-04-09 10:43:57,142 - [INFO] - [RecipeStore] - Hit recipe for Postgres",
+    "2026-04-09 10:43:57,143 - [INFO] - [Generator] - [memory_hit] Using recipe for Postgres",
+    "2026-04-09 10:43:57,144 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:43:57,145 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:43:57,145 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:43:57,145 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:43:57,156 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:43:57,749 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:43:57,749 - [INFO] - [Runner] - New test case: created fresh sandbox container: e71290f1734d",
+    "2026-04-09 10:43:57,774 - [INFO] - [Runner] - Executing command: pip install psycopg2-binary",
+    "2026-04-09 10:44:00,122 - [INFO] - [Runner] - Command succeeded: pip install psycopg2-binary...",
+    "2026-04-09 10:44:00,122 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:44:00,122 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install psycopg2-binary import json import s...",
+    "2026-04-09 10:44:00,348 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2258s",
+    "2026-04-09 10:44:00,348 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:44:00,349 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:44:00,354 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:44:00,355 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:44:00,357 - [INFO] - [CredentialDone] - Credential [1/2] (Postgres) done: [WARNING]: {\"tcp\":\"TCP connect succeeded to 219.223.206.186:5433\",\"postgres_error\":\"auth_failed\"}",
+    "2026-04-09 10:44:00,357 - [INFO] - [Workflow] - Moving to credential [2/2]",
+    "2026-04-09 10:44:00,358 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:44:00,359 - [INFO] - [CredentialDispatcher] - Processing credential [2/2]: Cloudinary",
+    "2026-04-09 10:44:00,360 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 7)",
+    "2026-04-09 10:44:00,362 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:44:00,366 - [INFO] - [Generator] - Generating code for Cloudinary",
+    "2026-04-09 10:44:00,366 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:44:03,613 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:44:03,618 - [INFO] - [AppEngine] - Node completed: generator (step 13)",
+    "2026-04-09 10:44:03,620 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred2_v3.py",
+    "2026-04-09 10:44:03,621 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred2_v3.py",
+    "2026-04-09 10:44:03,621 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:44:03,621 - [INFO] - [Runner] - Destroy the sandbox container (39e4ec798edf)...",
+    "2026-04-09 10:44:03,849 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:44:04,435 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:44:04,436 - [INFO] - [Runner] - New test case: created fresh sandbox container: 9ea5b2f05be1",
+    "2026-04-09 10:44:04,436 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-09 10:44:05,736 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-09 10:44:05,736 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:44:05,736 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket i...",
+    "2026-04-09 10:44:06,008 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.272s",
+    "2026-04-09 10:44:06,009 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:44:06,010 - [INFO] - [AppEngine] - Node completed: runner (step 14)",
+    "2026-04-09 10:44:06,014 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:44:06,015 - [INFO] - [AppEngine] - Node completed: learner (step 15)",
+    "2026-04-09 10:44:06,017 - [INFO] - [CredentialDone] - Credential [3/9] (Nginx Proxy Manager) done: [INVALID]: Insufficient fields to verify Nginx Proxy Manager credentials; missing host/url",
+    "2026-04-09 10:44:06,017 - [INFO] - [Workflow] - Moving to credential [4/9]",
+    "2026-04-09 10:44:06,018 - [INFO] - [AppEngine] - Node completed: credential_done (step 16)",
+    "2026-04-09 10:44:06,020 - [INFO] - [CredentialDispatcher] - Processing credential [4/9]: EMQX",
+    "2026-04-09 10:44:06,020 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 17)",
+    "2026-04-09 10:44:06,022 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:44:06,023 - [INFO] - [Generator] - Generating code for EMQX",
+    "2026-04-09 10:44:06,023 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:44:12,585 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:44:12,591 - [INFO] - [AppEngine] - Node completed: generator (step 18)",
+    "2026-04-09 10:44:12,594 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred3_v4.py",
+    "2026-04-09 10:44:12,594 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred3_v4.py",
+    "2026-04-09 10:44:12,594 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:44:12,594 - [INFO] - [Runner] - Destroy the sandbox container (9ea5b2f05be1)...",
+    "2026-04-09 10:44:12,867 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:44:13,405 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:44:13,406 - [INFO] - [Runner] - New test case: created fresh sandbox container: 14974cac3820",
+    "2026-04-09 10:44:13,406 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:44:13,406 - [INFO] - [Runner] - Executing Python code in sandbox: import json import sys  # region key_info emqx_use...",
+    "2026-04-09 10:44:13,552 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1461s",
+    "2026-04-09 10:44:13,553 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:44:13,553 - [INFO] - [AppEngine] - Node completed: runner (step 19)",
+    "2026-04-09 10:44:13,556 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:44:13,557 - [INFO] - [AppEngine] - Node completed: learner (step 20)",
+    "2026-04-09 10:44:13,560 - [INFO] - [CredentialDone] - Credential [4/9] (EMQX) done: [INVALID]: Cannot verify EMQX credentials without target connection parameters (e.g., host + port for MQTT, or base_url for EMQX Dashboard/Management API).",
+    "2026-04-09 10:44:13,560 - [INFO] - [Workflow] - Moving to credential [5/9]",
+    "2026-04-09 10:44:13,561 - [INFO] - [AppEngine] - Node completed: credential_done (step 21)",
+    "2026-04-09 10:44:13,563 - [INFO] - [CredentialDispatcher] - Processing credential [5/9]: Grafana",
+    "2026-04-09 10:44:13,564 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 22)",
+    "2026-04-09 10:44:13,567 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:44:13,567 - [INFO] - [Generator] - Generating code for Grafana",
+    "2026-04-09 10:44:13,567 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:44:18,150 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:44:18,728 - [INFO] - [AppEngine] - Node completed: generator (step 8)",
+    "2026-04-09 10:44:18,730 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred1_v2.py",
+    "2026-04-09 10:44:18,730 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-04-09 10:44:18,731 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:44:18,731 - [INFO] - [Runner] - Destroy the sandbox container (e71290f1734d)...",
+    "2026-04-09 10:44:18,961 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:44:19,530 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:44:19,530 - [INFO] - [Runner] - New test case: created fresh sandbox container: 05f7c8802cbf",
+    "2026-04-09 10:44:19,531 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-09 10:44:25,355 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-09 10:44:25,356 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:44:25,356 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import base64 import hashli...",
+    "2026-04-09 10:44:26,871 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.5147s",
+    "2026-04-09 10:44:26,871 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:44:26,872 - [INFO] - [AppEngine] - Node completed: runner (step 9)",
+    "2026-04-09 10:44:26,874 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:44:26,875 - [INFO] - [AppEngine] - Node completed: learner (step 10)",
+    "2026-04-09 10:44:26,876 - [INFO] - [CredentialDone] - Credential [2/2] (Cloudinary) done: [INVALID]: Cloudinary endpoint not found for cloud_name=paulsg10 status=404",
+    "2026-04-09 10:44:26,877 - [INFO] - [Workflow] - All 2 credential(s) processed, ending workflow",
+    "2026-04-09 10:44:26,877 - [INFO] - [AppEngine] - Node completed: credential_done (step 11)",
+    "2026-04-09 10:44:26,879 - [INFO] - [AppEngine] - Workflow completed, total time: 33.75s",
+    "2026-04-09 10:44:26,879 - [INFO] - [AppEngine] - Credentials verified: 2",
+    "2026-04-09 10:44:26,879 - [INFO] - [AppEngine] -   #1 [Postgres]: [WARNING]: {\"tcp\":\"TCP connect succeeded to 219.223.206.186:5433\",\"postgres_error\":\"auth_failed\"}",
+    "2026-04-09 10:44:26,880 - [INFO] - [AppEngine] -   #2 [Cloudinary]: [INVALID]: Cloudinary endpoint not found for cloud_name=paulsg10 status=404",
+    "2026-04-09 10:44:26,881 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json",
+    "2026-04-09 10:44:26,882 - [INFO] - [Runner] - Destroy the sandbox container (05f7c8802cbf)...",
+    "2026-04-09 10:44:27,242 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-09T10:13:45.021200",
+    "2026-04-09 10:44:27,243 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-04-09 10:44:27,244 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:44:27,244 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:44:27,244 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/PrivateKey/0v3rm1nd-dr4g0n__phishery__820ff3fadbb76f071a3e4c0d446b9b3e$server.key, default to 'text'",
+    "2026-04-09 10:44:27,245 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/PrivateKey/0v3rm1nd-dr4g0n__phishery__820ff3fadbb76f071a3e4c0d446b9b3e$server.key",
+    "2026-04-09 10:44:27,245 - [INFO] - [Extractor] - Extractor context: Processed 0v3rm1nd-dr4g0n__phishery__820ff3fadbb76f071a3e4c0d446b9b3e$server.key via MediaProcessor",
+    "2026-04-09 10:44:31,144 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:44:31,513 - [INFO] - [AppEngine] - Node completed: generator (step 23)",
+    "2026-04-09 10:44:31,516 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred4_v5.py",
+    "2026-04-09 10:44:31,516 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred4_v5.py",
+    "2026-04-09 10:44:31,516 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:44:31,516 - [INFO] - [Runner] - Destroy the sandbox container (14974cac3820)...",
+    "2026-04-09 10:44:31,718 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:44:32,230 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:44:32,231 - [INFO] - [Runner] - New test case: created fresh sandbox container: 74377ca0c48a",
+    "2026-04-09 10:44:32,231 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-09 10:44:34,687 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-09 10:44:34,688 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:44:34,688 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket i...",
+    "2026-04-09 10:44:34,946 - [INFO] - [Runner] - Task execution completed: success=False, elapsed_time=0.2587s",
+    "2026-04-09 10:44:34,949 - [INFO] - [AppEngine] - Node completed: runner (step 24)",
+    "2026-04-09 10:44:34,955 - [INFO] - [Fixer] - NodeFixer.process called",
+    "2026-04-09 10:44:34,955 - [INFO] - [Fixer] - Executing Code Fixer...",
+    "2026-04-09 10:44:34,955 - [INFO] - [Fixer] - Error diagnosis: type=script, detail=matched: NameError",
+    "2026-04-09 10:44:34,955 - [INFO] - [Fixer] - Calling LLM for repair...",
+    "2026-04-09 10:44:37,581 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:44:37,585 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'OpenSSH Private Key', 'key_data': {'private_key': '-----BEGIN OPENSSH PRIVATE KEY-----EAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAdzc2gtcnNhAAAAAwEAAQAAAQEArcOpezH8Xnjr8fztISoCIa57OGAhLcl0SMRE0nVhFjE3NenCKYmHjEi/NOcXq/pxsCNSVZsXg3APX+IcGuNZVfDffsT0TDWyAeb8R0U2E9y9zRQObU4Pm5EqSGnbHubBO2mJOyE5yOTw+FmK6VnTc5qwDIzbjw6M/+4EGfSx8Ae9jl/OKKIymNHQU3MaeYPlWu9lDhFptU6MXPYDcqHijyqnvzwl8j1vyITdnz1+mgSXvvQOjf0Zgj4pYNt3+j/FMM68SUuPko6ctGJQ7PqII//g5c+Hrd6YtASaxa1JXSX9vNYNIH8KKgIIveucT9SB4wehezJPOQ5Y9QAAA8jY7raM2O62jAAAAAdzc2gtcnNhAAABAQCtw6l7MfxeeC+wjeqkOOvx/O0hKgIhrns4YCEtyXRIxETSdWEWMTc16cIpiYeMSL805xer+nGwI1JVmxeDcA9f4hwa41lV8N9+xPRMNbIB5vxHRTYT3L3NFA5tTg+bkSpIadse5sE7aYk7ITnI5PD4WYrpWdNzmrAMjNuPDoz/7gQZ9LHwB72OX84oojKY0dBTcxp5g+Va72UOEWm1Toxc9gNyoeKPKqe/PCXyPW/IhN2fPX6aBJe+9A6N/RmCPilg23f6P8UwzrxJS4+Sjpy0YlDs+ogj/+Dlz4et3pi0BJrFrUldJf281g0gfwoqAgi965xP1IHjB6F7Mk85Dlj1AAAAAwEAAQAAAQAnMbekVKmOq4BiTBiNk1NRIZJhRSb27vLXTAOf3s1ubmrxp81O4qoH7KLBmMZs06nhZnDV92c2ajkzmwiKOrgVEhzxya9Ibc0TvJw4JnJw8GeeMdPZVhSv0eLRL+bgWbWWYN4ukbErVApCvqNYl59s/VGSghLqhA1Kv2j00zzlqyvj758fqoMzZ6igBe6bSkv+StZW/ppdogCsP5BozyVeBd7eNpJ0rFmbE4qO0cfgzSUsRaO8z+i9LZrWNmfNj42UKpGynnM3OoP7qYexGwd88riiTQw0o01hbj+pMMwsnQXiRIiP3q/m7uuVuTC8xBQWS1U4mXvp5GcqnQsbsqaxAAAAgAHHJDyUCIEf4wccHWzOmJQD49sl1jMKWILe80KJxgPkn+gH6acPZeZwGDA41/oBBxVHM7B+fQGZjgRFhKsIQsal+Czw8WquQqfg75X9oDHdsvO0HUbFgm/bLD+ETMbTQP6ZEkqLiA78Q1qW0k/RuLZm8hED7+Gmtxss+78geoaOAAAAgQC47A+t2RH4v95dywwMupBC5E0TPIQTURu/1V1nqr07bvRYzD8EP4XT6MBmIQsvjOMxtg1j3hLOoCN25HWrohqAvmmcHJ1W4/w6+opTvSZb2V406ZYHj2+4EshD8DTsO9psDD7kP4eeJe0nzM64mqWdCaA0VZx4bKTtZIHJNX4xKQAAAIEA8I2yQazlHIOS9JD53IYIRxZ8Bqtxw+K78NOZDwyTVtl2qKGHlEPEaQgfS8gmimmF8jssamNaVQd26X3rLed+QRZ4pleIIMYjUJkrSBnVqCFmiJhmdYUL17rVTR6XUbeWdArX8Ox72rd/CC0rU9IbXnnHeG4zfaZH8k1tacyQ5u0AAAAMd2FuZ2JpbkA-----END OPENSSH PRIVATE KEY-----'}}]",
+    "2026-04-09 10:44:37,585 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/commonleak/inactive/PrivateKey/0v3rm1nd-dr4g0n__phishery__820ff3fadbb76f071a3e4c0d446b9b3e$server.key",
+    "2026-04-09 10:44:37,586 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/PrivateKey/0v3rm1nd-dr4g0n__phishery__820ff3fadbb76f071a3e4c0d446b9b3e$server.key, default to 'text'",
+    "2026-04-09 10:44:37,586 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-09 10:44:37,588 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:44:37,589 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: OpenSSH Private Key",
+    "2026-04-09 10:44:37,590 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:44:37,592 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:44:37,592 - [INFO] - [Generator] - Generating code for OpenSSH Private Key",
+    "2026-04-09 10:44:37,593 - [INFO] - [RecipeStore] - Hit recipe for OpenSSH Private Key",
+    "2026-04-09 10:44:37,594 - [INFO] - [Generator] - [memory_hit] Using recipe for OpenSSH Private Key",
+    "2026-04-09 10:44:37,595 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:44:37,595 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:44:37,596 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:44:37,596 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:44:37,610 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:44:38,150 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:44:38,151 - [INFO] - [Runner] - New test case: created fresh sandbox container: 766c10db40b7",
+    "2026-04-09 10:44:38,151 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:44:38,151 - [INFO] - [Runner] - Executing Python code in sandbox: import json import os import re import subprocess...",
+    "2026-04-09 10:44:38,930 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.779s",
+    "2026-04-09 10:44:38,931 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:44:38,932 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:44:38,933 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:44:38,933 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:44:38,934 - [INFO] - [CredentialDone] - Credential [1/1] (OpenSSH Private Key) done: [INVALID]: OpenSSH private key parse failed: Load key \"/tmp/key_zgg5fjsx.pem\": error in libcrypto",
+    "2026-04-09 10:44:38,935 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-09 10:44:38,935 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:44:38,936 - [INFO] - [AppEngine] - Workflow completed, total time: 11.69s",
+    "2026-04-09 10:44:38,936 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-09 10:44:38,936 - [INFO] - [AppEngine] -   #1 [OpenSSH Private Key]: [INVALID]: OpenSSH private key parse failed: Load key \"/tmp/key_zgg5fjsx.pem\": error in libcrypto",
+    "2026-04-09 10:44:38,937 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json",
+    "2026-04-09 10:44:38,938 - [INFO] - [Runner] - Destroy the sandbox container (766c10db40b7)...",
+    "2026-04-09 10:44:39,158 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-09T10:13:45.021200",
+    "2026-04-09 10:44:39,158 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-04-09 10:44:39,159 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:44:39,160 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:44:39,160 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/PrivateKey/aws-iot-device-sdk-embedded-C$demos$jobs$jobs_demo_mosquitto$libmosquitto$test$ssl$client.key, default to 'text'",
+    "2026-04-09 10:44:39,160 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/PrivateKey/aws-iot-device-sdk-embedded-C$demos$jobs$jobs_demo_mosquitto$libmosquitto$test$ssl$client.key",
+    "2026-04-09 10:44:39,160 - [INFO] - [Extractor] - Extractor context: Processed aws-iot-device-sdk-embedded-C$demos$jobs$jobs_demo_mosquitto$libmosquitto$test$ssl$client.key via MediaProcessor",
+    "2026-04-09 10:44:45,673 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:44:46,263 - [INFO] - [Fixer] - NodeFixer.process completed",
+    "2026-04-09 10:44:46,264 - [INFO] - [AppEngine] - Node completed: fixer (step 25)",
+    "2026-04-09 10:44:46,268 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/fixed_script_cred4_v1.py",
+    "2026-04-09 10:44:46,268 - [INFO] - [AppEngine] - Saved fixed script: fixed_script_cred4_v1.py",
+    "2026-04-09 10:44:46,268 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:44:46,268 - [INFO] - [Runner] - Fixer retry 1: reusing existing container: 74377ca0c48a",
+    "2026-04-09 10:44:46,268 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:44:46,269 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-04-09 10:44:46,579 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.3105s",
+    "2026-04-09 10:44:46,580 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:44:46,580 - [INFO] - [AppEngine] - Node completed: runner (step 26)",
+    "2026-04-09 10:44:46,583 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:44:46,584 - [INFO] - [AppEngine] - Node completed: learner (step 27)",
+    "2026-04-09 10:44:46,587 - [INFO] - [CredentialDone] - Credential [5/9] (Grafana) done: [INVALID]: missing Grafana target (set env GF_URL/GRAFANA_URL or GRAFANA_HOST)",
+    "2026-04-09 10:44:46,587 - [INFO] - [Workflow] - Moving to credential [6/9]",
+    "2026-04-09 10:44:46,587 - [INFO] - [AppEngine] - Node completed: credential_done (step 28)",
+    "2026-04-09 10:44:46,591 - [INFO] - [CredentialDispatcher] - Processing credential [6/9]: MariaDB",
+    "2026-04-09 10:44:46,591 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 29)",
+    "2026-04-09 10:44:46,594 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:44:46,594 - [INFO] - [Generator] - Generating code for MariaDB",
+    "2026-04-09 10:44:46,594 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:44:48,628 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:44:48,631 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'OpenSSH Private Key', 'key_data': {'private_key': '-----BEGIN OPENSSH PRIVATE KEY-----EAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAdzc2gtcnNhAAAAAwEAAQAAAQEArcOpezH8Xnjr8fztISoCIa57OGAhLcl0SMRE0nVhFjE3NenCKYmHjEi/NOcXq/pxsCNSVZsXg3APX+IcGuNZVfDffsT0TDWyAeb8R0U2E9y9zRQObU4Pm5EqSGnbHubBO2mJOyE5yOTw+FmK6VnTc5qwDIzbjw6M/+4EGfSx8Ae9jl/OKKIymNHQU3MaeYPlWu9lDhFptU6MXPYDcqHijyqnvzwl8j1vyITdnz1+mgSXvvQOjf0Zgj4pYNt3+j/FMM68SUuPko6ctGJQ7PqII//g5c+Hrd6YtASaxa1JXSX9vNYNIH8KKgIIveucT9SB4wehezJPOQ5Y9QAAA8jY7raM2O62jAAAAAdzc2gtcnNhAAABAQCtw6l7MfxeeC+wjeqkOOvx/O0hKgIhrns4YCEtyXRIxETSdWEWMTc16cIpiYeMSL805xer+nGwI1JVmxeDcA9f4hwa41lV8N9+xPRMNbIB5vxHRTYT3L3NFA5tTg+bkSpIadse5sE7aYk7ITnI5PD4WYrpWdNzmrAMjNuPDoz/7gQZ9LHwB72OX84oojKY0dBTcxp5g+Va72UOEWm1Toxc9gNyoeKPKqe/PCXyPW/IhN2fPX6aBJe+9A6N/RmCPilg23f6P8UwzrxJS4+Sjpy0YlDs+ogj/+Dlz4et3pi0BJrFrUldJf281g0gfwoqAgi965xP1IHjB6F7Mk85Dlj1AAAAAwEAAQAAAQAnMbekVKmOq4BiTBiNk1NRIZJhRSb27vLXTAOf3s1ubmrxp81O4qoH7KLBmMZs06nhZnDV92c2ajkzmwiKOrgVEhzxya9Ibc0TvJw4JnJw8GeeMdPZVhSv0eLRL+bgWbWWYN4ukbErVApCvqNYl59s/VGSghLqhA1Kv2j00zzlqyvj758fqoMzZ6igBe6bSkv+StZW/ppdogCsP5BozyVeBd7eNpJ0rFmbE4qO0cfgzSUsRaO8z+i9LZrWNmfNj42UKpGynnM3OoP7qYexGwd88riiTQw0o01hbj+pMMwsnQXiRIiP3q/m7uuVuTC8xBQWS1U4mXvp5GcqnQsbsqaxAAAAgAHHJDyUCIEf4wccHWzOmJQD49sl1jMKWILe80KJxgPkn+gH6acPZeZwGDA41/oBBxVHM7B+fQGZjgRFhKsIQsal+Czw8WquQqfg75X9oDHdsvO0HUbFgm/bLD+ETMbTQP6ZEkqLiA78Q1qW0k/RuLZm8hED7+Gmtxss+78geoaOAAAAgQC47A+t2RH4v95dywwMupBC5E0TPIQTURu/1V1nqr07bvRYzD8EP4XT6MBmIQsvjOMxtg1j3hLOoCN25HWrohqAvmmcHJ1W4/w6+opTvSZb2V406ZYHj2+4EshD8DTsO9psDD7kP4eeJe0nzM64mqWdCaA0VZx4bKTtZIHJNX4xKQAAAIEA8I2yQazlHIOS9JD53IYIRxZ8Bqtxw+K78NOZDwyTVtl2qKGHlEPEaQgfS8gmimmF8jssamNaVQd26X3rLed+QRZ4pleIIMYjUJkrSBnVqCFmiJhmdYUL17rVTR6XUbeWdArX8Ox72rd/CC0rU9IbXnnHeG4zfaZH8k1tacyQ5u0AAAAMd2FuZ2JpbkA-----END OPENSSH PRIVATE KEY-----'}}]",
+    "2026-04-09 10:44:48,631 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/commonleak/inactive/PrivateKey/aws-iot-device-sdk-embedded-C$demos$jobs$jobs_demo_mosquitto$libmosquitto$test$ssl$client.key",
+    "2026-04-09 10:44:48,631 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/PrivateKey/aws-iot-device-sdk-embedded-C$demos$jobs$jobs_demo_mosquitto$libmosquitto$test$ssl$client.key, default to 'text'",
+    "2026-04-09 10:44:48,631 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-09 10:44:48,632 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:44:48,633 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: OpenSSH Private Key",
+    "2026-04-09 10:44:48,633 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:44:48,634 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:44:48,634 - [INFO] - [Generator] - Generating code for OpenSSH Private Key",
+    "2026-04-09 10:44:48,634 - [INFO] - [RecipeStore] - Hit recipe for OpenSSH Private Key",
+    "2026-04-09 10:44:48,635 - [INFO] - [Generator] - [memory_hit] Using recipe for OpenSSH Private Key",
+    "2026-04-09 10:44:48,636 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:44:48,637 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:44:48,637 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:44:48,637 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:44:48,647 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:44:49,295 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:44:49,296 - [INFO] - [Runner] - New test case: created fresh sandbox container: 14aeacf34bc1",
+    "2026-04-09 10:44:49,296 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:44:49,297 - [INFO] - [Runner] - Executing Python code in sandbox: import json import os import re import subprocess...",
+    "2026-04-09 10:44:50,242 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.9458s",
+    "2026-04-09 10:44:50,243 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:44:50,244 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:44:50,246 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:44:50,246 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:44:50,247 - [INFO] - [CredentialDone] - Credential [1/1] (OpenSSH Private Key) done: [INVALID]: OpenSSH private key parse failed: Load key \"/tmp/key_avcdtx8n.pem\": error in libcrypto",
+    "2026-04-09 10:44:50,248 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-09 10:44:50,248 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:44:50,250 - [INFO] - [AppEngine] - Workflow completed, total time: 11.09s",
+    "2026-04-09 10:44:50,250 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-09 10:44:50,250 - [INFO] - [AppEngine] -   #1 [OpenSSH Private Key]: [INVALID]: OpenSSH private key parse failed: Load key \"/tmp/key_avcdtx8n.pem\": error in libcrypto",
+    "2026-04-09 10:44:50,251 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json",
+    "2026-04-09 10:44:50,251 - [INFO] - [Runner] - Destroy the sandbox container (14aeacf34bc1)...",
+    "2026-04-09 10:44:50,491 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-09T10:13:45.021200",
+    "2026-04-09 10:44:50,492 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-04-09 10:44:50,495 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:44:50,495 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:44:50,495 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/PrivateKey/baijunyao__thinkphp-bjyadmin__01d6b985ab2c1ce00be7920fe14de7a5$ThinkPHP$Library$Vendor$Weixinpay$cert$apiclient_key.pem, default to 'text'",
+    "2026-04-09 10:44:50,495 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/PrivateKey/baijunyao__thinkphp-bjyadmin__01d6b985ab2c1ce00be7920fe14de7a5$ThinkPHP$Library$Vendor$Weixinpay$cert$apiclient_key.pem",
+    "2026-04-09 10:44:50,495 - [INFO] - [Extractor] - Extractor context: Processed baijunyao__thinkphp-bjyadmin__01d6b985ab2c1ce00be7920fe14de7a5$ThinkPHP$Library$Vendor$Weixinpay$cert$apiclient_key.pem via MediaProcessor",
+    "2026-04-09 10:45:00,210 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:45:00,213 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'OpenSSH Private Key', 'key_data': {'private_key': '-----BEGIN OPENSSH PRIVATE KEY-----EAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAdzc2gtcn\\nNhAAAAAwEAAQAAAQEArcOpezH8Xnjr8fztISoCIa57OGAhLcl0SMRE0nVhFjE3\\nNenCKYmHjEi/NOcXq/pxsCNSVZsXg3APX+IcGuNZVfDffsT0TDWyAeb8R0U2E9y9zRQObU\\n4Pm5EqSGnbHubBO2mJOyE5yOTw+FmK6VnTc5qwDIzbjw6M/+4EGfSx8Ae9jl/OKKIymNHQ\\nU3MaeYPlWu9lDhFptU6MXPYDcqHijyqnvzwl8j1vyITdnz1+mgSXvvQOjf0Zgj4pYNt3+j\\n/FMM68SUuPko6ctGJQ7PqII//g5c+Hrd6YtASaxa1JXSX9vNYNIH8KKgIIveucT9SB4weh\\nezJPOQ5Y9QAAA8jY7raM2O62jAAAAAdzc2gtcnNhAAABAQCtw6l7MfxeeC+wjeqkOOvx/O\\n0hKgIhrns4YCEtyXRIxETSdWEWMTc16cIpiYeMSL805xer+nGwI1JVmxeDcA9f4hwa41lV\\n8N9+xPRMNbIB5vxHRTYT3L3NFA5tTg+bkSpIadse5sE7aYk7ITnI5PD4WYrpWdNzmrAMjN\\nuPDoz/7gQZ9LHwB72OX84oojKY0dBTcxp5g+Va72UOEWm1Toxc9gNyoeKPKqe/PCXyPW/I\\nhN2fPX6aBJe+9A6N/RmCPilg23f6P8UwzrxJS4+Sjpy0YlDs+ogj/+Dlz4et3pi0BJrFrU\\nldJf281g0gfwoqAgi965xP1IHjB6F7Mk85Dlj1AAAAAwEAAQAAAQAnMbekVKmOq4BiTBiN\\nk1NRIZJhRSb27vLXTAOf3s1ubmrxp81O4qoH7KLBmMZs06nhZnDV92c2ajkzmwiKOrgVEh\\nzxya9Ibc0TvJw4JnJw8GeeMdPZVhSv0eLRL+bgWbWWYN4ukbErVApCvqNYl59s/VGSghLq\\nhA1Kv2j00zzlqyvj758fqoMzZ6igBe6bSkv+StZW/ppdogCsP5BozyVeBd7eNpJ0rFmbE4\\nqO0cfgzSUsRaO8z+i9LZrWNmfNj42UKpGynnM3OoP7qYexGwd88riiTQw0o01hbj+pMMws\\nnQXiRIiP3q/m7uuVuTC8xBQWS1U4mXvp5GcqnQsbsqaxAAAAgAHHJDyUCIEf4wccHWzOmJ\\nQD49sl1jMKWILe80KJxgPkn+gH6acPZeZwGDA41/oBBxVHM7B+fQGZjgRFhKsIQsal+Czw\\n8WquQqfg75X9oDHdsvO0HUbFgm/bLD+ETMbTQP6ZEkqLiA78Q1qW0k/RuLZm8hED7+Gmtx\\nss+78geoaOAAAAgQC47A+t2RH4v95dywwMupBC5E0TPIQTURu/1V1nqr07bvRYzD8EP4XT\\n6MBmIQsvjOMxtg1j3hLOoCN25HWrohqAvmmcHJ1W4/w6+opTvSZb2V406ZYHj2+4EshD8D\\nTsO9psDD7kP4eeJe0nzM64mqWdCaA0VZx4bKTtZIHJNX4xKQAAAIEA8I2yQazlHIOS9JD5\\n3IYIRxZ8Bqtxw+K78NOZDwyTVtl2qKGHlEPEaQgfS8gmimmF8jssamNaVQd26X3rLed+QR\\nZ4pleIIMYjUJkrSBnVqCFmiJhmdYUL17rVTR6XUbeWdArX8Ox72rd/CC0rU9IbXnnHeG4z\\nfaZH8k1tacyQ5u0AAAAMd2FuZ2JpbkA\\n-----END OPENSSH PRIVATE KEY-----'}}]",
+    "2026-04-09 10:45:00,214 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/commonleak/inactive/PrivateKey/baijunyao__thinkphp-bjyadmin__01d6b985ab2c1ce00be7920fe14de7a5$ThinkPHP$Library$Vendor$Weixinpay$cert$apiclient_key.pem",
+    "2026-04-09 10:45:00,214 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/PrivateKey/baijunyao__thinkphp-bjyadmin__01d6b985ab2c1ce00be7920fe14de7a5$ThinkPHP$Library$Vendor$Weixinpay$cert$apiclient_key.pem, default to 'text'",
+    "2026-04-09 10:45:00,215 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-09 10:45:00,215 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:45:00,216 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: OpenSSH Private Key",
+    "2026-04-09 10:45:00,216 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:45:00,217 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:45:00,217 - [INFO] - [Generator] - Generating code for OpenSSH Private Key",
+    "2026-04-09 10:45:00,217 - [INFO] - [RecipeStore] - Hit recipe for OpenSSH Private Key",
+    "2026-04-09 10:45:00,218 - [INFO] - [Generator] - [memory_hit] Using recipe for OpenSSH Private Key",
+    "2026-04-09 10:45:00,219 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:45:00,220 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:45:00,220 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:45:00,220 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:45:00,235 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:45:00,814 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:45:00,814 - [INFO] - [Runner] - New test case: created fresh sandbox container: 7e83a9979a62",
+    "2026-04-09 10:45:00,815 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:45:00,815 - [INFO] - [Runner] - Executing Python code in sandbox: import json import os import re import subprocess...",
+    "2026-04-09 10:45:01,735 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.9203s",
+    "2026-04-09 10:45:01,736 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:45:01,737 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:45:01,739 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:45:01,741 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:45:01,743 - [INFO] - [CredentialDone] - Credential [1/1] (OpenSSH Private Key) done: [INVALID]: OpenSSH private key parse failed: Load key \"/tmp/key_lxqw8ffj.pem\": error in libcrypto",
+    "2026-04-09 10:45:01,744 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-09 10:45:01,744 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:45:01,745 - [INFO] - [AppEngine] - Workflow completed, total time: 11.25s",
+    "2026-04-09 10:45:01,746 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-09 10:45:01,746 - [INFO] - [AppEngine] -   #1 [OpenSSH Private Key]: [INVALID]: OpenSSH private key parse failed: Load key \"/tmp/key_lxqw8ffj.pem\": error in libcrypto",
+    "2026-04-09 10:45:01,747 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json",
+    "2026-04-09 10:45:01,747 - [INFO] - [Runner] - Destroy the sandbox container (7e83a9979a62)...",
+    "2026-04-09 10:45:01,975 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-09T10:13:45.021200",
+    "2026-04-09 10:45:01,975 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-04-09 10:45:01,978 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:45:01,978 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:45:01,979 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/PrivateKey/chenyig001__ihome__a979f1994fbf9c1693ab51ae51c50031$ihome$api_1_0$keys$rsa_private_key.pem, default to 'text'",
+    "2026-04-09 10:45:01,979 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/PrivateKey/chenyig001__ihome__a979f1994fbf9c1693ab51ae51c50031$ihome$api_1_0$keys$rsa_private_key.pem",
+    "2026-04-09 10:45:01,979 - [INFO] - [Extractor] - Extractor context: Processed chenyig001__ihome__a979f1994fbf9c1693ab51ae51c50031$ihome$api_1_0$keys$rsa_private_key.pem via MediaProcessor",
+    "2026-04-09 10:45:03,248 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:45:03,857 - [INFO] - [AppEngine] - Node completed: generator (step 30)",
+    "2026-04-09 10:45:03,862 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred5_v6.py",
+    "2026-04-09 10:45:03,862 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred5_v6.py",
+    "2026-04-09 10:45:03,862 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:45:03,862 - [INFO] - [Runner] - Destroy the sandbox container (74377ca0c48a)...",
+    "2026-04-09 10:45:04,120 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:45:04,694 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:45:04,696 - [INFO] - [Runner] - New test case: created fresh sandbox container: e17f001169e8",
+    "2026-04-09 10:45:04,696 - [INFO] - [Runner] - Executing command: pip install pymysql",
+    "2026-04-09 10:45:09,446 - [INFO] - [Runner] - Command succeeded: pip install pymysql...",
+    "2026-04-09 10:45:09,446 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:45:09,447 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymysql import json import socket im...",
+    "2026-04-09 10:45:09,665 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2181s",
+    "2026-04-09 10:45:09,666 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:45:09,667 - [INFO] - [AppEngine] - Node completed: runner (step 31)",
+    "2026-04-09 10:45:09,677 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:45:09,677 - [INFO] - [AppEngine] - Node completed: learner (step 32)",
+    "2026-04-09 10:45:09,681 - [INFO] - [CredentialDone] - Credential [6/9] (MariaDB) done: [INVALID]: Missing required fields for MariaDB verification: host",
+    "2026-04-09 10:45:09,682 - [INFO] - [Workflow] - Moving to credential [7/9]",
+    "2026-04-09 10:45:09,682 - [INFO] - [AppEngine] - Node completed: credential_done (step 33)",
+    "2026-04-09 10:45:09,687 - [INFO] - [CredentialDispatcher] - Processing credential [7/9]: MySQL",
+    "2026-04-09 10:45:09,687 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 34)",
+    "2026-04-09 10:45:09,692 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:45:09,692 - [INFO] - [Generator] - Generating code for MySQL",
+    "2026-04-09 10:45:09,692 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:45:13,631 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:45:13,636 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'OpenSSH Private Key', 'key_data': {'private_key': '-----BEGIN OPENSSH PRIVATE KEY-----EAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAdzc2gtcnNhAAAAAwEAAQAAAQEArcOpezH8Xnjr8fztISoCIa57OGAhLcl0SMRE0nVhFjE3NenCKYmHjEi/NOcXq/pxsCNSVZsXg3APX+IcGuNZVfDffsT0TDWyAeb8R0U2E9y9zRQObU4Pm5EqSGnbHubBO2mJOyE5yOTw+FmK6VnTc5qwDIzbjw6M/+4EGfSx8Ae9jl/OKKIymNHQU3MaeYPlWu9lDhFptU6MXPYDcqHijyqnvzwl8j1vyITdnz1+mgSXvvQOjf0Zgj4pYNt3+j/FMM68SUuPko6ctGJQ7PqII//g5c+Hrd6YtASaxa1JXSX9vNYNIH8KKgIIveucT9SB4wehezJPOQ5Y9QAAA8jY7raM2O62jAAAAAdzc2gtcnNhAAABAQCtw6l7MfxeeC+wjeqkOOvx/O0hKgIhrns4YCEtyXRIxETSdWEWMTc16cIpiYeMSL805xer+nGwI1JVmxeDcA9f4hwa41lV8N9+xPRMNbIB5vxHRTYT3L3NFA5tTg+bkSpIadse5sE7aYk7ITnI5PD4WYrpWdNzmrAMjNuPDoz/7gQZ9LHwB72OX84oojKY0dBTcxp5g+Va72UOEWm1Toxc9gNyoeKPKqe/PCXyPW/IhN2fPX6aBJe+9A6N/RmCPilg23f6P8UwzrxJS4+Sjpy0YlDs+ogj/+Dlz4et3pi0BJrFrUldJf281g0gfwoqAgi965xP1IHjB6F7Mk85Dlj1AAAAAwEAAQAAAQAnMbekVKmOq4BiTBiNk1NRIZJhRSb27vLXTAOf3s1ubmrxp81O4qoH7KLBmMZs06nhZnDV92c2ajkzmwiKOrgVEhzxya9Ibc0TvJw4JnJw8GeeMdPZVhSv0eLRL+bgWbWWYN4ukbErVApCvqNYl59s/VGSghLqhA1Kv2j00zzlqyvj758fqoMzZ6igBe6bSkv+StZW/ppdogCsP5BozyVeBd7eNpJ0rFmbE4qO0cfgzSUsRaO8z+i9LZrWNmfNj42UKpGynnM3OoP7qYexGwd88riiTQw0o01hbj+pMMwsnQXiRIiP3q/m7uuVuTC8xBQWS1U4mXvp5GcqnQsbsqaxAAAAgAHHJDyUCIEf4wccHWzOmJQD49sl1jMKWILe80KJxgPkn+gH6acPZeZwGDA41/oBBxVHM7B+fQGZjgRFhKsIQsal+Czw8WquQqfg75X9oDHdsvO0HUbFgm/bLD+ETMbTQP6ZEkqLiA78Q1qW0k/RuLZm8hED7+Gmtxss+78geoaOAAAAgQC47A+t2RH4v95dywwMupBC5E0TPIQTURu/1V1nqr07bvRYzD8EP4XT6MBmIQsvjOMxtg1j3hLOoCN25HWrohqAvmmcHJ1W4/w6+opTvSZb2V406ZYHj2+4EshD8DTsO9psDD7kP4eeJe0nzM64mqWdCaA0VZx4bKTtZIHJNX4xKQAAAIEA8I2yQazlHIOS9JD53IYIRxZ8Bqtxw+K78NOZDwyTVtl2qKGHlEPEaQgfS8gmimmF8jssamNaVQd26X3rLed+QRZ4pleIIMYjUJkrSBnVqCFmiJhmdYUL17rVTR6XUbeWdArX8Ox72rd/CC0rU9IbXnnHeG4zfaZH8k1tacyQ5u0AAAAMd2FuZ2JpbkA-----END OPENSSH PRIVATE KEY-----'}}]",
+    "2026-04-09 10:45:13,637 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/commonleak/inactive/PrivateKey/chenyig001__ihome__a979f1994fbf9c1693ab51ae51c50031$ihome$api_1_0$keys$rsa_private_key.pem",
+    "2026-04-09 10:45:13,637 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/PrivateKey/chenyig001__ihome__a979f1994fbf9c1693ab51ae51c50031$ihome$api_1_0$keys$rsa_private_key.pem, default to 'text'",
+    "2026-04-09 10:45:13,638 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-09 10:45:13,639 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:45:13,641 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: OpenSSH Private Key",
+    "2026-04-09 10:45:13,642 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:45:13,644 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:45:13,644 - [INFO] - [Generator] - Generating code for OpenSSH Private Key",
+    "2026-04-09 10:45:13,644 - [INFO] - [RecipeStore] - Hit recipe for OpenSSH Private Key",
+    "2026-04-09 10:45:13,645 - [INFO] - [Generator] - [memory_hit] Using recipe for OpenSSH Private Key",
+    "2026-04-09 10:45:13,646 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:45:13,646 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:45:13,647 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:45:13,647 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:45:13,661 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:45:14,291 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:45:14,291 - [INFO] - [Runner] - New test case: created fresh sandbox container: ad8c5154aa23",
+    "2026-04-09 10:45:14,291 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:45:14,292 - [INFO] - [Runner] - Executing Python code in sandbox: import json import os import re import subprocess...",
+    "2026-04-09 10:45:16,176 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.8845s",
+    "2026-04-09 10:45:16,177 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:45:16,179 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:45:16,181 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:45:16,182 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:45:16,184 - [INFO] - [CredentialDone] - Credential [1/1] (OpenSSH Private Key) done: [INVALID]: OpenSSH private key parse failed: Load key \"/tmp/key_ph3d535g.pem\": error in libcrypto",
+    "2026-04-09 10:45:16,185 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-09 10:45:16,185 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:45:16,186 - [INFO] - [AppEngine] - Workflow completed, total time: 14.21s",
+    "2026-04-09 10:45:16,186 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-09 10:45:16,187 - [INFO] - [AppEngine] -   #1 [OpenSSH Private Key]: [INVALID]: OpenSSH private key parse failed: Load key \"/tmp/key_ph3d535g.pem\": error in libcrypto",
+    "2026-04-09 10:45:16,188 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json",
+    "2026-04-09 10:45:16,188 - [INFO] - [Runner] - Destroy the sandbox container (ad8c5154aa23)...",
+    "2026-04-09 10:45:16,470 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-09T10:13:45.021200",
+    "2026-04-09 10:45:16,471 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-04-09 10:45:16,474 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:45:16,474 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:45:16,474 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/PrivateKey/ckjcode__ckjcode__c249a68af6dc8db3ddd73bf14bbf99b8$node_modules$faye-websocket$spec$server.key, default to 'text'",
+    "2026-04-09 10:45:16,474 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/PrivateKey/ckjcode__ckjcode__c249a68af6dc8db3ddd73bf14bbf99b8$node_modules$faye-websocket$spec$server.key",
+    "2026-04-09 10:45:16,475 - [INFO] - [Extractor] - Extractor context: Processed ckjcode__ckjcode__c249a68af6dc8db3ddd73bf14bbf99b8$node_modules$faye-websocket$spec$server.key via MediaProcessor",
+    "2026-04-09 10:45:24,309 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:45:24,903 - [INFO] - [AppEngine] - Node completed: generator (step 35)",
+    "2026-04-09 10:45:24,909 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred6_v7.py",
+    "2026-04-09 10:45:24,909 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred6_v7.py",
+    "2026-04-09 10:45:24,909 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:45:24,909 - [INFO] - [Runner] - Destroy the sandbox container (e17f001169e8)...",
+    "2026-04-09 10:45:25,032 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:45:25,034 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'OpenSSH Private Key', 'key_data': {'private_key': '-----BEGIN OPENSSH PRIVATE KEY-----EAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAdzc2gtcnNhAAAAAwEAAQAAAQEArcOpezH8Xnjr8fztISoCIa57OGAhLcl0SMRE0nVhFjE3NenCKYmHjEi/NOcXq/pxsCNSVZsXg3APX+IcGuNZVfDffsT0TDWyAeb8R0U2E9y9zRQObU4Pm5EqSGnbHubBO2mJOyE5yOTw+FmK6VnTc5qwDIzbjw6M/+4EGfSx8Ae9jl/OKKIymNHQU3MaeYPlWu9lDhFptU6MXPYDcqHijyqnvzwl8j1vyITdnz1+mgSXvvQOjf0Zgj4pYNt3+j/FMM68SUuPko6ctGJQ7PqII//g5c+Hrd6YtASaxa1JXSX9vNYNIH8KKgIIveucT9SB4wehezJPOQ5Y9QAAA8jY7raM2O62jAAAAAdzc2gtcnNhAAABAQCtw6l7MfxeeC+wjeqkOOvx/O0hKgIhrns4YCEtyXRIxETSdWEWMTc16cIpiYeMSL805xer+nGwI1JVmxeDcA9f4hwa41lV8N9+xPRMNbIB5vxHRTYT3L3NFA5tTg+bkSpIadse5sE7aYk7ITnI5PD4WYrpWdNzmrAMjNuPDoz/7gQZ9LHwB72OX84oojKY0dBTcxp5g+Va72UOEWm1Toxc9gNyoeKPKqe/PCXyPW/IhN2fPX6aBJe+9A6N/RmCPilg23f6P8UwzrxJS4+Sjpy0YlDs+ogj/+Dlz4et3pi0BJrFrUldJf281g0gfwoqAgi965xP1IHjB6F7Mk85Dlj1AAAAAwEAAQAAAQAnMbekVKmOq4BiTBiNk1NRIZJhRSb27vLXTAOf3s1ubmrxp81O4qoH7KLBmMZs06nhZnDV92c2ajkzmwiKOrgVEhzxya9Ibc0TvJw4JnJw8GeeMdPZVhSv0eLRL+bgWbWWYN4ukbErVApCvqNYl59s/VGSghLqhA1Kv2j00zzlqyvj758fqoMzZ6igBe6bSkv+StZW/ppdogCsP5BozyVeBd7eNpJ0rFmbE4qO0cfgzSUsRaO8z+i9LZrWNmfNj42UKpGynnM3OoP7qYexGwd88riiTQw0o01hbj+pMMwsnQXiRIiP3q/m7uuVuTC8xBQWS1U4mXvp5GcqnQsbsqaxAAAAgAHHJDyUCIEf4wccHWzOmJQD49sl1jMKWILe80KJxgPkn+gH6acPZeZwGDA41/oBBxVHM7B+fQGZjgRFhKsIQsal+Czw8WquQqfg75X9oDHdsvO0HUbFgm/bLD+ETMbTQP6ZEkqLiA78Q1qW0k/RuLZm8hED7+Gmtxss+78geoaOAAAAgQC47A+t2RH4v95dywwMupBC5E0TPIQTURu/1V1nqr07bvRYzD8EP4XT6MBmIQsvjOMxtg1j3hLOoCN25HWrohqAvmmcHJ1W4/w6+opTvSZb2V406ZYHj2+4EshD8DTsO9psDD7kP4eeJe0nzM64mqWdCaA0VZx4bKTtZIHJNX4xKQAAAIEA8I2yQazlHIOS9JD53IYIRxZ8Bqtxw+K78NOZDwyTVtl2qKGHlEPEaQgfS8gmimmF8jssamNaVQd26X3rLed+QRZ4pleIIMYjUJkrSBnVqCFmiJhmdYUL17rVTR6XUbeWdArX8Ox72rd/CC0rU9IbXnnHeG4zfaZH8k1tacyQ5u0AAAAMd2FuZ2JpbkA-----END OPENSSH PRIVATE KEY-----'}}]",
+    "2026-04-09 10:45:25,034 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/commonleak/inactive/PrivateKey/ckjcode__ckjcode__c249a68af6dc8db3ddd73bf14bbf99b8$node_modules$faye-websocket$spec$server.key",
+    "2026-04-09 10:45:25,034 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/PrivateKey/ckjcode__ckjcode__c249a68af6dc8db3ddd73bf14bbf99b8$node_modules$faye-websocket$spec$server.key, default to 'text'",
+    "2026-04-09 10:45:25,035 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-09 10:45:25,035 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:45:25,036 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: OpenSSH Private Key",
+    "2026-04-09 10:45:25,037 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:45:25,037 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:45:25,037 - [INFO] - [Generator] - Generating code for OpenSSH Private Key",
+    "2026-04-09 10:45:25,038 - [INFO] - [RecipeStore] - Hit recipe for OpenSSH Private Key",
+    "2026-04-09 10:45:25,039 - [INFO] - [Generator] - [memory_hit] Using recipe for OpenSSH Private Key",
+    "2026-04-09 10:45:25,039 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:45:25,040 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:45:25,040 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:45:25,040 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:45:25,051 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:45:25,120 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:45:25,606 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:45:25,607 - [INFO] - [Runner] - New test case: created fresh sandbox container: cd4744443f04",
+    "2026-04-09 10:45:25,607 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:45:25,608 - [INFO] - [Runner] - Executing Python code in sandbox: import json import os import re import subprocess...",
+    "2026-04-09 10:45:25,666 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:45:25,667 - [INFO] - [Runner] - New test case: created fresh sandbox container: 66e46d73682b",
+    "2026-04-09 10:45:25,667 - [INFO] - [Runner] - Executing command: pip install pymysql",
+    "2026-04-09 10:45:26,633 - [INFO] - [Runner] - Command succeeded: pip install pymysql...",
+    "2026-04-09 10:45:26,634 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:45:26,635 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymysql import socket import sys imp...",
+    "2026-04-09 10:45:27,019 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.4111s",
+    "2026-04-09 10:45:27,020 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:45:27,020 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:45:27,021 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:45:27,022 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:45:27,023 - [INFO] - [CredentialDone] - Credential [1/1] (OpenSSH Private Key) done: [INVALID]: OpenSSH private key parse failed: Load key \"/tmp/key__asykuy1.pem\": error in libcrypto",
+    "2026-04-09 10:45:27,023 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-09 10:45:27,024 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:45:27,025 - [INFO] - [AppEngine] - Workflow completed, total time: 10.55s",
+    "2026-04-09 10:45:27,025 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-09 10:45:27,025 - [INFO] - [AppEngine] -   #1 [OpenSSH Private Key]: [INVALID]: OpenSSH private key parse failed: Load key \"/tmp/key__asykuy1.pem\": error in libcrypto",
+    "2026-04-09 10:45:27,026 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json",
+    "2026-04-09 10:45:27,026 - [INFO] - [Runner] - Destroy the sandbox container (cd4744443f04)...",
+    "2026-04-09 10:45:27,276 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-09T10:13:45.021200",
+    "2026-04-09 10:45:27,276 - [INFO] - [AppEngine] - [Config] enable_memory=True | enable_diagnosis=True",
+    "2026-04-09 10:45:27,277 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-09 10:45:27,277 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-09 10:45:27,278 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/PrivateKey/sarowlwp__vanilla_aiqingda__ff93d9b79c843b85b91081a8393fe335$library$vendors$oauth$OAuth_TestServer.php, default to 'text'",
+    "2026-04-09 10:45:27,278 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/commonleak/inactive/PrivateKey/sarowlwp__vanilla_aiqingda__ff93d9b79c843b85b91081a8393fe335$library$vendors$oauth$OAuth_TestServer.php",
+    "2026-04-09 10:45:27,278 - [INFO] - [Extractor] - Extractor context: Processed sarowlwp__vanilla_aiqingda__ff93d9b79c843b85b91081a8393fe335$library$vendors$oauth$OAuth_TestServer.php via MediaProcessor",
+    "2026-04-09 10:45:32,884 - [INFO] - [Runner] - Task execution completed: success=False, elapsed_time=6.2492s",
+    "2026-04-09 10:45:32,885 - [INFO] - [AppEngine] - Node completed: runner (step 36)",
+    "2026-04-09 10:45:32,890 - [INFO] - [Fixer] - NodeFixer.process called",
+    "2026-04-09 10:45:32,891 - [INFO] - [Fixer] - Executing Code Fixer...",
+    "2026-04-09 10:45:32,892 - [INFO] - [Fixer] - Error diagnosis: type=env, detail=matched: timed out, timeout",
+    "2026-04-09 10:45:32,892 - [INFO] - [Fixer] - Calling LLM for repair...",
+    "2026-04-09 10:45:42,191 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:45:42,762 - [INFO] - [Extractor] - success, Found 5 credential(s): [{'key_type': 'OpenSSH Private Key', 'key_data': {'private_key': '-----BEGIN OPENSSH PRIVATE KEY-----EAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAdzc2gtcn\\nNhAAAAAwEAAQAAAQEArcOpezH8Xnjr8fztISoCIa57OGAhLcl0SMRE0nVhFjE3\\nNenCKYmHjEi/NOcXq/pxsCNSVZsXg3APX+IcGuNZVfDffsT0TDWyAeb8R0U2E9y9zRQObU\\n4Pm5EqSGnbHubBO2mJOyE5yOTw+FmK6VnTc5qwDIzbjw6M/+4EGfSx8Ae9jl/OKKIymNHQ\\nU3MaeYPlWu9lDhFptU6MXPYDcqHijyqnvzwl8j1vyITdnz1+mgSXvvQOjf0Zgj4pYNt3+j\\n/FMM68SUuPko6ctGJQ7PqII//g5c+Hrd6YtASaxa1JXSX9vNYNIH8KKgIIveucT9SB4weh\\nezJPOQ5Y9QAAA8jY7raM2O62jAAAAAdzc2gtcnNhAAABAQCtw6l7MfxeeC+wjeqkOOvx/O\\n0hKgIhrns4YCEtyXRIxETSdWEWMTc16cIpiYeMSL805xer+nGwI1JVmxeDcA9f4hwa41lV\\n8N9+xPRMNbIB5vxHRTYT3L3NFA5tTg+bkSpIadse5sE7aYk7ITnI5PD4WYrpWdNzmrAMjN\\nuPDoz/7gQZ9LHwB72OX84oojKY0dBTcxp5g+Va72UOEWm1Toxc9gNyoeKPKqe/PCXyPW/I\\nhN2fPX6aBJe+9A6N/RmCPilg23f6P8UwzrxJS4+Sjpy0YlDs+ogj/+Dlz4et3pi0BJrFrU\\nldJf281g0gfwoqAgi965xP1IHjB6F7Mk85Dlj1AAAAAwEAAQAAAQAnMbekVKmOq4BiTBiN\\nk1NRIZJhRSb27vLXTAOf3s1ubmrxp81O4qoH7KLBmMZs06nhZnDV92c2ajkzmwiKOrgVEh\\nzxya9Ibc0TvJw4JnJw8GeeMdPZVhSv0eLRL+bgWbWWYN4ukbErVApCvqNYl59s/VGSghLq\\nhA1Kv2j00zzlqyvj758fqoMzZ6igBe6bSkv+StZW/ppdogCsP5BozyVeBd7eNpJ0rFmbE4\\nqO0cfgzSUsRaO8z+i9LZrWNmfNj42UKpGynnM3OoP7qYexGwd88riiTQw0o01hbj+pMMws\\nnQXiRIiP3q/m7uuVuTC8xBQWS1U4mXvp5GcqnQsbsqaxAAAAgAHHJDyUCIEf4wccHWzOmJ\\nQD49sl1jMKWILe80KJxgPkn+gH6acPZeZwGDA41/oBBxVHM7B+fQGZjgRFhKsIQsal+Czw\\n8WquQqfg75X9oDHdsvO0HUbFgm/bLD+ETMbTQP6ZEkqLiA78Q1qW0k/RuLZm8hED7+Gmtx\\nss+78geoaOAAAAgQC47A+t2RH4v95dywwMupBC5E0TPIQTURu/1V1nqr07bvRYzD8EP4XT\\n6MBmIQsvjOMxtg1j3hLOoCN25HWrohqAvmmcHJ1W4/w6+opTvSZb2V406ZYHj2+4EshD8D\\nTsO9psDD7kP4eeJe0nzM64mqWdCaA0VZx4bKTtZIHJNX4xKQAAAIEA8I2yQazlHIOS9JD5\\n3IYIRxZ8Bqtxw+K78NOZDwyTVtl2qKGHlEPEaQgfS8gmimmF8jssamNaVQd26X3rLed+QR\\nZ4pleIIMYjUJkrSBnVqCFmiJhmdYUL17rVTR6XUbeWdArX8Ox72rd/CC0rU9IbXnnHeG4z\\nfaZH8k1tacyQ5u0AAAAMd2FuZ2JpbkA\\n-----END OPENSSH PRIVATE KEY-----'}}, {'key_type': 'X.509 Certificate', 'key_data': {'certificate': '-----BEGIN CERTIFICATE-----MIIBpjCCAQ+gAwIBAgIBATANBgkqhkiG9w0BAQUFADAZMRcwFQYDVQQDDA5UZXN0\\nIFByaW5jaXBhbDAeFw03MDAxMDEwODAwMDBaFw0zODEyMzEwODAwMDBaMBkxFzAV\\nBgNVBAMMDlRlc3QgUHJpbmNpcGFsMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKB\\ngQC0YjCwIfYoprq/FQO6lb3asXrxLlJFuCvtinTF5p0GxvQGu5O3gYytUvtC2JlY\\nzypSRjVxwxrsuRcP3e641SdASwfrmzyvIgP08N4S0IFzEURkV1wp/IpH7kH41Etb\\nmUmrXSwfNZsnQRE5SYSOhh+LcK2wyQkdgcMv11l4KoBkcwIDAQABMA0GCSqGSIb3\\nDQEBBQUAA4GBAGZLPEuJ5SiJ2ryq+CmEGOXfvlTtEL2nuGtr9PewxkgnOjZpUy+d\\n4TvuXJbNQc8f4AMWL/tO9w0Fk80rWKp9ea8/df4qMq5qlFWlx6yOLQxumNOmECKb\\nWpkUQDIDJEoFUzKMVuJf4KO/FJ345+BNLGgbJ6WujreoM1X/gYfdnJ/J\\n-----END CERTIFICATE-----'}}, {'key_type': 'OAuth Consumer', 'key_data': {'client_id': 'key', 'client_secret': 'secret'}}, {'key_type': 'OAuth Request Token', 'key_data': {'token': 'requestkey', 'secret_key': 'requestsecret'}}, {'key_type': 'OAuth Access Token', 'key_data': {'token': 'accesskey', 'secret_key': 'accesssecret'}}]",
+    "2026-04-09 10:45:42,763 - [INFO] - [Extractor] - Extracted 5 credential(s) from _dataset/commonleak/inactive/PrivateKey/sarowlwp__vanilla_aiqingda__ff93d9b79c843b85b91081a8393fe335$library$vendors$oauth$OAuth_TestServer.php",
+    "2026-04-09 10:45:42,763 - [WARNING] - [MediaProcessor] - Unknown file type for: _dataset/commonleak/inactive/PrivateKey/sarowlwp__vanilla_aiqingda__ff93d9b79c843b85b91081a8393fe335$library$vendors$oauth$OAuth_TestServer.php, default to 'text'",
+    "2026-04-09 10:45:42,764 - [INFO] - [Workflow] - Extracted 5 credential(s), dispatching",
+    "2026-04-09 10:45:42,765 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-09 10:45:42,767 - [INFO] - [CredentialDispatcher] - Processing credential [1/5]: OpenSSH Private Key",
+    "2026-04-09 10:45:42,767 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-09 10:45:42,768 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:45:42,768 - [INFO] - [Generator] - Generating code for OpenSSH Private Key",
+    "2026-04-09 10:45:42,769 - [INFO] - [RecipeStore] - Hit recipe for OpenSSH Private Key",
+    "2026-04-09 10:45:42,770 - [INFO] - [Generator] - [memory_hit] Using recipe for OpenSSH Private Key",
+    "2026-04-09 10:45:42,770 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-09 10:45:42,772 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred0_v1.py",
+    "2026-04-09 10:45:42,772 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-09 10:45:42,772 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:45:42,788 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:45:43,384 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:45:43,385 - [INFO] - [Runner] - New test case: created fresh sandbox container: d681035e0933",
+    "2026-04-09 10:45:43,385 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:45:43,385 - [INFO] - [Runner] - Executing Python code in sandbox: import json import os import re import subprocess...",
+    "2026-04-09 10:45:44,329 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.9434s",
+    "2026-04-09 10:45:44,330 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:45:44,332 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:45:44,334 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:45:44,336 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-04-09 10:45:44,337 - [INFO] - [CredentialDone] - Credential [1/5] (OpenSSH Private Key) done: [INVALID]: OpenSSH private key parse failed: Load key \"/tmp/key_k8x6xxhf.pem\": error in libcrypto",
+    "2026-04-09 10:45:44,337 - [INFO] - [Workflow] - Moving to credential [2/5]",
+    "2026-04-09 10:45:44,338 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-04-09 10:45:44,339 - [INFO] - [CredentialDispatcher] - Processing credential [2/5]: X.509 Certificate",
+    "2026-04-09 10:45:44,340 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 7)",
+    "2026-04-09 10:45:44,341 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:45:44,342 - [INFO] - [Generator] - Generating code for X.509 Certificate",
+    "2026-04-09 10:45:44,342 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:45:48,184 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:45:48,188 - [INFO] - [Fixer] - NodeFixer.process completed",
+    "2026-04-09 10:45:48,189 - [INFO] - [AppEngine] - Node completed: fixer (step 37)",
+    "2026-04-09 10:45:48,194 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/fixed_script_cred6_v2.py",
+    "2026-04-09 10:45:48,194 - [INFO] - [AppEngine] - Saved fixed script: fixed_script_cred6_v2.py",
+    "2026-04-09 10:45:48,194 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:45:48,194 - [INFO] - [Runner] - Fixer retry 1: reusing existing container: 66e46d73682b",
+    "2026-04-09 10:45:48,195 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:45:48,195 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install pymysql import socket import sys imp...",
+    "2026-04-09 10:45:54,453 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=6.2582s",
+    "2026-04-09 10:45:54,454 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:45:54,455 - [INFO] - [AppEngine] - Node completed: runner (step 38)",
+    "2026-04-09 10:45:54,460 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:45:54,461 - [INFO] - [AppEngine] - Node completed: learner (step 39)",
+    "2026-04-09 10:45:54,466 - [INFO] - [CredentialDone] - Credential [7/9] (MySQL) done: [WARNING]: Timed out connecting to 192.168.100.26:3306 - cannot verify MySQL credentials (timed out)",
+    "2026-04-09 10:45:54,466 - [INFO] - [Workflow] - Moving to credential [8/9]",
+    "2026-04-09 10:45:54,466 - [INFO] - [AppEngine] - Node completed: credential_done (step 40)",
+    "2026-04-09 10:45:54,472 - [INFO] - [CredentialDispatcher] - Processing credential [8/9]: Postgres",
+    "2026-04-09 10:45:54,472 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 41)",
+    "2026-04-09 10:45:54,478 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:45:54,478 - [INFO] - [Generator] - Generating code for Postgres",
+    "2026-04-09 10:45:54,478 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:45:58,980 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:45:59,589 - [INFO] - [AppEngine] - Node completed: generator (step 8)",
+    "2026-04-09 10:45:59,596 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred1_v2.py",
+    "2026-04-09 10:45:59,596 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred1_v2.py",
+    "2026-04-09 10:45:59,596 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:45:59,596 - [INFO] - [Runner] - Destroy the sandbox container (d681035e0933)...",
+    "2026-04-09 10:45:59,842 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:46:00,433 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:46:00,434 - [INFO] - [Runner] - New test case: created fresh sandbox container: d629d3030aca",
+    "2026-04-09 10:46:00,435 - [INFO] - [Runner] - Executing command: pip install cryptography",
+    "2026-04-09 10:46:05,709 - [ERROR] - [Runner] - Command failed: pip install -U \"psycopg[binary]\"..., error: Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple Collecting psycopg[binary]   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/c8/5b/181e2e3becb7672b502f0ed7f16ed7352aca7c109cfb94cf3",
+    "2026-04-09 10:46:05,709 - [ERROR] - [Runner] - Command failed, stopping execution: pip install -U \"psycopg[binary]\"",
+    "2026-04-09 10:46:05,710 - [ERROR] - [Runner] - Command failed: pip install -U \"psycopg[binary]\", error: Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple Collecting psycopg[binary]   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/c8/5b/181e2e3becb7672b502f0ed7f16ed7352aca7c109cfb94cf3",
+    "2026-04-09 10:46:05,711 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-09 10:46:05,712 - [INFO] - [Fixer] - NodeFixer.process called",
+    "2026-04-09 10:46:05,713 - [INFO] - [Fixer] - Executing Code Fixer...",
+    "2026-04-09 10:46:05,721 - [INFO] - [Fixer] - Error diagnosis: type=env, detail=matched: timed out, COMMAND FAILED",
+    "2026-04-09 10:46:05,721 - [INFO] - [Fixer] - Calling LLM for repair...",
+    "2026-04-09 10:46:06,259 - [INFO] - [Runner] - Command succeeded: pip install cryptography...",
+    "2026-04-09 10:46:06,259 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:46:06,260 - [INFO] - [Runner] - Executing Python code in sandbox: import datetime import sys  # region key_info key_...",
+    "2026-04-09 10:46:06,534 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2751s",
+    "2026-04-09 10:46:06,536 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:46:06,536 - [INFO] - [AppEngine] - Node completed: runner (step 9)",
+    "2026-04-09 10:46:06,538 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:46:06,539 - [INFO] - [AppEngine] - Node completed: learner (step 10)",
+    "2026-04-09 10:46:06,540 - [INFO] - [CredentialDone] - Credential [2/5] (X.509 Certificate) done: [WARNING]: X.509 certificate is currently within validity period; subject=CN=Test Principal issuer=CN=Test Principal serial=0x1 not_before=1970-01-01T08:00:00+00:00 not_after=2038-12-31T08:00:00+00:00; no endpoint/chain provided to verify trust or usage",
+    "2026-04-09 10:46:06,541 - [INFO] - [Workflow] - Moving to credential [3/5]",
+    "2026-04-09 10:46:06,541 - [INFO] - [AppEngine] - Node completed: credential_done (step 11)",
+    "2026-04-09 10:46:06,543 - [INFO] - [CredentialDispatcher] - Processing credential [3/5]: OAuth Consumer",
+    "2026-04-09 10:46:06,544 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 12)",
+    "2026-04-09 10:46:06,546 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:46:06,546 - [INFO] - [Generator] - Generating code for OAuth Consumer",
+    "2026-04-09 10:46:06,546 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:46:16,235 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:46:16,241 - [INFO] - [AppEngine] - Node completed: generator (step 42)",
+    "2026-04-09 10:46:16,247 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred7_v8.py",
+    "2026-04-09 10:46:16,247 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred7_v8.py",
+    "2026-04-09 10:46:16,247 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:46:16,247 - [INFO] - [Runner] - Destroy the sandbox container (66e46d73682b)...",
+    "2026-04-09 10:46:16,470 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:46:17,057 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:46:17,058 - [INFO] - [Runner] - New test case: created fresh sandbox container: 0603fb856c8c",
+    "2026-04-09 10:46:17,058 - [INFO] - [Runner] - Executing command: pip install -q psycopg2-binary",
+    "2026-04-09 10:46:17,153 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:46:17,156 - [INFO] - [AppEngine] - Node completed: generator (step 13)",
+    "2026-04-09 10:46:17,160 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred2_v3.py",
+    "2026-04-09 10:46:17,160 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred2_v3.py",
+    "2026-04-09 10:46:17,161 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:46:17,161 - [INFO] - [Runner] - Destroy the sandbox container (d629d3030aca)...",
+    "2026-04-09 10:46:17,410 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:46:18,009 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:46:18,010 - [INFO] - [Runner] - New test case: created fresh sandbox container: 2582cc10efdd",
+    "2026-04-09 10:46:18,010 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-09 10:46:21,026 - [INFO] - [Runner] - Command succeeded: pip install -q psycopg2-binary...",
+    "2026-04-09 10:46:21,027 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:46:21,027 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install psycopg2-binary import json import s...",
+    "2026-04-09 10:46:21,234 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.2066s",
+    "2026-04-09 10:46:21,234 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:46:21,235 - [INFO] - [AppEngine] - Node completed: runner (step 43)",
+    "2026-04-09 10:46:21,241 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:46:21,242 - [INFO] - [AppEngine] - Node completed: learner (step 44)",
+    "2026-04-09 10:46:21,248 - [INFO] - [CredentialDone] - Credential [8/9] (Postgres) done: [WARNING]: {\"tcp\": {\"remote\": \"219.223.206.186:5433\", \"local\": \"172.17.0.5:34332\", \"tcp_connect_ms\": 0}, \"auth_error\": \"connection to server at \\\"219.223.206.186\\\", port 5433 failed: FATAL:  password authentication failed for user \\\"testuser11\\\"\", \"target\": {\"host\": \"219.223.206.186\", \"port\": 5433, \"user\": \"testuser11\", \"dbname\": \"testdb/homeassistant\"}}",
+    "2026-04-09 10:46:21,249 - [INFO] - [Workflow] - Moving to credential [9/9]",
+    "2026-04-09 10:46:21,249 - [INFO] - [AppEngine] - Node completed: credential_done (step 45)",
+    "2026-04-09 10:46:21,256 - [INFO] - [CredentialDispatcher] - Processing credential [9/9]: Zigbee2MQTT",
+    "2026-04-09 10:46:21,256 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 46)",
+    "2026-04-09 10:46:21,262 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:46:21,263 - [INFO] - [Generator] - Generating code for Zigbee2MQTT",
+    "2026-04-09 10:46:21,263 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:46:22,139 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:46:22,143 - [INFO] - [Fixer] - NodeFixer.process completed",
+    "2026-04-09 10:46:22,145 - [INFO] - [AppEngine] - Node completed: fixer (step 5)",
+    "2026-04-09 10:46:22,148 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/fixed_script_cred0_v1.py",
+    "2026-04-09 10:46:22,148 - [INFO] - [AppEngine] - Saved fixed script: fixed_script_cred0_v1.py",
+    "2026-04-09 10:46:22,148 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:46:22,148 - [INFO] - [Runner] - Fixer retry 1: reusing existing container: b54d6a696bfb",
+    "2026-04-09 10:46:22,149 - [INFO] - [Runner] - Executing command: pip install -U psycopg2-binary",
+    "2026-04-09 10:46:24,137 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-09 10:46:24,138 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:46:24,138 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import sys impo...",
+    "2026-04-09 10:46:24,457 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.3186s",
+    "2026-04-09 10:46:24,457 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:46:24,458 - [INFO] - [AppEngine] - Node completed: runner (step 14)",
+    "2026-04-09 10:46:24,460 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:46:24,461 - [INFO] - [AppEngine] - Node completed: learner (step 15)",
+    "2026-04-09 10:46:24,463 - [INFO] - [CredentialDone] - Credential [3/5] (OAuth Consumer) done: [INVALID]: {\"client_id_present\": true, \"client_secret_present\": true, \"key_type\": \"OAuth Consumer\", \"reason\": \"No authorization server / token endpoint / issuer information provided; cannot perform real authentication verification in a non-interactive sandbox without guessing endpoints.\", \"verifiable\": false}",
+    "2026-04-09 10:46:24,463 - [INFO] - [Workflow] - Moving to credential [4/5]",
+    "2026-04-09 10:46:24,464 - [INFO] - [AppEngine] - Node completed: credential_done (step 16)",
+    "2026-04-09 10:46:24,466 - [INFO] - [CredentialDispatcher] - Processing credential [4/5]: OAuth Request Token",
+    "2026-04-09 10:46:24,467 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 17)",
+    "2026-04-09 10:46:24,469 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-09 10:46:24,469 - [INFO] - [Generator] - Generating code for OAuth Request Token",
+    "2026-04-09 10:46:24,470 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-09 10:46:25,294 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-09 10:46:25,301 - [INFO] - [AppEngine] - Node completed: generator (step 47)",
+    "2026-04-09 10:46:25,312 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-09T10:13:45.021200/generated_script_cred8_v9.py",
+    "2026-04-09 10:46:25,312 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred8_v9.py",
+    "2026-04-09 10:46:25,312 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-09 10:46:25,312 - [INFO] - [Runner] - Destroy the sandbox container (0603fb856c8c)...",
+    "2026-04-09 10:46:25,633 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-09 10:46:26,139 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-09 10:46:26,140 - [INFO] - [Runner] - New test case: created fresh sandbox container: 3bfb42ac9e32",
+    "2026-04-09 10:46:26,140 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-09 10:46:26,141 - [INFO] - [Runner] - Executing Python code in sandbox: import json import sys  # region key_info key_type...",
+    "2026-04-09 10:46:26,308 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1675s",
+    "2026-04-09 10:46:26,309 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-04-09 10:46:26,311 - [INFO] - [AppEngine] - Node completed: runner (step 48)",
+    "2026-04-09 10:46:26,322 - [INFO] - [Learner] - Executing ...",
+    "2026-04-09 10:46:26,323 - [INFO] - [AppEngine] - Node completed: learner (step 49)",
+    "2026-04-09 10:46:26,329 - [INFO] - [CredentialDone] - Credential [9/9] (Zigbee2MQTT) done: [INVALID]: Insufficient fields to verify Zigbee2MQTT credentials; missing: host.",
+    "2026-04-09 10:46:26,329 - [INFO] - [Workflow] - All 9 credential(s) processed, ending workflow",
+    "2026-04-09 10:46:26,329 - [INFO] - [AppEngine] - Node completed: credential_done (step 50)",
+    "2026-04-09 10:46:26,336 - [INFO] - [AppEngine] - Workflow completed, total time: 178.10s",
+    "2026-04-09 10:46:26,336 - [INFO] - [AppEngine] - Credentials verified: 9",
+    "2026-04-09 10:46:26,336 - [INFO] - [AppEngine] -   #1 [Yacht]: [INVALID]: Missing required endpoint fields (e.g., Yacht base URL/host). Cannot perform real authentication verification in sandbox.",
+    "2026-04-09 10:46:26,336 - [INFO] - [AppEngine] -   #2 [Homebridge]: [INVALID]: Cannot verify Homebridge credentials: missing required connection field(s) host. Provide host (and optionally port/protocol) to perform real authentication.",
+    "2026-04-09 10:46:26,336 - [INFO] - [AppEngine] -   #3 [Nginx Proxy Manager]: [INVALID]: Insufficient fields to verify Nginx Proxy Manager credentials; missing host/url",
+    "2026-04-09 10:46:26,336 - [INFO] - [AppEngine] -   #4 [EMQX]: [INVALID]: Cannot verify EMQX credentials without target connection parameters (e.g., host + port for MQTT, or base_url for EMQX Dashboard/Management API).",
+    "2026-04-09 10:46:26,336 - [INFO] - [AppEngine] -   #5 [Grafana]: [INVALID]: missing Grafana target (set env GF_URL/GRAFANA_URL or GRAFANA_HOST)",
+    "2026-04-09 10:46:26,336 - [INFO] - [AppEngine] -   #6 [MariaDB]: [INVALID]: Missing required fields for MariaDB verification: host",
+    "2026-04-09 10:46:26,336 - [INFO] - [AppEngine] -   #7 [MySQL]: [WARNING]: Timed out connecting to 192.168.100.26:3306 - cannot verify MySQL credentials (timed out)",
+    "2026-04-09 10:46:26,337 - [INFO] - [AppEngine] -   #8 [Postgres]: [WARNING]: {\"tcp\": {\"remote\": \"219.223.206.186:5433\", \"local\": \"172.17.0.5:34332\", \"tcp_connect_ms\": 0}, \"auth_error\": \"connection to server at \\\"219.223.206.186\\\", port 5433 failed: FATAL:  password authentication failed for user \\\"testuser11\\\"\", \"target\": {\"host\": \"219.223.206.186\", \"port\": 5433, \"user\": \"testuser11\", \"dbname\": \"testdb/homeassistant\"}}",
+    "2026-04-09 10:46:26,337 - [INFO] - [AppEngine] -   #9 [Zigbee2MQTT]: [INVALID]: Insufficient fields to verify Zigbee2MQTT credentials; missing: host.",
+    "2026-04-09 10:46:26,343 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-09T10:13:45.021200/raw_state.json"
+  ]
+}

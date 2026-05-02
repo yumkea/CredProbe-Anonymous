@@ -1,0 +1,302 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/inactive/pdf/github$key_10_inactive_technical_manual_r1.pdf.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 28.71,
+    "timestamp": "2026-04-20T17:32:26.845548"
+  },
+  "config": {
+    "enable_memory": false,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "GitHub Token",
+      "key_data": {
+        "token": "ghp_T30p6KMUiyP0PtW7ZGwrorKieq0D3139T6ma"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "GitHub Token",
+      "key_data": {
+        "token": "ghp_T30p6KMUiyP0PtW7ZGwrorKieq0D3139T6ma"
+      },
+      "verification_result": "[INVALID]: GitHub token rejected (HTTP 401, message=Bad credentials)",
+      "timestamp": "2026-04-20T17:32:26.840676"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 1.1493,
+    "llm_record": {
+      "created_at": "2026-04-20T17:31:59.283071",
+      "model_name": "gpt-5.2",
+      "duration_time": 1.1477,
+      "total_tokens": 2675,
+      "prompt_tokens": 2614,
+      "completion_tokens": 61
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "GitHub Token",
+        "key_data": {
+          "token": "ghp_T30p6KMUiyP0PtW7ZGwrorKieq0D3139T6ma"
+        }
+      },
+      "verification_result": "[INVALID]: GitHub token rejected (HTTP 401, message=Bad credentials)",
+      "recipe_source": "llm",
+      "retry_count": 1,
+      "generator_record": {
+        "status": "success",
+        "duration": 14.5743,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-20T17:32:13.860168",
+          "model_name": "gpt-5.2",
+          "duration_time": 14.5736,
+          "total_tokens": 3321,
+          "prompt_tokens": 2030,
+          "completion_tokens": 1291
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport os\nimport socket\nimport sys\nfrom typing import Any, Dict\n\nimport requests\n\n# region key_info\ntoken = \"ghp_T30p6KMUiyP0PtW7ZGwrorKieq0D3139T6ma\"\n# endregion\n\n\ndef _is_private_or_internal_host(host: str) -> bool:\n    h = host.lower().strip().rstrip(\".\")\n    if h.endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")):\n        return True\n    try:\n        ip = socket.gethostbyname(h)\n    except socket.gaierror:\n        # If it looks like a private/internal hostname pattern, treat as private.\n        return h.startswith((\"10.\", \"192.168.\", \"172.\"))\n    parts = ip.split(\".\")\n    if len(parts) != 4:\n        return False\n    a, b = int(parts[0]), int(parts[1])\n    if a == 10:\n        return True\n    if a == 192 and b == 168:\n        return True\n    if a == 172 and 16 <= b <= 31:\n        return True\n    return False\n\n\ndef _request_json(method: str, url: str, headers: Dict[str, str], timeout: float) -> requests.Response:\n    session = requests.Session()\n    # Respect proxy environment by default; do not disable.\n    req = requests.Request(method=method, url=url, headers=headers)\n    prepped = session.prepare_request(req)\n    settings = session.merge_environment_settings(\n        prepped.url,\n        proxies=None,\n        stream=None,\n        verify=None,\n        cert=None,\n    )\n    return session.send(prepped, timeout=timeout, allow_redirects=False, **settings)\n\n\ndef main() -> None:\n    url = \"https://api.github.com/user\"\n    host = \"api.github.com\"\n\n    # DNS anomaly handling rule: if private/internal and DNS fails => INVALID; if public and DNS fails => raise.\n    try:\n        socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)\n    except socket.gaierror as e:\n        if _is_private_or_internal_host(host):\n            print(f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\")\n            return\n        raise\n\n    headers = {\n        \"Authorization\": f\"token {token}\",\n        \"Accept\": \"application/vnd.github+json\",\n        \"User-Agent\": \"credential-verifier/1.0\",\n    }\n\n    timeout = 6.5\n    try:\n        resp = _request_json(\"GET\", url, headers=headers, timeout=timeout)\n    except (requests.exceptions.Timeout, requests.exceptions.ConnectTimeout, requests.exceptions.ReadTimeout):\n        raise\n\n    status = resp.status_code\n\n    if 200 <= status <= 299:\n        try:\n            data: Dict[str, Any] = resp.json()\n        except json.JSONDecodeError:\n            data = {}\n        login = data.get(\"login\")\n        user_id = data.get(\"id\")\n        scopes = resp.headers.get(\"X-OAuth-Scopes\")\n        evidence_parts = []\n        if login is not None:\n            evidence_parts.append(f\"login={login}\")\n        if user_id is not None:\n            evidence_parts.append(f\"id={user_id}\")\n        if scopes:\n            evidence_parts.append(f\"scopes={scopes}\")\n        if not evidence_parts:\n            evidence_parts.append(\"authenticated to GitHub API /user\")\n        print(\"[VALID]: \" + \", \".join(evidence_parts))\n        return\n\n    if status in (401, 403):\n        # Single token scenario: authentication rejected => INVALID\n        # Include auditable response fields without leaking token.\n        try:\n            data = resp.json()\n        except json.JSONDecodeError:\n            data = None\n        msg = None\n        if isinstance(data, dict):\n            msg = data.get(\"message\")\n        www_auth = resp.headers.get(\"WWW-Authenticate\")\n        detail = f\"HTTP {status}\"\n        if msg:\n            detail += f\", message={msg}\"\n        if www_auth:\n            detail += f\", www-authenticate={www_auth}\"\n        print(f\"[INVALID]: GitHub token rejected ({detail})\")\n        return\n\n    if 300 <= status <= 399:\n        loc = resp.headers.get(\"Location\")\n        extra = f\"location={loc}\" if loc else \"no location header\"\n        print(f\"[WARNING]: GitHub API returned redirect HTTP {status} ({extra}); cannot confirm token validity\")\n        return\n\n    if 500 <= status <= 599:\n        print(f\"[INVALID]: GitHub API server error HTTP {status}; cannot verify token\")\n        return\n\n    # Other 4xx or unexpected codes\n    try:\n        data2 = resp.json()\n    except json.JSONDecodeError:\n        data2 = None\n    msg2 = None\n    if isinstance(data2, dict):\n        msg2 = data2.get(\"message\")\n    detail2 = f\"HTTP {status}\" + (f\", message={msg2}\" if msg2 else \"\")\n    print(f\"[WARNING]: Unexpected GitHub API response ({detail2}); cannot confirm token validity\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        },
+        {
+          "code": "# pip install requests\nimport json\nimport socket\nfrom typing import Any, Dict\n\nimport requests\n\n# region key_info\ntoken = \"ghp_T30p6KMUiyP0PtW7ZGwrorKieq0D3139T6ma\"\n# endregion\n\n\ndef _is_private_or_internal_host(host: str) -> bool:\n    h = host.lower().strip().rstrip(\".\")\n    if h.endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")):\n        return True\n    try:\n        ip = socket.gethostbyname(h)\n    except socket.gaierror:\n        return h.startswith((\"10.\", \"192.168.\", \"172.\"))\n    parts = ip.split(\".\")\n    if len(parts) != 4:\n        return False\n    a, b = int(parts[0]), int(parts[1])\n    if a == 10:\n        return True\n    if a == 192 and b == 168:\n        return True\n    if a == 172 and 16 <= b <= 31:\n        return True\n    return False\n\n\ndef _request_json(method: str, url: str, headers: Dict[str, str], timeout: float) -> requests.Response:\n    session = requests.Session()\n    # Respect proxy environment by default; do not disable.\n    return session.request(method=method, url=url, headers=headers, timeout=timeout, allow_redirects=False)\n\n\ndef main() -> None:\n    url = \"https://api.github.com/user\"\n    host = \"api.github.com\"\n\n    # DNS anomaly handling rule: if private/internal and DNS fails => INVALID; if public and DNS fails => WARNING.\n    try:\n        socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)\n    except socket.gaierror:\n        if _is_private_or_internal_host(host):\n            print(f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\")\n            return\n        print(f\"[WARNING]: DNS resolution failed for public host {host}; cannot verify token\")\n        return\n\n    headers = {\n        \"Authorization\": f\"token {token}\",\n        \"Accept\": \"application/vnd.github+json\",\n        \"User-Agent\": \"credential-verifier/1.0\",\n    }\n\n    timeout = 6.5\n    try:\n        resp = _request_json(\"GET\", url, headers=headers, timeout=timeout)\n    except (\n        requests.exceptions.Timeout,\n        requests.exceptions.ConnectTimeout,\n        requests.exceptions.ReadTimeout,\n        requests.exceptions.ConnectionError,\n        requests.exceptions.SSLError,\n        requests.exceptions.ProxyError,\n        requests.exceptions.ChunkedEncodingError,\n        requests.exceptions.TooManyRedirects,\n        OSError,\n        socket.timeout,\n    ) as e:\n        print(f\"[WARNING]: Network/SSL error while contacting GitHub API; cannot verify token ({type(e).__name__}: {e})\")\n        return\n\n    status = resp.status_code\n\n    if 200 <= status <= 299:\n        try:\n            data: Dict[str, Any] = resp.json()\n        except json.JSONDecodeError:\n            data = {}\n        login = data.get(\"login\")\n        user_id = data.get(\"id\")\n        scopes = resp.headers.get(\"X-OAuth-Scopes\")\n        evidence_parts = []\n        if login is not None:\n            evidence_parts.append(f\"login={login}\")\n        if user_id is not None:\n            evidence_parts.append(f\"id={user_id}\")\n        if scopes:\n            evidence_parts.append(f\"scopes={scopes}\")\n        if not evidence_parts:\n            evidence_parts.append(\"authenticated to GitHub API /user\")\n        print(\"[VALID]: \" + \", \".join(evidence_parts))\n        return\n\n    if status in (401, 403):\n        try:\n            data = resp.json()\n        except json.JSONDecodeError:\n            data = None\n        msg = None\n        if isinstance(data, dict):\n            msg = data.get(\"message\")\n        www_auth = resp.headers.get(\"WWW-Authenticate\")\n        detail = f\"HTTP {status}\"\n        if msg:\n            detail += f\", message={msg}\"\n        if www_auth:\n            detail += f\", www-authenticate={www_auth}\"\n        print(f\"[INVALID]: GitHub token rejected ({detail})\")\n        return\n\n    if 300 <= status <= 399:\n        loc = resp.headers.get(\"Location\")\n        extra = f\"location={loc}\" if loc else \"no location header\"\n        print(f\"[WARNING]: GitHub API returned redirect HTTP {status} ({extra}); cannot confirm token validity\")\n        return\n\n    if 500 <= status <= 599:\n        print(f\"[INVALID]: GitHub API server error HTTP {status}; cannot verify token\")\n        return\n\n    try:\n        data2 = resp.json()\n    except json.JSONDecodeError:\n        data2 = None\n    msg2 = None\n    if isinstance(data2, dict):\n        msg2 = data2.get(\"message\")\n    detail2 = f\"HTTP {status}\" + (f\", message={msg2}\" if msg2 else \"\")\n    print(f\"[WARNING]: Unexpected GitHub API response ({detail2}); cannot confirm token validity\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "Traceback (most recent call last):\n  File \"/tmp/task_323e3b29dfa34038b9c1a4d83e39f10f.py\", line 141, in <module>\n    main()\n  File \"/tmp/task_323e3b29dfa34038b9c1a4d83e39f10f.py\", line 73, in main\n    resp = _request_json(\"GET\", url, headers=headers, timeout=timeout)\n  File \"/tmp/task_323e3b29dfa34038b9c1a4d83e39f10f.py\", line 42, in _request_json\n    settings = session.merge_environment_settings(\n  File \"/usr/local/lib/python3.10/dist-packages/requests/sessions.py\", line 765, in merge_environment_settings\n    proxies.setdefault(k, v)\nAttributeError: 'NoneType' object has no attribute 'setdefault'",
+        "[INVALID]: GitHub token rejected (HTTP 401, message=Bad credentials)"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-20T17:32:16.268885",
+          "end_time": "2026-04-20T17:32:16.556701",
+          "duration": 2.0855,
+          "status": "failed",
+          "code_run_success": false,
+          "output": "Traceback (most recent call last):\n  File \"/tmp/task_323e3b29dfa34038b9c1a4d83e39f10f.py\", line 141, in <module>\n    main()\n  File \"/tmp/task_323e3b29dfa34038b9c1a4d83e39f10f.py\", line 73, in main\n    resp = _request_json(\"GET\", url, headers=headers, timeout=timeout)\n  File \"/tmp/task_323e3b29dfa34038b9c1a4d83e39f10f.py\", line 42, in _request_json\n    settings = session.merge_environment_settings(\n  File \"/usr/local/lib/python3.10/dist-packages/requests/sessions.py\", line 765, in merge_environment_settings\n    proxies.setdefault(k, v)\nAttributeError: 'NoneType' object has no attribute 'setdefault'",
+          "error_msg": "Code execution failed (errors detected in output)",
+          "container_id": "44c5db869a9a",
+          "commands_execution_time": 1.7972,
+          "script_execution_time": 0.2876,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        },
+        {
+          "start_time": "2026-04-20T17:32:25.716822",
+          "end_time": "2026-04-20T17:32:26.837691",
+          "duration": 1.121,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[INVALID]: GitHub token rejected (HTTP 401, message=Bad credentials)",
+          "error_msg": null,
+          "container_id": "44c5db869a9a",
+          "commands_execution_time": 0.0,
+          "script_execution_time": 1.1206,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [
+        {
+          "start_time": "2026-04-20T17:32:16.558665",
+          "end_time": "2026-04-20T17:32:25.714192",
+          "duration": 9.1545,
+          "status": "success",
+          "error_msg": null,
+          "llm_record": {
+            "created_at": "2026-04-20T17:32:25.714166",
+            "model_name": "gpt-5.2",
+            "duration_time": 9.1545,
+            "total_tokens": 4495,
+            "prompt_tokens": 3213,
+            "completion_tokens": 1282
+          },
+          "diagnosis_type": "mixed",
+          "diagnosis_detail": "env=[timeout]; script=[AttributeError]"
+        }
+      ],
+      "learner_record": null
+    }
+  ],
+  "logs": [
+    "2026-04-20 17:31:58,133 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 17:31:58,133 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 17:31:58,134 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/pdf/github$key_10_inactive_technical_manual_r1.pdf.txt",
+    "2026-04-20 17:31:58,134 - [INFO] - [Extractor] - Extractor context: Processed github$key_10_inactive_technical_manual_r1.pdf.txt via MediaProcessor",
+    "2026-04-20 17:31:58,224 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-20 17:31:58,225 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 17:31:58,225 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket i...",
+    "2026-04-20 17:31:58,624 - [INFO] - [Runner] - Task execution completed: success=False, elapsed_time=0.3989s",
+    "2026-04-20 17:31:58,626 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 17:31:58,628 - [INFO] - [Fixer] - NodeFixer.process called",
+    "2026-04-20 17:31:58,628 - [INFO] - [Fixer] - Executing Code Fixer...",
+    "2026-04-20 17:31:58,629 - [INFO] - [Fixer] - Error diagnosis: type=env, detail=matched: socket\\.gaierror, Name or service not known",
+    "2026-04-20 17:31:58,629 - [INFO] - [Fixer] - Calling LLM for repair...",
+    "2026-04-20 17:31:59,281 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 17:31:59,282 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'GitHub Token', 'key_data': {'token': 'ghp_T30p6KMUiyP0PtW7ZGwrorKieq0D3139T6ma'}}]",
+    "2026-04-20 17:31:59,283 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/pdf/github$key_10_inactive_technical_manual_r1.pdf.txt",
+    "2026-04-20 17:31:59,283 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 17:31:59,284 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 17:31:59,284 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: GitHub Token",
+    "2026-04-20 17:31:59,285 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 17:31:59,285 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 17:31:59,285 - [INFO] - [Generator] - Generating code for GitHub Token",
+    "2026-04-20 17:31:59,286 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 17:31:59,286 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 17:32:08,764 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 17:32:08,771 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 17:32:08,772 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 17:32:08,772 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 17:32:08,772 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 17:32:08,782 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 17:32:09,347 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 17:32:09,349 - [INFO] - [Fixer] - NodeFixer.process completed",
+    "2026-04-20 17:32:09,350 - [INFO] - [AppEngine] - Node completed: fixer (step 5)",
+    "2026-04-20 17:32:09,351 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/fixed_script_cred0_v1.py",
+    "2026-04-20 17:32:09,352 - [INFO] - [AppEngine] - Saved fixed script: fixed_script_cred0_v1.py",
+    "2026-04-20 17:32:09,352 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 17:32:09,352 - [INFO] - [Runner] - Fixer retry 1: reusing existing container: 3c84b8e8a7f8",
+    "2026-04-20 17:32:09,352 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 17:32:09,352 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket f...",
+    "2026-04-20 17:32:09,430 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 17:32:09,432 - [INFO] - [Runner] - New test case: created fresh sandbox container: 266ae99ba760",
+    "2026-04-20 17:32:09,433 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-20 17:32:09,755 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.4027s",
+    "2026-04-20 17:32:09,756 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 17:32:09,757 - [INFO] - [AppEngine] - Node completed: runner (step 6)",
+    "2026-04-20 17:32:09,759 - [INFO] - [CredentialDone] - Credential [1/1] (Sentry DSN) done: [WARNING]: DNS resolution failed for host o45107367512320.inges.us.sentry.io; cannot verify DSN reachability ([Errno -2] Name or service not known)",
+    "2026-04-20 17:32:09,759 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 17:32:09,760 - [INFO] - [AppEngine] - Node completed: credential_done (step 7)",
+    "2026-04-20 17:32:09,762 - [INFO] - [AppEngine] - Workflow completed, total time: 33.40s",
+    "2026-04-20 17:32:09,762 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 17:32:09,763 - [INFO] - [AppEngine] -   #1 [Sentry DSN]: [WARNING]: DNS resolution failed for host o45107367512320.inges.us.sentry.io; cannot verify DSN reachability ([Errno -2] Name or service not known)",
+    "2026-04-20 17:32:09,765 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json",
+    "2026-04-20 17:32:09,765 - [INFO] - [Runner] - Destroy the sandbox container (3c84b8e8a7f8)...",
+    "2026-04-20 17:32:10,034 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:24:51.917232",
+    "2026-04-20 17:32:10,034 - [INFO] - [AppEngine] - [Config] enable_memory=False | enable_diagnosis=True",
+    "2026-04-20 17:32:10,037 - [INFO] - [AppEngine] - [Config] Memory recall (Generator) and Learner are DISABLED",
+    "2026-04-20 17:32:10,038 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 17:32:10,039 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 17:32:10,039 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/pdf/github$key_10_inactive_technical_manual_r2.pdf.txt",
+    "2026-04-20 17:32:10,039 - [INFO] - [Extractor] - Extractor context: Processed github$key_10_inactive_technical_manual_r2.pdf.txt via MediaProcessor",
+    "2026-04-20 17:32:10,740 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-20 17:32:10,741 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 17:32:10,742 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket i...",
+    "2026-04-20 17:32:11,796 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 17:32:11,797 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'GitHub Token / PAT', 'key_data': {'token': 'ghp_T30p6KMUiyP0PtW7ZGwrorKieq0D3139T6ma'}}]",
+    "2026-04-20 17:32:11,797 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/pdf/github$key_10_inactive_technical_manual_r2.pdf.txt",
+    "2026-04-20 17:32:11,798 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 17:32:11,798 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 17:32:11,799 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: GitHub Token / PAT",
+    "2026-04-20 17:32:11,800 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 17:32:11,800 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 17:32:11,800 - [INFO] - [Generator] - Generating code for GitHub Token / PAT",
+    "2026-04-20 17:32:11,800 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 17:32:11,800 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 17:32:11,840 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.0982s",
+    "2026-04-20 17:32:11,841 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 17:32:11,842 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 17:32:11,843 - [INFO] - [CredentialDone] - Credential [1/1] (GitHub Token) done: [WARNING]: GitHub API reachable; authentication rejected (401): Bad credentials",
+    "2026-04-20 17:32:11,844 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 17:32:11,845 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 17:32:11,846 - [INFO] - [AppEngine] - Workflow completed, total time: 17.21s",
+    "2026-04-20 17:32:11,846 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 17:32:11,846 - [INFO] - [AppEngine] -   #1 [GitHub Token]: [WARNING]: GitHub API reachable; authentication rejected (401): Bad credentials",
+    "2026-04-20 17:32:11,847 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json",
+    "2026-04-20 17:32:11,848 - [INFO] - [Runner] - Destroy the sandbox container (266ae99ba760)...",
+    "2026-04-20 17:32:12,077 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:24:51.917232",
+    "2026-04-20 17:32:12,077 - [INFO] - [AppEngine] - [Config] enable_memory=False | enable_diagnosis=True",
+    "2026-04-20 17:32:12,077 - [INFO] - [AppEngine] - [Config] Memory recall (Generator) and Learner are DISABLED",
+    "2026-04-20 17:32:12,080 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 17:32:12,081 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 17:32:12,081 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/inactive/pdf/http_basic_authentication$key_06_inactive_internal_report_r1.pdf.txt",
+    "2026-04-20 17:32:12,081 - [INFO] - [Extractor] - Extractor context: Processed http_basic_authentication$key_06_inactive_internal_report_r1.pdf.txt via MediaProcessor",
+    "2026-04-20 17:32:13,855 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 17:32:13,861 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 17:32:13,863 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 17:32:13,863 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 17:32:13,864 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 17:32:13,875 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 17:32:14,434 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 17:32:14,435 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'HTTP Basic Auth', 'key_data': {'url': 'http://219.223.206.186:11451', 'user': 'testuser', 'password': 'TestPass124!'}}]",
+    "2026-04-20 17:32:14,436 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/inactive/pdf/http_basic_authentication$key_06_inactive_internal_report_r1.pdf.txt",
+    "2026-04-20 17:32:14,436 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 17:32:14,437 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 17:32:14,438 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: HTTP Basic Auth",
+    "2026-04-20 17:32:14,438 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 17:32:14,439 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 17:32:14,439 - [INFO] - [Generator] - Generating code for HTTP Basic Auth",
+    "2026-04-20 17:32:14,439 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 17:32:14,439 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 17:32:14,470 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 17:32:14,471 - [INFO] - [Runner] - New test case: created fresh sandbox container: 44c5db869a9a",
+    "2026-04-20 17:32:14,471 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-20 17:32:16,268 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-20 17:32:16,268 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 17:32:16,269 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-04-20 17:32:16,556 - [INFO] - [Runner] - Task execution completed: success=False, elapsed_time=0.2876s",
+    "2026-04-20 17:32:16,557 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 17:32:16,558 - [INFO] - [Fixer] - NodeFixer.process called",
+    "2026-04-20 17:32:16,558 - [INFO] - [Fixer] - Executing Code Fixer...",
+    "2026-04-20 17:32:16,559 - [INFO] - [Fixer] - Error diagnosis: type=mixed, detail=env=[timeout]; script=[AttributeError]",
+    "2026-04-20 17:32:16,559 - [INFO] - [Fixer] - Calling LLM for repair...",
+    "2026-04-20 17:32:23,893 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 17:32:23,901 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 17:32:23,903 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 17:32:23,903 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 17:32:23,904 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 17:32:23,917 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 17:32:24,896 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 17:32:24,897 - [INFO] - [Runner] - New test case: created fresh sandbox container: d534d173723d",
+    "2026-04-20 17:32:24,897 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-20 17:32:25,712 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 17:32:25,714 - [INFO] - [Fixer] - NodeFixer.process completed",
+    "2026-04-20 17:32:25,714 - [INFO] - [AppEngine] - Node completed: fixer (step 5)",
+    "2026-04-20 17:32:25,716 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/fixed_script_cred0_v1.py",
+    "2026-04-20 17:32:25,716 - [INFO] - [AppEngine] - Saved fixed script: fixed_script_cred0_v1.py",
+    "2026-04-20 17:32:25,716 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 17:32:25,716 - [INFO] - [Runner] - Fixer retry 1: reusing existing container: 44c5db869a9a",
+    "2026-04-20 17:32:25,716 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 17:32:25,716 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket f...",
+    "2026-04-20 17:32:26,084 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-20 17:32:26,084 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 17:32:26,085 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-04-20 17:32:26,837 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.1206s",
+    "2026-04-20 17:32:26,838 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 17:32:26,839 - [INFO] - [AppEngine] - Node completed: runner (step 6)",
+    "2026-04-20 17:32:26,840 - [INFO] - [CredentialDone] - Credential [1/1] (GitHub Token) done: [INVALID]: GitHub token rejected (HTTP 401, message=Bad credentials)",
+    "2026-04-20 17:32:26,840 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 17:32:26,841 - [INFO] - [AppEngine] - Node completed: credential_done (step 7)",
+    "2026-04-20 17:32:26,843 - [INFO] - [AppEngine] - Workflow completed, total time: 28.71s",
+    "2026-04-20 17:32:26,843 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 17:32:26,843 - [INFO] - [AppEngine] -   #1 [GitHub Token]: [INVALID]: GitHub token rejected (HTTP 401, message=Bad credentials)",
+    "2026-04-20 17:32:26,845 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json"
+  ]
+}

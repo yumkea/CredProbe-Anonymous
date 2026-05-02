@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/HuggingFace/bskalyan__FlagEmbedding__9e0c1b9cbc36cbe6b8b3020b997424ce$Long_LLM$activation_beacon$src$args.py",
+  "result": "INVALID",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "bskalyan__FlagEmbedding__9e0c1b9cbc36cbe6b8b3020b997424ce",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10",
+  "total_time_s": 7.07,
+  "generation_time_s": 6.45,
+  "execution_time_s": 0.62,
+  "token_usage": {
+    "prompt_tokens": 4884,
+    "completion_tokens": 371,
+    "total_tokens": 5255
+  },
+  "timestamp": "2026-04-12 17:16:12",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/OpenAI/Div99__liteLLM-proxy__8038f1ed650a57020131a7a58e19f399$request_logs.json",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "Div99__liteLLM-proxy__8038f1ed650a57020131a7a58e19f399",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 24.64,
+  "generation_time_s": 22.95,
+  "execution_time_s": 1.69,
+  "token_usage": {
+    "prompt_tokens": 25602,
+    "completion_tokens": 400,
+    "total_tokens": 26002
+  },
+  "timestamp": "2026-04-12 15:54:30",
+  "exit_code": 0,
+  "stdout": "[INVALID]\n[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

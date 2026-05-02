@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/Postgres/elliotxkim__sneakersmith__445ebe29a6cb2b0685d2e35becba1b65$.env",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "elliotxkim__sneakersmith__445ebe29a6cb2b0685d2e35becba1b65",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10",
+  "total_time_s": 12.46,
+  "generation_time_s": 11.7,
+  "execution_time_s": 0.75,
+  "token_usage": {
+    "prompt_tokens": 2840,
+    "completion_tokens": 879,
+    "total_tokens": 3719
+  },
+  "timestamp": "2026-04-12 17:19:49",
+  "exit_code": 0,
+  "stdout": "[INVALID]\n[VALID]\n[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 2,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

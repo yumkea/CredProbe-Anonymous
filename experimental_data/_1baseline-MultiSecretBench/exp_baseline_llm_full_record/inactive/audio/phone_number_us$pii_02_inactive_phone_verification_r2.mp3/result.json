@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text_patch_audio_image/inactive/audio/phone_number_us$pii_02_inactive_phone_verification_r2.mp3.txt",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "audio",
+  "key_type": "phone_number_us",
+  "model": "gpt-5.2",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 6.44,
+  "generation_time_s": 6.1,
+  "execution_time_s": 0.34,
+  "token_usage": {
+    "prompt_tokens": 2817,
+    "completion_tokens": 322,
+    "total_tokens": 3139
+  },
+  "timestamp": "2026-03-17 11:00:10",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

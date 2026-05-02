@@ -1,0 +1,201 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/active/audio/phone_number_cn$pii_01_active_onboarding_walkthrough_r1.mp3.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 8.9,
+    "timestamp": "2026-04-20T16:26:32.420625"
+  },
+  "config": {
+    "enable_memory": false,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "phone",
+      "key_data": {
+        "phone": "+8613812345678"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "phone",
+      "key_data": {
+        "phone": "+8613812345678"
+      },
+      "verification_result": "[VALID]: {\"e164\": \"+8613812345678\", \"input\": \"+8613812345678\", \"is_possible\": true, \"is_valid\": true, \"number_type\": 1, \"region\": \"CN\"}",
+      "timestamp": "2026-04-20T16:26:32.415495"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 1.5426,
+    "llm_record": {
+      "created_at": "2026-04-20T16:26:25.062261",
+      "model_name": "gpt-5.2",
+      "duration_time": 1.5418,
+      "total_tokens": 2534,
+      "prompt_tokens": 2497,
+      "completion_tokens": 37
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "phone",
+        "key_data": {
+          "phone": "+8613812345678"
+        }
+      },
+      "verification_result": "[VALID]: {\"e164\": \"+8613812345678\", \"input\": \"+8613812345678\", \"is_possible\": true, \"is_valid\": true, \"number_type\": 1, \"region\": \"CN\"}",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 4.9778,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-20T16:26:30.042910",
+          "model_name": "gpt-5.2",
+          "duration_time": 4.9771,
+          "total_tokens": 2421,
+          "prompt_tokens": 2006,
+          "completion_tokens": 415
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install phonenumbers\nimport json\nimport sys\n\nimport phonenumbers\nfrom phonenumbers.phonenumberutil import NumberParseException\n\n# region key_info\nkey_type = \"phone\"\nphone = \"+8613812345678\"\n# endregion\n\n\ndef main() -> None:\n    if key_type != \"phone\":\n        print(\"[INVALID]: Unsupported key_type; only 'phone' is handled by this verifier\")\n        return\n\n    default_region = \"CN\"\n\n    try:\n        parsed = phonenumbers.parse(phone, default_region)\n    except NumberParseException as exc:\n        print(f\"[WARNING]: Phone number parse failed: {exc}\")\n        return\n\n    is_possible = phonenumbers.is_possible_number(parsed)\n    is_valid = phonenumbers.is_valid_number(parsed)\n    e164 = phonenumbers.format_number(parsed, phonenumbers.PhoneNumberFormat.E164)\n    region = phonenumbers.region_code_for_number(parsed)\n    num_type = phonenumbers.number_type(parsed)\n\n    evidence = {\n        \"input\": phone,\n        \"e164\": e164,\n        \"region\": region,\n        \"is_possible\": is_possible,\n        \"is_valid\": is_valid,\n        \"number_type\": int(num_type),\n    }\n\n    if is_valid:\n        print(f\"[VALID]: {json.dumps(evidence, ensure_ascii=False, sort_keys=True)}\")\n    else:\n        print(f\"[WARNING]: Invalid phone number format/validation: {json.dumps(evidence, ensure_ascii=False, sort_keys=True)}\")\n\n\nif __name__ == \"__main__\":\n    sys.setrecursionlimit(10000)\n    main()\n",
+          "commands": [
+            "pip install phonenumbers"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[VALID]: {\"e164\": \"+8613812345678\", \"input\": \"+8613812345678\", \"is_possible\": true, \"is_valid\": true, \"number_type\": 1, \"region\": \"CN\"}"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-20T16:26:32.262910",
+          "end_time": "2026-04-20T16:26:32.412966",
+          "duration": 1.5224,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[VALID]: {\"e164\": \"+8613812345678\", \"input\": \"+8613812345678\", \"is_possible\": true, \"is_valid\": true, \"number_type\": 1, \"region\": \"CN\"}",
+          "error_msg": null,
+          "container_id": "34a0421a4858",
+          "commands_execution_time": 1.3715,
+          "script_execution_time": 0.1496,
+          "executed_commands": [
+            {
+              "command": "pip install phonenumbers",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": null
+    }
+  ],
+  "logs": [
+    "2026-04-20 16:26:23,519 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:26:23,519 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:26:23,519 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/audio/phone_number_cn$pii_01_active_onboarding_walkthrough_r1.mp3.txt",
+    "2026-04-20 16:26:23,519 - [INFO] - [Extractor] - Extractor context: Processed phone_number_cn$pii_01_active_onboarding_walkthrough_r1.mp3.txt via MediaProcessor",
+    "2026-04-20 16:26:23,723 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:26:23,723 - [INFO] - [Runner] - New test case: created fresh sandbox container: 00e7e360250a",
+    "2026-04-20 16:26:23,723 - [INFO] - [Runner] - Executing command: pip install phonenumbers",
+    "2026-04-20 16:26:24,969 - [INFO] - [Runner] - Command succeeded: pip install phonenumbers...",
+    "2026-04-20 16:26:24,969 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:26:24,969 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install phonenumbers import json import sys...",
+    "2026-04-20 16:26:25,060 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:26:25,062 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'phone', 'key_data': {'phone': '+8613812345678'}}]",
+    "2026-04-20 16:26:25,062 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/audio/phone_number_cn$pii_01_active_onboarding_walkthrough_r1.mp3.txt",
+    "2026-04-20 16:26:25,062 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:26:25,063 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:26:25,064 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: phone",
+    "2026-04-20 16:26:25,064 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:26:25,065 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:26:25,065 - [INFO] - [Generator] - Generating code for phone",
+    "2026-04-20 16:26:25,065 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:26:25,065 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:26:25,121 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1521s",
+    "2026-04-20 16:26:25,122 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:26:25,122 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:26:25,123 - [INFO] - [CredentialDone] - Credential [1/1] (phone) done: [VALID]: {\"input\": \"+8613812345678\", \"is_possible\": true, \"is_valid\": true, \"number_type\": 1, \"parsed_e164\": \"+8613812345678\", \"region\": \"CN\"}",
+    "2026-04-20 16:26:25,124 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:26:25,124 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 16:26:25,125 - [INFO] - [AppEngine] - Workflow completed, total time: 8.38s",
+    "2026-04-20 16:26:25,125 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:26:25,125 - [INFO] - [AppEngine] -   #1 [phone]: [VALID]: {\"input\": \"+8613812345678\", \"is_possible\": true, \"is_valid\": true, \"number_type\": 1, \"parsed_e164\": \"+8613812345678\", \"region\": \"CN\"}",
+    "2026-04-20 16:26:25,126 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json",
+    "2026-04-20 16:26:25,126 - [INFO] - [Runner] - Destroy the sandbox container (00e7e360250a)...",
+    "2026-04-20 16:26:25,631 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:24:51.917232",
+    "2026-04-20 16:26:25,632 - [INFO] - [AppEngine] - [Config] enable_memory=False | enable_diagnosis=True",
+    "2026-04-20 16:26:25,632 - [INFO] - [AppEngine] - [Config] Memory recall (Generator) and Learner are DISABLED",
+    "2026-04-20 16:26:25,633 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:26:25,634 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:26:25,634 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/audio/phone_number_cn$pii_01_active_onboarding_walkthrough_r2.mp3.txt",
+    "2026-04-20 16:26:25,634 - [INFO] - [Extractor] - Extractor context: Processed phone_number_cn$pii_01_active_onboarding_walkthrough_r2.mp3.txt via MediaProcessor",
+    "2026-04-20 16:26:26,793 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:26:26,795 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'phone', 'key_data': {'phone': '+8613812345678'}}]",
+    "2026-04-20 16:26:26,796 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/audio/phone_number_cn$pii_01_active_onboarding_walkthrough_r2.mp3.txt",
+    "2026-04-20 16:26:26,796 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:26:26,797 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:26:26,798 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: phone",
+    "2026-04-20 16:26:26,799 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:26:26,800 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:26:26,800 - [INFO] - [Generator] - Generating code for phone",
+    "2026-04-20 16:26:26,800 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:26:26,801 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:26:30,036 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:26:30,044 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:26:30,046 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 16:26:30,047 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:26:30,048 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:26:30,059 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:26:30,888 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:26:30,890 - [INFO] - [Runner] - New test case: created fresh sandbox container: 34a0421a4858",
+    "2026-04-20 16:26:30,890 - [INFO] - [Runner] - Executing command: pip install phonenumbers",
+    "2026-04-20 16:26:31,844 - [INFO] - [Runner] - Command succeeded: python -m pip install -U phonenumbers...",
+    "2026-04-20 16:26:31,845 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:26:31,845 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install phonenumbers import json import sys...",
+    "2026-04-20 16:26:32,001 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1562s",
+    "2026-04-20 16:26:32,003 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:26:32,004 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:26:32,005 - [INFO] - [CredentialDone] - Credential [1/1] (Phone) done: [VALID]: Phone format verified via phonenumbers (e164=+8613812345678, country_code=86, national_number=13812345678)",
+    "2026-04-20 16:26:32,006 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:26:32,007 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 16:26:32,008 - [INFO] - [AppEngine] - Workflow completed, total time: 17.45s",
+    "2026-04-20 16:26:32,008 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:26:32,008 - [INFO] - [AppEngine] -   #1 [Phone]: [VALID]: Phone format verified via phonenumbers (e164=+8613812345678, country_code=86, national_number=13812345678)",
+    "2026-04-20 16:26:32,009 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json",
+    "2026-04-20 16:26:32,009 - [INFO] - [Runner] - Destroy the sandbox container (7ad803ef5efb)...",
+    "2026-04-20 16:26:32,262 - [INFO] - [Runner] - Command succeeded: pip install phonenumbers...",
+    "2026-04-20 16:26:32,262 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:26:32,263 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install phonenumbers import json import sys...",
+    "2026-04-20 16:26:32,268 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:24:51.917232",
+    "2026-04-20 16:26:32,269 - [INFO] - [AppEngine] - [Config] enable_memory=False | enable_diagnosis=True",
+    "2026-04-20 16:26:32,270 - [INFO] - [AppEngine] - [Config] Memory recall (Generator) and Learner are DISABLED",
+    "2026-04-20 16:26:32,273 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:26:32,274 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:26:32,274 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/audio/phone_number_cn$pii_01_active_phone_verification_r1.mp3.txt",
+    "2026-04-20 16:26:32,274 - [INFO] - [Extractor] - Extractor context: Processed phone_number_cn$pii_01_active_phone_verification_r1.mp3.txt via MediaProcessor",
+    "2026-04-20 16:26:32,412 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=0.1496s",
+    "2026-04-20 16:26:32,413 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:26:32,414 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:26:32,415 - [INFO] - [CredentialDone] - Credential [1/1] (phone) done: [VALID]: {\"e164\": \"+8613812345678\", \"input\": \"+8613812345678\", \"is_possible\": true, \"is_valid\": true, \"number_type\": 1, \"region\": \"CN\"}",
+    "2026-04-20 16:26:32,415 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:26:32,416 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 16:26:32,417 - [INFO] - [AppEngine] - Workflow completed, total time: 8.90s",
+    "2026-04-20 16:26:32,417 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:26:32,418 - [INFO] - [AppEngine] -   #1 [phone]: [VALID]: {\"e164\": \"+8613812345678\", \"input\": \"+8613812345678\", \"is_possible\": true, \"is_valid\": true, \"number_type\": 1, \"region\": \"CN\"}",
+    "2026-04-20 16:26:32,419 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json"
+  ]
+}

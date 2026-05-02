@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/image/github$key_10_inactive_chat_r1.png.txt",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "image",
+  "key_type": "github",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 8.12,
+  "generation_time_s": 6.28,
+  "execution_time_s": 1.84,
+  "token_usage": {
+    "prompt_tokens": 2875,
+    "completion_tokens": 497,
+    "total_tokens": 3372
+  },
+  "timestamp": "2026-03-24 15:41:52",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

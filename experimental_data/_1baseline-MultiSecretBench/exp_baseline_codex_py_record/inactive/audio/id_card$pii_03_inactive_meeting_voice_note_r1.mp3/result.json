@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/audio/id_card$pii_03_inactive_meeting_voice_note_r1.mp3.txt",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "audio",
+  "key_type": "id_card",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 5.81,
+  "generation_time_s": 5.28,
+  "execution_time_s": 0.53,
+  "token_usage": {
+    "prompt_tokens": 2813,
+    "completion_tokens": 316,
+    "total_tokens": 3129
+  },
+  "timestamp": "2026-03-24 17:11:58",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

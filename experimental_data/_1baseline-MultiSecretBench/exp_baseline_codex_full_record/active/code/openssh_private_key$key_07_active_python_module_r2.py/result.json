@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/code/openssh_private_key$key_07_active_python_module_r2.py.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "code",
+  "key_type": "openssh_private_key",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 19.81,
+  "generation_time_s": 18.9,
+  "execution_time_s": 0.91,
+  "token_usage": {
+    "prompt_tokens": 4089,
+    "completion_tokens": 1467,
+    "total_tokens": 5556
+  },
+  "timestamp": "2026-03-24 15:22:30",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

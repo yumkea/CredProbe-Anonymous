@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/JDBC/spring-boot-demo$spring-boot$001-properties-env-mvn$src$main$resources-env$dev$application-dal.yml",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "spring-boot-demo",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 12.15,
+  "generation_time_s": 11.34,
+  "execution_time_s": 0.81,
+  "token_usage": {
+    "prompt_tokens": 2814,
+    "completion_tokens": 550,
+    "total_tokens": 3364
+  },
+  "timestamp": "2026-04-12 15:00:17",
+  "exit_code": 0,
+  "stdout": "[VALID]\n[VALID]\n[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 2,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

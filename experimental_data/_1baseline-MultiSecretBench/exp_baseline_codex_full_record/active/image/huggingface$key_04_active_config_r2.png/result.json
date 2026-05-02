@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/image/huggingface$key_04_active_config_r2.png.txt",
+  "result": "INVALID",
+  "ground_truth": "active",
+  "modality": "image",
+  "key_type": "huggingface",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 7.68,
+  "generation_time_s": 6.19,
+  "execution_time_s": 1.45,
+  "token_usage": {
+    "prompt_tokens": 2848,
+    "completion_tokens": 367,
+    "total_tokens": 3215
+  },
+  "timestamp": "2026-03-24 15:24:36",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

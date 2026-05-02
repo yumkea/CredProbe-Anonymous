@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/audio/phone_number_cn$pii_01_active_it_helpdesk_r2.mp3.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "audio",
+  "key_type": "phone_number_cn",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 6.98,
+  "generation_time_s": 5.92,
+  "execution_time_s": 1.06,
+  "token_usage": {
+    "prompt_tokens": 2812,
+    "completion_tokens": 249,
+    "total_tokens": 3061
+  },
+  "timestamp": "2026-03-24 15:56:41",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

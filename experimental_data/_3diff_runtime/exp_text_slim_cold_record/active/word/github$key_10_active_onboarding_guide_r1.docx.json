@@ -1,0 +1,182 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/active/word/github$key_10_active_onboarding_guide_r1.docx.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 11.57,
+    "timestamp": "2026-03-15T11:24:26.131395"
+  },
+  "config": {
+    "enable_memory": true,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "GitHub Token / PAT",
+      "key_data": {
+        "token": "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"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "GitHub Token / PAT",
+      "key_data": {
+        "token": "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"
+      },
+      "verification_result": "[VALID]: GitHub token accepted; login=1p3o4i, id=256049053, type=User",
+      "timestamp": "2026-03-15T11:24:26.121718"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 2.061,
+    "llm_record": {
+      "created_at": "2026-03-15T11:24:16.616140",
+      "model_name": "gpt-5.2",
+      "duration_time": 2.0594,
+      "total_tokens": 2675,
+      "prompt_tokens": 2612,
+      "completion_tokens": 63
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "GitHub Token / PAT",
+        "key_data": {
+          "token": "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"
+        }
+      },
+      "verification_result": "[VALID]: GitHub token accepted; login=1p3o4i, id=256049053, type=User",
+      "recipe_source": "memory",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 0.0037,
+        "recipe_source": "memory",
+        "llm_record": {
+          "created_at": "2026-03-15T11:24:16.626604",
+          "model_name": "gpt-5.2",
+          "duration_time": 0.0,
+          "total_tokens": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport os\nimport socket\nimport sys\nfrom typing import Any, Dict, Optional\n\nimport requests\n\n# region key_info\ngithub_token = \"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\"\n# endregion\n\n\ndef _is_private_or_internal_host(host: str) -> bool:\n    h = host.lower().strip()\n    if h.endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")):\n        return True\n    try:\n        ip = socket.gethostbyname(h)\n        parts = ip.split(\".\")\n        if len(parts) != 4:\n            return False\n        a, b, _, _ = (int(parts[0]), int(parts[1]), int(parts[2]), int(parts[3]))\n        if a == 10:\n            return True\n        if a == 192 and b == 168:\n            return True\n        if a == 172 and 16 <= b <= 31:\n            return True\n        return False\n    except socket.gaierror:\n        # Unknown here; caller handles DNS errors with more context.\n        return False\n\n\ndef _requests_session() -> requests.Session:\n    s = requests.Session()\n    s.trust_env = True  # respect proxy env in sandbox\n    s.headers.update(\n        {\n            \"Authorization\": f\"token {github_token}\",\n            \"Accept\": \"application/vnd.github+json\",\n            \"User-Agent\": \"cred-verify-script/1.0\",\n            \"X-GitHub-Api-Version\": \"2022-11-28\",\n        }\n    )\n    return s\n\n\ndef _handle_dns_errors(exc: BaseException, host: str) -> None:\n    if isinstance(exc, socket.gaierror):\n        if _is_private_or_internal_host(host):\n            print(f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\")\n            sys.exit(0)\n        raise\n\n\ndef _classify_http_status(status_code: int) -> str:\n    if 200 <= status_code <= 299:\n        return \"VALID\"\n    if status_code == 401:\n        return \"WARNING\"\n    if status_code == 403:\n        return \"WARNING\"\n    if 300 <= status_code <= 399:\n        return \"WARNING\"\n    if 500 <= status_code <= 599:\n        return \"INVALID\"\n    return \"WARNING\"\n\n\ndef _evidence_from_user_payload(payload: Dict[str, Any]) -> str:\n    login = payload.get(\"login\")\n    user_id = payload.get(\"id\")\n    user_type = payload.get(\"type\")\n    scopes = payload.get(\"scopes\")  # not typical here; included if present\n    pieces = []\n    if login:\n        pieces.append(f\"login={login}\")\n    if user_id is not None:\n        pieces.append(f\"id={user_id}\")\n    if user_type:\n        pieces.append(f\"type={user_type}\")\n    if scopes:\n        pieces.append(f\"scopes={scopes}\")\n    return \", \".join(pieces) if pieces else \"user identity endpoint returned 2xx\"\n\n\ndef main() -> None:\n    url = \"https://api.github.com/user\"\n    host = \"api.github.com\"\n\n    sess = _requests_session()\n\n    try:\n        resp = sess.get(url, timeout=7)\n    except requests.exceptions.Timeout:\n        raise\n    except requests.exceptions.SSLError:\n        raise\n    except requests.exceptions.ProxyError:\n        raise\n    except requests.exceptions.ConnectionError as e:\n        # Expose environment issues; only treat private/internal DNS failures as INVALID.\n        root: Optional[BaseException] = e\n        while hasattr(root, \"__cause__\") and root.__cause__ is not None:\n            root = root.__cause__\n        while hasattr(root, \"args\") and root.args:\n            # requests/urllib3 sometimes wraps gaierror inside args; try to detect\n            break\n        if isinstance(root, socket.gaierror):\n            _handle_dns_errors(root, host)\n        # Also try to detect gaierror in chained context\n        ctx = getattr(e, \"__context__\", None)\n        if isinstance(ctx, socket.gaierror):\n            _handle_dns_errors(ctx, host)\n        raise\n\n    status = _classify_http_status(resp.status_code)\n\n    # Evidence extraction\n    evidence = f\"HTTP {resp.status_code} from {url}\"\n    if status == \"VALID\":\n        try:\n            payload = resp.json()\n            if isinstance(payload, dict):\n                evidence = _evidence_from_user_payload(payload)\n            else:\n                evidence = f\"HTTP {resp.status_code} from {url}\"\n        except json.JSONDecodeError:\n            evidence = f\"HTTP {resp.status_code} from {url} (non-JSON response)\"\n\n        print(f\"[VALID]: GitHub token accepted; {evidence}\")\n        return\n\n    # For WARNING/INVALID, try to include GitHub message safely\n    msg = None\n    try:\n        j = resp.json()\n        if isinstance(j, dict):\n            msg = j.get(\"message\")\n    except json.JSONDecodeError:\n        msg = None\n\n    if status == \"INVALID\":\n        detail = f\"server-side error {resp.status_code}\"\n        if msg:\n            detail += f\"; message={msg}\"\n        print(f\"[INVALID]: GitHub API returned {detail}\")\n        return\n\n    # WARNING\n    detail = f\"HTTP {resp.status_code}\"\n    if msg:\n        detail += f\"; message={msg}\"\n\n    if resp.status_code == 401:\n        print(f\"[WARNING]: GitHub API reachable but authentication rejected; {detail}\")\n    elif resp.status_code == 403:\n        # 403 can be invalid token, SSO required, or rate limit.\n        # Attempt to distinguish rate limit via headers.\n        rl_rem = resp.headers.get(\"X-RateLimit-Remaining\")\n        rl_reset = resp.headers.get(\"X-RateLimit-Reset\")\n        extra = []\n        if rl_rem is not None:\n            extra.append(f\"rate_remaining={rl_rem}\")\n        if rl_reset is not None:\n            extra.append(f\"rate_reset={rl_reset}\")\n        extra_s = (\"; \" + \", \".join(extra)) if extra else \"\"\n        print(f\"[WARNING]: GitHub API reachable but access forbidden; {detail}{extra_s}\")\n    else:\n        print(f\"[WARNING]: GitHub API reachable but verification incomplete; {detail}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install requests"
+          ],
+          "base_image": "python:3.10-slim"
+        }
+      ],
+      "runner_outputs": [
+        "[VALID]: GitHub token accepted; login=1p3o4i, id=256049053, type=User"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-03-15T11:24:24.531642",
+          "end_time": "2026-03-15T11:24:26.112527",
+          "duration": 8.5764,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[VALID]: GitHub token accepted; login=1p3o4i, id=256049053, type=User",
+          "error_msg": null,
+          "container_id": "cf98c57d2bf6",
+          "commands_execution_time": 6.9949,
+          "script_execution_time": 1.5804,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": {
+        "status": "success",
+        "duration": 0.003,
+        "key_type": "GitHub Token / PAT",
+        "memory_saved": false
+      }
+    }
+  ],
+  "logs": [
+    "2026-03-15 11:24:14,555 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-03-15 11:24:14,555 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-03-15 11:24:14,555 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/word/github$key_10_active_onboarding_guide_r1.docx.txt",
+    "2026-03-15 11:24:14,555 - [INFO] - [Extractor] - Extractor context: Processed github$key_10_active_onboarding_guide_r1.docx.txt via MediaProcessor",
+    "2026-03-15 11:24:14,884 - [INFO] - [Runner] - Task execution completed: success=False, elapsed_time=0.7373s",
+    "2026-03-15 11:24:14,889 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-15 11:24:14,895 - [INFO] - [Fixer] - NodeFixer.process called",
+    "2026-03-15 11:24:14,896 - [INFO] - [Fixer] - Executing Code Fixer...",
+    "2026-03-15 11:24:14,897 - [INFO] - [Fixer] - Error diagnosis: type=env, detail=matched: ModuleNotFoundError, No module named",
+    "2026-03-15 11:24:14,897 - [INFO] - [Fixer] - Calling LLM for repair...",
+    "2026-03-15 11:24:16,449 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 11:24:16,456 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'GitHub Token / PAT', 'key_data': {'token': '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'}}]",
+    "2026-03-15 11:24:16,457 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/word/github$key_10_active_handover_note_r2.docx.txt",
+    "2026-03-15 11:24:16,457 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-15 11:24:16,458 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-15 11:24:16,459 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: GitHub Token / PAT",
+    "2026-03-15 11:24:16,459 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-15 11:24:16,460 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 11:24:16,460 - [INFO] - [Generator] - Generating code for GitHub Token / PAT",
+    "2026-03-15 11:24:16,460 - [INFO] - [RecipeStore] - Hit recipe for GitHub Token / PAT",
+    "2026-03-15 11:24:16,462 - [INFO] - [Generator] - [memory_hit] Using recipe for GitHub Token / PAT",
+    "2026-03-15 11:24:16,463 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-15 11:24:16,464 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/generated_script_cred0_v1.py",
+    "2026-03-15 11:24:16,464 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-15 11:24:16,464 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 11:24:16,483 - [INFO] - [Runner] - Initializing sandbox: python:3.10-slim",
+    "2026-03-15 11:24:16,610 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-03-15 11:24:16,615 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'GitHub Token / PAT', 'key_data': {'token': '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'}}]",
+    "2026-03-15 11:24:16,616 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/word/github$key_10_active_onboarding_guide_r1.docx.txt",
+    "2026-03-15 11:24:16,617 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-03-15 11:24:16,618 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-03-15 11:24:16,620 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: GitHub Token / PAT",
+    "2026-03-15 11:24:16,621 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-03-15 11:24:16,622 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-03-15 11:24:16,623 - [INFO] - [Generator] - Generating code for GitHub Token / PAT",
+    "2026-03-15 11:24:16,623 - [INFO] - [RecipeStore] - Hit recipe for GitHub Token / PAT",
+    "2026-03-15 11:24:16,626 - [INFO] - [Generator] - [memory_hit] Using recipe for GitHub Token / PAT",
+    "2026-03-15 11:24:16,627 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-03-15 11:24:16,629 - [INFO] - [ArtifactManager] - Artifact saved: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/generated_script_cred0_v1.py",
+    "2026-03-15 11:24:16,629 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-03-15 11:24:16,630 - [INFO] - [Runner] - Runner process start...",
+    "2026-03-15 11:24:16,659 - [INFO] - [Runner] - Initializing sandbox: python:3.10-slim",
+    "2026-03-15 11:24:17,241 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 11:24:17,247 - [INFO] - [Runner] - New test case: created fresh sandbox container: dfd2cc641dc1",
+    "2026-03-15 11:24:17,247 - [INFO] - [Runner] - Executing command: pip -q install requests",
+    "2026-03-15 11:24:17,535 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-03-15 11:24:17,536 - [INFO] - [Runner] - New test case: created fresh sandbox container: cf98c57d2bf6",
+    "2026-03-15 11:24:17,536 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-03-15 11:24:24,531 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-03-15 11:24:24,531 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 11:24:24,531 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-03-15 11:24:24,661 - [INFO] - [Runner] - Command succeeded: pip -q install requests...",
+    "2026-03-15 11:24:24,662 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-03-15 11:24:24,664 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import os impor...",
+    "2026-03-15 11:24:26,112 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.5804s",
+    "2026-03-15 11:24:26,113 - [INFO] - [Workflow] - Execution verified successfully. Proceeding to Learner.",
+    "2026-03-15 11:24:26,114 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-03-15 11:24:26,116 - [INFO] - [Learner] - Executing ...",
+    "2026-03-15 11:24:26,116 - [INFO] - [Learner] - De-templatizing verified code...",
+    "2026-03-15 11:24:26,118 - [INFO] - [RecipeStore] - Updated success_count for GitHub Token / PAT to 7",
+    "2026-03-15 11:24:26,118 - [INFO] - [Learner] - Recipe already exists in memory; incremented success_count.",
+    "2026-03-15 11:24:26,119 - [INFO] - [AppEngine] - Node completed: learner (step 5)",
+    "2026-03-15 11:24:26,121 - [INFO] - [CredentialDone] - Credential [1/1] (GitHub Token / PAT) done: [VALID]: GitHub token accepted; login=1p3o4i, id=256049053, type=User",
+    "2026-03-15 11:24:26,122 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-03-15 11:24:26,122 - [INFO] - [AppEngine] - Node completed: credential_done (step 6)",
+    "2026-03-15 11:24:26,126 - [INFO] - [AppEngine] - Workflow completed, total time: 11.57s",
+    "2026-03-15 11:24:26,126 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-03-15 11:24:26,126 - [INFO] - [AppEngine] -   #1 [GitHub Token / PAT]: [VALID]: GitHub token accepted; login=1p3o4i, id=256049053, type=User",
+    "2026-03-15 11:24:26,129 - [INFO] - [AppEngine] - Raw state saved to: ***/*******/home/******/logs/2026-03-15T10:48:00.913160/raw_state.json"
+  ]
+}

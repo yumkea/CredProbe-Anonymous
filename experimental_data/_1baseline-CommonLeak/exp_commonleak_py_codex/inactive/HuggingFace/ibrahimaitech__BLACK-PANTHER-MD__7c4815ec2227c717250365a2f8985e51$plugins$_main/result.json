@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/HuggingFace/ibrahimaitech__BLACK-PANTHER-MD__7c4815ec2227c717250365a2f8985e51$plugins$_main.js",
+  "result": "ERROR",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "ibrahimaitech__BLACK-PANTHER-MD__7c4815ec2227c717250365a2f8985e51",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 8.09,
+  "generation_time_s": 7.28,
+  "execution_time_s": 0.81,
+  "token_usage": {
+    "prompt_tokens": 14563,
+    "completion_tokens": 467,
+    "total_tokens": 15030
+  },
+  "timestamp": "2026-04-12 14:59:31",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/validate.py\", line 4, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 1
+  }
+}

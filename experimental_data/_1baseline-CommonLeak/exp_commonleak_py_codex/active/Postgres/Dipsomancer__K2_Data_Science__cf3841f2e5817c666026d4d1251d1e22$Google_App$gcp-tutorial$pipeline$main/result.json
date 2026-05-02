@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/active/Postgres/Dipsomancer__K2_Data_Science__cf3841f2e5817c666026d4d1251d1e22$Google_App$gcp-tutorial$pipeline$main.py",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "unknown",
+  "key_type": "Dipsomancer__K2_Data_Science__cf3841f2e5817c666026d4d1251d1e22",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 9.11,
+  "generation_time_s": 8.44,
+  "execution_time_s": 0.67,
+  "token_usage": {
+    "prompt_tokens": 3178,
+    "completion_tokens": 642,
+    "total_tokens": 3820
+  },
+  "timestamp": "2026-04-12 14:58:21",
+  "exit_code": 0,
+  "stdout": "[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

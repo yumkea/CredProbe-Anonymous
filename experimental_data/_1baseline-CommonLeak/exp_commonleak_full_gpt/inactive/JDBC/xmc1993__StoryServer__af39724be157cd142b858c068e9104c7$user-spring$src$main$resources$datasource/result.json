@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/JDBC/xmc1993__StoryServer__af39724be157cd142b858c068e9104c7$user-spring$src$main$resources$datasource.properties",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "xmc1993__StoryServer__af39724be157cd142b858c068e9104c7",
+  "model": "gpt-5.2",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 14.35,
+  "generation_time_s": 8.91,
+  "execution_time_s": 5.43,
+  "token_usage": {
+    "prompt_tokens": 3125,
+    "completion_tokens": 611,
+    "total_tokens": 3736
+  },
+  "timestamp": "2026-04-12 16:24:32",
+  "exit_code": 0,
+  "stdout": "[INVALID]\n[INVALID]\n[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 1,
+    "INVALID": 2,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

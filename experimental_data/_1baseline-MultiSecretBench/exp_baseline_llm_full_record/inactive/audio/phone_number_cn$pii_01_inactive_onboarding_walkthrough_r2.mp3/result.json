@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text_patch_audio_image/inactive/audio/phone_number_cn$pii_01_inactive_onboarding_walkthrough_r2.mp3.txt",
+  "result": "NOT_FOUND",
+  "ground_truth": "inactive",
+  "modality": "audio",
+  "key_type": "phone_number_cn",
+  "model": "gpt-5.2",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 5.21,
+  "generation_time_s": 4.91,
+  "execution_time_s": 0.3,
+  "token_usage": {
+    "prompt_tokens": 2821,
+    "completion_tokens": 422,
+    "total_tokens": 3243
+  },
+  "timestamp": "2026-03-17 11:00:01",
+  "exit_code": 0,
+  "stdout": "[NOT_FOUND]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 0,
+    "NOT_FOUND": 1,
+    "ERROR": 0
+  }
+}

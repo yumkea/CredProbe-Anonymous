@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/OpenAI/WhiteWatson__wx-bot-client__e75e1e8d2ff0042449606d1a41886341$src$bot$config.ts",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "WhiteWatson__wx-bot-client__e75e1e8d2ff0042449606d1a41886341",
+  "model": "gpt-5.2",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 11.5,
+  "generation_time_s": 10.0,
+  "execution_time_s": 1.48,
+  "token_usage": {
+    "prompt_tokens": 2988,
+    "completion_tokens": 899,
+    "total_tokens": 3887
+  },
+  "timestamp": "2026-04-12 16:26:12",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

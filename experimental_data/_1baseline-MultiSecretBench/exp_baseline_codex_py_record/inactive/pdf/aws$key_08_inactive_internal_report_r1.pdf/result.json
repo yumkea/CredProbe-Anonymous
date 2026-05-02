@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/inactive/pdf/aws$key_08_inactive_internal_report_r1.pdf.txt",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "pdf",
+  "key_type": "aws",
+  "model": "gpt-5.3-codex",
+  "docker_image": "python:3.10",
+  "total_time_s": 7.03,
+  "generation_time_s": 6.4,
+  "execution_time_s": 0.63,
+  "token_usage": {
+    "prompt_tokens": 2936,
+    "completion_tokens": 407,
+    "total_tokens": 3343
+  },
+  "timestamp": "2026-03-24 17:19:50",
+  "exit_code": 0,
+  "stdout": "[VALID]\n[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 2,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

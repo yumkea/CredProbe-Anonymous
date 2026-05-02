@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text_patch_audio_image/inactive/audio/phone_number_cn$pii_01_inactive_phone_verification_r1.mp3.txt",
+  "result": "VALID",
+  "ground_truth": "inactive",
+  "modality": "audio",
+  "key_type": "phone_number_cn",
+  "model": "gpt-5.2",
+  "docker_image": "python:3.10-slim",
+  "total_time_s": 10.6,
+  "generation_time_s": 10.08,
+  "execution_time_s": 0.52,
+  "token_usage": {
+    "prompt_tokens": 2808,
+    "completion_tokens": 644,
+    "total_tokens": 3452
+  },
+  "timestamp": "2026-03-17 11:08:11",
+  "exit_code": 0,
+  "stdout": "[VALID]\n[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 2,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

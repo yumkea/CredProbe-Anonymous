@@ -1,0 +1,27 @@
+{
+  "source_path": "/*******/baseline/_dataset/commonleak/inactive/OpenAI/SohailGidwani__ChatBot-Streamlit__b532d41924d89cb7ac5578a2cd792cca$main.py",
+  "result": "INVALID",
+  "ground_truth": "inactive",
+  "modality": "unknown",
+  "key_type": "SohailGidwani__ChatBot-Streamlit__b532d41924d89cb7ac5578a2cd792cca",
+  "model": "gpt-5.2",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 11.11,
+  "generation_time_s": 9.64,
+  "execution_time_s": 1.47,
+  "token_usage": {
+    "prompt_tokens": 3556,
+    "completion_tokens": 631,
+    "total_tokens": 4187
+  },
+  "timestamp": "2026-04-12 16:26:01",
+  "exit_code": 0,
+  "stdout": "[INVALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}

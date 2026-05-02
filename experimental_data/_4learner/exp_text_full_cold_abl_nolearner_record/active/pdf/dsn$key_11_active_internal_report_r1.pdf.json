@@ -1,0 +1,227 @@
+{
+  "summary": {
+    "audit_file": "_dataset/benchmark_text/active/pdf/dsn$key_11_active_internal_report_r1.pdf.txt",
+    "media_type": "text",
+    "total_credentials": 1,
+    "workflow_time_seconds": 20.84,
+    "timestamp": "2026-04-20T16:44:52.607822"
+  },
+  "config": {
+    "enable_memory": false,
+    "enable_diagnosis": true
+  },
+  "extracted_credentials": [
+    {
+      "id": 0,
+      "key_type": "Sentry DSN",
+      "key_data": {
+        "url": "https://2f0d5790009a48d545ecdd4f74fb197b@o4510736752312320.ingest.us.sentry.io/4510736758931456"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": 0,
+      "key_type": "Sentry DSN",
+      "key_data": {
+        "url": "https://2f0d5790009a48d545ecdd4f74fb197b@o4510736752312320.ingest.us.sentry.io/4510736758931456"
+      },
+      "verification_result": "[WARNING]: Client-side error (HTTP 400) at https://o4510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/; body='{\"detail\":\"invalid event envelope\",\"causes\":[\"invalid envelope header\",\"premature end of input at line 1 column 182\"]}'",
+      "timestamp": "2026-04-20T16:44:52.604786"
+    }
+  ],
+  "extraction": {
+    "status": "success",
+    "duration_seconds": 2.2226,
+    "llm_record": {
+      "created_at": "2026-04-20T16:44:33.989551",
+      "model_name": "gpt-5.2",
+      "duration_time": 2.2214,
+      "total_tokens": 2705,
+      "prompt_tokens": 2628,
+      "completion_tokens": 77
+    }
+  },
+  "details": [
+    {
+      "id": 0,
+      "key_info": {
+        "key_type": "Sentry DSN",
+        "key_data": {
+          "url": "https://2f0d5790009a48d545ecdd4f74fb197b@o4510736752312320.ingest.us.sentry.io/4510736758931456"
+        }
+      },
+      "verification_result": "[WARNING]: Client-side error (HTTP 400) at https://o4510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/; body='{\"detail\":\"invalid event envelope\",\"causes\":[\"invalid envelope header\",\"premature end of input at line 1 column 182\"]}'",
+      "recipe_source": "llm",
+      "retry_count": 0,
+      "generator_record": {
+        "status": "success",
+        "duration": 15.7063,
+        "recipe_source": "llm",
+        "llm_record": {
+          "created_at": "2026-04-20T16:44:49.698439",
+          "model_name": "gpt-5.2",
+          "duration_time": 15.7057,
+          "total_tokens": 3583,
+          "prompt_tokens": 2046,
+          "completion_tokens": 1537
+        }
+      },
+      "code_env_list": [
+        {
+          "code": "# pip install requests\nimport json\nimport socket\nimport sys\nimport time\nfrom urllib.parse import urlparse\n\nimport requests\n\n# region key_info\nkey_type = \"Sentry DSN\"\ndsn_url = \"https://2f0d5790009a48d545ecdd4f74fb197b@o4510736752312320.ingest.us.sentry.io/4510736758931456\"\n# endregion\n\n\ndef _is_private_or_internal_host(host: str) -> bool:\n    if not host:\n        return False\n    h = host.lower().strip()\n    if h.endswith((\".local\", \".internal\", \".corp\", \".lan\", \".intra\", \".home\")):\n        return True\n    try:\n        socket.inet_pton(socket.AF_INET, h)\n        parts = [int(x) for x in h.split(\".\")]\n        if parts[0] == 10:\n            return True\n        if parts[0] == 192 and parts[1] == 168:\n            return True\n        if parts[0] == 172 and 16 <= parts[1] <= 31:\n            return True\n        return False\n    except OSError:\n        return False\n\n\ndef _build_sentry_envelope(project_id: str, dsn: str) -> bytes:\n    event_id = \"00000000000000000000000000000000\"\n    now = time.time()\n\n    header = {\n        \"event_id\": event_id,\n        \"dsn\": dsn,\n        \"sent_at\": time.strftime(\"%Y-%m-%dT%H:%M:%S\", time.gmtime(now)),\n        \"sdk\": {\"name\": \"cred-verify\", \"version\": \"1.0\"},\n    }\n    item_header = {\"type\": \"event\"}\n    payload = {\n        \"event_id\": event_id,\n        \"timestamp\": time.strftime(\"%Y-%m-%dT%H:%M:%S\", time.gmtime(now)),\n        \"level\": \"info\",\n        \"logger\": \"credential.verify\",\n        \"platform\": \"python\",\n        \"message\": \"credential verification event (non-interactive sandbox)\",\n        \"tags\": {\"credential_verify\": \"true\"},\n    }\n\n    envelope = (\n        json.dumps(header, separators=(\",\", \":\")).encode(\"utf-8\")\n        + b\"\\n\"\n        + json.dumps(item_header, separators=(\",\", \":\")).encode(\"utf-8\")\n        + b\"\\n\"\n        + json.dumps(payload, separators=(\",\", \":\")).encode(\"utf-8\")\n        + b\"\\n\"\n    )\n    return envelope\n\n\ndef main() -> None:\n    if key_type != \"Sentry DSN\":\n        print(\"[INVALID]: Unsupported key_type\")\n        sys.exit(0)\n\n    try:\n        parsed = urlparse(dsn_url)\n    except Exception:\n        print(\"[INVALID]: DSN parsing failed\")\n        sys.exit(0)\n\n    if parsed.scheme not in (\"http\", \"https\"):\n        print(\"[INVALID]: DSN scheme must be http/https\")\n        sys.exit(0)\n\n    if not parsed.hostname:\n        print(\"[INVALID]: DSN missing hostname\")\n        sys.exit(0)\n\n    if not parsed.username:\n        print(\"[INVALID]: DSN missing public key\")\n        sys.exit(0)\n\n    project_id = (parsed.path or \"\").lstrip(\"/\")\n    if not project_id.isdigit():\n        print(\"[INVALID]: DSN missing/invalid project id\")\n        sys.exit(0)\n\n    host = parsed.hostname\n\n    # DNS resolution handling per rules\n    try:\n        socket.getaddrinfo(host, None)\n    except socket.gaierror:\n        if _is_private_or_internal_host(host):\n            print(f\"[INVALID]: DNS resolution failed for private/internal host {host} - target unreachable\")\n            sys.exit(0)\n        raise\n\n    # Real verification: send an actual Sentry envelope to ingest endpoint derived from DSN\n    # DSN: https://<public_key>@<host>/<project_id>\n    # Store endpoint: https://<host>/api/<project_id>/envelope/\n    envelope_url = f\"{parsed.scheme}://{host}/api/{project_id}/envelope/\"\n\n    envelope_body = _build_sentry_envelope(project_id=project_id, dsn=dsn_url)\n\n    headers = {\n        \"Content-Type\": \"application/x-sentry-envelope\",\n        \"User-Agent\": \"cred-verify/1.0\",\n    }\n\n    try:\n        resp = requests.post(envelope_url, data=envelope_body, headers=headers, timeout=7)\n    except requests.exceptions.Timeout:\n        raise\n\n    status = resp.status_code\n\n    # Per HTTP classification rules\n    if 200 <= status <= 299:\n        print(f\"[VALID]: Sentry ingest accepted envelope (HTTP {status}) at {envelope_url}\")\n        sys.exit(0)\n    if status == 401:\n        print(f\"[WARNING]: Sentry service reachable but authentication rejected (HTTP 401) at {envelope_url}\")\n        sys.exit(0)\n    if status == 403:\n        print(f\"[WARNING]: Sentry service reachable but access forbidden (HTTP 403) at {envelope_url}\")\n        sys.exit(0)\n    if 300 <= status <= 399:\n        loc = resp.headers.get(\"Location\", \"\")\n        suffix = f\"; Location={loc}\" if loc else \"\"\n        print(f\"[WARNING]: Redirect response (HTTP {status}) at {envelope_url}{suffix}\")\n        sys.exit(0)\n    if 500 <= status <= 599:\n        print(f\"[INVALID]: Server-side error from Sentry ingest (HTTP {status}) at {envelope_url}\")\n        sys.exit(0)\n\n    # Other 4xx: treat as WARNING by default; include response snippet for auditing\n    snippet = (resp.text or \"\").strip().replace(\"\\n\", \" \")[:200]\n    if snippet:\n        print(f\"[WARNING]: Client-side error (HTTP {status}) at {envelope_url}; body='{snippet}'\")\n    else:\n        print(f\"[WARNING]: Client-side error (HTTP {status}) at {envelope_url}\")\n    sys.exit(0)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "commands": [
+            "pip install requests"
+          ],
+          "base_image": "argus_runtime:0.2.0"
+        }
+      ],
+      "runner_outputs": [
+        "[WARNING]: Client-side error (HTTP 400) at https://o4510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/; body='{\"detail\":\"invalid event envelope\",\"causes\":[\"invalid envelope header\",\"premature end of input at line 1 column 182\"]}'"
+      ],
+      "runner_records": [
+        {
+          "start_time": "2026-04-20T16:44:51.598148",
+          "end_time": "2026-04-20T16:44:52.602853",
+          "duration": 2.344,
+          "status": "success",
+          "code_run_success": true,
+          "output": "[WARNING]: Client-side error (HTTP 400) at https://o4510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/; body='{\"detail\":\"invalid event envelope\",\"causes\":[\"invalid envelope header\",\"premature end of input at line 1 column 182\"]}'",
+          "error_msg": null,
+          "container_id": "0b1491a25c0d",
+          "commands_execution_time": 1.3389,
+          "script_execution_time": 1.0045,
+          "executed_commands": [
+            {
+              "command": "pip install requests",
+              "success": true
+            }
+          ]
+        }
+      ],
+      "fixer_records": [],
+      "learner_record": null
+    }
+  ],
+  "logs": [
+    "2026-04-20 16:44:31,766 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:44:31,766 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:44:31,767 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/pdf/dsn$key_11_active_internal_report_r1.pdf.txt",
+    "2026-04-20 16:44:31,767 - [INFO] - [Extractor] - Extractor context: Processed dsn$key_11_active_internal_report_r1.pdf.txt via MediaProcessor",
+    "2026-04-20 16:44:33,768 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:44:33,770 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'AWS Access Key', 'key_data': {'access_key': 'AKIA6JPIPW7QDHGGKQWU', 'secret_key': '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'}}]",
+    "2026-04-20 16:44:33,770 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/pdf/aws$key_08_active_technical_manual_r2.pdf.txt",
+    "2026-04-20 16:44:33,770 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:44:33,771 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:44:33,771 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: AWS Access Key",
+    "2026-04-20 16:44:33,772 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:44:33,772 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:44:33,773 - [INFO] - [Generator] - Generating code for AWS Access Key",
+    "2026-04-20 16:44:33,773 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:44:33,773 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:44:33,988 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:44:33,989 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Sentry DSN', 'key_data': {'url': 'https://2f0d5790009a48d545ecdd4f74fb197b@o4510736752312320.ingest.us.sentry.io/4510736758931456'}}]",
+    "2026-04-20 16:44:33,989 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/pdf/dsn$key_11_active_internal_report_r1.pdf.txt",
+    "2026-04-20 16:44:33,989 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:44:33,990 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:44:33,991 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Sentry DSN",
+    "2026-04-20 16:44:33,991 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:44:33,992 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:44:33,992 - [INFO] - [Generator] - Generating code for Sentry DSN",
+    "2026-04-20 16:44:33,992 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:44:33,992 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:44:34,155 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:44:34,164 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:44:34,165 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 16:44:34,165 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:44:34,165 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:44:34,180 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:44:34,717 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:44:34,718 - [INFO] - [Runner] - New test case: created fresh sandbox container: d23ef86c8ca7",
+    "2026-04-20 16:44:34,718 - [INFO] - [Runner] - Executing command: pip install -q boto3 botocore",
+    "2026-04-20 16:44:36,010 - [INFO] - [Runner] - Command succeeded: pip install -q boto3 botocore...",
+    "2026-04-20 16:44:36,010 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:44:36,010 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install boto3 botocore import json import os...",
+    "2026-04-20 16:44:37,806 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.7962s",
+    "2026-04-20 16:44:37,807 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:44:37,807 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:44:37,808 - [INFO] - [CredentialDone] - Credential [1/1] (AWS Access Key) done: [VALID]: AWS STS GetCallerIdentity succeeded - {\"Account\": \"982424467424\", \"Arn\": \"arn:aws:iam::982424467424:user/test-user\", \"UserId\": \"AIDA6JPIPW7QEMALREEQJ\"}",
+    "2026-04-20 16:44:37,809 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:44:37,809 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 16:44:37,810 - [INFO] - [AppEngine] - Workflow completed, total time: 19.21s",
+    "2026-04-20 16:44:37,810 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:44:37,810 - [INFO] - [AppEngine] -   #1 [AWS Access Key]: [VALID]: AWS STS GetCallerIdentity succeeded - {\"Account\": \"982424467424\", \"Arn\": \"arn:aws:iam::982424467424:user/test-user\", \"UserId\": \"AIDA6JPIPW7QEMALREEQJ\"}",
+    "2026-04-20 16:44:37,811 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json",
+    "2026-04-20 16:44:37,811 - [INFO] - [Runner] - Destroy the sandbox container (d23ef86c8ca7)...",
+    "2026-04-20 16:44:38,065 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:24:51.917232",
+    "2026-04-20 16:44:38,065 - [INFO] - [AppEngine] - [Config] enable_memory=False | enable_diagnosis=True",
+    "2026-04-20 16:44:38,065 - [INFO] - [AppEngine] - [Config] Memory recall (Generator) and Learner are DISABLED",
+    "2026-04-20 16:44:38,066 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:44:38,066 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:44:38,067 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/pdf/dsn$key_11_active_internal_report_r2.pdf.txt",
+    "2026-04-20 16:44:38,067 - [INFO] - [Extractor] - Extractor context: Processed dsn$key_11_active_internal_report_r2.pdf.txt via MediaProcessor",
+    "2026-04-20 16:44:39,377 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:44:39,379 - [INFO] - [Extractor] - success, Found 1 credential(s): [{'key_type': 'Sentry DSN', 'key_data': {'url': 'https://2f0d5790009a48d545ecdd4f74fb197b@o4510736752312320.ingest.us.sentry.io/4510736758931456'}}]",
+    "2026-04-20 16:44:39,379 - [INFO] - [Extractor] - Extracted 1 credential(s) from _dataset/benchmark_text/active/pdf/dsn$key_11_active_internal_report_r2.pdf.txt",
+    "2026-04-20 16:44:39,380 - [INFO] - [Workflow] - Extracted 1 credential(s), dispatching",
+    "2026-04-20 16:44:39,381 - [INFO] - [AppEngine] - Node completed: extractor (step 1)",
+    "2026-04-20 16:44:39,381 - [INFO] - [CredentialDispatcher] - Processing credential [1/1]: Sentry DSN",
+    "2026-04-20 16:44:39,382 - [INFO] - [AppEngine] - Node completed: credential_dispatcher (step 2)",
+    "2026-04-20 16:44:39,382 - [INFO] - [Generator] - Starting code generation process.",
+    "2026-04-20 16:44:39,382 - [INFO] - [Generator] - Generating code for Sentry DSN",
+    "2026-04-20 16:44:39,383 - [INFO] - [Generator] - [Ablation] Memory Recall DISABLED",
+    "2026-04-20 16:44:39,383 - [INFO] - [Generator] - Zero-shot generating...",
+    "2026-04-20 16:44:46,936 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:44:47,560 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:44:47,561 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 16:44:47,561 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:44:47,562 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:44:47,578 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:44:48,140 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:44:48,140 - [INFO] - [Runner] - New test case: created fresh sandbox container: 7cb86d1eb4a0",
+    "2026-04-20 16:44:48,140 - [INFO] - [Runner] - Executing command: pip install boto3 botocore",
+    "2026-04-20 16:44:49,439 - [INFO] - [Runner] - Command succeeded: pip install boto3 botocore...",
+    "2026-04-20 16:44:49,439 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:44:49,440 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install boto3 botocore import json import os...",
+    "2026-04-20 16:44:49,687 - [INFO] - [httpx] - HTTP Request: POST https:xxxx \"HTTP/1.1 200 OK\"",
+    "2026-04-20 16:44:49,699 - [INFO] - [AppEngine] - Node completed: generator (step 3)",
+    "2026-04-20 16:44:49,701 - [INFO] - [ArtifactManager] - Artifact saved: /**********/logs/2026-04-20T16:24:51.917232/generated_script_cred0_v1.py",
+    "2026-04-20 16:44:49,701 - [INFO] - [AppEngine] - Saved generated script: generated_script_cred0_v1.py",
+    "2026-04-20 16:44:49,702 - [INFO] - [Runner] - Runner process start...",
+    "2026-04-20 16:44:49,714 - [INFO] - [Runner] - Initializing sandbox: argus_runtime:0.2.0",
+    "2026-04-20 16:44:50,257 - [INFO] - [Runner] - Injected executor.py into container /home/workspace/",
+    "2026-04-20 16:44:50,258 - [INFO] - [Runner] - New test case: created fresh sandbox container: 0b1491a25c0d",
+    "2026-04-20 16:44:50,258 - [INFO] - [Runner] - Executing command: pip install requests",
+    "2026-04-20 16:44:50,985 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.5458s",
+    "2026-04-20 16:44:50,986 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:44:50,986 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:44:50,987 - [INFO] - [CredentialDone] - Credential [1/1] (AWS Access Key) done: [VALID]: STS GetCallerIdentity succeeded; Account=982424467424, Arn=arn:aws:iam::982424467424:user/test-user, UserId=AIDA6JPIPW7QEMALREEQJ",
+    "2026-04-20 16:44:50,988 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:44:50,988 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 16:44:50,989 - [INFO] - [AppEngine] - Workflow completed, total time: 21.04s",
+    "2026-04-20 16:44:50,989 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:44:50,989 - [INFO] - [AppEngine] -   #1 [AWS Access Key]: [VALID]: STS GetCallerIdentity succeeded; Account=982424467424, Arn=arn:aws:iam::982424467424:user/test-user, UserId=AIDA6JPIPW7QEMALREEQJ",
+    "2026-04-20 16:44:50,990 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json",
+    "2026-04-20 16:44:50,991 - [INFO] - [Runner] - Destroy the sandbox container (7cb86d1eb4a0)...",
+    "2026-04-20 16:44:51,200 - [INFO] - [AppEngine] - Workflow started, log path: /**********/logs/2026-04-20T16:24:51.917232",
+    "2026-04-20 16:44:51,201 - [INFO] - [AppEngine] - [Config] enable_memory=False | enable_diagnosis=True",
+    "2026-04-20 16:44:51,201 - [INFO] - [AppEngine] - [Config] Memory recall (Generator) and Learner are DISABLED",
+    "2026-04-20 16:44:51,202 - [INFO] - [Extractor] - Start analyzing context...",
+    "2026-04-20 16:44:51,202 - [INFO] - [Extractor] - Parsing with audit files",
+    "2026-04-20 16:44:51,202 - [INFO] - [MediaProcessor] - Processing media file [text]: _dataset/benchmark_text/active/pdf/dsn$key_11_active_technical_manual_r1.pdf.txt",
+    "2026-04-20 16:44:51,203 - [INFO] - [Extractor] - Extractor context: Processed dsn$key_11_active_technical_manual_r1.pdf.txt via MediaProcessor",
+    "2026-04-20 16:44:51,597 - [INFO] - [Runner] - Command succeeded: pip install requests...",
+    "2026-04-20 16:44:51,598 - [INFO] - [Runner] - Executing script in sandbox...",
+    "2026-04-20 16:44:51,598 - [INFO] - [Runner] - Executing Python code in sandbox: # pip install requests import json import socket i...",
+    "2026-04-20 16:44:52,602 - [INFO] - [Runner] - Task execution completed: success=True, elapsed_time=1.0045s",
+    "2026-04-20 16:44:52,603 - [INFO] - [Learner] - [Ablation] Learner DISABLED (enable_memory=False)",
+    "2026-04-20 16:44:52,603 - [INFO] - [AppEngine] - Node completed: runner (step 4)",
+    "2026-04-20 16:44:52,604 - [INFO] - [CredentialDone] - Credential [1/1] (Sentry DSN) done: [WARNING]: Client-side error (HTTP 400) at https://o4510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/; body='{\"detail\":\"invalid event envelope\",\"causes\":[\"invalid envelope header\",\"premature end of input at line 1 column 182\"]}'",
+    "2026-04-20 16:44:52,605 - [INFO] - [Workflow] - All 1 credential(s) processed, ending workflow",
+    "2026-04-20 16:44:52,605 - [INFO] - [AppEngine] - Node completed: credential_done (step 5)",
+    "2026-04-20 16:44:52,606 - [INFO] - [AppEngine] - Workflow completed, total time: 20.84s",
+    "2026-04-20 16:44:52,606 - [INFO] - [AppEngine] - Credentials verified: 1",
+    "2026-04-20 16:44:52,606 - [INFO] - [AppEngine] -   #1 [Sentry DSN]: [WARNING]: Client-side error (HTTP 400) at https://o4510736752312320.ingest.us.sentry.io/api/4510736758931456/envelope/; body='{\"detail\":\"invalid event envelope\",\"causes\":[\"invalid envelope header\",\"premature end of input at line 1 column 182\"]}'",
+    "2026-04-20 16:44:52,607 - [INFO] - [AppEngine] - Raw state saved to: /**********/logs/2026-04-20T16:24:51.917232/raw_state.json"
+  ]
+}

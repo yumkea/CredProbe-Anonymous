@@ -1,0 +1,27 @@
+{
+  "source_path": "***/*******/home***baseline/_dataset/benchmark_text/active/code/aws$key_08_active_config_file_r1.env.txt",
+  "result": "VALID",
+  "ground_truth": "active",
+  "modality": "code",
+  "key_type": "aws",
+  "model": "gpt-5.3-codex",
+  "docker_image": "argus_runtime:0.2.0",
+  "total_time_s": 7.87,
+  "generation_time_s": 7.52,
+  "execution_time_s": 0.32,
+  "token_usage": {
+    "prompt_tokens": 2832,
+    "completion_tokens": 417,
+    "total_tokens": 3249
+  },
+  "timestamp": "2026-03-24 15:20:03",
+  "exit_code": 0,
+  "stdout": "[VALID]\n[VALID]",
+  "stderr": "",
+  "status_counts": {
+    "VALID": 2,
+    "INVALID": 0,
+    "NOT_FOUND": 0,
+    "ERROR": 0
+  }
+}
